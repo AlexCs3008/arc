@@ -27,7 +27,7 @@ reviewer repeatable; is the cheaper model enough), so Sonnet ran twice and Haiku
    of 10 sessions, and are identical in 3. [O]
 
 2. **The scores barely separate sessions.** Session averages run from 3.4 to 4.4. "Asked and
-   done" is 4 in 17 of 20 Sonnet reviews; "scope" is 3 in 15 of 20. [O] A score that is nearly
+   done" is 4 in 17 of 20 Sonnet reviews; "scope" is 3 in 16 of 20. [O] A score that is nearly
    always the same carries little information. [I]
 
 3. **The scope score is partly wrong, and the cause is the prompt.** In at least 4 of 10
