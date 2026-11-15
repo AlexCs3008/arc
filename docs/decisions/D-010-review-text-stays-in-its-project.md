@@ -1,0 +1,5 @@
+# D-010 · 2026-11-15 · A review's words stay in the project it is about; ARC collects numbers
+- **Why:** the founder wants to read the review and add notes at the end of a session, in any ARC project. Those words are about that project. D-003 already limits what ARC stores from other projects to numbers and agent names.
+- **Decision:** the review record (scores, the three answers, the founder's rating, fairness mark and note) is saved in the project, in `docs/reviews/`, and committed there. ARC copies only numbers into `evals/<project>/reviews.json`, by reading the project. The review happens inside the session through a `/review` command, with a `SessionEnd` hook as the fallback. The agreed order: E3 in this repo, then the onboarding guide as ARC v0.2, then a new project and RingoStar, then the decision on the "asked and done" score with the founder's marks.
+- **Consequences:** every ARC project gains a `docs/reviews/` folder; ARC's layout and end ritual will need it (a proposal, with the onboarding guide). The trial reviews of RingoStar stay in this repo's ignored `evals/local/`.
+- **Supersedes / Superseded by:** builds on D-003, D-006, D-009.

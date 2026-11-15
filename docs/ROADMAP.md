@@ -143,14 +143,93 @@ Decisions for your review (E2):
   enough. Expected cost is 10 to 30 cents a review, an estimate until E2.2 measures it.
 - **Pass marks** (9 of 10 repeatable; 8 of 10 fair or partly fair) are my choice.
 
-### E3 · Reviewer at the end of every session here
-Founder, 2026-11-15: wants to review the reviewer at the end of a session, while it is fresh,
-and add a few notes; asked whether this repo should have a reviewer too. The "asked and done"
-score is not dropped yet: decide after more runs that include the founder's marks, from
-RingoStar or another ARC project.
+### E3 · Review at the end of every session, with the founder's marks (planned 2026-11-15)
+Goal: at the end of a session the founder types one command, reads the review while the session
+is fresh, and adds a rating and a note in about a minute. Built and proven in this repo first;
+installing it in other projects is part of the onboarding guide (A2), not this phase.
 
-A `SessionEnd` hook starts the reviewer in the background, on the subscription, smaller model,
-spending cap per run, guarded so it cannot start itself. Results in `evals/reviews/`.
+How it works:
+1. The founder types `/review` as the last step of the end ritual.
+2. The session runs a script that finds its own transcript (Claude Code gives a running session
+   its id), builds the digest and runs the reviewer.
+3. The scores and the three answers are shown in the terminal.
+4. The founder is asked three things: a rating from 1 to 5, whether the review is fair, partly
+   fair or wrong, and an optional note.
+5. One review record is saved in the project, with the founder's marks, and committed with the
+   session's docs.
+
+If the founder closes the session without the command, a hook reviews it in the background and
+the next session's briefing says how many reviews wait for a mark.
+
+Where things live (D-010): the review record, with all its words, stays in the project it is
+about, in `docs/reviews/<date>-<nn>-<agent>.json`. ARC collects only numbers from it into
+`evals/<project>/reviews.json`. ARC reads projects; projects never write into ARC.
+
+Founder, 2026-11-15: the "asked and done" score is not dropped yet; decide after more runs that
+include the founder's marks, from RingoStar or another ARC project.
+
+#### E3.1 · The `/review` command, in this repo
+1. Confirm in the documentation: how a project command (skill) is defined, and that the session
+   id is available to it. Seen so far only in the installed program: the `${CLAUDE_SESSION_ID}`
+   substitution and a `CLAUDE_CODE_SESSION_ID` variable in the shell.
+2. `scripts/review-here.mjs`: finds the transcript of the given session id, builds the digest
+   up to the point where `/review` was typed, runs the reviewer, writes the record with
+   `founder: null`, prints the review as text.
+3. `scripts/mark-review.mjs`: adds the rating, the fairness mark and the note to a record.
+4. `.claude/skills/review/SKILL.md`: the command that runs 2, shows the result, asks the three
+   things and runs 3.
+5. The end ritual in `docs/PROCESS.md` gets the step.
+
+- [ ] The record has a written schema (`arc/reviewer/record.schema.json`) and the check
+      validates every file in `docs/reviews/` against it.
+- [ ] Tests with a stub reviewer and a sample transcript: a record is written; marking it twice
+      keeps one record; a rating outside 1 to 5 is refused; no test calls a model.
+- [ ] The digest of a session that typed `/review` does not contain the review step itself.
+- [ ] Run for real at the end of the session that builds it: a record exists in `docs/reviews/`
+      and its measurements equal a fresh run of the study script on the same transcript.
+- [ ] **Founder:** from typing `/review` to the saved record takes about two minutes or less,
+      and the questions are the right three.
+
+#### E3.2 · The fallback hook and the reminder
+1. Confirm in the documentation: the `SessionEnd` hook, what it receives, its time limit, and
+   how to start a process that outlives it.
+2. `scripts/review-on-end.mjs`, started by a `SessionEnd` hook in `.claude/settings.json`: if no
+   record exists for the session and the session had at least one founder prompt and one
+   change, start the reviewer detached and write the record with `founder: null`.
+3. `scripts/pending-reviews.mjs` prints the records that wait for a mark; the start ritual in
+   `docs/PROCESS.md` runs it, and `/review <id>` marks an old one.
+
+- [ ] The hook returns within one second; the review arrives afterwards (timed in the log).
+- [ ] The reviewer's own run does not start the hook: shown by a real run that leaves exactly
+      one record, not by the help text. This also settles the open `--safe-mode` question.
+- [ ] A session with no founder prompt or no change leaves no record (tested).
+- [ ] A failed reviewer run leaves a line in `evals/local/hook.log` and never an error in the
+      founder's terminal.
+- [ ] **Founder:** after closing a session without `/review`, the next session tells you one
+      review is waiting, and marking it works.
+
+#### E3.3 · Numbers into ARC, and the first comparison
+`scripts/collect-reviews.mjs <project path> <set>` copies only numbers (scores, measurements,
+the founder's rating and fairness mark, version, model, cost) into `evals/<set>/reviews.json`.
+
+- [ ] `evals/arc/reviews.json` with a schema; a test proves no answer or note text is copied.
+- [ ] After 5 marked sessions: `research/<date>-reviewer-against-founder.md` puts the founder's
+      rating next to the reviewer's scores for each, and says what it shows and what it cannot.
+- [ ] **Founder:** the comparison matches your sense of those sessions.
+
+Decisions for your review (E3):
+- **The command is run by the session's own agent**, so your note passes through it on the way
+  to the file. The alternative is a separate terminal command you run yourself.
+- **Reviews of this repo are committed with their words** (private repo). They are not on the
+  publishing allowlist; whether any of it reaches the website is decided in W1.
+- **The hook skips trivial sessions** (no prompt from you, or nothing changed). Sessions that
+  only discuss or plan are therefore reviewed only when you type `/review`.
+- **Spending:** 0.50 dollars cap per review as now; no monthly cap. At 7 cents a review that
+  is about 2 dollars for 30 sessions.
+- **Agent runs a manager starts** still get no review of their own; the manager's session is
+  reviewed as a whole.
+- **Other projects** will need ARC's scripts; how they get them (a path to this repo, a copy, an
+  installed tool) is left to the onboarding guide.
 
 ### E4 · Reviews become proposals
 A regular pass over the reviews that drafts proposals for the founder. Then other projects.

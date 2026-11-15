@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (reviewer v0.2 pushed; founder notes on E3 and onboarding)
+Updated: 2026-11-15 (E3 planned: `/review` at session end)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -14,7 +14,7 @@ Updated: 2026-11-15 (reviewer v0.2 pushed; founder notes on E3 and onboarding)
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
 - Empty: `site/`.
-- A private GitHub repo as `origin`. Everything is pushed.
+- A private GitHub repo as `origin`. Pushed up to the founder notes; the E3 plan is committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -69,7 +69,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Plan E3" - the reviewer at the end of every session in this repo, with your one-number rating.
+- "Implement E3.1" - the `/review` command in this repo.
+- "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2 (after E3).
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.
