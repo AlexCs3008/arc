@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (E2.3 built: reviewer tried on ten sessions)
+Updated: 2026-11-15 (reviewer v0.2 proposed: P-001, P-002)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -11,8 +11,9 @@ Updated: 2026-11-15 (E2.3 built: reviewer tried on ten sessions)
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.1 (`arc/reviewer/`), the digest and review scripts; ten RingoStar
   sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
-- Empty: `site/`, `arc/proposals/`.
-- A private GitHub repo as `origin`. Everything is pushed.
+- Two proposals waiting for your decision, both for the reviewer: P-001 and P-002.
+- Empty: `site/`.
+- A private GitHub repo as `origin`. Pushed up to the reviewer trial; the two proposals are committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -26,6 +27,7 @@ Updated: 2026-11-15 (E2.3 built: reviewer tried on ten sessions)
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
+- Approve or reject `arc/proposals/P-001-*.md` and `P-002-*.md` (say "approve P-001").
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` and mark each of the ten
   sessions fair, partly fair or wrong. Start with the ones you remember.
 
@@ -67,7 +69,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Propose reviewer v0.2" - the first proposal through the process, from observation 15.
+- "Approve P-001 and P-002, publish reviewer v0.2 and re-run the ten" - builds the digest
+  change, publishes, and measures both proposals (about 0.80 dollars).
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.
