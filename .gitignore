@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.next/
+.vercel/
+.env*
+*.log
+.claude/settings.local.json

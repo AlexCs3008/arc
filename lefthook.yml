@@ -1,0 +1,5 @@
+# Pre-commit: run the check command. Set up once per clone: lefthook install
+pre-commit:
+  jobs:
+    - name: check
+      run: scripts/check.sh
