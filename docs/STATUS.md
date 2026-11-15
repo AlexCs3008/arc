@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (E2 planned: the session reviewer, by hand)
+Updated: 2026-11-15 (E2 plan revised with the founder: D-009)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -21,12 +21,8 @@ Updated: 2026-11-15 (E2 planned: the session reviewer, by hand)
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
-- E1, your check: say how each of these RingoStar sessions went (good, mixed, bad), so the
-  measurements can be tested against your judgment: audio 10-22 (5 tasks, 2 compactions),
-  audio 10-23 (4 tasks, 2 compactions), frontend 10-23 (3 tasks), the manager session of 11-12
-  that started 6 agent runs, and content 10-23 (1 task).
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- E2 plan: "Decisions for your review (E2)" in the roadmap, and 10 sessions to rate (E2.1).
+- E2 plan: "Decisions for your review (E2)" in the roadmap, above all the three questions.
 
 ## Observations waiting for a proposal
 Seen in the first session; evidence in `docs/log/2026-11-15-01-setup.md`. Input for phase A1.
@@ -61,8 +57,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Implement E2.1" - keep the transcripts and collect your ratings (they expire; do this first).
-- "Implement E2.1 to E2.3" - up to the first reviewed session.
+- "Implement E2.1 and E2.2" - the digest and the reviewer, up to the first reviewed session.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.
