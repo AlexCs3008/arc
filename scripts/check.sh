@@ -45,5 +45,14 @@ else
     fail=1
 fi
 
+# Scripts: tests, then every data file in evals/ against its schema.
+if ! node --test scripts/test/*.test.mjs >/tmp/arc-check-tests.$$ 2>&1; then
+    grep -E "^not ok|^# fail" /tmp/arc-check-tests.$$ || cat /tmp/arc-check-tests.$$
+    echo "FAIL script tests"
+    fail=1
+fi
+rm -f /tmp/arc-check-tests.$$
+node scripts/validate-evals.mjs || fail=1
+
 [ "$fail" -eq 0 ] && echo "check: ok"
 exit "$fail"

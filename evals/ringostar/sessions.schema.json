@@ -1,0 +1,40 @@
+{
+ "about": "RingoStar sessions and log entries as numbers and agent names only. Written by scripts/ringostar-study.mjs.",
+ "tables": {
+  "sessions": {
+   "id": {"type": "string", "is": "first 8 characters of the transcript's id"},
+   "parent": {"type": "string|null", "is": "id of the session that started this one as a subagent; null when the founder started it"},
+   "agent": {"type": "string|null", "is": "role agent; null for a general session"},
+   "start": {"type": "string", "is": "date of the first entry (UTC)"},
+   "end": {"type": "string", "is": "date of the last entry (UTC)"},
+   "arc": {"type": "boolean", "is": "started on or after 2026-10-20, when RingoStar adopted ARC"},
+   "activeMinutes": {"type": "number", "is": "time between entries, leaving out gaps of 5 minutes or more"},
+   "founderPrompts": {"type": "number", "is": "messages typed by the founder"},
+   "modelMessages": {"type": "number", "is": "model responses"},
+   "toolCalls": {"type": "number"},
+   "toolErrors": {"type": "number", "is": "tool calls that returned an error"},
+   "compactions": {"type": "number", "is": "times the context filled up and was summarized"},
+   "startContextTokens": {"type": "number", "is": "context size of the first model response"},
+   "peakContextTokens": {"type": "number", "is": "largest context size of any response"},
+   "outputTokens": {"type": "number"},
+   "costUsd": {"type": "number|null", "is": "Claude Code's own estimate, subagents included; null when not recorded (always null for subagents)"},
+   "linesAdded": {"type": "number|null"},
+   "linesRemoved": {"type": "number|null"},
+   "toolCallsBeforeFirstChange": {"type": "number|null", "is": "tool calls before the first Edit or Write; null when nothing was changed"},
+   "filesReadBeforeFirstChange": {"type": "number|null", "is": "distinct files opened with the Read tool before the first change"},
+   "contextAtFirstChange": {"type": "number|null", "is": "context size when the first change was made"},
+   "filesRead": {"type": "number", "is": "distinct files opened with the Read tool"},
+   "filesChanged": {"type": "number", "is": "distinct files changed with Edit or Write"},
+   "commits": {"type": "number", "is": "commits with this agent's prefix made during the session"},
+   "logEntries": {"type": "number", "is": "this agent's log entries dated within the session's days"}
+  },
+  "logEntries": {
+   "agent": {"type": "string|null"},
+   "date": {"type": "string"},
+   "nn": {"type": "number", "is": "number of the entry within its day"},
+   "feedbackRounds": {"type": "number", "is": "highest 'Feedback round N' named in the entry"},
+   "notVerifiedOpen": {"type": "boolean", "is": "the entry lists something as not verified"},
+   "words": {"type": "number"}
+  }
+ }
+}

@@ -17,7 +17,7 @@ W1. Only the first phase of each track is planned in detail; the rest are a few 
 
 ## Track E · Evaluation
 
-### E1 · Study RingoStar's history
+### E1 · Study RingoStar's history (built 2026-11-15; founder's check open)
 Goal: find out which measurements of an ARC session mean something, using history that already
 exists, before building anything that runs by itself.
 
@@ -31,13 +31,22 @@ Steps:
 4. Say which ones separate good sessions from bad ones, with examples, and which are noise.
 
 Success criteria:
-- [ ] `research/<date>-ringostar-retrospective.md` exists, every claim labelled and cited.
-- [ ] `evals/ringostar/sessions.json` holds one row per session, numbers and agent names only,
+- [x] `research/2026-11-15-ringostar-retrospective.md` exists, every claim labelled and cited.
+- [x] `evals/ringostar/sessions.json` holds one row per session, numbers and agent names only,
       with a written schema; the check command validates it.
-- [ ] The script that produced it is in `scripts/`, has tests, and reads RingoStar without
+- [x] The script that produced it is in `scripts/`, has tests, and reads RingoStar without
       changing it (`git status` there is the same before and after).
-- [ ] The study names at most 6 measurements to adopt and says why each of the others was dropped.
-- [ ] **Founder:** the measurements match your own sense of which sessions went well.
+- [x] The study names at most 6 measurements to adopt and says why each of the others was dropped.
+- [ ] **Founder:** the measurements match your own sense of which sessions went well. Rate the
+      five sessions listed in `docs/STATUS.md`; the study has no ground truth without it.
+
+What changed:
+- Rows are saved conversations, not ARC sessions: one conversation often holds several log
+  entries. The 11 agent runs the manager started are rows too, linked by `parent`.
+- The 4 conversations from before ARC are included as a comparison.
+- The study cannot say which measurements separate good sessions from bad; it names six
+  candidates and why. The founder's rating decides.
+- Data scripts are Node, not shell (D-008).
 
 ### E2 · Session reviewer, by hand
 A reviewer prompt with a fixed output schema, run with `claude -p` on past transcripts (D-006).

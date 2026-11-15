@@ -1,0 +1,97 @@
+// Turns the entries of one saved Claude Code transcript (.jsonl) into numbers.
+// Nothing from the conversation text leaves this function.
+
+const CHANGE_TOOLS = new Set(['Edit', 'Write', 'NotebookEdit']);
+const IDLE_MS = 5 * 60 * 1000;
+
+const contextOf = (u) =>
+    (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+
+// A subagent's own transcript marks every entry as a sidechain; pass { subagent: true } for those.
+export function summarizeTranscript(entries, { subagent = false } = {}) {
+    let agent = null;
+    let cost = null;
+    let compactions = 0;
+    let founderPrompts = 0;
+    let toolErrors = 0;
+    const times = [];
+    const messages = new Map();
+    const tools = [];
+
+    for (const e of entries) {
+        if (e.timestamp) times.push(Date.parse(e.timestamp));
+        if (e.type === 'agent-setting') agent = e.agentSetting ?? agent;
+        else if (e.type === 'cost-state') cost = e;
+        else if (e.type === 'system' && e.subtype === 'compact_boundary') compactions++;
+        else if (e.isSidechain && !subagent) continue;
+        else if (e.type === 'user') {
+            const content = e.message?.content;
+            if (Array.isArray(content) && content.some((c) => c.type === 'tool_result')) {
+                toolErrors += content.filter((c) => c.type === 'tool_result' && c.is_error).length;
+            } else if (!e.isMeta && (e.promptSource === 'typed' || e.origin?.kind === 'human')) {
+                founderPrompts++;
+            }
+        } else if (e.type === 'assistant') {
+            const m = e.message ?? {};
+            if (m.usage) messages.set(m.id, m.usage);
+            for (const c of m.content ?? []) {
+                if (c.type === 'tool_use') tools.push({ name: c.name, input: c.input ?? {}, usage: m.usage });
+            }
+        }
+    }
+
+    times.sort((a, b) => a - b);
+    let activeMs = 0;
+    for (let i = 1; i < times.length; i++) {
+        const gap = times[i] - times[i - 1];
+        if (gap < IDLE_MS) activeMs += gap;
+    }
+
+    const firstChange = tools.findIndex((t) => CHANGE_TOOLS.has(t.name));
+    const before = firstChange === -1 ? [] : tools.slice(0, firstChange);
+    const paths = (list, names) =>
+        new Set(list.filter((t) => names.has(t.name) && t.input.file_path).map((t) => t.input.file_path));
+    const READ = new Set(['Read']);
+    const usages = [...messages.values()];
+
+    return {
+        agent,
+        startMs: times[0] ?? null,
+        endMs: times[times.length - 1] ?? null,
+        activeMinutes: Math.round(activeMs / 60000),
+        founderPrompts,
+        modelMessages: messages.size,
+        toolCalls: tools.length,
+        toolErrors,
+        compactions,
+        startContextTokens: usages.length ? contextOf(usages[0]) : 0,
+        peakContextTokens: usages.reduce((max, u) => Math.max(max, contextOf(u)), 0),
+        outputTokens: usages.reduce((sum, u) => sum + (u.output_tokens ?? 0), 0),
+        costUsd: cost ? Math.round(cost.totalCostUSD * 100) / 100 : null,
+        linesAdded: cost?.totalLinesAdded ?? null,
+        linesRemoved: cost?.totalLinesRemoved ?? null,
+        toolCallsBeforeFirstChange: firstChange === -1 ? null : firstChange,
+        filesReadBeforeFirstChange: firstChange === -1 ? null : paths(before, READ).size,
+        contextAtFirstChange: firstChange === -1 ? null : contextOf(tools[firstChange].usage ?? {}),
+        filesRead: paths(tools, READ).size,
+        filesChanged: paths(tools, CHANGE_TOOLS).size,
+    };
+}
+
+export function parseJsonl(text) {
+    return text
+        .split('\n')
+        .filter((line) => line.trim())
+        .map((line) => JSON.parse(line));
+}
+
+// One ARC log entry (markdown) into numbers.
+export function summarizeLogEntry(text) {
+    const rounds = [...text.matchAll(/feedback round (\d+)/gi)].map((m) => Number(m[1]));
+    const notVerified = text.match(/\*\*Not verified:\*\*(.*)/);
+    return {
+        feedbackRounds: rounds.length ? Math.max(...rounds) : 0,
+        notVerifiedOpen: notVerified ? !/^\s*nothing/i.test(notVerified[1]) : false,
+        words: text.split(/\s+/).filter(Boolean).length,
+    };
+}

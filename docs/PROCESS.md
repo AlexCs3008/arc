@@ -1,6 +1,6 @@
 # Process
 
-Nothing to install yet beyond `lefthook install` (once per clone). The check command is
+Needs Node 24 and `lefthook install` (once per clone). The check command is
 `scripts/check.sh`; it runs in the pre-commit hook and in CI.
 
 ## Modes
