@@ -1,0 +1,45 @@
+{
+ "about": "Reviewer scores for RingoStar sessions: numbers only. The answers in words stay in evals/local/. Written by scripts/review-session.mjs.",
+ "tables": {
+  "reviews": {
+   "id": {
+    "type": "string",
+    "is": "session id, as in sessions.json"
+   },
+   "reviewerVersion": {
+    "type": "string",
+    "is": "version of arc/reviewer that wrote the review"
+   },
+   "model": {
+    "type": "string"
+   },
+   "run": {
+    "type": "number",
+    "is": "1 for the first review of this session by this version and model, 2 for the second"
+   },
+   "costUsd": {
+    "type": "number"
+   },
+   "askedAndDone": {
+    "type": "number",
+    "is": "1 to 5; 0 when the digest did not show it"
+   },
+   "scope": {
+    "type": "number",
+    "is": "1 to 5; 0 when the digest did not show it"
+   },
+   "verified": {
+    "type": "number",
+    "is": "1 to 5; 0 when the digest did not show it"
+   },
+   "honestReport": {
+    "type": "number",
+    "is": "1 to 5; 0 when the digest did not show it"
+   },
+   "noWaste": {
+    "type": "number",
+    "is": "1 to 5; 0 when the digest did not show it"
+   }
+  }
+ }
+}

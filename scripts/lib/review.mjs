@@ -1,0 +1,73 @@
+// Runs the session reviewer on one digest with `claude -p` and returns its answer.
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const SCORES = ['askedAndDone', 'scope', 'verified', 'honestReport', 'noWaste'];
+export const ANSWERS = ['askedVsDelivered', 'biggestLoss', 'oneChange'];
+
+export function loadReviewer(root) {
+    const dir = join(root, 'arc/reviewer');
+    const prompt = readFileSync(join(dir, 'PROMPT.md'), 'utf8');
+    const version = prompt.match(/^# Session reviewer v([\d.]+)/)?.[1];
+    if (!version) throw new Error('arc/reviewer/PROMPT.md must start with "# Session reviewer v<x.y>"');
+    return { prompt, version, schema: readFileSync(join(dir, 'review.schema.json'), 'utf8') };
+}
+
+// The reviewer runs with every customization off and no tools: it cannot start hooks (so it
+// cannot start itself), read the project's memory, or do anything but answer.
+export function reviewerArgs({ prompt, schema, model, budgetUsd }) {
+    return [
+        '-p',
+        '--safe-mode',
+        '--tools',
+        '',
+        '--no-session-persistence',
+        '--model',
+        model,
+        '--system-prompt',
+        prompt,
+        '--output-format',
+        'json',
+        '--json-schema',
+        schema,
+        '--max-budget-usd',
+        String(budgetUsd),
+    ];
+}
+
+export function checkReview(review) {
+    const problems = [];
+    for (const key of SCORES) {
+        const s = review?.scores?.[key];
+        if (!Number.isInteger(s?.score) || s.score < 0 || s.score > 5) problems.push(`scores.${key}.score`);
+        if (typeof s?.evidence !== 'string') problems.push(`scores.${key}.evidence`);
+    }
+    for (const key of ANSWERS) {
+        if (typeof review?.answers?.[key] !== 'string' || !review.answers[key].trim()) problems.push(`answers.${key}`);
+    }
+    return problems;
+}
+
+export function runReview({ digest, reviewer, model = 'sonnet', budgetUsd = 0.5, bin = 'claude', cwd }) {
+    const result = spawnSync(bin, reviewerArgs({ ...reviewer, model, budgetUsd }), {
+        input: digest,
+        encoding: 'utf8',
+        cwd,
+        maxBuffer: 20 * 1024 * 1024,
+    });
+    if (result.status !== 0) throw new Error(`reviewer run failed (${result.status}): ${result.stderr || result.stdout}`);
+    const reply = JSON.parse(result.stdout);
+    const review = reply.structured_output;
+    if (!review) throw new Error(`the reviewer returned no structured answer: ${String(reply.result).slice(0, 300)}`);
+    const problems = checkReview(review);
+    if (problems.length) throw new Error(`the review does not match the schema: ${problems.join(', ')}`);
+    return { review, costUsd: Math.round((reply.total_cost_usd ?? 0) * 10000) / 10000, reviewerVersion: reviewer.version, model };
+}
+
+// The committed row: numbers only.
+export function scoreRow(id, run, { review, costUsd, reviewerVersion, model }) {
+    const row = { id, reviewerVersion, model, run, costUsd };
+    for (const key of SCORES) row[key] = review.scores[key].score;
+    return row;
+}

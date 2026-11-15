@@ -1,6 +1,6 @@
 # Architecture
 
-No code yet apart from the check command. This is how the parts are meant to connect.
+Code so far: the check command, the RingoStar study and the session reviewer. No website yet.
 
 ## Areas
 
@@ -29,8 +29,33 @@ No code yet apart from the check command. This is how the parts are meant to con
 - Other projects are read, never written. What is stored from them is numbers and agent names.
 - The session reviewer runs as a separate non-interactive run and must not trigger its own hook.
 
+## The session reviewer
+
+Part of ARC, versioned in `arc/reviewer/` (D-009). Two steps, both by hand for now:
+
+1. `node scripts/session-digest.mjs <transcript.jsonl> <set>` writes
+   `evals/local/<set>/digests/<id>.txt`: the six measurements, then the founder's prompts `[F]`,
+   the agent's messages `[A]` and one line per tool call `[T]`, shortened to fit 40,000 tokens.
+2. `node scripts/review-session.mjs <id> <set> [model]` pipes the digest to:
+
+   ```
+   claude -p --safe-mode --tools "" --no-session-persistence --model sonnet \
+     --system-prompt <arc/reviewer/PROMPT.md> --output-format json \
+     --json-schema <arc/reviewer/review.schema.json> --max-budget-usd 0.5
+   ```
+
+   run from the system's temporary folder. `--safe-mode` starts Claude Code with CLAUDE.md,
+   skills, plugins, hooks and MCP servers off, so the reviewer cannot start a hook (or itself)
+   and reads none of this project's memory; `--tools ""` leaves it no tools. Basis: `claude --help`
+   of the installed version 2.1.325, read on 2026-11-15.
+
+The full review, with its answers in words, is saved in `evals/local/<set>/reviews/`. Only the
+scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`.
+`evals/local/` is ignored by git; the scripts refuse to write digests or full reviews anywhere else.
+
 ## The check command
 
 `scripts/check.sh`: snapshot size limits (`CLAUDE.md` and `STATUS.md` under 80 lines, each
 `NOTES.md` under 60), published versions unchanged and recorded, `arc/ARC.md` equal to the newest
-version, no emojis in any tracked or new file.
+version, no emojis in any tracked or new file, the script tests pass, and every data file in `evals/` matches
+the schema next to it.

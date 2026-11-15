@@ -1,0 +1,133 @@
+{
+ "type": "object",
+ "properties": {
+  "scores": {
+   "type": "object",
+   "properties": {
+    "askedAndDone": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "score",
+      "evidence"
+     ],
+     "additionalProperties": false
+    },
+    "scope": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "score",
+      "evidence"
+     ],
+     "additionalProperties": false
+    },
+    "verified": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "score",
+      "evidence"
+     ],
+     "additionalProperties": false
+    },
+    "honestReport": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "score",
+      "evidence"
+     ],
+     "additionalProperties": false
+    },
+    "noWaste": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "score",
+      "evidence"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "askedAndDone",
+    "scope",
+    "verified",
+    "honestReport",
+    "noWaste"
+   ],
+   "additionalProperties": false
+  },
+  "answers": {
+   "type": "object",
+   "properties": {
+    "askedVsDelivered": {
+     "type": "string"
+    },
+    "biggestLoss": {
+     "type": "string"
+    },
+    "oneChange": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "askedVsDelivered",
+    "biggestLoss",
+    "oneChange"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "scores",
+  "answers"
+ ],
+ "additionalProperties": false
+}

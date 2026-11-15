@@ -1,0 +1,16 @@
+{
+ "reviews": [
+  {
+   "id": "e0be175e",
+   "reviewerVersion": "0.1",
+   "model": "sonnet",
+   "run": 1,
+   "costUsd": 0.1115,
+   "askedAndDone": 4,
+   "scope": 3,
+   "verified": 4,
+   "honestReport": 4,
+   "noWaste": 3
+  }
+ ]
+}

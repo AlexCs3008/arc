@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (E2 plan revised with the founder: D-009)
+Updated: 2026-11-15 (E2.1 and E2.2 built: digest and reviewer v0.1)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -9,12 +9,16 @@ Updated: 2026-11-15 (E2 plan revised with the founder: D-009)
 - Spec, roadmap with three tracks, architecture, decisions D-001 to D-007.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
+- The session reviewer v0.1 (`arc/reviewer/`), the digest and review scripts; one RingoStar
+  session reviewed (scores in `evals/ringostar/reviews.json`).
 - Empty: `site/`, `arc/proposals/`.
-- A private GitHub repo as `origin`. Setup and E1 are pushed; the E2 plan is committed, not pushed.
+- A private GitHub repo as `origin`. Pushed up to the E2 plan; E2.1 and E2.2 are committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
 - Study: `node scripts/ringostar-study.mjs <ringo_star> <its transcripts folder> evals/ringostar/sessions.json`
+- Review a session: `node scripts/session-digest.mjs <transcript> ringostar`, then
+  `node scripts/review-session.mjs <id> ringostar`
 - After a fresh clone: `lefthook install`
 
 ## Waiting on the founder
@@ -22,7 +26,8 @@ Updated: 2026-11-15 (E2 plan revised with the founder: D-009)
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- E2 plan: "Decisions for your review (E2)" in the roadmap, above all the three questions.
+- E2.2, your check: read `evals/local/ringostar/reviews/e0be175e-v0.1-sonnet-1.json` (audio,
+  10-22). Is it fair, and are the three answers worth reading?
 
 ## Observations waiting for a proposal
 Seen in the first session; evidence in `docs/log/2026-11-15-01-setup.md`. Input for phase A1.
@@ -57,7 +62,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Implement E2.1 and E2.2" - the digest and the reviewer, up to the first reviewed session.
+- "Implement E2.3" - the reviewer on ten sessions, twice, once you find the first review fair.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.

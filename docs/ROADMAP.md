@@ -76,18 +76,18 @@ What is reviewed: one saved conversation, cut into tasks at the founder's prompt
 per conversation. Transcripts are read where Claude Code keeps them; nothing is copied
 (retention raised to 365 days on 2026-11-15).
 
-#### E2.1 · The digest
+#### E2.1 · The digest (built 2026-11-15)
 A script turns one transcript into a text short enough to judge: the founder's prompts, the
 model's messages to the founder, each tool call as one line (tool, target, ok or error), the
 commits made, and the six measurements.
 
-- [ ] `scripts/session-digest.mjs` with tests; a digest of the largest transcript is under
+- [x] `scripts/session-digest.mjs` with tests; a digest of the largest transcript is under
       40,000 tokens.
-- [ ] Digests are written only to `evals/local/`, which git ignores; a test proves the script
+- [x] Digests are written only to `evals/local/`, which git ignores; a test proves the script
       refuses any other output folder.
-- [ ] The six measurements in a digest equal the row in `sessions.json` for the same session.
+- [x] The six measurements in a digest equal the row in `sessions.json` for the same session.
 
-#### E2.2 · The reviewer, version 0.1
+#### E2.2 · The reviewer, version 0.1 (built 2026-11-15; founder's check open)
 `arc/reviewer/PROMPT.md` (the scores with what a 1, 3 and 5 look like, and the three questions),
 `arc/reviewer/review.schema.json`, and `scripts/review-session.mjs`, which pipes a digest to
 `claude -p` and saves the result.
@@ -95,13 +95,20 @@ commits made, and the six measurements.
    and how to keep the run from loading this project's hooks and memory.
 2. Run it on one session and read the result with the founder before running the rest.
 
-- [ ] The exact command and the documentation it rests on are in `docs/ARCHITECTURE.md`.
-- [ ] A review of one session validates against the schema and costs under 0.50 dollars.
-- [ ] The script is tested with a stub in place of `claude`; no test calls a model.
-- [ ] Scores and the reviewer version are saved in `evals/ringostar/reviews.json` (numbers only).
+- [x] The exact command and the documentation it rests on are in `docs/ARCHITECTURE.md`.
+- [x] A review of one session validates against the schema and costs under 0.50 dollars.
+- [x] The script is tested with a stub in place of `claude`; no test calls a model.
+- [x] Scores and the reviewer version are saved in `evals/ringostar/reviews.json` (numbers only).
       The answers in words stay in `evals/local/` for RingoStar; for sessions of this repo they
       are committed.
 - [ ] **Founder:** the first review reads as fair and its three answers are worth reading.
+
+What changed (E2.1, E2.2):
+- The largest digest is about 16,000 tokens (estimated), well under the 40,000 limit.
+- The flags were confirmed from the installed CLI's help (2.1.325), not the web documentation.
+- The first review cost 0.11 dollars and took 9 seconds.
+- Agent runs started by a manager appear in its digest as one tool line each; they do not get
+  their own digest yet.
 
 #### E2.3 · Try it on ten sessions
 The founder does not remember the past sessions well enough to rate them, so the reviewer is
