@@ -62,7 +62,13 @@ export function runReview({ digest, reviewer, model = 'sonnet', budgetUsd = 0.5,
     if (!review) throw new Error(`the reviewer returned no structured answer: ${String(reply.result).slice(0, 300)}`);
     const problems = checkReview(review);
     if (problems.length) throw new Error(`the review does not match the schema: ${problems.join(', ')}`);
-    return { review, costUsd: Math.round((reply.total_cost_usd ?? 0) * 10000) / 10000, reviewerVersion: reviewer.version, model };
+    return {
+        review,
+        costUsd: Math.round((reply.total_cost_usd ?? 0) * 10000) / 10000,
+        reviewerVersion: reviewer.version,
+        model,
+        resolvedModels: Object.keys(reply.modelUsage ?? {}),
+    };
 }
 
 // The committed row: numbers only.
@@ -70,4 +76,25 @@ export function scoreRow(id, run, { review, costUsd, reviewerVersion, model }) {
     const row = { id, reviewerVersion, model, run, costUsd };
     for (const key of SCORES) row[key] = review.scores[key].score;
     return row;
+}
+
+// One page for the founder: per session, every review's scores and answers side by side.
+export function summaryMarkdown(sessions, reviews) {
+    const lines = ['# Reviews, side by side', ''];
+    for (const s of sessions) {
+        const mine = reviews.filter((r) => r.id === s.id);
+        if (!mine.length) continue;
+        const label = (r) => `${r.model} ${r.run}`;
+        lines.push(`## ${s.id} · ${s.agent ?? 'general'} · ${s.start} · ${s.logEntries} tasks`, '');
+        lines.push(`| | ${mine.map(label).join(' | ')} |`, `|---|${mine.map(() => '---').join('|')}|`);
+        for (const key of SCORES) lines.push(`| ${key} | ${mine.map((r) => r.full.review.scores[key].score).join(' | ')} |`);
+        lines.push('');
+        for (const key of ANSWERS) {
+            lines.push(`**${key}**`, '');
+            for (const r of mine) lines.push(`- (${label(r)}) ${r.full.review.answers[key]}`);
+            lines.push('');
+        }
+        lines.push('Your mark: fair / partly fair / wrong', '');
+    }
+    return lines.join('\n');
 }

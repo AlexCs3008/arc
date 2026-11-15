@@ -110,18 +110,25 @@ What changed (E2.1, E2.2):
 - Agent runs started by a manager appear in its digest as one tool line each; they do not get
   their own digest yet.
 
-#### E2.3 · Try it on ten sessions
+#### E2.3 · Try it on ten sessions (built 2026-11-15; founder's marks open)
 The founder does not remember the past sessions well enough to rate them, so the reviewer is
 not compared with ratings. It is run on 10 sessions, twice, and the founder reads the reviews.
 
-- [ ] `evals/local/reviews/` holds 20 reviews; a one-page summary lists, per session, both sets
+- [x] `evals/local/ringostar/reviews/` holds 30 reviews; a one-page summary (`SUMMARY.md`) lists, per session, both sets
       of scores and the three answers side by side.
-- [ ] Repeatable: the two runs differ by at most 1 on every score in at least 9 of 10 sessions.
-- [ ] `research/<date>-reviewer-trial.md`: total cost, repeatability, which of the six
+- [x] Repeatable: the two runs differ by at most 1 on every score in at least 9 of 10 sessions.
+      (10 of 10.)
+- [x] `research/2026-11-15-reviewer-trial.md`: total cost, repeatability, which of the six
       measurements move with the reviewer's scores, and what the third answers proposed, grouped.
 - [ ] **Founder:** for each of the 10, mark the review fair, partly fair or wrong. At least 8
       fair or partly fair; otherwise the reviewer is revised once (as version 0.2) and re-run.
 - [ ] **Founder:** the answers gave you something the scores did not.
+
+What changed (E2.3):
+- Sonnet ran twice and Haiku once (30 reviews, 0.86 dollars), so repeatability and "is the
+  cheaper model enough" are answered separately. Haiku is not enough.
+- The trial found a fault in v0.1 before the founder's marks: the scope score counts the
+  end-of-session writes ARC requires as extras. A v0.2 proposal is the next step either way.
 
 Real ratings start in E3: at the end of each session in this repo the founder can give one
 number while it is fresh, and those build the comparison E2 cannot make.

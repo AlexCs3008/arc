@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildDigest, assertLocal, measurements, estimateTokens } from '../lib/digest.mjs';
 import { summarizeTranscript } from '../lib/transcript.mjs';
-import { runReview, scoreRow, checkReview, reviewerArgs, SCORES } from '../lib/review.mjs';
+import { runReview, scoreRow, checkReview, reviewerArgs, summaryMarkdown, SCORES } from '../lib/review.mjs';
 
 const u = { input_tokens: 10, cache_read_input_tokens: 990, cache_creation_input_tokens: 0, output_tokens: 5 };
 const say = (id, text) => ({ type: 'assistant', timestamp: '2026-10-22T10:01:00Z', message: { id, usage: u, content: [{ type: 'text', text }] } });
@@ -102,4 +102,17 @@ test('the reviewer runs with customizations off, no tools and a spending cap', (
     assert.ok(args.includes('--safe-mode') && args.includes('--no-session-persistence'));
     assert.equal(args[args.indexOf('--tools') + 1], '');
     assert.equal(args[args.indexOf('--max-budget-usd') + 1], '0.5');
+});
+
+test('the summary puts every review of a session side by side', () => {
+    const full = { review: goodReview };
+    const md = summaryMarkdown(
+        [{ id: 'abc', agent: 'audio', start: '2026-10-22', logEntries: 2 }, { id: 'zzz', agent: null, start: '2026-10-23', logEntries: 0 }],
+        [{ id: 'abc', model: 'sonnet', run: 1, full }, { id: 'abc', model: 'haiku', run: 1, full }],
+    );
+    assert.match(md, /## abc · audio · 2026-10-22 · 2 tasks/);
+    assert.match(md, /\| \| sonnet 1 \| haiku 1 \|/);
+    assert.match(md, /\| scope \| 2 \| 2 \|/);
+    assert.match(md, /- \(haiku 1\) c/);
+    assert.ok(!md.includes('zzz'), 'sessions without reviews are left out');
 });

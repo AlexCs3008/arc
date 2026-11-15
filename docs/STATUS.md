@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (E2.1 and E2.2 built: digest and reviewer v0.1)
+Updated: 2026-11-15 (E2.3 built: reviewer tried on ten sessions)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -9,10 +9,10 @@ Updated: 2026-11-15 (E2.1 and E2.2 built: digest and reviewer v0.1)
 - Spec, roadmap with three tracks, architecture, decisions D-001 to D-007.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
-- The session reviewer v0.1 (`arc/reviewer/`), the digest and review scripts; one RingoStar
-  session reviewed (scores in `evals/ringostar/reviews.json`).
+- The session reviewer v0.1 (`arc/reviewer/`), the digest and review scripts; ten RingoStar
+  sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
 - Empty: `site/`, `arc/proposals/`.
-- A private GitHub repo as `origin`. Pushed up to the E2 plan; E2.1 and E2.2 are committed, not pushed.
+- A private GitHub repo as `origin`. Everything is pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -26,8 +26,8 @@ Updated: 2026-11-15 (E2.1 and E2.2 built: digest and reviewer v0.1)
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- E2.2, your check: read `evals/local/ringostar/reviews/e0be175e-v0.1-sonnet-1.json` (audio,
-  10-22). Is it fair, and are the three answers worth reading?
+- E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` and mark each of the ten
+  sessions fair, partly fair or wrong. Start with the ones you remember.
 
 ## Observations waiting for a proposal
 Seen in the first session; evidence in `docs/log/2026-11-15-01-setup.md`. Input for phase A1.
@@ -55,6 +55,11 @@ From E1 (the study has the numbers):
 12. The manager now starts role agents itself; ARC and its charter do not describe that.
 13. "Not verified" is filled in 35 of 39 entries and never closed, so it tells nothing.
 
+From the reviewer trial:
+14. Agents rebuild how routine work is run in their area; 5 of 10 reviews asked for a kept note.
+15. Reviewer v0.1 does not know the end ritual, shared files or what an agent owns, so its
+    scope score is partly wrong; its scores barely vary between sessions.
+
 ## Areas and owners
 No agents yet. Ready for an owner once its first phase starts: `evals/` with `research/` (E1),
 `site/` (W1). Not yet: `arc/` (little work until proposals flow). A manager is the first hire,
@@ -62,7 +67,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Implement E2.3" - the reviewer on ten sessions, twice, once you find the first review fair.
+- "Propose reviewer v0.2" - the first proposal through the process, from observation 15.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.
