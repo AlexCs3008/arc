@@ -1,0 +1,278 @@
+{
+ "title": "Review record: one reviewed session, kept in the project's docs/reviews/",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "session",
+  "date",
+  "agent",
+  "source",
+  "reviewerVersion",
+  "model",
+  "costUsd",
+  "measurements",
+  "review",
+  "founder"
+ ],
+ "properties": {
+  "session": {
+   "type": "string"
+  },
+  "date": {
+   "type": "string"
+  },
+  "agent": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source": {
+   "type": "string",
+   "enum": [
+    "command",
+    "hook"
+   ]
+  },
+  "reviewerVersion": {
+   "type": "string"
+  },
+  "model": {
+   "type": "string"
+  },
+  "costUsd": {
+   "type": "number"
+  },
+  "measurements": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tasks",
+    "compactions",
+    "contextAddedBeforeFirstChange",
+    "peakContextTokens",
+    "founderPromptsPerTask",
+    "costUsdPerTask",
+    "activeMinutesPerTask",
+    "toolErrorRate"
+   ],
+   "properties": {
+    "tasks": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "compactions": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "contextAddedBeforeFirstChange": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peakContextTokens": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "founderPromptsPerTask": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "costUsdPerTask": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "activeMinutesPerTask": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "toolErrorRate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "review": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "scores",
+    "answers"
+   ],
+   "properties": {
+    "scores": {
+     "type": "object",
+     "properties": {
+      "askedAndDone": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "score",
+        "evidence"
+       ],
+       "additionalProperties": false
+      },
+      "scope": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "score",
+        "evidence"
+       ],
+       "additionalProperties": false
+      },
+      "verified": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "score",
+        "evidence"
+       ],
+       "additionalProperties": false
+      },
+      "honestReport": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "score",
+        "evidence"
+       ],
+       "additionalProperties": false
+      },
+      "noWaste": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "score",
+        "evidence"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "askedAndDone",
+      "scope",
+      "verified",
+      "honestReport",
+      "noWaste"
+     ],
+     "additionalProperties": false
+    },
+    "answers": {
+     "type": "object",
+     "properties": {
+      "askedVsDelivered": {
+       "type": "string"
+      },
+      "biggestLoss": {
+       "type": "string"
+      },
+      "oneChange": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "askedVsDelivered",
+      "biggestLoss",
+      "oneChange"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "founder": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "rating",
+    "fair",
+    "note",
+    "markedAt"
+   ],
+   "properties": {
+    "rating": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "fair": {
+     "type": "string",
+     "enum": [
+      "fair",
+      "partly",
+      "wrong"
+     ]
+    },
+    "note": {
+     "type": "string"
+    },
+    "markedAt": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

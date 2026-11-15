@@ -168,7 +168,7 @@ about, in `docs/reviews/<date>-<nn>-<agent>.json`. ARC collects only numbers fro
 Founder, 2026-11-15: the "asked and done" score is not dropped yet; decide after more runs that
 include the founder's marks, from RingoStar or another ARC project.
 
-#### E3.1 · The `/review` command, in this repo
+#### E3.1 · The `/review` command, in this repo (built 2026-11-15; founder's check open)
 1. Confirm in the documentation: how a project command (skill) is defined, and that the session
    id is available to it. Seen so far only in the installed program: the `${CLAUDE_SESSION_ID}`
    substitution and a `CLAUDE_CODE_SESSION_ID` variable in the shell.
@@ -180,15 +180,29 @@ include the founder's marks, from RingoStar or another ARC project.
    things and runs 3.
 5. The end ritual in `docs/PROCESS.md` gets the step.
 
-- [ ] The record has a written schema (`arc/reviewer/record.schema.json`) and the check
+- [x] The record has a written schema (`arc/reviewer/record.schema.json`) and the check
       validates every file in `docs/reviews/` against it.
-- [ ] Tests with a stub reviewer and a sample transcript: a record is written; marking it twice
+- [x] Tests with a stub reviewer and a sample transcript: a record is written; marking it twice
       keeps one record; a rating outside 1 to 5 is refused; no test calls a model.
-- [ ] The digest of a session that typed `/review` does not contain the review step itself.
-- [ ] Run for real at the end of the session that builds it: a record exists in `docs/reviews/`
+- [x] The digest of a session that typed `/review` does not contain the review step itself.
+- [x] Run for real at the end of the session that builds it: a record exists in `docs/reviews/`
       and its measurements equal a fresh run of the study script on the same transcript.
 - [ ] **Founder:** from typing `/review` to the saved record takes about two minutes or less,
       and the questions are the right three.
+
+What changed (E3.1):
+- The skill documentation was not read; the skill file follows the format of a skill already
+  installed on this machine. Typing `/review` has not been tried by a person yet.
+- The first real run showed a fault in the transcript reading: a resubmitted prompt was counted
+  twice. Fixed (`activeBranch`), `evals/ringostar/sessions.json` regenerated (founder prompts
+  changed in 5 of 35 rows), and the E1 study corrected.
+- The scripts are run from the project's root and still live only in this repo.
+
+Founder, 2026-11-15: manager sessions are the most important to review; that is where the work
+is directed and where the agents are started. Today a manager's digest shows each agent run as
+one line and nothing of what the agent reported back. Needed, as a proposal for reviewer v0.3:
+each run in the digest as a block (the task the manager gave, the agent's report, its own
+measurements), a score for how well the manager delegated, and optionally a review of each run.
 
 #### E3.2 · The fallback hook and the reminder
 1. Confirm in the documentation: the `SessionEnd` hook, what it receives, its time limit, and

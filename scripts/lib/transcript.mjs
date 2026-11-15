@@ -78,6 +78,40 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
     };
 }
 
+export const isFounderPrompt = (e) =>
+    e.type === 'user' &&
+    !e.isMeta &&
+    !e.isSidechain &&
+    (e.promptSource === 'typed' || e.origin?.kind === 'human') &&
+    !(Array.isArray(e.message?.content) && e.message.content.some((c) => c.type === 'tool_result'));
+
+// A transcript is a tree: when the founder resubmits or rewinds a prompt, the abandoned attempt
+// stays in the file as a sibling of the new one. Where several founder prompts share a parent,
+// keep the last and drop the earlier ones with everything that followed from them. Nothing else
+// is pruned: parallel tool calls also branch, and those are real work.
+export function activeBranch(entries) {
+    const children = new Map();
+    for (const e of entries) {
+        if (!e.uuid || !e.parentUuid) continue;
+        if (!children.has(e.parentUuid)) children.set(e.parentUuid, []);
+        children.get(e.parentUuid).push(e);
+    }
+    const dropped = new Set();
+    const drop = (e) => {
+        dropped.add(e);
+        for (const child of children.get(e.uuid) ?? []) drop(child);
+    };
+    for (const siblings of children.values()) {
+        const prompts = siblings.filter(isFounderPrompt);
+        for (const abandoned of prompts.slice(0, -1)) drop(abandoned);
+    }
+    return entries.filter((e) => !dropped.has(e));
+}
+
+export function loadTranscript(text) {
+    return activeBranch(parseJsonl(text));
+}
+
 export function parseJsonl(text) {
     return text
         .split('\n')

@@ -3,6 +3,10 @@
 2026-11-15 · phase E1 · data: `evals/ringostar/sessions.json` (schema next to it) · script:
 `scripts/ringostar-study.mjs`
 
+Corrected 2026-11-15: founder prompts were counted too high in 5 of 35 rows, because a prompt
+the founder resubmitted stays in the transcript twice. The counts below are the corrected ones
+(before: 46, 66, 12, and 8 for the first manager session).
+
 Labels: **[O]** observed in the data · **[D]** derived from it · **[I]** inferred · **[U]** unknown.
 
 ## What was measured
@@ -51,12 +55,12 @@ Reproduce: `node scripts/ringostar-study.mjs "<ringo_star>" ~/.claude/projects/<
    the role agents itself, 11 runs in two sessions, instead of leaving inbox items for sessions
    the founder opens. [O] Those runs are short (median 16 active minutes), none compacted, and
    their tool error rate is 2 percent against 4 percent before ARC. [D] The two manager sessions
-   cost 29.93 and 21.07 dollars for 8 and 4 founder prompts. [O] ARC draft 1 does not describe
+   cost 29.93 and 21.07 dollars for 7 and 4 founder prompts. [O] ARC draft 1 does not describe
    this way of working, and the manager's charter says it never builds. [O]
 
-5. **Steering went down.** Before ARC: 46 founder prompts over 25 log entries. Since: 66 prompts
+5. **Steering went down.** Before ARC: 43 founder prompts over 25 log entries. Since: 63 prompts
    over 39 log entries and 53 commits, of which 14 came from agents the manager started. [O]
-   In the two manager-run sessions, 12 prompts produced 25 commits. [D] Whether the results were
+   In the two manager-run sessions, 11 prompts produced 25 commits. [D] Whether the results were
    as good is the founder's call; the logs show feedback rounds in 6 of 64 entries. [O]
 
 6. **Cost per commit is about the same either way.** Manager-run: 51.00 dollars for 25 commits.

@@ -27,6 +27,7 @@ Current state and what's next: `docs/STATUS.md`.
 | `docs/ARCHITECTURE.md` | How the parts connect. |
 | `docs/decisions/` | One file per decision, `D-<nnn>-<slug>.md`, never deleted. |
 | `docs/log/` | One entry per session, `<date>-<nn>-<slug>.md`. |
+| `docs/reviews/` | One review record per session, with the founder's marks (`/review`). |
 | `docs/code-guide/` | The founder's learning diary. |
 | `docs/BRIEF.md` | The founder's first description of the project. |
 

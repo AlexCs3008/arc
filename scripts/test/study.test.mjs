@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseJsonl, summarizeTranscript, summarizeLogEntry } from '../lib/transcript.mjs';
+import { parseJsonl, activeBranch, summarizeTranscript, summarizeLogEntry } from '../lib/transcript.mjs';
 import { validate } from '../lib/validate.mjs';
 
 const usage = (read, out) => ({ input_tokens: 10, cache_read_input_tokens: read, cache_creation_input_tokens: 0, output_tokens: out });
@@ -72,4 +72,25 @@ test('the validator catches wrong, missing and unknown fields', () => {
     assert.equal(validate({ rows: [{ a: 'b' }] }, schema).length, 1);
     assert.equal(validate({ rows: [{ n: 1, a: 'b', extra: 1 }] }, schema).length, 1);
     assert.equal(validate({}, schema).length, 1);
+});
+
+test('abandoned attempts are left out; parallel tool calls are kept', () => {
+    const prompt = (uuid, parentUuid, text) => ({ uuid, parentUuid, type: 'user', promptSource: 'typed', message: { content: text } });
+    const reply = (uuid, parentUuid, id) => ({ uuid, parentUuid, type: 'assistant', message: { id, content: [] } });
+    const entries = [
+        { type: 'agent-setting', agentSetting: 'audio' },
+        { uuid: 'root', parentUuid: null, type: 'system' },
+        prompt('a', 'root', 'first try'),
+        reply('a2', 'a', 'x'),
+        prompt('b', 'root', 'second try'),
+        reply('b2', 'b', 'y'),
+        reply('b3', 'b2', 'y'),
+        { uuid: 'r1', parentUuid: 'b2', type: 'user', message: { content: [{ type: 'tool_result' }] } },
+        { uuid: 'r2', parentUuid: 'b3', type: 'user', message: { content: [{ type: 'tool_result' }] } },
+        prompt('c', 'r2', 'next'),
+        { type: 'cost-state', totalCostUSD: 1 },
+    ];
+    const kept = activeBranch(entries);
+    assert.deepEqual(kept.map((x) => x.uuid ?? x.type), ['agent-setting', 'root', 'b', 'b2', 'b3', 'r1', 'r2', 'c', 'cost-state']);
+    assert.equal(summarizeTranscript(kept).founderPrompts, 2);
 });

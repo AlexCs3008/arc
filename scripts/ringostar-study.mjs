@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseJsonl, summarizeTranscript, summarizeLogEntry } from './lib/transcript.mjs';
+import { parseJsonl, loadTranscript, summarizeTranscript, summarizeLogEntry } from './lib/transcript.mjs';
 
 const [repo, transcripts, out] = process.argv.slice(2);
 const ARC_ADOPTED = '2026-10-20';
@@ -54,7 +54,9 @@ const row = (id, parent, s) => {
         logEntries: logEntries.filter((l) => l.agent === s.agent && l.date >= start && l.date <= end).length,
     };
 };
-const read = (path, options) => summarizeTranscript(parseJsonl(readFileSync(path, 'utf8')), options);
+// Subagent transcripts are single runs; only the founder's own conversations branch.
+const read = (path, options) =>
+    summarizeTranscript((options?.subagent ? parseJsonl : loadTranscript)(readFileSync(path, 'utf8')), options);
 
 // A role agent started by another session is saved under that session, with its name in a meta file.
 const subagentRows = (file) => {

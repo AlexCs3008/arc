@@ -49,7 +49,14 @@ Part of ARC, versioned in `arc/reviewer/` (D-009). Two steps, both by hand for n
    and reads none of this project's memory; `--tools ""` leaves it no tools. Basis: `claude --help`
    of the installed version 2.1.325, read on 2026-11-15.
 
-The full review, with its answers in words, is saved in `evals/local/<set>/reviews/`. Only the
+At the end of a session the same two steps run as one command, `/review`
+(`.claude/skills/review/`): `scripts/review-here.mjs` finds the running session's transcript by its
+id, leaves the review step itself out, runs the reviewer and saves a record in the project's
+`docs/reviews/` (shape: `arc/reviewer/record.schema.json`); `scripts/mark-review.mjs` adds the
+founder's rating, fairness mark and note (D-010). Transcripts are read through `loadTranscript`,
+which drops attempts the founder resubmitted.
+
+For the trial on past sessions, the full review, with its answers in words, is saved in `evals/local/<set>/reviews/`. Only the
 scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`.
 `evals/local/` is ignored by git; the scripts refuse to write digests or full reviews anywhere else.
 

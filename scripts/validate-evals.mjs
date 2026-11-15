@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { validate } from './lib/validate.mjs';
+import { matchesSchema } from './lib/record.mjs';
 
 const root = new URL('../evals/', import.meta.url).pathname;
 let failed = false;
@@ -17,6 +18,16 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter((d) => d.isD
         }
         const problems = validate(JSON.parse(readFileSync(path, 'utf8')), JSON.parse(readFileSync(schemaPath, 'utf8')));
         for (const p of problems.slice(0, 10)) console.log(`FAIL ${dir.name}/${file} ${p}`);
+        if (problems.length) failed = true;
+    }
+}
+// Review records of this project.
+const reviews = new URL('../docs/reviews/', import.meta.url).pathname;
+if (existsSync(reviews)) {
+    const schema = JSON.parse(readFileSync(new URL('../arc/reviewer/record.schema.json', import.meta.url), 'utf8'));
+    for (const file of readdirSync(reviews).filter((f) => f.endsWith('.json'))) {
+        const problems = matchesSchema(JSON.parse(readFileSync(join(reviews, file), 'utf8')), schema);
+        for (const p of problems.slice(0, 10)) console.log(`FAIL docs/reviews/${file} ${p}`);
         if (problems.length) failed = true;
     }
 }

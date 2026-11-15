@@ -85,7 +85,9 @@ the allowlist is a decision with its own file. Deploys to production need the fo
   unknown, and cites the evidence.
 - Agents running at the same time each work in their own git worktree and branch; merge one at a
   time, the second rebases and re-runs the check command.
-- End every session with the end ritual (ARC layer 5).
+- End every session with the end ritual (ARC layer 5). Its last step here: the founder types
+  `/review`, reads the review, and gives a rating, a fairness mark and an optional note; the
+  record in `docs/reviews/` is committed with the session's docs (D-010).
 
 ## Changing the rules
 Agents propose changes to this file or `CODE_STANDARDS.md`; the founder approves. Each approved
