@@ -144,6 +144,11 @@ Decisions for your review (E2):
 - **Pass marks** (9 of 10 repeatable; 8 of 10 fair or partly fair) are my choice.
 
 ### E3 · Reviewer at the end of every session here
+Founder, 2026-11-15: wants to review the reviewer at the end of a session, while it is fresh,
+and add a few notes; asked whether this repo should have a reviewer too. The "asked and done"
+score is not dropped yet: decide after more runs that include the founder's marks, from
+RingoStar or another ARC project.
+
 A `SessionEnd` hook starts the reviewer in the background, on the subscription, smaller model,
 spending cap per run, guarded so it cannot start itself. Results in `evals/reviews/`.
 
@@ -179,6 +184,9 @@ Success criteria:
 - [ ] **Founder:** each approved change reads the way you want ARC to read.
 
 ### A2 · Projects know their version
+Founder, 2026-11-15: putting ARC onto a new or existing project should have a specified guide
+or workflow. A second project is planned and would be the first test of it.
+
 A way for a project to say which ARC version it runs, and to see what changed since.
 
 ### A3 · Measured effects

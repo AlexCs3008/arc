@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (reviewer v0.2 published and measured)
+Updated: 2026-11-15 (reviewer v0.2 pushed; founder notes on E3 and onboarding)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -14,7 +14,7 @@ Updated: 2026-11-15 (reviewer v0.2 published and measured)
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
 - Empty: `site/`.
-- A private GitHub repo as `origin`. Pushed up to the reviewer trial; the proposals and v0.2 are committed, not pushed.
+- A private GitHub repo as `origin`. Everything is pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
