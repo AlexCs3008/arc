@@ -59,6 +59,11 @@ ARC's text (`arc/ARC.md`) is the product. It changes only this way (D-002):
    add its line to `arc/versions/SHA256SUMS`, add a `CHANGELOG.md` entry linking the proposals,
    and set each proposal to `applied in v<x.y>`. One commit. Versions count up from v0.1.
 
+The reviewer (`arc/reviewer/`) changes the same way. Its version is the first line of
+`PROMPT.md`; publishing copies the previous text to `arc/reviewer/versions/` and adds an entry to
+`arc/reviewer/CHANGELOG.md`. After a proposal's "Measured by" has been looked at, a **Result**
+line is added to the proposal: which pass marks were met, with the numbers.
+
 A published version is never edited; a mistake is fixed by a new version.
 
 ## Publishing

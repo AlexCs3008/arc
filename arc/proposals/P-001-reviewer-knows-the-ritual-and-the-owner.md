@@ -1,5 +1,5 @@
 # P-001 · 2026-11-15 · The reviewer is told what every session must write and what the agent owns
-- **Status:** proposed
+- **Status:** applied in reviewer v0.2 (approved by the founder 2026-11-15)
 - **Applies to:** the session reviewer, `arc/reviewer/PROMPT.md` v0.1, and the digest script.
 - **Observation:** in the trial of v0.1 on ten sessions (`research/2026-11-15-reviewer-trial.md`,
   finding 3), "scope" was 3 in 16 of 20 Sonnet reviews (`evals/ringostar/reviews.json`). In at
@@ -50,3 +50,13 @@
   (v0.1: 16); (c) the two runs still differ by at most 1 on every score in at least 9 of 10
   sessions; (d) the session where a general session rewrote an owned area (edc405ad) still
   scores 2 or lower. Looked at right after the re-run.
+- **Result (2026-11-15, re-run of the ten sessions, Sonnet twice, 0.91 dollars):** three of four
+  pass marks met.
+  (a) Not met, but close: one session of ten (the HR session, both runs) still lists an inbox
+  handoff among "things the founder didn't ask for"; in v0.1 it was at least four. The other
+  reviews now name status, roadmap and inbox writes as allowed.
+  (b) Met: the most common scope value is 4, in 11 of 20 reviews (v0.1: 3 in 16 of 20).
+  (c) Met: the two runs differ by at most 1 in 10 of 10 sessions; identical in 6.
+  (d) Met: the general session that rewrote an owned area scores 2 in both runs.
+  The change is kept. Open point for a later proposal: HR is not in the roster table, so its
+  `OWNS` block says "not listed"; that is the session where (a) failed.

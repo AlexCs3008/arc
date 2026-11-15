@@ -104,14 +104,27 @@ export function measurements(s, tasks) {
     };
 }
 
+// What the agent may change, from the project's roster (docs/team/ROSTER.md): its row, then the
+// notes under the table about shared and unowned files.
+export function ownsFromRoster(roster, agent) {
+    const lines = roster.split('\n');
+    const notes = clip(lines.filter((l) => l.trim() && !l.startsWith('|') && !l.startsWith('#')).join(' '), 900);
+    if (!agent) return `none: a general session owns no area. Roster notes: ${notes}`;
+    const row = lines.find((l) => l.startsWith(`| ${agent} |`));
+    const owns = row ? row.split('|')[2].trim() : 'not listed in the roster table';
+    return `${owns}. Roster notes: ${notes}`;
+}
+
 // tasks: how many log entries the conversation covers (from the data file), or 0 when unknown.
-export function buildDigest(entries, { id, tasks = 0, budgetTokens = 40000 }) {
+export function buildDigest(entries, { id, tasks = 0, owns = 'not available', budgetTokens = 40000 }) {
     const s = summarizeTranscript(entries);
     const m = measurements(s, tasks);
     const head = [
         `SESSION ${id} · agent: ${s.agent ?? 'none (general session)'}`,
         'MEASUREMENTS (computed, not judged)',
         ...Object.entries(m).map(([k, v]) => `  ${k}: ${v ?? 'not available'}`),
+        'OWNS',
+        `  ${owns}`,
         '',
         'WHAT HAPPENED, IN ORDER',
     ].join('\n');

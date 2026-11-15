@@ -1,5 +1,5 @@
 # P-002 · 2026-11-15 · "Asked and done" is counted request by request
-- **Status:** proposed
+- **Status:** applied in reviewer v0.2 (approved by the founder 2026-11-15)
 - **Applies to:** the session reviewer, `arc/reviewer/PROMPT.md` v0.1.
 - **Observation:** "asked and done" was 4 in 17 of 20 Sonnet reviews of ten very different
   sessions, and 5 in the other 3 (`evals/ringostar/reviews.json`;
@@ -32,3 +32,12 @@
   count alone.
 - **Not proposed here:** dropping scores. "Honest report" also varies little (4 or 5 in every
   review), but removing a score breaks comparison with v0.1; decide after v0.2 has been run.
+- **Result (2026-11-15, same re-run):** partly met.
+  (a) Not met: the score takes two values, not three (4 in 11 of 20 reviews, 5 in 9). No value
+  is above 12 of 20, which is better than v0.1 (4 in 17 of 20), but it still does not separate
+  sessions much.
+  (b) Met: all 20 evidence sentences carry a count of requests; 4 of them say "about".
+  (c) Met: repeatability 10 of 10.
+  As this proposal said, the next step is a proposal to drop the score and keep the count.
+  It is also possible that these ten sessions all delivered what was asked, in which case a
+  flat score is correct; only the founder's marks can tell.

@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (reviewer v0.2 proposed: P-001, P-002)
+Updated: 2026-11-15 (reviewer v0.2 published and measured)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -9,11 +9,12 @@ Updated: 2026-11-15 (reviewer v0.2 proposed: P-001, P-002)
 - Spec, roadmap with three tracks, architecture, decisions D-001 to D-007.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
-- The session reviewer v0.1 (`arc/reviewer/`), the digest and review scripts; ten RingoStar
+- The session reviewer v0.2 (`arc/reviewer/`; v0.1 kept in `versions/`), the digest and review scripts; ten RingoStar
   sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
-- Two proposals waiting for your decision, both for the reviewer: P-001 and P-002.
+- P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
+  scope now varies; "asked and done" still takes only two values.
 - Empty: `site/`.
-- A private GitHub repo as `origin`. Pushed up to the reviewer trial; the two proposals are committed, not pushed.
+- A private GitHub repo as `origin`. Pushed up to the reviewer trial; the proposals and v0.2 are committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -27,9 +28,8 @@ Updated: 2026-11-15 (reviewer v0.2 proposed: P-001, P-002)
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- Approve or reject `arc/proposals/P-001-*.md` and `P-002-*.md` (say "approve P-001").
-- E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` and mark each of the ten
-  sessions fair, partly fair or wrong. Start with the ones you remember.
+- E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
+  next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
 
 ## Observations waiting for a proposal
 Seen in the first session; evidence in `docs/log/2026-11-15-01-setup.md`. Input for phase A1.
@@ -69,8 +69,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Approve P-001 and P-002, publish reviewer v0.2 and re-run the ten" - builds the digest
-  change, publishes, and measures both proposals (about 0.80 dollars).
+- "Plan E3" - the reviewer at the end of every session in this repo, with your one-number rating.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.

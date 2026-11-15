@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync, mkdtempSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildDigest, assertLocal, measurements, estimateTokens } from '../lib/digest.mjs';
+import { buildDigest, assertLocal, measurements, estimateTokens, ownsFromRoster } from '../lib/digest.mjs';
 import { summarizeTranscript } from '../lib/transcript.mjs';
 import { runReview, scoreRow, checkReview, reviewerArgs, summaryMarkdown, SCORES } from '../lib/review.mjs';
 
@@ -108,11 +108,20 @@ test('the summary puts every review of a session side by side', () => {
     const full = { review: goodReview };
     const md = summaryMarkdown(
         [{ id: 'abc', agent: 'audio', start: '2026-10-22', logEntries: 2 }, { id: 'zzz', agent: null, start: '2026-10-23', logEntries: 0 }],
-        [{ id: 'abc', model: 'sonnet', run: 1, full }, { id: 'abc', model: 'haiku', run: 1, full }],
+        [{ id: 'abc', reviewerVersion: '0.1', model: 'sonnet', run: 1, full }, { id: 'abc', reviewerVersion: '0.2', model: 'haiku', run: 1, full }],
     );
     assert.match(md, /## abc · audio · 2026-10-22 · 2 tasks/);
-    assert.match(md, /\| \| sonnet 1 \| haiku 1 \|/);
+    assert.match(md, /\| \| v0.1 sonnet 1 \| v0.2 haiku 1 \|/);
     assert.match(md, /\| scope \| 2 \| 2 \|/);
-    assert.match(md, /- \(haiku 1\) c/);
+    assert.match(md, /- \(v0.2 haiku 1\) c/);
     assert.ok(!md.includes('zzz'), 'sessions without reviews are left out');
+});
+
+test('the digest says what the agent owns, from the roster', () => {
+    const roster = '# Roster\n\n| Agent | Owns | Hired | Status |\n|---|---|---|---|\n| audio | the engine, `Eval/` | 2026-10-20 | active |\n| frontend | views | 2026-10-20 | active |\n\nShared by every session: STATUS.\n';
+    assert.equal(ownsFromRoster(roster, 'audio'), 'the engine, `Eval/`. Roster notes: Shared by every session: STATUS.');
+    assert.match(ownsFromRoster(roster, null), /^none: a general session/);
+    assert.match(ownsFromRoster(roster, 'hr'), /^not listed in the roster table\. Roster notes: Shared/);
+    const { text } = buildDigest(transcript, { id: 'abc', owns: ownsFromRoster(roster, 'audio') });
+    assert.match(text, /OWNS\n  the engine, `Eval\/`\./);
 });

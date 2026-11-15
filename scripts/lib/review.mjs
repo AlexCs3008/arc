@@ -84,7 +84,7 @@ export function summaryMarkdown(sessions, reviews) {
     for (const s of sessions) {
         const mine = reviews.filter((r) => r.id === s.id);
         if (!mine.length) continue;
-        const label = (r) => `${r.model} ${r.run}`;
+        const label = (r) => `v${r.reviewerVersion} ${r.model} ${r.run}`;
         lines.push(`## ${s.id} · ${s.agent ?? 'general'} · ${s.start} · ${s.logEntries} tasks`, '');
         lines.push(`| | ${mine.map(label).join(' | ')} |`, `|---|${mine.map(() => '---').join('|')}|`);
         for (const key of SCORES) lines.push(`| ${key} | ${mine.map((r) => r.full.review.scores[key].score).join(' | ')} |`);
