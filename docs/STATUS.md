@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (E1 built: RingoStar history study)
+Updated: 2026-11-15 (E2 planned: the session reviewer, by hand)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -10,7 +10,7 @@ Updated: 2026-11-15 (E1 built: RingoStar history study)
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - Empty: `site/`, `arc/proposals/`.
-- A private GitHub repo as `origin`. The setup commit is pushed; E1 is committed, not pushed.
+- A private GitHub repo as `origin`. Setup and E1 are pushed; the E2 plan is committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -26,7 +26,7 @@ Updated: 2026-11-15 (E1 built: RingoStar history study)
   audio 10-23 (4 tasks, 2 compactions), frontend 10-23 (3 tasks), the manager session of 11-12
   that started 6 agent runs, and content 10-23 (1 task).
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- Say when to push E1.
+- E2 plan: "Decisions for your review (E2)" in the roadmap, and 10 sessions to rate (E2.1).
 
 ## Observations waiting for a proposal
 Seen in the first session; evidence in `docs/log/2026-11-15-01-setup.md`. Input for phase A1.
@@ -61,7 +61,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Plan E2" - the session reviewer, by hand, on the six measurements.
+- "Implement E2.1" - keep the transcripts and collect your ratings (they expire; do this first).
+- "Implement E2.1 to E2.3" - up to the first reviewed session.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.
