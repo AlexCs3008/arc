@@ -1,6 +1,7 @@
 # Architecture
 
-Code so far: the check command, the RingoStar study and the session reviewer. No website yet.
+Code so far: the check command, the RingoStar study and the session reviewer. The website is
+planned (W1, below) and not built.
 
 ## Areas
 
@@ -25,7 +26,7 @@ Code so far: the check command, the RingoStar study and the session reviewer. No
 - `arc/versions/` is append-only. `scripts/check.sh` compares every version with its recorded
   checksum and requires `arc/ARC.md` to equal the newest version.
 - The site never reads the repo directly. The generator and its allowlist are the only way
-  content becomes public (D-003). The allowlist is defined in phase W1.
+  content becomes public (D-003). The allowlist is D-012 (proposed in W1).
 - Other projects are read, never written. What is stored from them is numbers and agent names.
 - The session reviewer runs as a separate non-interactive run, started only by the founder's command (D-011).
 
@@ -77,3 +78,60 @@ scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.
 `NOTES.md` under 60), published versions unchanged and recorded, `arc/ARC.md` equal to the newest
 version, no emojis in any tracked or new file, the script tests pass, and every data file in `evals/` matches
 the schema next to it.
+
+## The website (planned in W1; not built)
+
+```
+allowlisted files --scripts/site-content.mjs--> site/content/*.json --Next.js build--> Vercel
+ (D-012)              (tests, leak check)        (committed, D-014)    (site/, D-005)
+```
+
+### The allowlist
+`site/allowlist.json`, approved by the founder (D-012). Each entry is a path pattern and the
+decision that added it; redactions are exact-string rules with a reason. Proposed first entries:
+`arc/versions/v*.md`, `arc/CHANGELOG.md`, `arc/proposals/P-*.md`, `arc/reviewer/PROMPT.md`,
+`arc/reviewer/versions/v*.md`, `arc/reviewer/CHANGELOG.md`, `evals/ringostar/sessions.json`,
+`evals/ringostar/reviews.json`. Everything else is private.
+
+### The content model
+The generator writes these files, each with a written schema the check validates (code standard 8):
+
+| File | Holds | From |
+|---|---|---|
+| `meta.json` | when and from which commit it was generated, the allowlist entries used, the redactions applied | git, the allowlist |
+| `versions.json` | per product (`arc`, `reviewer`): each version's number, date, title, changelog text, proposal ids, full text, and the line diff from the version before | `versions/`, `CHANGELOG.md` |
+| `proposals.json` | per proposal: id, date, title, status, what it applies to, and the observation, change, expected effect, measured by and result as markdown; links to private files turned into plain text | `arc/proposals/` |
+| `architecture.json` | nodes, links and rituals for each ARC version (see below) | `site/model/architecture.json`, checked against the version's text |
+| `evidence.json` | RingoStar per conversation (dates, agent, minutes, prompts, tool calls, compactions, cost, before or after ARC) and the reviewer scores by version and model, with the totals the site shows | `evals/ringostar/*.json` |
+
+The current version is the newest of `versions.json`. Diffs are line diffs computed by the
+generator, so no dependency is needed.
+
+### The architecture view
+ARC's text is prose, so the shape of the architecture is written by hand once per ARC version in
+`site/model/architecture.json`. Each node names the section of ARC it comes from, and a test
+fails if that section heading does not exist in that version's text; the panel text is quoted
+from the section, never written fresh.
+- **Layers:** the six layers (0 Foundation to 5 Rituals) as planes.
+- **Nodes on a layer:** files and folders (`CLAUDE.md`, `PROCESS.md`, `STATUS.md`, `NOTES.md`,
+  `INBOX.md`, `log/`, `decisions/`, `ROSTER.md`, charters, the check command, ...).
+- **Actors:** the founder, a general session, the manager, a role agent, HR, the reviewer.
+- **Links, typed:** reads at start, writes at end, hands off to, hires, assigns, approves,
+  checks, reviews.
+- **Rituals:** an ordered list of links (start of session, end of session, a handoff, the manager
+  delegating, hiring, a change to ARC itself), played as movement along the links with one
+  caption per step.
+- **A visitor can:** turn and zoom; pull the layers apart; click a node for its quoted text and
+  its section; play a ritual; read the same content as a plain list.
+
+### The history view
+Two lanes on one timeline, ARC and the reviewer, because most change so far is the reviewer's
+(three versions, five proposals) while ARC is still at v0.1. Each version is a stop; between two
+stops are the proposals that made the second. A visitor walks it in order: a version's changelog
+line, then each proposal (observation, change, expected effect, result), then the diff, then the
+full text. A note before v0.1 says it was revised once in place, without a record. The numbers a
+proposal cites link to the evidence page.
+
+### Pages
+`/` (what ARC is, from the newest version's opening), `/architecture`, `/history`,
+`/arc/[version]` and `/reviewer/[version]` (text and diff), `/proposals/[id]`, `/evidence`.

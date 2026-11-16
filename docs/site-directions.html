@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC site directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --gutter: 16px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e9ec; color: #111; font: 15px/1.5 "Geist", -apple-system, system-ui, sans-serif; }
+  header.page { max-width: 1100px; margin: 0 auto; padding: 48px var(--gutter) 24px; }
+  header.page h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  header.page p { margin: 0 0 6px; max-width: 760px; color: #444; }
+  section.dir { max-width: 1100px; margin: 0 auto 40px; padding: 0 var(--gutter); }
+  .card { border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 30px rgba(0,0,0,.08); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+  .hero .copy { padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .hero canvas { width: 100%; height: 100%; display: block; min-height: 360px; }
+  .notes { background: #fff; padding: 22px 28px 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 14px; color: #333; }
+  .notes h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #777; font-weight: 600; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .swatches { display: flex; gap: 6px; margin-top: 8px; }
+  .swatches span { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); }
+  .tag { font: 500 12px "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; }
+  .rec { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #111; color: #fff; font-size: 11px; vertical-align: middle; }
+
+  /* A: Keynote */
+  .a { background: #000; color: #f5f5f7; }
+  .a .tag { color: #86868b; }
+  .a h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.035em; margin: 0; font-weight: 600; }
+  .a h2 em { font-style: normal; background: linear-gradient(90deg, #7aa7ff, #b28cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .a p { color: #a1a1a6; font-size: 18px; margin: 0; max-width: 420px; }
+  .a .btn { align-self: flex-start; background: #f5f5f7; color: #000; border-radius: 99px; padding: 9px 18px; font-weight: 500; font-size: 14px; }
+  .a .stage { background: radial-gradient(60% 60% at 55% 55%, rgba(122,140,255,.22), transparent 70%); }
+
+  /* B: Console */
+  .b { background: #0a0a0b; color: #ededed; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 32px 32px; }
+  .b .tag { color: #3ee6b0; }
+  .b h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; margin: 0; font-weight: 600; }
+  .b p { color: #a0a0a0; margin: 0; max-width: 420px; }
+  .b code { font: 13px "Geist Mono", ui-monospace, monospace; color: #ededed; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); padding: 8px 12px; border-radius: 8px; align-self: flex-start; }
+
+  /* C: Blueprint */
+  .c { background: #f4f3ef; color: #111; }
+  .c .tag { color: #ff4f00; }
+  .c h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; font-weight: 500; }
+  .c p { color: #444; margin: 0; max-width: 420px; }
+  .c .rule { font: 12px "Geist Mono", ui-monospace, monospace; color: #666; border-top: 1px solid #111; padding-top: 8px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero .copy { padding: 32px 22px; }
+    .notes { grid-template-columns: 1fr; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<header class="page">
+  <h1>ARC website: three visual directions</h1>
+  <p>For the founder's check in W1 (D-013). Each block is a sketch of the home page's first screen in one direction, with a live 3D sketch of how the architecture would be drawn. The text is placeholder copy; the real text comes from ARC's published version.</p>
+  <p>Pick one, or name what to take from each. The references listed under each direction are real sites to open next to this page.</p>
+</header>
+
+<section class="dir">
+  <p class="tag" style="color:#555">A · Keynote<span class="rec">recommended</span></p>
+  <div class="card">
+    <div class="hero a">
+      <div class="copy">
+        <span class="tag">ARC v0.1</span>
+        <h2>Run software like a <em>small organization.</em></h2>
+        <p>A constitution, a product plan, a memory and a team of agents, each owning one area. Every change to ARC has a reason you can read.</p>
+        <span class="btn">Explore the architecture</span>
+      </div>
+      <div class="stage"><canvas id="ca"></canvas></div>
+    </div>
+    <div class="notes">
+      <div><h3>Direction</h3>Apple and Meta product pages. Black, one large object, few words per screen. The six layers of ARC are glass plates; scrolling pulls them apart into an exploded view, and files and agents appear on their plate. Calm, premium, told as a story.</div>
+      <div><h3>Type and colour</h3>Geist at large sizes, tight tracking; grey secondary text. One gradient accent, used for the active thing only.
+        <div class="swatches"><span style="background:#000"></span><span style="background:#f5f5f7"></span><span style="background:#86868b"></span><span style="background:linear-gradient(90deg,#7aa7ff,#b28cff)"></span></div></div>
+      <div><h3>References</h3><ul><li>apple.com, an iPhone Pro or Vision Pro page (scroll-driven exploded views)</li><li>meta.com, a Quest headset page</li><li>Strength: first visit. Risk: less room for dense data.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <p class="tag" style="color:#555">B · Console</p>
+  <div class="card">
+    <div class="hero b">
+      <div class="copy">
+        <span class="tag">// architecture</span>
+        <h2>Every session starts briefed and narrow.</h2>
+        <p>Explore the files, agents and rituals of ARC as a live graph. Watch context flow at the start of a session and work flow out at its end.</p>
+        <code>reads: CLAUDE.md, STATUS.md, NOTES.md, INBOX.md</code>
+      </div>
+      <div><canvas id="cb"></canvas></div>
+    </div>
+    <div class="notes">
+      <div><h3>Direction</h3>Developer tools from San Francisco start-ups. Near-black with a faint grid, dense and precise. The architecture is a 3D graph of nodes and links; particles move along the links to show what a ritual reads and writes. Feels like a tool you can use.</div>
+      <div><h3>Type and colour</h3>Geist and Geist Mono at small sizes; file names always in mono. One signal colour for anything moving.
+        <div class="swatches"><span style="background:#0a0a0b"></span><span style="background:#ededed"></span><span style="background:#a0a0a0"></span><span style="background:#3ee6b0"></span></div></div>
+      <div><h3>References</h3><ul><li>linear.app (home and changelog)</li><li>vercel.com (home page)</li><li>Strength: architecture and data. Risk: can feel cold to a newcomer.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <p class="tag" style="color:#555">C · Blueprint</p>
+  <div class="card">
+    <div class="hero c">
+      <div class="copy">
+        <span class="tag">FIG. 1 · THE LAYERS</span>
+        <h2>A method, drawn like a machine.</h2>
+        <p>ARC as a technical drawing: six layers, the files on each, the agents that own them. Every part labelled; every version a new revision of the drawing.</p>
+        <span class="rule">REV 0.1 · 2026-10-20 · 6 LAYERS · 20 FILES</span>
+      </div>
+      <div><canvas id="cc"></canvas></div>
+    </div>
+    <div class="notes">
+      <div><h3>Direction</h3>Engineering drawings and well-made hardware pages. Paper white, black ink, one orange. An isometric camera with no perspective; parts are line-drawn blocks, links are dashed. Versions are "revisions" of the drawing. Distinctive, less like every other start-up site.</div>
+      <div><h3>Type and colour</h3>Geist medium for headings, Geist Mono for labels and figure captions.
+        <div class="swatches"><span style="background:#f4f3ef"></span><span style="background:#111"></span><span style="background:#666"></span><span style="background:#ff4f00"></span></div></div>
+      <div><h3>References</h3><ul><li>teenage.engineering (product pages)</li><li>press.stripe.com</li><li>Strength: clarity and character. Risk: further from the "Apple and Meta" brief.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+import * as THREE from "three";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setup(id, camera, clear) {
+  const canvas = document.getElementById(id);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  if (clear) renderer.setClearColor(clear, 0);
+  const scene = new THREE.Scene();
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    if (camera.isPerspectiveCamera) camera.aspect = w / h;
+    else { const s = 4.2, a = w / h; camera.left = -s * a; camera.right = s * a; camera.top = s; camera.bottom = -s; }
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  addEventListener("resize", resize);
+  return { scene, renderer, camera };
+}
+
+function label(text, color, size = 28) {
+  const c = document.createElement("canvas");
+  const ctx = c.getContext("2d");
+  ctx.font = `500 ${size}px Geist Mono, monospace`;
+  c.width = Math.ceil(ctx.measureText(text).width) + 8; c.height = size + 12;
+  ctx.font = `500 ${size}px Geist Mono, monospace`;
+  ctx.fillStyle = color; ctx.textBaseline = "middle"; ctx.fillText(text, 4, c.height / 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  s.scale.set(c.width / 110, c.height / 110, 1);
+  return s;
+}
+
+// A: six glass plates, breathing apart.
+{
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  cam.position.set(6.5, 4.2, 7.5); cam.lookAt(0, 0.4, 0);
+  const { scene, renderer, camera } = setup("ca", cam);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const key = new THREE.DirectionalLight(0xbfd0ff, 1.6); key.position.set(3, 6, 4); scene.add(key);
+  const names = ["Foundation", "Constitution", "Product", "Memory", "Organization", "Rituals"];
+  const group = new THREE.Group(); scene.add(group);
+  const plates = names.map((n, i) => {
+    const g = new THREE.Group();
+    const geo = new THREE.BoxGeometry(3.2, 0.06, 2.2);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: i === 3 ? 0x9aa8ff : 0xdfe6ff, transparent: true, opacity: i === 3 ? 0.55 : 0.18, roughness: 0.2, metalness: 0.1 }));
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }));
+    const l = label(`${i} ${n}`, "#d2d2d7", 26); l.position.set(-1.9, 0.18, 1.2);
+    g.add(m, e, l); group.add(g); return g;
+  });
+  const t0 = performance.now();
+  (function tick() {
+    const t = (performance.now() - t0) / 1000;
+    const spread = 0.28 + (reduce ? 0.3 : 0.3 * (1 + Math.sin(t * 0.7)));
+    plates.forEach((p, i) => p.position.y = (i - 2.5) * spread + 0.4);
+    group.rotation.y = reduce ? 0.3 : 0.3 + t * 0.12;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  })();
+}
+
+// B: graph of files and agents with flowing particles.
+{
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  cam.position.set(0, 1.5, 9); cam.lookAt(0, 0, 0);
+  const { scene, renderer, camera } = setup("cb", cam);
+  const nodes = {
+    founder: [0, 2.6, 0], session: [0, 0.6, 0], manager: [-2.6, 1.2, -0.8], agent: [2.6, 1.0, -0.6],
+    "CLAUDE.md": [-2.2, -1.2, 1.2], "STATUS.md": [-0.8, -2.0, 0.8], "NOTES.md": [0.9, -2.0, 1.0],
+    "INBOX.md": [2.4, -1.1, 1.2], "log/": [0.2, -1.4, -1.6], "ROADMAP.md": [-3.0, -0.4, -1.4], "decisions/": [3.0, -0.3, -1.6],
+  };
+  const links = [["founder","session"],["session","manager"],["session","agent"],["manager","agent"],["CLAUDE.md","session"],["STATUS.md","session"],["NOTES.md","session"],["INBOX.md","session"],["session","log/"],["manager","ROADMAP.md"],["session","decisions/"],["manager","INBOX.md"]];
+  const g = new THREE.Group(); scene.add(g);
+  const v = k => new THREE.Vector3(...nodes[k]);
+  for (const [k] of Object.entries(nodes)) {
+    const agentLike = ["founder","session","manager","agent"].includes(k);
+    const m = new THREE.Mesh(agentLike ? new THREE.SphereGeometry(0.16, 24, 16) : new THREE.BoxGeometry(0.22, 0.22, 0.22),
+      new THREE.MeshBasicMaterial({ color: agentLike ? 0xededed : 0x6b6b6b }));
+    m.position.copy(v(k)); g.add(m);
+    const l = label(k, agentLike ? "#ededed" : "#8a8a8a", 24); l.position.copy(v(k)).add(new THREE.Vector3(0, 0.36, 0)); g.add(l);
+  }
+  const particles = [];
+  for (const [a, b] of links) {
+    const geo = new THREE.BufferGeometry().setFromPoints([v(a), v(b)]);
+    g.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 })));
+    for (let i = 0; i < 2; i++) {
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0x3ee6b0 }));
+      g.add(p); particles.push({ p, a: v(a), b: v(b), o: Math.random() });
+    }
+  }
+  const t0 = performance.now();
+  (function tick() {
+    const t = (performance.now() - t0) / 1000;
+    for (const q of particles) q.p.position.lerpVectors(q.a, q.b, reduce ? q.o : (q.o + t * 0.35) % 1);
+    g.rotation.y = reduce ? -0.2 : Math.sin(t * 0.2) * 0.5;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  })();
+}
+
+// C: isometric line drawing, no perspective.
+{
+  const cam = new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 100);
+  cam.position.set(10, 8.2, 10); cam.lookAt(0, 0, 0);
+  const { scene, renderer, camera } = setup("cc", cam);
+  const g = new THREE.Group(); scene.add(g);
+  const ink = new THREE.LineBasicMaterial({ color: 0x111111 });
+  const paper = new THREE.MeshBasicMaterial({ color: 0xf4f3ef, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const orange = new THREE.MeshBasicMaterial({ color: 0xff4f00, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  function block(w, h, d, x, y, z, mat = paper) {
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), ink); e.position.copy(m.position);
+    g.add(m, e); return m;
+  }
+  const counts = [4, 3, 2, 5, 4, 3];
+  counts.forEach((n, layer) => {
+    const y = layer * 0.9 - 2.2;
+    block(4.4, 0.04, 3.0, 0, y, 0);
+    for (let i = 0; i < n; i++) block(0.55, 0.35, 0.55, -1.6 + i * 0.8, y + 0.2, -0.6 + (i % 2) * 1.1, layer === 5 && i === 1 ? orange : paper);
+    const l = label(`L${layer}`, "#111111", 26); l.position.set(-2.6, y + 0.1, 1.6); g.add(l);
+  });
+  const dash = new THREE.LineDashedMaterial({ color: 0xff4f00, dashSize: 0.12, gapSize: 0.08 });
+  for (const [a, b] of [[[-1.6, 0.6, -0.6], [-0.8, 2.4, 0.5]], [[-1.6, 0.6, -0.6], [0.0, -1.0, 0.5]]]) {
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), dash);
+    ln.computeLineDistances(); g.add(ln);
+  }
+  const t0 = performance.now();
+  (function tick() {
+    const t = (performance.now() - t0) / 1000;
+    g.rotation.y = reduce ? 0 : Math.sin(t * 0.25) * 0.25;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  })();
+}
+</script>
+</body>
+</html>

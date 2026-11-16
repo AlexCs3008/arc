@@ -1,0 +1,11 @@
+# D-013 · 2026-11-16 · Site visual direction (three options; A recommended)
+- **Status:** proposed in W1; waiting for the founder's choice.
+- **Why:** D-005 sets the look in words (clean, modern, technical; Apple and Meta product pages, San Francisco start-up) and leaves the detail to W1. The founder judges the look, so W1 gives three concrete directions to choose from.
+- **Options:** sketched side by side, with a live 3D sketch each, in `docs/site-directions.html` (open it in a browser; it loads three.js and the Geist fonts from public CDNs).
+  - **A · Keynote.** Black, very large type, few words per screen, one object. The six layers of ARC are glass plates; scrolling pulls them apart into an exploded view and the files and agents appear on their plate. References: an apple.com iPhone Pro or Vision Pro page; a meta.com Quest page.
+  - **B · Console.** Near-black with a faint grid, dense, file names in mono. The architecture is a 3D graph; particles move along the links to show what a ritual reads and writes. References: linear.app, vercel.com.
+  - **C · Blueprint.** Paper white, black ink, one orange; an isometric camera without perspective; versions are revisions of a drawing. References: teenage.engineering, press.stripe.com.
+- **Recommendation:** A. It is the closest to the founder's own references, and it suits the first-time visitor, who is the site's audience (SPEC). B's graph language (particles on links for the rituals) is reused inside A's architecture view once the plates are apart, so the explorable part does not lose detail.
+- **Shared by every option:** type is Geist and Geist Mono (free, SIL Open Font License). San Francisco itself is licensed only for Apple platforms, so it is not used as a web font. Respects reduced motion; every 3D view has a plain list of the same content for keyboard and screen-reader users and for phones that cannot run it.
+- **Consequences:** the choice sets the theme tokens in W2 and the scenes in W3 and W4. Changing direction after W3 means redoing the scenes, not the content.
+- **Supersedes / Superseded by:** fills in D-005.

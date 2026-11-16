@@ -309,7 +309,7 @@ Founder, 2026-11-16: the next session is about the site, and its aim is a first 
 D-005 stands: no site code before the plan (W1) is approved, so that session plans first, stops
 for the two founder checks (the allowlist, the visual direction), and builds W2 after them.
 
-### W1 · Plan the site and its content
+### W1 · Plan the site and its content (planned 2026-11-16; founder's checks open)
 Goal: agree what the site shows and where every piece of it comes from, before any site code.
 Run this in a session about the site; the visual direction is worked out there (D-005).
 
@@ -323,20 +323,121 @@ Steps:
 6. The build phases W2 onward, with criteria.
 
 Success criteria:
-- [ ] The allowlist and content model are written in `docs/ARCHITECTURE.md`.
-- [ ] Phases W2 onward are in this file with verifiable criteria.
-- [ ] A decision file for the allowlist and one for the visual direction.
-- [ ] **Founder:** the allowlist is what you are willing to make public.
-- [ ] **Founder:** the visual direction is the one you want.
+- [x] The allowlist and content model are written in `docs/ARCHITECTURE.md` ("The website").
+- [x] Phases W2 onward are in this file with verifiable criteria.
+- [x] A decision file for the allowlist (D-012) and one for the visual direction (D-013); a
+      third for how content is generated (D-014).
+- [ ] **Founder:** the allowlist is what you are willing to make public. D-012 ends with three
+      yes-or-no questions: proposals' descriptions of RingoStar sessions, the RingoStar name and
+      agent names, and v0.1's references to REA and RingoStar paths.
+- [ ] **Founder:** the visual direction is the one you want. Open `docs/site-directions.html`
+      in a browser; A is recommended.
 
-### W2 · Content generator and site skeleton
-`site/` scaffolded (Next.js, React Three Fiber, TypeScript); a generator turns the allowlisted
-files into the content files, with tests proving nothing outside the allowlist gets through.
+What changed:
+- The history view has two lanes, ARC and the reviewer: ARC is still at v0.1, and the five
+  proposals so far all changed the reviewer.
+- The architecture's shape is written by hand per ARC version (`site/model/`), with a test
+  that every node points at a section that exists in that version's text.
+- W2 is widened to be a first version you can open: the generator, the skeleton, the home page
+  in the chosen direction with its 3D object, and the text pages. The explorable architecture
+  and the timeline stay W3 and W4.
+
+### W2 · Content generator and the first version of the site
+After the founder approves D-012 and chooses in D-013. Builds the parts every later page needs,
+and a site that runs locally (nothing deployed).
+
+Steps:
+1. `site/allowlist.json` as approved; `scripts/site-content.mjs` (Node, no dependencies) writes
+   `site/content/*.json` with a schema for each; the check regenerates and compares (D-014).
+2. `site/` scaffolded: Next.js, React Three Fiber, TypeScript strict, ESLint, Prettier; current
+   stable versions pinned exactly, read from npm when the phase starts.
+3. Theme tokens from the chosen direction; Geist and Geist Mono.
+4. Pages from the content: `/` (opening text of the newest version and the direction's 3D
+   object), `/arc/[version]` and `/reviewer/[version]` (text and diff), `/proposals/[id]`,
+   `/history` as a plain ordered list for now.
+5. `scripts/check.sh` also runs the site's type check, lint, tests and build; CI installs the
+   site's packages; the hook runs the site checks only when files in `site/` are staged.
+
+Success criteria:
+- [ ] Every allowlist entry names a decision file that exists (tested).
+- [ ] Generator tests on a fixture repo: text from a file outside the allowlist never reaches
+      the output; a redaction rule that no longer matches fails; the leak check catches a planted
+      home path, an e-mail address and a line from `evals/local/`. No test reads the real repo
+      outside the fixture.
+- [ ] The check fails when `site/content/` is stale (shown once: change an allowlisted file
+      without regenerating, see it fail, restore).
+- [ ] `tsc --noEmit` in strict mode, ESLint with `no-explicit-any` as an error, and
+      `next build` pass inside `scripts/check.sh`, locally and in CI.
+- [ ] No file in `site/` outside `content/` imports or reads a path outside `site/` (a test).
+- [ ] Every page above renders from content, checked in Chrome at 1440 and 390 pixels wide with
+      no console errors; with reduced motion on, the 3D object stands still.
+- [ ] `site/README.md`, a few lines: how to regenerate, run and check.
+- [ ] **Founder:** run `npm --prefix site run dev`, open `localhost:3000`: the home page looks
+      like the direction you chose, and the text pages read well.
 
 ### W3 · Architecture view
+`/architecture`: the layers, files and actors of the current version in 3D, as planned in
+`docs/ARCHITECTURE.md` ("The architecture view").
+
+- [ ] `site/model/architecture.json` for v0.1 with a schema; a test fails if a node names an ARC
+      section that does not exist in v0.1's text.
+- [ ] Every node's panel text is quoted from its section (a test compares them).
+- [ ] The six rituals in the plan play step by step, with a caption per step.
+- [ ] The plain list shows the same nodes and links as the scene (a test counts both), works
+      with the keyboard only, and is what phones without WebGL get.
+- [ ] The 3D code loads only on pages that draw a scene (read from the build output).
+- [ ] **Founder:** someone who has never seen ARC can say, after two minutes on the page, what
+      happens at the start and the end of a session.
+
 ### W4 · History view
-### W5 · First deploy to Vercel
+`/history`: the two lanes, ARC and the reviewer, from the first version to now, as planned in
+`docs/ARCHITECTURE.md` ("The history view").
+
+- [ ] Every version and every proposal in `content/` appears on the timeline and is reachable
+      by keyboard (a test compares the counts).
+- [ ] Each proposal stop shows observation, change, expected effect and result; each version
+      stop links its diff and full text.
+- [ ] References to private files read as plain text, never as broken links (a test over the
+      rendered pages).
+- [ ] **Founder:** walking from v0.1 to now tells the story of why ARC is the way it is.
+
+### W5 · Evidence and finish
+`/evidence` with RingoStar's numbers, and the work every page needs before the public sees it.
+
+- [ ] Every number on the site is computed from a content file at build time; no number is
+      typed into a page (a test searches the page sources).
+- [ ] Before and after ARC are labelled with their counts (4 conversations before, 31 after, 11 of
+      those agent runs),
+      so a visitor can see how little "before" there is.
+- [ ] Lighthouse on `/` and `/history`, mobile: accessibility at least 95, performance at
+      least 80 (reports saved in `evals/local/`).
+- [ ] Page titles, descriptions, a share image, a 404 page.
+- [ ] **Founder:** the evidence page claims nothing the numbers do not show.
+
+### W6 · First deploy to Vercel
 On the founder's word.
+
+- [ ] Before the design depends on them, checked in Vercel's current documentation: the project
+      root setting, the Node version, the build command, and preview protection.
+- [ ] A protected preview deploy first; its address goes to the founder.
+- [ ] Production only after the founder says so; the domain is the founder's choice.
+- [ ] **Founder:** the preview is what you want the public to see.
+
+Decisions for your review (W1):
+- **Direction A** (Keynote) is recommended over B and C; the reasons are in D-013.
+- **The allowlist** (D-012) leaves out `research/` and all of `docs/`. Proposals stay in, and
+  they describe RingoStar sessions in one line each; the alternative is to show only their
+  change and result.
+- **One redaction** in v0.1 (a private guide path), done at generation time because published
+  versions are never edited.
+- **Generated content is committed** (D-014), so every change to what is public is a diff you
+  can read before a deploy.
+- **The reviewer's history is on the site** as a second lane. It is part of ARC (D-009), and
+  without it the history view would show one version and no proposals.
+- **W2 is a first version, not only a skeleton**, but the 3D architecture and the timeline that
+  D-005 names for "the first version" arrive in W3 and W4, and nothing is deployed before W6.
+- **The pre-commit hook gets slower** once the site builds inside the check; the site checks run
+  only when site files are staged, and always in CI.
 
 ---
 
