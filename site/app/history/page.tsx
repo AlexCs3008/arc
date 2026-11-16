@@ -4,7 +4,10 @@ import Markdown from '@/components/Markdown';
 import { allProposals, productName, versionPath, versionsOf, type Product } from '@/lib/content';
 import { FIELDS, field, stopId, walk, type Stop } from '@/lib/history';
 
-export const metadata: Metadata = { title: 'History' };
+export const metadata: Metadata = {
+    title: 'History',
+    description: 'Every version of ARC and of its session reviewer, after the proposals that made it.',
+};
 
 const LANES: { product: Product; about: string }[] = [
     { product: 'arc', about: 'The text of ARC' },
@@ -74,9 +77,9 @@ function VersionStop({ stop }: { stop: Extract<Stop, { kind: 'version' }> }) {
             <p className="eyebrow">
                 {productName[v.product as Product]} · v{v.version} · {v.date}
             </p>
-            <h3>
+            <h2>
                 <Link href={path}>{v.title}</Link>
-            </h3>
+            </h2>
             {v.notes && <Markdown>{v.notes}</Markdown>}
             <p className="stop-links">
                 {v.diff && stop.previous ? (
@@ -103,15 +106,15 @@ function ProposalStop({ stop }: { stop: Extract<Stop, { kind: 'proposal' }> }) {
                     ? `applied in ${productName[p.appliedIn.product as Product]} v${p.appliedIn.version}`
                     : p.status}
             </p>
-            <h3>
+            <h2>
                 <Link href={`/proposals/${p.id}`}>{p.title}</Link>
-            </h3>
+            </h2>
             {FIELDS.map(({ key, label, open }) => {
                 const f = field(p, label);
                 const body = f ? <Markdown>{f.text}</Markdown> : <p className="muted">Not recorded yet.</p>;
                 return open ? (
                     <section key={key} className="field" data-field={key}>
-                        <h4>{f?.label ?? label}</h4>
+                        <h3>{f?.label ?? label}</h3>
                         {body}
                     </section>
                 ) : (

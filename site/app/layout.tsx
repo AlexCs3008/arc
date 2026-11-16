@@ -5,9 +5,15 @@ import { GeistMono } from 'geist/font/mono';
 import { currentVersion } from '@/lib/content';
 import './globals.css';
 
+// The public address is chosen at the first deploy (W6); until then, links in shared cards point here.
+const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000';
+
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: { default: 'ARC', template: '%s · ARC' },
     description: 'A way of running any software project with Claude Code as a small organization.',
+    openGraph: { type: 'website', siteName: 'ARC' },
+    twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -23,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         <Link href="/architecture">Architecture</Link>
                         <Link href={`/arc/${arc.version}`}>Read ARC</Link>
                         <Link href="/history">History</Link>
+                        <Link href="/evidence">Evidence</Link>
                     </nav>
                 </header>
                 <main>{children}</main>

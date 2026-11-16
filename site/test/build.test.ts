@@ -113,3 +113,23 @@ test('every internal link on every page leads to a built page and, with a #, to 
     }
     assert.ok(checked > 100, `only ${checked} links checked`);
 });
+
+test('every page has a title, a description and a share image; the 404 page exists', () => {
+    const pages = htmlFiles(app).filter((f) => !f.includes('_global-error'));
+    for (const file of pages) {
+        const html = readFileSync(file, 'utf8');
+        assert.match(html, /<title>[^<]+<\/title>/, `${file} title`);
+        assert.match(html, /<meta name="description" content="[^"]+"/, `${file} description`);
+        assert.match(html, /<meta property="og:image" content="[^"]+opengraph-image/, `${file} share image`);
+    }
+    assert.match(page('_not-found.html'), /This page is not part of ARC/);
+});
+
+test('the evidence page labels before and after ARC with their counts', () => {
+    const e = JSON.parse(readFileSync(join(site, 'content/evidence.json'), 'utf8')).projects[0];
+    const html = page('evidence.html').replace(/<!-- -->/g, '');
+    const runs = e.sessions.filter((s: { parent: string | null }) => s.parent).length;
+    for (const n of [e.totals.beforeArc, e.totals.afterArc - runs, runs])
+        assert.ok(html.includes(`n = ${n}`), `n = ${n}`);
+    assert.ok(html.includes(`${e.totals.beforeArc} before ARC and ${e.totals.afterArc} with it`));
+});

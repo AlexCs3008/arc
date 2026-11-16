@@ -4,7 +4,7 @@ export default function NotFound() {
     return (
         <div className="wrap">
             <header className="page-head">
-                <p className="eyebrow">404</p>
+                <p className="eyebrow">Not found</p>
                 <h1>This page is not part of ARC.</h1>
                 <p className="lede">
                     <Link href="/">Back to the start</Link>

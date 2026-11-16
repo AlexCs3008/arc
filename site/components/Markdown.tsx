@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { slug } from '@/lib/slug';
+import { sessionIds } from '@/lib/content';
 
 interface MdNode {
     type: string;
@@ -62,6 +63,14 @@ export default function Markdown({ children }: { children: string }) {
                     h2: ({ node, children }) => <h2 id={slug(textOf(node))}>{children}</h2>,
                     h3: ({ node, children }) => <h3 id={slug(textOf(node))}>{children}</h3>,
                     h4: ({ node, children }) => <h4 id={slug(textOf(node))}>{children}</h4>,
+                    code: ({ children }) =>
+                        typeof children === 'string' && sessionIds.has(children) ? (
+                            <Link href={`/evidence#s-${children}`}>
+                                <code>{children}</code>
+                            </Link>
+                        ) : (
+                            <code>{children}</code>
+                        ),
                     table: ({ children }) => (
                         <div className="table-scroll">
                             <table>{children}</table>

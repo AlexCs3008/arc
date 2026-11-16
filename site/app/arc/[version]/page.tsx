@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import VersionPage from '@/components/VersionPage';
-import { productName, versionsOf } from '@/lib/content';
+import { findVersion, productName, versionsOf } from '@/lib/content';
 
 export const dynamicParams = false;
 
@@ -14,7 +14,10 @@ export async function generateMetadata({
     params: Promise<{ version: string }>;
 }): Promise<Metadata> {
     const { version } = await params;
-    return { title: `${productName.arc} v${version}` };
+    return {
+        title: `${productName.arc} v${version}`,
+        description: findVersion('arc', version)?.title ?? undefined,
+    };
 }
 
 export default async function Page({ params }: { params: Promise<{ version: string }> }) {

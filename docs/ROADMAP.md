@@ -452,18 +452,31 @@ What changed (W4):
   the browser supports it and the visitor has not asked for reduced motion.
 - Not done: the numbers a proposal cites do not link to the evidence page yet; that page is W5.
 
-### W5 · Evidence and finish
+### W5 · Evidence and finish (built 2026-11-16; founder's check open)
 `/evidence` with RingoStar's numbers, and the work every page needs before the public sees it.
 
-- [ ] Every number on the site is computed from a content file at build time; no number is
+- [x] Every number on the site is computed from a content file at build time; no number is
       typed into a page (a test searches the page sources).
-- [ ] Before and after ARC are labelled with their counts (4 conversations before, 31 after, 11 of
+- [x] Before and after ARC are labelled with their counts (4 conversations before, 31 after, 11 of
       those agent runs),
       so a visitor can see how little "before" there is.
-- [ ] Lighthouse on `/` and `/history`, mobile: accessibility at least 95, performance at
+- [x] Lighthouse on `/` and `/history`, mobile: accessibility at least 95, performance at
       least 80 (reports saved in `evals/local/`).
-- [ ] Page titles, descriptions, a share image, a 404 page.
+- [x] Page titles, descriptions, a share image, a 404 page.
 - [ ] **Founder:** the evidence page claims nothing the numbers do not show.
+
+What changed (W5):
+- `/evidence`: four totals, medians before ARC, with ARC and for agent runs (each with its n
+  and a caveat that they describe, not compare), conversations per agent, the reviewer's mean
+  scores per version and model (zeros left out, n shown), and all 35 conversations. Session
+  ids cited in proposals link to their row.
+- The typed-number test parses page sources with TypeScript and flags any digit in text a
+  reader sees ("3D" excepted); "Six layers" is now computed too.
+- Lighthouse 13.6.0, mobile, `scripts/site-lighthouse.mjs`: `/`, `/history`, `/architecture`
+  and `/evidence` all 100 on performance, accessibility, best practices and SEO after three
+  fixes (underlined table links, 24-pixel label targets, heading order on `/history`), and the
+  faint text colour raised for contrast. Reports in `evals/local/lighthouse/`.
+- Shared cards point at `http://localhost:3000` until the domain is set (`SITE_URL`, W6).
 
 ### W6 · First deploy to Vercel
 On the founder's word.

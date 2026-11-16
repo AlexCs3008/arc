@@ -2,6 +2,8 @@
 import versionsFile from '@/content/versions.json';
 import proposalsFile from '@/content/proposals.json';
 import architectureFile from '@/content/architecture.json';
+import evidenceFile from '@/content/evidence.json';
+import type { Project } from '@/lib/evidence';
 import type { Architecture } from '@/lib/architecture';
 
 export type Product = 'arc' | 'reviewer';
@@ -77,3 +79,9 @@ export function versionPath(v: { product: string; version: string }): string {
 export function architecture(): Architecture {
     return architectureFile;
 }
+
+export function evidence(): Project {
+    return evidenceFile.projects[0];
+}
+
+export const sessionIds = new Set(evidence().sessions.map((s) => s.id));

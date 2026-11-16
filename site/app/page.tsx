@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import HeroScene from '@/components/HeroScene';
 import { allProposals, currentVersion, productName, versionPath } from '@/lib/content';
+import { inWords } from '@/lib/evidence';
 
 const plain = (md: string) => md.replace(/\*\*|`/g, '');
+const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 
 export default function Home() {
     const arc = currentVersion('arc');
@@ -38,7 +40,7 @@ export default function Home() {
 
             <section className="section wrap" aria-labelledby="layers">
                 <p className="eyebrow">The layers</p>
-                <h2 id="layers">Six layers, set up in order.</h2>
+                <h2 id="layers">{cap(inWords(arc.layers.length))} layers, set up in order.</h2>
                 <p className="lede">
                     From the first commit to the rituals every session follows. Each layer is a handful of
                     short files with one job.

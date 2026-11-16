@@ -2,9 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArchitectureView from '@/components/ArchitectureView';
 import { inline } from '@/lib/inline';
+import { inWords } from '@/lib/evidence';
 import { architecture } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'Architecture' };
+export const metadata: Metadata = {
+    title: 'Architecture',
+    description: 'The files, agents and rituals of ARC in 3D, each quoted from its text.',
+};
 
 export default function ArchitecturePage() {
     const arch = architecture();
@@ -24,8 +28,9 @@ export default function ArchitecturePage() {
                     <p className="eyebrow">Architecture · ARC v{arch.version}</p>
                     <h1>The files, the agents, and what moves between them.</h1>
                     <p className="lede">
-                        Six layers of short files, and the people and agents who read and write them. Every
-                        label quotes ARC&apos;s own text.
+                        {inWords(arch.layers.length).replace(/^./, (c) => c.toUpperCase())} layers of short
+                        files, and the people and agents who read and write them. Every label quotes
+                        ARC&apos;s own text.
                     </p>
                 </header>
             </div>
