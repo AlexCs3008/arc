@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const SCORES = ['askedAndDone', 'scope', 'verified', 'honestReport', 'noWaste'];
+export const SCORES = ['askedAndDone', 'scope', 'verified', 'honestReport', 'noWaste', 'delegation'];
 export const ANSWERS = ['askedVsDelivered', 'biggestLoss', 'oneChange'];
 
 export function loadReviewer(root) {
@@ -87,7 +87,8 @@ export function summaryMarkdown(sessions, reviews) {
         const label = (r) => `v${r.reviewerVersion} ${r.model} ${r.run}`;
         lines.push(`## ${s.id} · ${s.agent ?? 'general'} · ${s.start} · ${s.logEntries} tasks`, '');
         lines.push(`| | ${mine.map(label).join(' | ')} |`, `|---|${mine.map(() => '---').join('|')}|`);
-        for (const key of SCORES) lines.push(`| ${key} | ${mine.map((r) => r.full.review.scores[key].score).join(' | ')} |`);
+        // Reviews from before v0.3 have no delegation score.
+        for (const key of SCORES) lines.push(`| ${key} | ${mine.map((r) => r.full.review.scores[key]?.score ?? '-').join(' | ')} |`);
         lines.push('');
         for (const key of ANSWERS) {
             lines.push(`**${key}**`, '');

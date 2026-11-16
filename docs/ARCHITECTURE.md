@@ -56,6 +56,17 @@ id, leaves the review step itself out, runs the reviewer and saves a record in t
 founder's rating, fairness mark and note (D-010). Transcripts are read through `loadTranscript`,
 which drops attempts the founder resubmitted.
 
+Agent runs (reviewer v0.3). Claude Code saves each agent a session starts under that session:
+`<session id>/subagents/agent-<id>.jsonl` with a `.meta.json` naming the agent and the tool
+call that started it (code.claude.com/docs/en/sub-agents, read 2026-11-16).
+`scripts/lib/runs.mjs` reads them. In the digest of the session that started them, each run is
+an `[R]` block: its numbers, the task, later messages, and the report it handed back. A run is
+reviewed by itself only when the founder asks: `/review-run` (`.claude/skills/review-run/`,
+`scripts/review-run.mjs`) builds the digest of the run's own transcript, where the manager's
+words are `[M]` lines, and saves a record with `parent` and `run`. The same documentation says
+skills typed with a run's transcript open go to that run's agent, so `/review` typed there
+reviews the run (written into the skill, not yet tried).
+
 For the trial on past sessions, the full review, with its answers in words, is saved in `evals/local/<set>/reviews/`. Only the
 scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`.
 `evals/local/` is ignored by git; the scripts refuse to write digests or full reviews anywhere else.

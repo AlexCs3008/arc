@@ -51,7 +51,7 @@ export function cutAtReview(entries) {
             return (content ?? []).some(
                 (c) =>
                     c.type === 'tool_use' &&
-                    ((c.name === 'Skill' && c.input?.skill === 'review') || /(^|&&|;)\s*node\s+\S*review-here\.mjs/.test(c.input?.command ?? '')),
+                    ((c.name === 'Skill' && /^review(-run)?$/.test(c.input?.skill ?? '')) || /(^|&&|;)\s*node\s+\S*review-(here|run)\.mjs/.test(c.input?.command ?? '')),
             );
         }
         return false;
@@ -96,16 +96,20 @@ const TITLES = {
     verified: 'Verified',
     honestReport: 'Honest report',
     noWaste: 'No waste',
+    delegation: 'Delegation',
     askedVsDelivered: 'What was asked, and what was delivered?',
     biggestLoss: 'Where did the session lose the most time or tokens?',
     oneChange: 'What one change would have made it go better?',
 };
 
 export function renderRecord(record) {
-    const lines = [`Review of session ${record.session.slice(0, 8)} · ${record.agent ?? 'general'} · reviewer v${record.reviewerVersion}`, ''];
+    const what = record.run ? `run ${record.run} of session ${record.parent.slice(0, 8)}` : `session ${record.session.slice(0, 8)}`;
+    const lines = [`Review of ${what} · ${record.agent ?? 'general'} · reviewer v${record.reviewerVersion}`, ''];
     for (const key of SCORES) {
         const s = record.review.scores[key];
-        lines.push(`${TITLES[key]}: ${s.score === 0 ? 'cannot tell' : `${s.score} of 5`}`, `  ${s.evidence}`);
+        if (!s) continue; // records from before v0.3 have no delegation score
+        if (key === 'delegation' && s.score === 0 && /no agent runs/i.test(s.evidence)) lines.push('Delegation: no agent runs');
+        else lines.push(`${TITLES[key]}: ${s.score === 0 ? 'cannot tell' : `${s.score} of 5`}`, `  ${s.evidence}`);
     }
     lines.push('');
     for (const key of ANSWERS) lines.push(TITLES[key], `  ${record.review.answers[key]}`, '');

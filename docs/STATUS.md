@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-16 (reviewer v0.3 proposed: P-003, P-004, P-005)
+Updated: 2026-11-16 (reviewer v0.3 published: P-003, P-004, P-005)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -9,9 +9,11 @@ Updated: 2026-11-16 (reviewer v0.3 proposed: P-003, P-004, P-005)
 - Spec, roadmap with three tracks, architecture, decisions D-001 to D-007.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
-- The session reviewer v0.2 (`arc/reviewer/`; v0.1 kept in `versions/`), the digest and review scripts; ten RingoStar
+- The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
   sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
 - `/review`: reviews the running session and records your marks in `docs/reviews/` (E3.1).
+- `/review-run`: reviews one agent run the session started, only when you ask (P-005).
+  A manager's review shows each run as a block and has a sixth score, delegation (P-003, P-004).
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
 - Empty: `site/`.
@@ -29,9 +31,9 @@ Updated: 2026-11-16 (reviewer v0.3 proposed: P-003, P-004, P-005)
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- Reviewer v0.3 for manager sessions: approve or reject P-003 (agent runs as blocks in the
-  digest), P-004 (a delegation score) and P-005 (`/review-run`, one run reviewed when you ask),
-  in `arc/proposals/`. Each ends with the choices you may want to change.
+- Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read the
+  delegation line of `6f28dcef` and `7d4b47d0` (fair?), and one run's review next to its
+  manager's. Try `/review-run` in a manager session, and `/review` inside an open run.
 - E3.1, your check: type `/review` at the end of a session here. The review of the session
   that built it is marked (5, fair, with your note).
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
@@ -48,7 +50,6 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Approve P-003, P-004 and P-005 and publish reviewer v0.3" - or name the ones you approve.
 - "Implement E3.2" - the fallback hook and the reminder.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2 (after E3).
 - "Propose the first changes for ARC" - phase A1, from the observations above.

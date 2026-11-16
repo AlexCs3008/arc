@@ -94,3 +94,9 @@ test('abandoned attempts are left out; parallel tool calls are kept', () => {
     assert.deepEqual(kept.map((x) => x.uuid ?? x.type), ['agent-setting', 'root', 'b', 'b2', 'b3', 'r1', 'r2', 'c', 'cost-state']);
     assert.equal(summarizeTranscript(kept).founderPrompts, 2);
 });
+
+test('a field marked optional may be missing, but not of the wrong type', () => {
+    const schema = { tables: { rows: { n: { type: 'number' }, extra: { type: 'number', optional: true } } } };
+    assert.deepEqual(validate({ rows: [{ n: 1 }, { n: 2, extra: 3 }] }, schema), []);
+    assert.equal(validate({ rows: [{ n: 1, extra: 'x' }] }, schema).length, 1);
+});

@@ -1,5 +1,5 @@
 # P-005 · 2026-11-16 · One agent run can be reviewed, only when the founder asks for it
-- **Status:** proposed
+- **Status:** applied in reviewer v0.3 (approved by the founder 2026-11-16)
 - **Applies to:** the session reviewer, `arc/reviewer/PROMPT.md` v0.2, `record.schema.json`,
   the digest and review scripts, and a new command. Works without P-003 and P-004.
 - **Observation:** the 11 agent runs in the data hold most of the work of their two manager
@@ -36,8 +36,24 @@
   sentence; (d) a test shows `/review` and a digest of the parent session leave no record for
   a run; (e) **Founder:** one run review, read next to its manager's review, tells you
   something the manager's review did not.
-- **Not verified, to check before building:** whether a command can be typed inside a run's own
-  view in Claude Code, and whether a run knows its own id there. Until the documentation says
-  so, the command is typed in the session that started the run.
+- **Checked before building (2026-11-16, code.claude.com/docs/en/sub-agents):** "With a fork's
+  or subagent's transcript open, follow-up messages and skills go to that agent." So the
+  founder can open a run and type `/review` there, and the run's own agent runs the skill. The
+  documentation does not say that a run is given its own id; its saved entries carry the id of
+  the session that started it. The `/review` skill therefore tells an agent that is a run to
+  review itself by its agent name. That path is written and not yet tried. `/review-run` in
+  the session that started the run does not depend on it.
+- **Built differently from the text above:** in a run's record, `session` holds the run's full
+  id, `run` its short id (as in `evals/`), and `parent` the session that started it.
 - **Not proposed here:** reviewing every run automatically, or folding run reviews into the
   manager's scores. The founder chose to decide case by case.
+- **Result (2026-11-16, 3 runs reviewed twice: the longest `a38a44e1`, the shortest
+  `a99f3a44`, and `a017c095`, which received a later message):** three of four agent marks met.
+  (a) Met: digests of 8,794, 2,275 and 5,173 tokens; no review cost more than 0.07 dollars.
+  (b) Met: the two reviews of each run differ by at most 1 on every score.
+  (c) Partly met: all six "asked and done" sentences name `[M]` lines; only two carry a count
+  of requests. A run usually has one request, the task, and the reviewer then skips the count.
+  (d) Met: tests show a session's record and a run's record are found apart, and reviewing a
+  session writes one record.
+  (e) Open, **Founder:** read one run's review next to its manager's in `SUMMARY.md`.
+  Not tried: `/review-run` typed by a person, and `/review` typed inside an open run.

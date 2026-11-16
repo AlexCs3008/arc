@@ -39,6 +39,11 @@
    "noWaste": {
     "type": "number",
     "is": "1 to 5; 0 when the digest did not show it"
+   },
+   "delegation": {
+    "type": "number",
+    "optional": true,
+    "is": "1 to 5; 0 when the session started no agent runs or the digest did not show it; absent before reviewer v0.3"
    }
   }
  }

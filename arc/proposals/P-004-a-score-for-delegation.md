@@ -1,5 +1,5 @@
 # P-004 · 2026-11-16 · A sixth score, "delegation", for sessions that started agent runs
-- **Status:** proposed
+- **Status:** applied in reviewer v0.3 (approved by the founder 2026-11-16)
 - **Applies to:** the session reviewer, `arc/reviewer/PROMPT.md` v0.2, `review.schema.json`,
   `record.schema.json` and the scripts that list the scores. Needs P-003.
 - **Observation:** none of the five scores asks how the work was handed out. In the trial, the
@@ -42,3 +42,14 @@
   that needs manager sessions from this repo or the second project, with the founder's marks.
 - **Not proposed here:** a separate prompt for managers. One prompt keeps one version number
   and one record shape; the price is a sixth line that says "no agent runs" on most reviews.
+- **Result (2026-11-16, same run; `evals/ringostar/reviews.json`, version 0.3):** the three
+  agent marks are met; the founder's is open.
+  (a) Met: delegation is 0 with "no agent runs" on all nine sessions without runs, `77bcfe4f`
+  among them (and on the six reviews of single runs, P-005).
+  (b) Met: 4 and 4 on `6f28dcef`, 4 and 4 on `7d4b47d0`; every evidence sentence names `[R]`
+  labels and carries the count of runs.
+  (c) Met: on all 10 trial sessions the other five scores are within 1 of a v0.2 review.
+  (d) Open, **Founder:** read the delegation line of both sessions in
+  `evals/local/ringostar/reviews/SUMMARY.md`.
+  Both sessions got the same score in all four reviews, so this run says nothing yet about
+  whether the score tells sessions apart.

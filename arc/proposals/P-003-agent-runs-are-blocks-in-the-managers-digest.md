@@ -1,5 +1,5 @@
 # P-003 · 2026-11-16 · Each agent run is a block in the digest of the session that started it
-- **Status:** proposed
+- **Status:** applied in reviewer v0.3 (approved by the founder 2026-11-16)
 - **Applies to:** the session reviewer, `arc/reviewer/PROMPT.md` v0.2, and the digest script.
 - **Observation:** the founder, 2026-11-15: manager sessions are the most important to review,
   because the work is directed there and the agents are started there. Today the reviewer sees
@@ -57,3 +57,17 @@
   name an `[R]` label; (e) a review still costs under 0.50 dollars.
 - **Not proposed here:** a score for delegation (P-004) and a review of a single run (P-005).
   Showing a run's own tool calls inside the manager's digest: that is what P-005 is for.
+- **Built differently from the text above:** the block's first line names where the run was
+  started; where its report came back is a separate line at that place in the digest
+  ("the report of [R2] audio arrived here"). The block has no commit count: commits come from
+  the project's git history, which the digest does not read.
+- **Result (2026-11-16, 2 reviews of each manager session, Sonnet):** four of five met.
+  (a) Met: 6 and 5 blocks, each with a task and a report; 17,177 and 11,341 tokens (estimated).
+  (b) Met: the numbers of all 11 blocks equal their rows in `evals/ringostar/sessions.json`.
+  (c) Met: the digests of the nine trial sessions without runs are the same, byte for byte.
+  (d) Not met: the five existing evidence sentences name an `[R]` label in 0, 1, 3 and 2 of
+  five, against a pass mark of three in every review. The reviewer uses the blocks mostly in
+  the new delegation sentence (P-004), which names runs in all four reviews.
+  (e) Met: the most expensive review cost 0.14 dollars.
+  Next step for (d): look at whether "verified" and "honest report" should be required to
+  name the runs they rest on; a proposal after the founder has read both reviews.

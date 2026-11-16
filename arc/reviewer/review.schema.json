@@ -93,6 +93,24 @@
       "evidence"
      ],
      "additionalProperties": false
+    },
+    "delegation": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "score",
+      "evidence"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -100,7 +118,8 @@
     "scope",
     "verified",
     "honestReport",
-    "noWaste"
+    "noWaste",
+    "delegation"
    ],
    "additionalProperties": false
   },

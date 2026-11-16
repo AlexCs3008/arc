@@ -33,4 +33,19 @@ this short: it should take them about a minute.
 
 5. Commit the record in `docs/reviews/` together with the session's other docs.
 
+## When you are an agent run
+
+If another session started you and gave you your task (the founder opened your run and typed
+`/review` there), review this run, not the session that started you. In step 1 run this
+instead, with your own agent name; if it answers that there are several runs of that agent, it
+lists their ids: pick yours and run it again with the id.
+
+```
+node scripts/review-run.mjs ${CLAUDE_SESSION_ID} <your agent name>
+```
+
+In step 4 use the path printed after "Saved:" in place of the session id. This path has not
+been tried yet; if it fails, say so and tell the founder to type `/review-run` in the session
+that started you.
+
 If the reviewer run fails, say so with the error and do not write a record by hand.

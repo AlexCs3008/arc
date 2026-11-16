@@ -206,9 +206,16 @@ one line and nothing of what the agent reported back. Needed, as a proposal for 
 each run in the digest as a block (the task the manager gave, the agent's report, its own
 measurements), a score for how well the manager delegated, and optionally a review of each run.
 
-Proposed 2026-11-16 as reviewer v0.3, waiting for the founder: P-003 (each run a block in the
-digest), P-004 (a sixth score, delegation), P-005 (one run reviewed by `/review-run`, only when
-the founder asks). Publishing them means measuring each on the RingoStar manager sessions.
+Published 2026-11-16 as reviewer v0.3: P-003 (each run a block in the digest), P-004 (a sixth
+score, delegation), P-005 (one run reviewed by `/review-run`, only when the founder asks).
+Measured on the two RingoStar manager sessions, the nine other trial sessions and three runs
+(19 reviews, 1.05 dollars); the numbers are in each proposal's Result line. Not met: the five
+older scores rarely name the runs (P-003 d). Delegation was 4 in all four manager reviews.
+- [ ] **Founder:** the delegation line on both manager sessions reads as fair.
+- [ ] **Founder:** one run's review tells you something its manager's review did not.
+- [ ] **Founder:** `/review-run` works when you type it, and `/review` inside an open run.
+The skill format and `${CLAUDE_SESSION_ID}` were confirmed in the documentation on 2026-11-16
+(code.claude.com/docs/en/skills), which closes that open item of E3.1.
 
 #### E3.2 · The fallback hook and the reminder
 1. Confirm in the documentation: the `SessionEnd` hook, what it receives, its time limit, and

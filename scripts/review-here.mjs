@@ -5,7 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { loadTranscript, summarizeTranscript } from './lib/transcript.mjs';
-import { buildDigest, assertLocal, ownsFromRoster } from './lib/digest.mjs';
+import { buildDigest, assertLocal, ownsFromRoster, ownsWithStarted } from './lib/digest.mjs';
+import { loadRuns } from './lib/runs.mjs';
 import { loadReviewer, runReview } from './lib/review.mjs';
 import { findTranscript, cutAtReview, findRecord, saveNewRecord, renderRecord } from './lib/record.mjs';
 
@@ -22,14 +23,17 @@ if (existing) {
     process.exit(0);
 }
 
-const entries = cutAtReview(loadTranscript(readFileSync(findTranscript(sessionId, join(homedir(), '.claude/projects')), 'utf8')));
+const transcriptPath = findTranscript(sessionId, join(homedir(), '.claude/projects'));
+const entries = cutAtReview(loadTranscript(readFileSync(transcriptPath, 'utf8')));
 const summary = summarizeTranscript(entries);
+// The agent runs this session started appear in its digest as blocks; they get no review here.
+const runs = loadRuns(transcriptPath);
 const rosterPath = join(project, 'docs/team/ROSTER.md');
-const owns = existsSync(rosterPath)
-    ? ownsFromRoster(readFileSync(rosterPath, 'utf8'), summary.agent)
-    : 'none: this project has no team yet; every session is a general session';
+const roster = existsSync(rosterPath) ? readFileSync(rosterPath, 'utf8') : null;
+let owns = roster ? ownsFromRoster(roster, summary.agent) : 'none: this project has no team yet; every session is a general session';
+if (runs.length && roster) owns = ownsWithStarted(owns, roster, runs.map((r) => r.agent));
 // One conversation is reviewed as one task; the founder may have given several.
-const digest = buildDigest(entries, { id: sessionId.slice(0, 8), tasks: 1, owns });
+const digest = buildDigest(entries, { id: sessionId.slice(0, 8), tasks: 1, owns, runs });
 
 const digestPath = join(arcRoot, 'evals/local', basename(project).toLowerCase(), 'digests', `${sessionId.slice(0, 8)}.txt`);
 assertLocal(digestPath, arcRoot);

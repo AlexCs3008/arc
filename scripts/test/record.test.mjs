@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, markRecord, renderRecord } from '../lib/record.mjs';
 import { buildDigest } from '../lib/digest.mjs';
 import { SCORES } from '../lib/review.mjs';
+import { loadRuns, pickRun } from '../lib/runs.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../../arc/reviewer/record.schema.json', import.meta.url), 'utf8'));
 const record = () => ({
@@ -18,7 +19,7 @@ const record = () => ({
     costUsd: 0.07,
     measurements: { tasks: 1, compactions: 0, contextAddedBeforeFirstChange: null, peakContextTokens: 9, founderPromptsPerTask: 2, costUsdPerTask: null, activeMinutesPerTask: 3, toolErrorRate: 0 },
     review: {
-        scores: Object.fromEntries(SCORES.map((k) => [k, { score: 4, evidence: '[F1]' }])),
+        scores: Object.fromEntries(SCORES.filter((k) => k !== 'delegation').map((k) => [k, { score: 4, evidence: '[F1]' }])),
         answers: { askedVsDelivered: 'a', biggestLoss: 'b', oneChange: 'c' },
     },
     founder: null,
@@ -98,4 +99,58 @@ test('the printed review shows scores, answers and the marks', () => {
     assert.match(renderRecord(r), /Founder: not marked yet$/);
     r.founder = { rating: 4, fair: 'partly', note: 'too kind on scope', markedAt: '2026-11-15' };
     assert.match(renderRecord(r), /Founder: 4 of 5, review partly\. too kind on scope$/);
+});
+
+test('a run has its own record, apart from the session that started it', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'arc-rec-'));
+    const parent = saveNewRecord(dir, record());
+    assert.deepEqual(readdirSync(dir).length, 1, 'reviewing the session leaves no record for its runs');
+    const run = { ...record(), session: 'aaaa1111bbbb', parent: 'abc-123', run: 'aaaa1111', agent: 'audio' };
+    assert.deepEqual(matchesSchema(run, schema), []);
+    const path = saveNewRecord(dir, run);
+    assert.equal(findRecord(dir, 'abc-123'), parent);
+    assert.equal(findRecord(dir, 'aaaa1111bbbb'), path);
+    assert.match(renderRecord(run), /^Review of run aaaa1111 of session abc-123 · audio/);
+});
+
+test('delegation prints as "no agent runs" when it does not apply, and old records still print', () => {
+    const r = record();
+    r.review.scores.delegation = { score: 0, evidence: 'no agent runs' };
+    assert.match(renderRecord(r), /\nDelegation: no agent runs\n/);
+    r.review.scores.delegation = { score: 3, evidence: '2 runs: [R2] unchecked' };
+    assert.match(renderRecord(r), /Delegation: 3 of 5\n {2}2 runs: \[R2\] unchecked/);
+    delete r.review.scores.delegation;
+    assert.deepEqual(matchesSchema(r, schema), []);
+    assert.ok(!renderRecord(r).includes('Delegation'));
+});
+
+test('runs are read from the folder next to the transcript, and one is picked by name or id', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'arc-runs-'));
+    mkdirSync(join(dir, 'sess', 'subagents'), { recursive: true });
+    const lines = (list) => list.map((e) => JSON.stringify(e)).join('\n');
+    const task = { type: 'user', isSidechain: true, timestamp: '2026-11-12T10:00:00Z', message: { content: 'Build it' } };
+    const typed = { type: 'user', isSidechain: true, message: { content: 'keep the colors' } };
+    const back = { type: 'assistant', isSidechain: true, message: { id: 'm', usage: {}, content: [{ type: 'tool_use', id: 't', name: 'SubagentHandback', input: { message: 'Built.' } }] } };
+    for (const [id, agent, entries] of [['aaaa1111bbbb', 'audio', [task, typed, back]], ['cccc2222dddd', 'frontend', [task]], ['eeee3333ffff', 'frontend', [task]]]) {
+        writeFileSync(join(dir, 'sess', 'subagents', `agent-${id}.jsonl`), lines(entries));
+        writeFileSync(join(dir, 'sess', 'subagents', `agent-${id}.meta.json`), JSON.stringify({ agentType: agent, toolUseId: `use-${id}` }));
+    }
+    const runs = loadRuns(join(dir, 'sess.jsonl'));
+    assert.deepEqual(runs.map((r) => [r.id, r.agent, r.toolUseId, r.founderMessages, r.report]), [
+        ['aaaa1111', 'audio', 'use-aaaa1111bbbb', 1, 'Built.'],
+        ['cccc2222', 'frontend', 'use-cccc2222dddd', 0, null],
+        ['eeee3333', 'frontend', 'use-eeee3333ffff', 0, null],
+    ]);
+    assert.equal(pickRun(runs, 'audio').id, 'aaaa1111');
+    assert.equal(pickRun(runs, 'eeee').agent, 'frontend');
+    assert.throws(() => pickRun(runs, 'frontend'), /2 runs of frontend.*cccc2222, eeee3333/);
+    assert.throws(() => pickRun(runs, 'content'), /no run/);
+    assert.deepEqual(loadRuns(join(dir, 'other.jsonl')), []);
+});
+
+test('the review of a run leaves its own review step out', () => {
+    const inRun = [founder('Build it'), say('1', 'Built.'), founder('/review'), bash('2', 'node scripts/review-run.mjs abc audio')];
+    assert.equal(cutAtReview(inRun).length, 2);
+    const asked = [founder('Go'), { type: 'assistant', message: { id: '9', usage: {}, content: [{ type: 'tool_use', id: 't', name: 'Skill', input: { skill: 'review-run' } }] } }];
+    assert.equal(cutAtReview(asked).length, 1);
 });

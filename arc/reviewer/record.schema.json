@@ -207,6 +207,24 @@
         "evidence"
        ],
        "additionalProperties": false
+      },
+      "delegation": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "score",
+        "evidence"
+       ],
+       "additionalProperties": false
       }
      },
      "required": [
@@ -273,6 +291,12 @@
      "type": "string"
     }
    }
+  },
+  "parent": {
+   "type": "string"
+  },
+  "run": {
+   "type": "string"
   }
  }
 }

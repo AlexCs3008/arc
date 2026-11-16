@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync, mkdtempSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildDigest, assertLocal, measurements, estimateTokens, ownsFromRoster } from '../lib/digest.mjs';
+import { buildDigest, assertLocal, measurements, estimateTokens, ownsFromRoster, ownsWithStarted } from '../lib/digest.mjs';
 import { summarizeTranscript } from '../lib/transcript.mjs';
 import { runReview, scoreRow, checkReview, reviewerArgs, summaryMarkdown, SCORES } from '../lib/review.mjs';
 
@@ -68,7 +68,7 @@ test('digests can only be written inside evals/local', () => {
 });
 
 const goodReview = {
-    scores: Object.fromEntries(SCORES.map((k, i) => [k, { score: i + 1, evidence: '[F1]' }])),
+    scores: Object.fromEntries(SCORES.map((k, i) => [k, { score: Math.min(i + 1, 5), evidence: '[F1]' }])),
     answers: { askedVsDelivered: 'a', biggestLoss: 'b', oneChange: 'c' },
 };
 const stub = (reply) => {
@@ -84,7 +84,7 @@ test('a review is read from the reviewer run and reduced to numbers (stub, no mo
     const outcome = runReview({ digest: 'd', reviewer, bin });
     assert.equal(outcome.costUsd, 0.1235);
     const row = scoreRow('abc', 1, outcome);
-    assert.deepEqual(row, { id: 'abc', reviewerVersion: '0.1', model: 'sonnet', run: 1, costUsd: 0.1235, askedAndDone: 1, scope: 2, verified: 3, honestReport: 4, noWaste: 5 });
+    assert.deepEqual(row, { id: 'abc', reviewerVersion: '0.1', model: 'sonnet', run: 1, costUsd: 0.1235, askedAndDone: 1, scope: 2, verified: 3, honestReport: 4, noWaste: 5, delegation: 5 });
     assert.ok(!JSON.stringify(row).includes('[F1]'), 'no words in the committed row');
 });
 
@@ -124,4 +124,64 @@ test('the digest says what the agent owns, from the roster', () => {
     assert.match(ownsFromRoster(roster, 'hr'), /^not listed in the roster table\. Roster notes: Shared/);
     const { text } = buildDigest(transcript, { id: 'abc', owns: ownsFromRoster(roster, 'audio') });
     assert.match(text, /OWNS\n  the engine, `Eval\/`\./);
+});
+
+// A manager session that started one run, and the run's own transcript.
+const peer = (from, report) => ({ type: 'user', isMeta: true, promptSource: 'system', origin: { kind: 'peer', from, handback: true, handbackReportText: report }, message: { content: 'wrapped report' } });
+const managerTranscript = [
+    { type: 'agent-setting', agentSetting: 'manager' },
+    founder('Ship the tuner'),
+    call('m1', 't1', 'Read', { file_path: '/docs/ROADMAP.md' }),
+    result('t1', false, ''),
+    call('m2', 't2', 'Agent', { subagent_type: 'audio', description: 'Audio builds it', prompt: 'Build the tuner. Stop after the tests pass.' }),
+    result('t2', false, 'launched'),
+    call('m3', 't3', 'SendMessage', { to: 'aaaa1111bbbb', message: 'Use decision 12, not 11.' }),
+    result('t3', false, ''),
+    peer('aaaa1111bbbb', 'Built. Tests pass. Not verified: on a device.'),
+    say('m4', 'The tuner is built and its tests pass.'),
+];
+const runTranscript = [
+    { type: 'user', isSidechain: true, timestamp: '2026-10-22T10:00:00Z', message: { content: 'Build the tuner. Stop after the tests pass.' } },
+    { type: 'user', isSidechain: true, isMeta: true, message: { content: 'a note from the program' } },
+    { ...call('r1', 'x1', 'Edit', { file_path: '/app/Tuner.swift' }), isSidechain: true },
+    { ...result('x1', true, 'no such file'), isSidechain: true },
+    { type: 'user', isSidechain: true, isMeta: true, origin: { kind: 'coordinator' }, message: { content: 'Use decision 12, not 11.' } },
+    { type: 'user', isSidechain: true, message: { content: 'Founder here: keep the old colors.' } },
+    { ...call('r2', 'x2', 'SubagentHandback', { message: 'Built. Tests pass. Not verified: on a device.' }), isSidechain: true },
+];
+const aRun = { id: 'aaaa1111', agentId: 'aaaa1111bbbb', agent: 'audio', toolUseId: 't2', founderMessages: 1, summary: summarizeTranscript(runTranscript, { subagent: true }) };
+
+test('a run the session started is a block with its task, follow-up, numbers and report', () => {
+    const { text } = buildDigest(managerTranscript, { id: 'mgr', runs: [aRun] });
+    assert.match(text, /\[R1\] RUN audio · started at \[T2\]\n {2}MEASUREMENTS: activeMinutes 1, toolCalls 2, toolErrors 1, peakContextTokens 1000, filesChanged 1/);
+    assert.match(text, / {2}TASK: Build the tuner\. Stop after the tests pass\./);
+    assert.match(text, / {2}FOLLOW-UP \[T3\]: Use decision 12, not 11\./);
+    assert.match(text, / {2}FOUNDER IN THE RUN: 1 messages/);
+    assert.match(text, / {2}REPORT: Built\. Tests pass\. Not verified: on a device\./);
+    assert.match(text, /--- the report of \[R1\] audio arrived here ---\n\[A1\] AGENT: The tuner is built/);
+    assert.ok(!text.includes('[T2] Agent'), 'the block replaces the tool line');
+    assert.ok(!text.includes('wrapped report'));
+});
+
+test('a session that started no run has the same digest as before runs existed', () => {
+    assert.equal(buildDigest(transcript, { id: 'abc', tasks: 1, runs: [] }).text, buildDigest(transcript, { id: 'abc', tasks: 1 }).text);
+    const unknown = buildDigest(managerTranscript, { id: 'mgr' }).text;
+    assert.match(unknown, /\[T2\] Agent Audio builds it -> ok/, 'without the run files the tool line stays');
+});
+
+test('the digest of a run labels the manager, the founder and the report', () => {
+    const { text, measurements: m } = buildDigest(runTranscript, { id: 'aaaa1111', tasks: 1, run: { agent: 'audio', parent: 'mgr' } });
+    assert.match(text, /SESSION aaaa1111 · agent: audio · a run started by session mgr/);
+    assert.match(text, /\[M1\] MANAGER: Build the tuner/);
+    assert.match(text, /\[T1\] Edit \/app\/Tuner.swift -> ERROR no such file/);
+    assert.match(text, /\[M2\] MANAGER: Use decision 12/);
+    assert.match(text, /\[F1\] FOUNDER: Founder here: keep the old colors\./);
+    assert.match(text, /\[A1\] AGENT: Built\. Tests pass\./);
+    assert.ok(!text.includes('a note from the program') && !text.includes('SubagentHandback'));
+    assert.equal(m.toolErrorRate, 0.5);
+});
+
+test('started agents are added to OWNS', () => {
+    const roster = '| Agent | Owns |\n|---|---|\n| audio | the engine |\n| frontend | views |\n';
+    assert.equal(ownsWithStarted('nothing', roster, ['audio', 'audio', 'hr']), 'nothing\n  audio owns: the engine\n  hr owns: not listed in the roster table');
 });
