@@ -1,5 +1,5 @@
-# D-013 · 2026-11-16 · Site visual direction (three options; A recommended)
-- **Status:** proposed in W1; waiting for the founder's choice.
+# D-013 · 2026-11-16 · Site visual direction: A, Keynote
+- **Status:** chosen by the founder 2026-11-16: A, Keynote.
 - **Why:** D-005 sets the look in words (clean, modern, technical; Apple and Meta product pages, San Francisco start-up) and leaves the detail to W1. The founder judges the look, so W1 gives three concrete directions to choose from.
 - **Options:** sketched side by side, with a live 3D sketch each, in `docs/site-directions.html` (open it in a browser; it loads three.js and the Geist fonts from public CDNs).
   - **A · Keynote.** Black, very large type, few words per screen, one object. The six layers of ARC are glass plates; scrolling pulls them apart into an exploded view and the files and agents appear on their plate. References: an apple.com iPhone Pro or Vision Pro page; a meta.com Quest page.

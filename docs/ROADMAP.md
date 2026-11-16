@@ -309,7 +309,7 @@ Founder, 2026-11-16: the next session is about the site, and its aim is a first 
 D-005 stands: no site code before the plan (W1) is approved, so that session plans first, stops
 for the two founder checks (the allowlist, the visual direction), and builds W2 after them.
 
-### W1 · Plan the site and its content (planned 2026-11-16; founder's checks open)
+### W1 · Plan the site and its content (done 2026-11-16)
 Goal: agree what the site shows and where every piece of it comes from, before any site code.
 Run this in a session about the site; the visual direction is worked out there (D-005).
 
@@ -327,11 +327,9 @@ Success criteria:
 - [x] Phases W2 onward are in this file with verifiable criteria.
 - [x] A decision file for the allowlist (D-012) and one for the visual direction (D-013); a
       third for how content is generated (D-014).
-- [ ] **Founder:** the allowlist is what you are willing to make public. D-012 ends with three
-      yes-or-no questions: proposals' descriptions of RingoStar sessions, the RingoStar name and
-      agent names, and v0.1's references to REA and RingoStar paths.
-- [ ] **Founder:** the visual direction is the one you want. Open `docs/site-directions.html`
-      in a browser; A is recommended.
+- [x] **Founder:** the allowlist is what you are willing to make public. (2026-11-16: proposals
+      in full, RingoStar and its agent names shown, redactions left to best practice; D-012.)
+- [x] **Founder:** the visual direction is the one you want. (2026-11-16: A, Keynote; D-013.)
 
 What changed:
 - The history view has two lanes, ARC and the reviewer: ARC is still at v0.1, and the five
