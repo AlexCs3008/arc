@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Sideways from '@/components/Sideways';
 import { evidence } from '@/lib/content';
 import { byAgent, groups, inWords, reviewerRows, SCORES, type Group } from '@/lib/evidence';
 
@@ -75,7 +76,7 @@ export default function EvidencePage() {
                     longer or costlier conversation is not a worse one. A manager&apos;s cost includes the
                     agent runs it started, which record none of their own.
                 </p>
-                <div className="table-scroll">
+                <Sideways label="Before ARC and with it">
                     <table className="data">
                         <thead>
                             <tr>
@@ -99,12 +100,12 @@ export default function EvidencePage() {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Sideways>
             </section>
 
             <section className="block wide-block" aria-labelledby="who">
                 <h2 id="who">Who did the work</h2>
-                <div className="table-scroll">
+                <Sideways label="Who did the work">
                     <table className="data narrow-table">
                         <thead>
                             <tr>
@@ -121,7 +122,7 @@ export default function EvidencePage() {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Sideways>
             </section>
 
             <section className="block wide-block" aria-labelledby="scores">
@@ -133,7 +134,7 @@ export default function EvidencePage() {
                     scores, not the founder&apos;s. Some sessions were reviewed more than once, to test
                     repeatability.
                 </p>
-                <div className="table-scroll">
+                <Sideways label="The reviewer's scores">
                     <table className="data">
                         <thead>
                             <tr>
@@ -167,13 +168,13 @@ export default function EvidencePage() {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Sideways>
             </section>
 
             <section className="block wide-block" aria-labelledby="all">
                 <h2 id="all">Every conversation</h2>
                 <p className="prose">All {project.sessions.length}, oldest first.</p>
-                <div className="table-scroll">
+                <Sideways label="Every conversation">
                     <table className="data">
                         <thead>
                             <tr>
@@ -208,7 +209,7 @@ export default function EvidencePage() {
                                 ))}
                         </tbody>
                     </table>
-                </div>
+                </Sideways>
             </section>
         </div>
     );

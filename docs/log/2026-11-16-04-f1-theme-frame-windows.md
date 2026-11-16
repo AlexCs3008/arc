@@ -1,0 +1,32 @@
+# 2026-11-16 · F1: the light theme, the new frame and windows for long texts
+
+- **Founder:** "Implement F1 to F5: the fine tuning of the website before its first deploy. Stop
+  after F1 for my check of the look, then continue through F5 when I say so."
+- **Done:**
+  - Light theme: off-white ground, six matte layer colours with a darker ink of each for text,
+    a serif (Newsreader) for headings and lead text (D-016).
+  - Header with the new menu (the story, how it works, the reviewer, evidence, changes) and the
+    current page underlined; short labels on a phone. The footer names the author with a link to
+    the GitHub profile.
+  - A window for long texts: every ARC and reviewer version and every proposal opens over the
+    page with its own address, a contents list, and the note on where the text comes from below
+    it. Escape, Close and a click outside return to the page, its scroll position and the link
+    that opened it. The old pages still resolve.
+  - Wide tables, the timeline strip and code blocks scroll sideways and say so in words.
+  - A first `/reviewer` page so the menu entry leads somewhere; F4 completes it.
+  - Both 3D scenes recoloured so they read on the light ground; ARC's "Layer N" headings carry
+    their layer's colour.
+  - Tests: the contents list (shown failing once), a window for every version and proposal
+    (shown failing once), the author in the footer.
+- **Verified:** `scripts/check.sh` passes. Every menu page, a version, a proposal and the windows
+  looked at in headless Chrome at 1440 and 390 wide; no page scrolls sideways at 390 or 360.
+  Window behaviour scripted: open with the keyboard, Escape, click outside, Close, a link to the
+  next proposal inside a window, a link to a section; focus and scroll return each time.
+  Lighthouse (mobile, production build): accessibility 100 on eight pages (the menu pages, a version, a proposal), contrast passes.
+- **Not verified:**
+  - No real phone or touch swipe; phone width was emulated.
+  - Safari and Firefox were not tried; the window relies on `<dialog>` and `color-mix()`.
+  - The home page's 3D labels are still cut at the right edge (F2), and the architecture page
+    still logs the React unmount error (F3).
+- **Judgment calls:** see D-016; also the interim `/reviewer` page and keeping `/history` until F4.
+- **Next:** the founder checks the look; then F2.

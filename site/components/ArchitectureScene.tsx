@@ -4,6 +4,7 @@ import { useRef, type RefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, Line, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+import { LAYER_HEX } from '@/lib/site';
 import type { Line2, LineMaterial } from 'three-stdlib';
 import {
     layout,
@@ -26,9 +27,10 @@ export interface SceneState {
 
 type Positions = RefObject<Record<string, Vec3>>;
 
-const ACCENT = new THREE.Color('#9aa8ff');
-const WHITE = new THREE.Color('#ffffff');
-const BASE = new THREE.Color('#e8e8ed');
+const ACCENT = new THREE.Color('#25262b');
+const LINE = new THREE.Color('#55565e');
+const ACTOR = new THREE.Color('#5d5e66');
+const colorOf = (layer: number | null) => (layer === null ? ACTOR : new THREE.Color(LAYER_HEX[layer].mid));
 const SEGMENTS = 24;
 const GAP = { apart: 1.3, stacked: 0.3 };
 
@@ -67,19 +69,18 @@ function Plate({
     return (
         <group ref={group}>
             <mesh geometry={PLATE_GEOMETRY}>
-                <meshStandardMaterial
-                    color="#dfe6ff"
+                <meshLambertMaterial
+                    color={LAYER_HEX[layer].mid}
                     transparent
-                    opacity={0.07}
-                    roughness={0.2}
+                    opacity={0.22}
                     depthWrite={false}
                 />
             </mesh>
             <lineSegments geometry={PLATE_EDGES}>
-                <lineBasicMaterial color="#ffffff" transparent opacity={0.28} />
+                <lineBasicMaterial color={LAYER_HEX[layer].mid} transparent opacity={0.9} />
             </lineSegments>
             <Html position={[-PLATE.width / 2 - 0.2, 0, PLATE.depth / 2]} center zIndexRange={[5, 0]}>
-                <span className="plate-label">
+                <span className="plate-label" style={{ color: LAYER_HEX[layer].ink }}>
                     {layer} {name}
                 </span>
             </Html>
@@ -99,21 +100,22 @@ function Node({
     onSelect: (id: string) => void;
 }) {
     const group = useRef<THREE.Group>(null);
-    const material = useRef<THREE.MeshStandardMaterial>(null);
+    const material = useRef<THREE.MeshLambertMaterial>(null);
+    const base = colorOf(node.layer);
     const on = state.selected === node.id;
     const dim = state.focus !== null && !state.focus.has(node.id) && !on;
     useFrame(() => {
         const p = positions.current[node.id];
         if (p) group.current?.position.set(...p);
         if (material.current) {
-            material.current.color.copy(on ? ACCENT : BASE);
+            material.current.color.copy(on ? ACCENT : base);
             material.current.opacity = dim ? 0.18 : 1;
         }
     });
     return (
         <group ref={group}>
             <mesh geometry={SHAPES[node.kind] ?? SHAPES.file} onClick={() => onSelect(node.id)}>
-                <meshStandardMaterial ref={material} roughness={0.4} transparent />
+                <meshLambertMaterial ref={material} transparent />
             </mesh>
             <Html position={[0, 0.34, 0]} center zIndexRange={[20, 6]}>
                 <button
@@ -141,7 +143,7 @@ function LinkLine({ link, positions, state }: { link: ArchLink; positions: Posit
             ? 0.45
             : state.focus || state.selected
               ? 0.05
-              : 0.16;
+              : 0.3;
     useFrame(() => {
         const a = positions.current[link.from];
         const b = positions.current[link.to];
@@ -152,7 +154,7 @@ function LinkLine({ link, positions, state }: { link: ArchLink; positions: Posit
                 .flatMap((p) => [p.x, p.y, p.z]),
         );
         const m = line.current.material as LineMaterial;
-        m.color.copy(active || touches ? ACCENT : WHITE);
+        m.color.copy(active || touches ? ACCENT : LINE);
         m.opacity = opacity;
         m.linewidth = active ? 2.5 : 1;
     });
@@ -188,7 +190,7 @@ function Particles({
         <group ref={group}>
             {[0, 1, 2, 3].map((i) => (
                 <mesh key={i} geometry={PARTICLE}>
-                    <meshBasicMaterial color="#c9d2ff" />
+                    <meshBasicMaterial color="#25262b" />
                 </mesh>
             ))}
         </group>
@@ -243,8 +245,8 @@ export default function ArchitectureScene({
             dpr={[1, 2]}
             gl={{ alpha: true, antialias: true }}
         >
-            <ambientLight intensity={0.7} />
-            <directionalLight position={[4, 8, 6]} intensity={1.4} color="#bfd0ff" />
+            <ambientLight intensity={1.6} />
+            <directionalLight position={[4, 8, 6]} intensity={1.1} />
             <Scene {...props} />
             <OrbitControls
                 target={[0, 0.5, 0]}

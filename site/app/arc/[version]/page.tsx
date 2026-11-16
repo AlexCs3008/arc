@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import VersionPage from '@/components/VersionPage';
+import { VersionReader } from '@/components/Reader';
 import { findVersion, productName, versionsOf } from '@/lib/content';
 
 export const dynamicParams = false;
@@ -22,5 +22,9 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ version: string }> }) {
     const { version } = await params;
-    return <VersionPage product="arc" version={version} />;
+    return (
+        <article className="wrap">
+            <VersionReader product="arc" version={version} />
+        </article>
+    );
 }

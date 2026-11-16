@@ -1,9 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import localFont from 'next/font/local';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import { currentVersion } from '@/lib/content';
+import Menu from '@/components/Menu';
+import LayerMark from '@/components/LayerMark';
+import { AUTHOR } from '@/lib/site';
 import './globals.css';
+
+const serif = localFont({
+    src: '../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
+    variable: '--font-serif',
+    weight: '200 800',
+    display: 'swap',
+});
 
 // The public address is chosen at the first deploy (W6); until then, links in shared cards point here.
 const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000';
@@ -16,27 +26,37 @@ export const metadata: Metadata = {
     twitter: { card: 'summary_large_image' },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-    const arc = currentVersion('arc');
+export default function RootLayout({
+    children,
+    modal,
+}: {
+    children: React.ReactNode;
+    modal: React.ReactNode;
+}) {
     return (
-        <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+        <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
             <body>
                 <header className="site-header">
-                    <nav className="wrap" aria-label="Main">
-                        <Link href="/" className="mark">
-                            ARC
+                    <nav className="wrap nav-row" aria-label="Main">
+                        <Link href="/" className="brand">
+                            <LayerMark />
+                            ARC <small>an open study</small>
                         </Link>
-                        <Link href="/architecture">Architecture</Link>
-                        <Link href={`/arc/${arc.version}`}>Read ARC</Link>
-                        <Link href="/history">History</Link>
-                        <Link href="/evidence">Evidence</Link>
+                        <Menu />
                     </nav>
                 </header>
                 <main>{children}</main>
+                {modal}
                 <footer className="site-footer">
                     <div className="wrap">
-                        ARC v{arc.version}. Every page is generated from ARC&apos;s published files; nothing
-                        else from the project is read.
+                        <p>
+                            ARC is studied in the open by {AUTHOR.name} (
+                            <a href={AUTHOR.url} rel="author">
+                                GitHub: {AUTHOR.github}
+                            </a>
+                            ).
+                        </p>
+                        <p>Built only from ARC&apos;s published files and the numbers of its reviews.</p>
                     </div>
                 </footer>
             </body>

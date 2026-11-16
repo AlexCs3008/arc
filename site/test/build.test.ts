@@ -90,7 +90,7 @@ test('each version stop links its full text, and its diff when there is one', ()
     for (const v of versions) {
         const html = all.get(`${v.product}-${v.version}`) ?? '';
         const path = `/${v.product}/${v.version}`;
-        assert.ok(html.includes(`href="${path}#full-text"`), `${path} full text`);
+        assert.ok(html.includes(`href="${path}"`), `${path} full text`);
         if (v.diff) assert.ok(html.includes(`href="${path}#changes"`), `${path} changes`);
     }
 });
@@ -132,4 +132,16 @@ test('the evidence page labels before and after ARC with their counts', () => {
     for (const n of [e.totals.beforeArc, e.totals.afterArc - runs, runs])
         assert.ok(html.includes(`n = ${n}`), `n = ${n}`);
     assert.ok(html.includes(`${e.totals.beforeArc} before ARC and ${e.totals.afterArc} with it`));
+});
+
+test('every version and every proposal also opens in a window over the page', () => {
+    for (const v of versions)
+        assert.match(page(`(.)${v.product}/${v.version}.html`), /<dialog[^>]*class="window"/);
+    for (const p of proposals) assert.match(page(`(.)proposals/${p.id}.html`), /<dialog[^>]*class="window"/);
+});
+
+test('the footer names the author and links the GitHub profile', () => {
+    const html = page('index.html');
+    assert.ok(html.includes('Alejandro Alonso R.'));
+    assert.ok(html.includes('href="https://github.com/AlexCS3008"'));
 });

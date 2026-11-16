@@ -2,6 +2,7 @@ import Link from 'next/link';
 import HeroScene from '@/components/HeroScene';
 import { allProposals, currentVersion, productName, versionPath } from '@/lib/content';
 import { inWords } from '@/lib/evidence';
+import { layerStyle } from '@/lib/site';
 
 const plain = (md: string) => md.replace(/\*\*|`/g, '');
 const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
@@ -52,7 +53,7 @@ export default function Home() {
                 </p>
                 <ol className="layers">
                     {arc.layers.map((l) => (
-                        <li key={l.layer}>
+                        <li key={l.layer} style={layerStyle(l.layer)}>
                             <span className="num">Layer {l.layer}</span>
                             <h3>{l.name}</h3>
                             <p>{plain(l.what)}</p>

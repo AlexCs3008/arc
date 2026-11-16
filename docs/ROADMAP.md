@@ -491,15 +491,15 @@ Every phase keeps: `scripts/check.sh` passing; no number typed into a page; the 
 in the browser at laptop and phone width before it is called done.
 
 #### F1 · Theme, frame and windows
-- [ ] Light theme tokens: an off-white ground, dark text, six matte colours, one per layer, used
+- [x] Light theme tokens: an off-white ground, dark text, six matte colours, one per layer, used
       for that layer everywhere. Contrast passes the accessibility audit.
-- [ ] Header with the new menu (the story, how it works, the reviewer, evidence, changes) and the
+- [x] Header with the new menu (the story, how it works, the reviewer, evidence, changes) and the
       current page marked. Footer names the author with a link to the GitHub profile.
-- [ ] A window component: opens over the page, scrolls inside, closes with a button, the Escape
+- [x] A window component: opens over the page, scrolls inside, closes with a button, the Escape
       key and a click outside, returns focus, and has its own address so it can be linked.
-- [ ] The full text of every ARC and reviewer version, and every proposal, opens in a window,
+- [x] The full text of every ARC and reviewer version, and every proposal, opens in a window,
       with a contents list and the archive note below the text. The old pages still resolve.
-- [ ] No table or strip is cut off at phone width without a visible way to reach the rest.
+- [x] No table or strip is cut off at phone width without a visible way to reach the rest.
 - [ ] **Founder:** the colours and the type are what you meant by light, colourful and matte.
 
 #### F2 · The home page as a tour

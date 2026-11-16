@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { LAYER_HEX } from '@/lib/site';
 
 export interface SceneLayer {
     layer: number;
@@ -12,7 +13,7 @@ export interface SceneLayer {
 const PLATE = new THREE.BoxGeometry(3.2, 0.06, 2.2);
 const EDGES = new THREE.EdgesGeometry(PLATE);
 
-function labelTexture(text: string): { texture: THREE.CanvasTexture; aspect: number } {
+function labelTexture(text: string, color: string): { texture: THREE.CanvasTexture; aspect: number } {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     const family = getComputedStyle(document.body).getPropertyValue('--font-geist-mono') || 'monospace';
@@ -22,7 +23,7 @@ function labelTexture(text: string): { texture: THREE.CanvasTexture; aspect: num
     canvas.height = 64;
     if (ctx) {
         ctx.font = font;
-        ctx.fillStyle = '#d2d2d7';
+        ctx.fillStyle = color;
         ctx.textBaseline = 'middle';
         ctx.fillText(text, 8, 32);
     }
@@ -44,7 +45,11 @@ function Plate({
 }) {
     const group = useRef<THREE.Group>(null);
     const label = useRef<THREE.SpriteMaterial>(null);
-    const { texture, aspect } = useMemo(() => labelTexture(`${layer.layer}  ${layer.name}`), [layer]);
+    const { texture, aspect } = useMemo(
+        () => labelTexture(`${layer.layer}  ${layer.name}`, LAYER_HEX[layer.layer].ink),
+        [layer],
+    );
+    const color = LAYER_HEX[layer.layer].mid;
     useEffect(() => () => texture.dispose(), [texture]);
     useFrame(() => {
         if (!group.current || !label.current) return;
@@ -54,16 +59,10 @@ function Plate({
     return (
         <group ref={group}>
             <mesh geometry={PLATE}>
-                <meshStandardMaterial
-                    color="#dfe6ff"
-                    transparent
-                    opacity={0.16}
-                    roughness={0.2}
-                    metalness={0.1}
-                />
+                <meshLambertMaterial color={color} transparent opacity={0.92} />
             </mesh>
             <lineSegments geometry={EDGES}>
-                <lineBasicMaterial color="#ffffff" transparent opacity={0.5} />
+                <lineBasicMaterial color="#25262b" transparent opacity={0.55} />
             </lineSegments>
             <sprite position={[1.8, 0.04, 1.1]} center={[0, 0.5]} scale={[0.2 * aspect, 0.2, 1]}>
                 <spriteMaterial ref={label} map={texture} transparent depthWrite={false} opacity={0} />
@@ -97,7 +96,7 @@ function Stack({
     );
 }
 
-// The six layers of ARC as glass plates that come apart as the hero scrolls (direction A, D-013).
+// The six layers of ARC as matte plates in their colours that come apart as the hero scrolls.
 export default function LayersScene({ layers, track }: { layers: SceneLayer[]; track: string }) {
     const progress = useRef(0);
     const [still, setStill] = useState(false);
@@ -128,8 +127,8 @@ export default function LayersScene({ layers, track }: { layers: SceneLayer[]; t
             dpr={[1, 2]}
             gl={{ alpha: true, antialias: true }}
         >
-            <ambientLight intensity={0.6} />
-            <directionalLight position={[3, 6, 4]} intensity={1.6} color="#bfd0ff" />
+            <ambientLight intensity={1.6} />
+            <directionalLight position={[3, 6, 4]} intensity={1.2} />
             <Stack layers={layers} progress={progress} still={still} />
         </Canvas>
     );
