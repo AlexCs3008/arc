@@ -158,8 +158,8 @@ How it works:
 5. One review record is saved in the project, with the founder's marks, and committed with the
    session's docs.
 
-If the founder closes the session without the command, a hook reviews it in the background and
-the next session's briefing says how many reviews wait for a mark.
+Dropped 2026-11-16 (D-011): a hook that reviews a session closed without the command. The
+founder decides which sessions and runs are worth a review.
 
 Where things live (D-010): the review record, with all its words, stays in the project it is
 about, in `docs/reviews/<date>-<nn>-<agent>.json`. ARC collects only numbers from it into
@@ -217,7 +217,9 @@ older scores rarely name the runs (P-003 d). Delegation was 4 in all four manage
 The skill format and `${CLAUDE_SESSION_ID}` were confirmed in the documentation on 2026-11-16
 (code.claude.com/docs/en/skills), which closes that open item of E3.1.
 
-#### E3.2 · The fallback hook and the reminder
+#### E3.2 · The fallback hook and the reminder (dropped 2026-11-16, D-011)
+Not built. Kept as written, in case the founder wants it later.
+
 1. Confirm in the documentation: the `SessionEnd` hook, what it receives, its time limit, and
    how to start a process that outlives it.
 2. `scripts/review-on-end.mjs`, started by a `SessionEnd` hook in `.claude/settings.json`: if no
@@ -240,7 +242,7 @@ The skill format and `${CLAUDE_SESSION_ID}` were confirmed in the documentation 
 the founder's rating and fairness mark, version, model, cost) into `evals/<set>/reviews.json`.
 
 - [ ] `evals/arc/reviews.json` with a schema; a test proves no answer or note text is copied.
-- [ ] After 5 marked sessions: `research/<date>-reviewer-against-founder.md` puts the founder's
+- [ ] After 5 marked sessions (the founder picks which sessions to review, D-011; say so): `research/<date>-reviewer-against-founder.md` puts the founder's
       rating next to the reviewer's scores for each, and says what it shows and what it cannot.
 - [ ] **Founder:** the comparison matches your sense of those sessions.
 
@@ -301,6 +303,10 @@ Each applied proposal gets a follow-up line: did the expected effect show up.
 ---
 
 ## Track W · Website
+
+Founder, 2026-11-16: the next session is about the site, and its aim is a first version.
+D-005 stands: no site code before the plan (W1) is approved, so that session plans first, stops
+for the two founder checks (the allowlist, the visual direction), and builds W2 after them.
 
 ### W1 · Plan the site and its content
 Goal: agree what the site shows and where every piece of it comes from, before any site code.

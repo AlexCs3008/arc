@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review this session with the ARC session reviewer and record the founder's marks. Use when the founder types /review or asks to review the session, as the last step of the end ritual.
+description: Review this session with the ARC session reviewer and record the founder's marks. Use when the founder types /review or asks to review the session.
 ---
 # Review this session
 

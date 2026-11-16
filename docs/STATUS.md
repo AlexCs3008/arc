@@ -1,18 +1,18 @@
 # Status
 
-Updated: 2026-11-16 (reviewer v0.3 published: P-003, P-004, P-005)
+Updated: 2026-11-16 (reviewer v0.3 published; reviews only when the founder asks, D-011)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
 - The proposal and version process, written in `docs/PROCESS.md` (not yet used).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with three tracks, architecture, decisions D-001 to D-007.
+- Spec, roadmap with three tracks, architecture, decisions D-001 to D-011.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
   sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
 - `/review`: reviews the running session and records your marks in `docs/reviews/` (E3.1).
-- `/review-run`: reviews one agent run the session started, only when you ask (P-005).
+- `/review-run`: reviews one agent run the session started. Both only when you ask (D-011).
   A manager's review shows each run as a block and has a sixth score, delegation (P-003, P-004).
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
@@ -50,8 +50,9 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Implement E3.2" - the fallback hook and the reminder.
-- "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2 (after E3).
+- Next session, the site: "Plan the website (W1) and stop for my checks; after I approve the
+  allowlist and the visual direction, build the first version (W2)". Read first: D-003, D-005,
+  Track W in the roadmap, code standards 6 and 7.
+- "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
-- "Plan the website" - phase W1, with the visual direction.
 - "Research how other teams structure agent work" - phase R1.

@@ -27,7 +27,7 @@ Code so far: the check command, the RingoStar study and the session reviewer. No
 - The site never reads the repo directly. The generator and its allowlist are the only way
   content becomes public (D-003). The allowlist is defined in phase W1.
 - Other projects are read, never written. What is stored from them is numbers and agent names.
-- The session reviewer runs as a separate non-interactive run and must not trigger its own hook.
+- The session reviewer runs as a separate non-interactive run, started only by the founder's command (D-011).
 
 ## The session reviewer
 
