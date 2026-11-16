@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { parseIntro, matches, diffLines, parseProposal, parseChangelog, publicLinks, generate, leaks, privateLinesOf } from '../lib/site-content.mjs';
+import { buildArchitecture, sections, slug, parseIntro, matches, diffLines, parseProposal, parseChangelog, publicLinks, generate, leaks, privateLinesOf } from '../lib/site-content.mjs';
 
 const SECRET = 'SECRET-LINE-that-must-never-reach-the-site-because-it-is-private';
 
@@ -140,4 +140,39 @@ test('every allowlist entry of the real site names a decision file that exists',
 
 test('the intro is the paragraphs before the first section', () => {
     assert.deepEqual(parseIntro('# ARC\n\nOne line\nwrapped.\n\nTwo.\n\n---\n\n## Later\nNo.\n'), ['One line wrapped.', 'Two.']);
+});
+
+const TEXT = '# ARC\n\n## The layers\n\n| 0 | Foundation | git | first |\n\n## Rituals\n\n### Start\nRead the notes\nfirst.\n\n```\n## Inside a fence\n```\n\n## After\nOther words.\n';
+const VERSION = { version: '0.1', text: TEXT, layers: [{ layer: 0, name: 'Foundation', what: 'git', when: 'first' }] };
+const model = (over = {}) => ({
+    version: '0.1',
+    nodes: [
+        { id: 'a', label: 'A', kind: 'actor', layer: null, section: 'Start', quote: 'Read the notes first.' },
+        { id: 'b', label: 'B', kind: 'file', layer: 0, section: 'After', quote: 'Other words.' },
+    ],
+    links: [{ from: 'a', to: 'b', kind: 'reads' }],
+    rituals: [{ id: 'r', name: 'R', section: 'Rituals', quote: 'Read the notes', steps: [{ link: 'a>b', caption: 'c' }] }],
+    ...over,
+});
+
+test('sections skip headings inside fenced code and end at the next heading of the same level', () => {
+    const all = sections(TEXT);
+    assert.ok(!all.some((s) => s.heading === 'Inside a fence'));
+    assert.match(all.find((s) => s.heading === 'Rituals').body, /Read the notes/);
+    assert.doesNotMatch(all.find((s) => s.heading === 'Rituals').body, /Other words/);
+    assert.equal(slug('Layer 3 · Memory'), 'layer-3--memory');
+    assert.equal(slug('`ROSTER.md`'), 'rostermd');
+});
+
+test('the architecture model is checked against the version text', () => {
+    const a = buildArchitecture(model(), VERSION);
+    assert.equal(a.nodes[0].sectionSlug, 'start');
+    assert.equal(a.links[0].id, 'a>b');
+    const fails = (over, re) => assert.throws(() => buildArchitecture(model(over), VERSION), re);
+    fails({ nodes: [{ id: 'a', label: 'A', kind: 'actor', layer: null, section: 'Missing', quote: 'x' }, model().nodes[1]] }, /found 0/);
+    fails({ nodes: [{ id: 'a', label: 'A', kind: 'actor', layer: null, section: 'Start', quote: 'Not said.' }, model().nodes[1]] }, /quote is not/);
+    fails({ nodes: [{ id: 'a', label: 'A', kind: 'actor', layer: null, section: 'Inside a fence', quote: 'x' }, model().nodes[1]] }, /found 0/);
+    fails({ links: [{ from: 'a', to: 'zz', kind: 'reads' }] }, /unknown node zz/);
+    fails({ rituals: [{ id: 'r', name: 'R', section: 'Rituals', quote: 'Read', steps: [{ link: 'b>a', caption: 'c' }] }] }, /unknown link b>a/);
+    fails({ nodes: [...model().nodes, { id: 'c', label: 'C', kind: 'file', layer: 7, section: 'After', quote: 'Other' }] }, /layer 7/);
 });

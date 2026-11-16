@@ -388,19 +388,40 @@ What changed (W2):
   Fiber itself: three.js says its `Clock` is deprecated.
 - `evidence.json` is generated already (W5 uses it); `architecture.json` waits for W3.
 
-### W3 · Architecture view
+### W3 · Architecture view (built 2026-11-16; founder's check open)
 `/architecture`: the layers, files and actors of the current version in 3D, as planned in
 `docs/ARCHITECTURE.md` ("The architecture view").
 
-- [ ] `site/model/architecture.json` for v0.1 with a schema; a test fails if a node names an ARC
+- [x] `site/model/architecture.json` for v0.1 with a schema; a test fails if a node names an ARC
       section that does not exist in v0.1's text.
-- [ ] Every node's panel text is quoted from its section (a test compares them).
-- [ ] The six rituals in the plan play step by step, with a caption per step.
-- [ ] The plain list shows the same nodes and links as the scene (a test counts both), works
+- [x] Every node's panel text is quoted from its section (a test compares them).
+- [x] The six rituals in the plan play step by step, with a caption per step.
+- [x] The plain list shows the same nodes and links as the scene (a test counts both), works
       with the keyboard only, and is what phones without WebGL get.
-- [ ] The 3D code loads only on pages that draw a scene (read from the build output).
+- [x] The 3D code loads only on pages that draw a scene (read from the build output).
 - [ ] **Founder:** someone who has never seen ARC can say, after two minutes on the page, what
       happens at the start and the end of a session.
+
+What changed (W3):
+- The model: 26 nodes (5 actors above the layers, 21 files, folders and commands on layers 0
+  to 4), 37 links, 6 rituals. Each node and ritual names its section of v0.1 and a quote; the
+  generator checks the quote is in that section, word for word, and writes
+  `content/architecture.json`. A section heading inside a code block does not count.
+- Rituals: start, end, a handoff, the manager handing out work, hiring, and "every change is
+  checked". The plan named "a change to ARC itself", but v0.1 does not describe the proposal
+  process (it predates it), so the sixth comes from layer 0 instead. Parallel work is left out:
+  with one role agent drawn, it has nothing to show.
+- The captions of ritual steps are the site's own words; node panels and ritual quotes are
+  ARC's text. Each links to its heading on `/arc/0.1`, which now has heading ids.
+- Labels are DOM buttons (drei `Html`), so they are crisp and reachable by keyboard. On narrow
+  screens only agents and the files in a ritual or selection are labelled; stacked layers show
+  agents only.
+- The tests that compare list and scene read the built page (`site/test/build.test.ts`, run
+  with `node --test` after `next build`). The 3D test shows no built page loads the three.js
+  chunk up front: both scenes are fetched only when they mount.
+- Headless Chrome sometimes leaves the canvas blank (seen with SwiftShader and, less often,
+  with the GPU); a second run of the same page draws it. Shots were repeated until drawn.
+- New dependency: `@react-three/drei` 10.7.9 (orbit controls, labels, thick lines).
 
 ### W4 · History view
 `/history`: the two lanes, ARC and the reviewer, from the first version to now, as planned in

@@ -1,6 +1,8 @@
 // The site reads the repo only through these generated files (code standard 7, D-014).
 import versionsFile from '@/content/versions.json';
 import proposalsFile from '@/content/proposals.json';
+import architectureFile from '@/content/architecture.json';
+import type { Architecture } from '@/lib/architecture';
 
 export type Product = 'arc' | 'reviewer';
 
@@ -70,4 +72,8 @@ export function findProposal(id: string): Proposal | undefined {
 
 export function versionPath(v: { product: string; version: string }): string {
     return `/${v.product}/${v.version}`;
+}
+
+export function architecture(): Architecture {
+    return architectureFile;
 }

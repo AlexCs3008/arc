@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-16 (website W1 approved; W2, the first version, built and run locally)
+Updated: 2026-11-16 (website: W2 and W3 built and run locally; not deployed)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -19,8 +19,9 @@ Updated: 2026-11-16 (website W1 approved; W2, the first version, built and run l
 - The website: plan approved (W1: allowlist D-012, direction A D-013, generation D-014). First
   version built (W2): `scripts/site-content.mjs` writes `site/content/` from the allowlist; the
   site has the home page with the 3D layers, ARC and reviewer versions, proposals, a plain
-  history. Not deployed.
-- A private GitHub repo as `origin`. W1 and W2 are committed, not pushed.
+  history. W3: `/architecture`, ARC v0.1 in 3D with six rituals, every label quoted from the
+  text, and a plain list. Not deployed.
+- A private GitHub repo as `origin`. W1 to W3 are committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -31,8 +32,10 @@ Updated: 2026-11-16 (website W1 approved; W2, the first version, built and run l
 - Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
 
 ## Waiting on the founder
-- W2, your check: `npm --prefix site ci` once, then `npm --prefix site run dev` and open
-  localhost:3000. Does the home page look like direction A, and do the text pages read well?
+- W2 and W3, your checks: `npm --prefix site ci` once, then `npm --prefix site run dev`.
+  W2: does localhost:3000 look like direction A, and do the text pages read well?
+  W3: at localhost:3000/architecture, can someone new say after two minutes what happens at
+  the start and the end of a session?
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
@@ -55,8 +58,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- After your W2 check: "Implement W3" (the architecture view in 3D). Read first: "The
-  architecture view" in `docs/ARCHITECTURE.md`, Track W, D-013.
+- "Implement W4" (the history timeline). Read first: "The history view" in
+  `docs/ARCHITECTURE.md`, Track W.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Research how other teams structure agent work" - phase R1.

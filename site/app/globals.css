@@ -549,3 +549,268 @@ details.diff summary {
         gap: 16px;
     }
 }
+
+/* Architecture */
+.wrap.wide {
+    max-width: 1440px;
+}
+
+.arch-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.arch-controls .eyebrow {
+    margin-right: 6px;
+}
+
+.chip {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: pointer;
+}
+
+.chip:hover {
+    background: #1c1c20;
+}
+
+.chip.on {
+    box-shadow: inset 0 0 0 1px var(--accent);
+    color: #fff;
+}
+
+.chip.ghost {
+    background: transparent;
+    color: var(--muted);
+}
+
+.chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.arch-stage {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.arch-canvas {
+    height: min(74vh, 760px);
+    min-height: 420px;
+    border-radius: 24px;
+    background: radial-gradient(60% 60% at 50% 45%, rgba(122, 140, 255, 0.12), transparent 70%), #050507;
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+    position: relative;
+}
+
+.arch-fallback {
+    padding: 40px;
+    color: var(--muted);
+}
+
+.arch-panel {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 24px;
+    font-size: 15px;
+    overflow-y: auto;
+    max-height: min(74vh, 760px);
+}
+
+.arch-panel h2 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin: 6px 0 12px;
+}
+
+.arch-panel .caption {
+    font-size: 21px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin: 8px 0 16px;
+}
+
+.arch-panel .hint {
+    color: var(--muted);
+    margin: 0;
+}
+
+.ritual-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.ritual + .node {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.quote {
+    margin: 0 0 10px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
+    color: #e3e3e8;
+}
+
+.quote code,
+.arch-list code,
+.source code {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 5px;
+    padding: 1px 5px;
+}
+
+.source {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.connections {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    display: grid;
+    gap: 4px;
+}
+
+.link-button {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    cursor: pointer;
+}
+
+.node-label {
+    font:
+        500 11px var(--font-geist-mono),
+        ui-monospace,
+        monospace;
+    white-space: nowrap;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #d2d2d7;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.node-label.actor {
+    font:
+        600 13px var(--font-geist-sans),
+        system-ui,
+        sans-serif;
+    color: #fff;
+}
+
+.node-label.on {
+    background: var(--accent);
+    color: #000;
+}
+
+.node-label.dim {
+    opacity: 0.25;
+}
+
+.narrow .node-label:not(.actor):not(.on):not(.lit),
+.stacked .node-label:not(.actor) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.plate-label {
+    font:
+        12px var(--font-geist-mono),
+        ui-monospace,
+        monospace;
+    color: var(--faint);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.arch-list {
+    margin-top: 96px;
+}
+
+.arch-list > h2 {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+    margin: 0 0 28px;
+}
+
+.arch-list h3 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.arch-list h4 {
+    margin: 20px 0 6px;
+}
+
+.arch-list dl {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.arch-list dt {
+    font-weight: 600;
+}
+
+.arch-list dd {
+    margin: 2px 0 0;
+    color: var(--muted);
+}
+
+.arch-list a {
+    color: var(--accent);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.arch-list ul,
+.arch-list ol {
+    color: #e3e3e8;
+    padding-left: 20px;
+}
+
+.muted {
+    color: var(--faint);
+}
+
+@media (max-width: 960px) {
+    .arch-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .arch-canvas {
+        height: 52vh;
+        min-height: 360px;
+    }
+
+    .arch-panel {
+        max-height: none;
+    }
+}

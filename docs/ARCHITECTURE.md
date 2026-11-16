@@ -117,9 +117,9 @@ files; a test (`scripts/test/site-boundary.test.mjs`) fails if any site source i
 outside `site/` or the file system. All pages are static. The 3D object on `/`
 (`components/LayersScene.tsx`) loads only in the browser, and only on that page.
 
-### The architecture view
+### The architecture view (built in W3)
 ARC's text is prose, so the shape of the architecture is written by hand once per ARC version in
-`site/model/architecture.json`. Each node names the section of ARC it comes from, and a test
+`site/model/architecture.json`; the generator checks it and writes `content/architecture.json`. Each node names the section of ARC it comes from, and a test
 fails if that section heading does not exist in that version's text; the panel text is quoted
 from the section, never written fresh.
 - **Layers:** the six layers (0 Foundation to 5 Rituals) as planes.
@@ -146,4 +146,6 @@ proposal cites link to the evidence page.
 Built in W2: `/` (what ARC is, from the newest version's opening, and the layers as glass plates
 that come apart on scroll), `/history` (a plain list for now), `/arc/[version]` and
 `/reviewer/[version]` (changelog entry, proposals, diff, full text), `/proposals/[id]`.
-Planned: `/architecture` (W3), the timeline in `/history` (W4), `/evidence` (W5).
+Built in W3: `/architecture` (the scene, its panel, the six rituals, and the same content as a
+list). Planned: the timeline in `/history` (W4), `/evidence` (W5).
+`site/test/` checks the built pages against the content after `next build`.

@@ -43,6 +43,11 @@ export default function Home() {
                     From the first commit to the rituals every session follows. Each layer is a handful of
                     short files with one job.
                 </p>
+                <p style={{ margin: '-28px 0 40px' }}>
+                    <Link className="button secondary" href="/architecture">
+                        Explore the architecture in 3D
+                    </Link>
+                </p>
                 <ol className="layers">
                     {arc.layers.map((l) => (
                         <li key={l.layer}>

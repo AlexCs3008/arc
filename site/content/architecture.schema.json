@@ -1,0 +1,32 @@
+{
+  "about": "The architecture view's model, checked against the text of the ARC version it describes. Written by scripts/site-content.mjs from site/model/architecture.json.",
+  "tables": {
+    "layers": {
+      "layer": {"type": "number"},
+      "name": {"type": "string"}
+    },
+    "nodes": {
+      "id": {"type": "string"},
+      "label": {"type": "string"},
+      "kind": {"type": "string", "is": "actor, file, folder or command"},
+      "layer": {"type": "number|null", "is": "null for actors, which stand above the layers"},
+      "section": {"type": "string", "is": "the heading in ARC's text the node comes from"},
+      "quote": {"type": "string", "is": "words from that section, verbatim; shown in the node's panel"},
+      "sectionSlug": {"type": "string", "is": "the heading's id on /arc/<version>"}
+    },
+    "links": {
+      "id": {"type": "string", "is": "from>to"},
+      "from": {"type": "string"},
+      "to": {"type": "string"},
+      "kind": {"type": "string", "is": "what moves: reads, writes, hands off, ..."}
+    },
+    "rituals": {
+      "id": {"type": "string"},
+      "name": {"type": "string"},
+      "section": {"type": "string"},
+      "quote": {"type": "string"},
+      "sectionSlug": {"type": "string"},
+      "steps": {"type": "object", "is": "ordered {link, caption}; captions are the site's own words"}
+    }
+  }
+}

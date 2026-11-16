@@ -20,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         <Link href="/" className="mark">
                             ARC
                         </Link>
+                        <Link href="/architecture">Architecture</Link>
                         <Link href={`/arc/${arc.version}`}>Read ARC</Link>
                         <Link href="/history">History</Link>
                     </nav>

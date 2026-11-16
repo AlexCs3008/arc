@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { slug } from '@/lib/slug';
 
 interface MdNode {
     type: string;
@@ -8,6 +9,15 @@ interface MdNode {
     children?: MdNode[];
     data?: { hName?: string; hProperties?: Record<string, string> };
 }
+
+interface HastNode {
+    type: string;
+    value?: string;
+    children?: HastNode[];
+}
+
+const textOf = (node: HastNode | undefined): string =>
+    !node ? '' : node.type === 'text' ? (node.value ?? '') : (node.children ?? []).map(textOf).join('');
 
 const REMOVED = /(\[removed: [^\]]+\])/;
 
@@ -49,6 +59,9 @@ export default function Markdown({ children }: { children: string }) {
                         ) : (
                             <a href={href}>{children}</a>
                         ),
+                    h2: ({ node, children }) => <h2 id={slug(textOf(node))}>{children}</h2>,
+                    h3: ({ node, children }) => <h3 id={slug(textOf(node))}>{children}</h3>,
+                    h4: ({ node, children }) => <h4 id={slug(textOf(node))}>{children}</h4>,
                     table: ({ children }) => (
                         <div className="table-scroll">
                             <table>{children}</table>

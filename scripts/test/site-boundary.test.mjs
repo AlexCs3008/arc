@@ -4,7 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 
 const site = new URL('../../site/', import.meta.url).pathname;
-const skip = new Set(['node_modules', '.next', 'content']);
+// test/ reads the build output on purpose; it is not part of the site.
+const skip = new Set(['node_modules', '.next', 'content', 'test']);
 
 function sources(dir) {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

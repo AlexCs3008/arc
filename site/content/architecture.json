@@ -1,0 +1,673 @@
+{
+  "version": "0.1",
+  "layers": [
+    {
+      "layer": 0,
+      "name": "Foundation"
+    },
+    {
+      "layer": 1,
+      "name": "Constitution"
+    },
+    {
+      "layer": 2,
+      "name": "Product"
+    },
+    {
+      "layer": 3,
+      "name": "Memory"
+    },
+    {
+      "layer": 4,
+      "name": "Organization"
+    },
+    {
+      "layer": 5,
+      "name": "Rituals"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "founder",
+      "label": "Founder",
+      "kind": "actor",
+      "layer": null,
+      "section": "Principles",
+      "quote": "**The founder approves the rules.** Agents can propose changes to the constitution, never apply them alone.",
+      "sectionSlug": "principles"
+    },
+    {
+      "id": "session",
+      "label": "General session",
+      "kind": "actor",
+      "layer": null,
+      "section": "Start of session",
+      "quote": "**General session:** read `STATUS.md` and the latest entry in `docs/log/`.",
+      "sectionSlug": "start-of-session"
+    },
+    {
+      "id": "agent",
+      "label": "Role agent",
+      "kind": "actor",
+      "layer": null,
+      "section": "Role agents",
+      "quote": "A role agent owns one area of the project",
+      "sectionSlug": "role-agents"
+    },
+    {
+      "id": "manager",
+      "label": "Manager",
+      "kind": "actor",
+      "layer": null,
+      "section": "First hire: the manager",
+      "quote": "A manager keeps the whole project in view and talks with the founder about direction.",
+      "sectionSlug": "first-hire-the-manager"
+    },
+    {
+      "id": "hr",
+      "label": "HR",
+      "kind": "actor",
+      "layer": null,
+      "section": "HR agent (user level: `~/.claude/agents/hr.md`)",
+      "quote": "Available in every project; only creates and maintains agents.",
+      "sectionSlug": "hr-agent-user-level-claudeagentshrmd"
+    },
+    {
+      "id": "check",
+      "label": "check command",
+      "kind": "command",
+      "layer": 0,
+      "section": "Steps",
+      "quote": "Each check is a dev dependency, and one command runs them all: the **check command**",
+      "sectionSlug": "steps"
+    },
+    {
+      "id": "hook",
+      "label": "pre-commit hook",
+      "kind": "command",
+      "layer": 0,
+      "section": "Steps",
+      "quote": "Pre-commit hook with lefthook: format staged files, then run the fast checks (format, lint, types, unit tests) for the part that changed.",
+      "sectionSlug": "steps"
+    },
+    {
+      "id": "ci",
+      "label": "CI",
+      "kind": "command",
+      "layer": 0,
+      "section": "Steps",
+      "quote": "CI: `.github/workflows/check.yml` runs the check command on every push and pull request.",
+      "sectionSlug": "steps"
+    },
+    {
+      "id": "settings",
+      "label": ".claude/settings.json",
+      "kind": "file",
+      "layer": 0,
+      "section": "Steps",
+      "quote": "`.claude/settings.json`: allow the check commands and the usual read-only git commands; put `git push` under `ask`.",
+      "sectionSlug": "steps"
+    },
+    {
+      "id": "claude-md",
+      "label": "CLAUDE.md",
+      "kind": "file",
+      "layer": 1,
+      "section": "`CLAUDE.md` (the hub, stable)",
+      "quote": "Loaded in every session, so keep it short and rarely changed. Current state lives in `STATUS.md`.",
+      "sectionSlug": "claudemd-the-hub-stable"
+    },
+    {
+      "id": "process",
+      "label": "PROCESS.md",
+      "kind": "file",
+      "layer": 1,
+      "section": "`PROCESS.md` (the working agreement)",
+      "quote": "The founder decides how far the agent goes.",
+      "sectionSlug": "processmd-the-working-agreement"
+    },
+    {
+      "id": "code-standards",
+      "label": "CODE_STANDARDS.md",
+      "kind": "file",
+      "layer": 1,
+      "section": "`CODE_STANDARDS.md`",
+      "quote": "Short, numbered, each rule enforceable or checkable.",
+      "sectionSlug": "code_standardsmd"
+    },
+    {
+      "id": "spec",
+      "label": "SPEC.md",
+      "kind": "file",
+      "layer": 2,
+      "section": "Layer 2 · Product",
+      "quote": "what we're building and why, from the user's or client's side",
+      "sectionSlug": "layer-2--product"
+    },
+    {
+      "id": "roadmap",
+      "label": "ROADMAP.md",
+      "kind": "file",
+      "layer": 2,
+      "section": "Layer 2 · Product",
+      "quote": "phases in order. Each phase: goal, steps, success criteria as checkboxes",
+      "sectionSlug": "layer-2--product"
+    },
+    {
+      "id": "product-areas",
+      "label": "PRODUCT_AREAS.md",
+      "kind": "file",
+      "layer": 2,
+      "section": "Layer 2 · Product",
+      "quote": "each area as a ladder of ~5 levels, each usable on its own",
+      "sectionSlug": "layer-2--product"
+    },
+    {
+      "id": "status",
+      "label": "STATUS.md",
+      "kind": "file",
+      "layer": 3,
+      "section": "Layer 3 · Memory",
+      "quote": "What's built, how to run it, open issues, **Next** (as prompts). Rewritten; < 80 lines.",
+      "sectionSlug": "layer-3--memory"
+    },
+    {
+      "id": "architecture",
+      "label": "ARCHITECTURE.md",
+      "kind": "file",
+      "layer": 3,
+      "section": "Layer 3 · Memory",
+      "quote": "Current design, module boundaries, contracts. Updated when design changes.",
+      "sectionSlug": "layer-3--memory"
+    },
+    {
+      "id": "decisions",
+      "label": "decisions/",
+      "kind": "folder",
+      "layer": 3,
+      "section": "Layer 3 · Memory",
+      "quote": "One file per decision, never deleted. Listing the folder is the index.",
+      "sectionSlug": "layer-3--memory"
+    },
+    {
+      "id": "log",
+      "label": "log/",
+      "kind": "folder",
+      "layer": 3,
+      "section": "Layer 3 · Memory",
+      "quote": "Session entries for sessions without a role agent.",
+      "sectionSlug": "layer-3--memory"
+    },
+    {
+      "id": "code-guide",
+      "label": "code-guide/",
+      "kind": "folder",
+      "layer": 3,
+      "section": "Layer 3 · Memory",
+      "quote": "One entry per session. The founder's learning diary.",
+      "sectionSlug": "layer-3--memory"
+    },
+    {
+      "id": "research",
+      "label": "research/",
+      "kind": "folder",
+      "layer": 3,
+      "section": "Layer 3 · Memory",
+      "quote": "Dated topic files with labelled, cited evidence.",
+      "sectionSlug": "layer-3--memory"
+    },
+    {
+      "id": "charter",
+      "label": "charter",
+      "kind": "file",
+      "layer": 4,
+      "section": "Role agents",
+      "quote": "It's defined by a **charter** in `.claude/agents/<name>.md`",
+      "sectionSlug": "role-agents"
+    },
+    {
+      "id": "roster",
+      "label": "ROSTER.md",
+      "kind": "file",
+      "layer": 4,
+      "section": "`ROSTER.md`",
+      "quote": "Ownership in the roster must not overlap.",
+      "sectionSlug": "rostermd"
+    },
+    {
+      "id": "notes",
+      "label": "NOTES.md",
+      "kind": "file",
+      "layer": 4,
+      "section": "Agent memory `docs/team/<name>/`",
+      "quote": "the area's snapshot, rewritten at the end of every session.",
+      "sectionSlug": "agent-memory-docsteamname"
+    },
+    {
+      "id": "inbox",
+      "label": "INBOX.md",
+      "kind": "file",
+      "layer": 4,
+      "section": "Agent memory `docs/team/<name>/`",
+      "quote": "items from other agents, one line each",
+      "sectionSlug": "agent-memory-docsteamname"
+    },
+    {
+      "id": "agent-log",
+      "label": "agent log/",
+      "kind": "folder",
+      "layer": 4,
+      "section": "Agent memory `docs/team/<name>/`",
+      "quote": "`log/`: one entry per session, same template as layer 3.",
+      "sectionSlug": "agent-memory-docsteamname"
+    }
+  ],
+  "links": [
+    {
+      "id": "founder>session",
+      "from": "founder",
+      "to": "session",
+      "kind": "prompts"
+    },
+    {
+      "id": "founder>agent",
+      "from": "founder",
+      "to": "agent",
+      "kind": "prompts"
+    },
+    {
+      "id": "founder>manager",
+      "from": "founder",
+      "to": "manager",
+      "kind": "discusses direction"
+    },
+    {
+      "id": "founder>hr",
+      "from": "founder",
+      "to": "hr",
+      "kind": "asks for a hire"
+    },
+    {
+      "id": "founder>process",
+      "from": "founder",
+      "to": "process",
+      "kind": "approves"
+    },
+    {
+      "id": "founder>code-standards",
+      "from": "founder",
+      "to": "code-standards",
+      "kind": "approves"
+    },
+    {
+      "id": "claude-md>session",
+      "from": "claude-md",
+      "to": "session",
+      "kind": "loads into"
+    },
+    {
+      "id": "status>session",
+      "from": "status",
+      "to": "session",
+      "kind": "is read by"
+    },
+    {
+      "id": "log>session",
+      "from": "log",
+      "to": "session",
+      "kind": "is read by"
+    },
+    {
+      "id": "session>log",
+      "from": "session",
+      "to": "log",
+      "kind": "writes"
+    },
+    {
+      "id": "session>inbox",
+      "from": "session",
+      "to": "inbox",
+      "kind": "hands off"
+    },
+    {
+      "id": "claude-md>agent",
+      "from": "claude-md",
+      "to": "agent",
+      "kind": "loads into"
+    },
+    {
+      "id": "charter>agent",
+      "from": "charter",
+      "to": "agent",
+      "kind": "loads into"
+    },
+    {
+      "id": "notes>agent",
+      "from": "notes",
+      "to": "agent",
+      "kind": "is read by"
+    },
+    {
+      "id": "inbox>agent",
+      "from": "inbox",
+      "to": "agent",
+      "kind": "is read by"
+    },
+    {
+      "id": "agent>founder",
+      "from": "agent",
+      "to": "founder",
+      "kind": "briefs"
+    },
+    {
+      "id": "agent>agent-log",
+      "from": "agent",
+      "to": "agent-log",
+      "kind": "writes"
+    },
+    {
+      "id": "agent>code-guide",
+      "from": "agent",
+      "to": "code-guide",
+      "kind": "writes"
+    },
+    {
+      "id": "agent>notes",
+      "from": "agent",
+      "to": "notes",
+      "kind": "rewrites"
+    },
+    {
+      "id": "agent>status",
+      "from": "agent",
+      "to": "status",
+      "kind": "rewrites"
+    },
+    {
+      "id": "agent>decisions",
+      "from": "agent",
+      "to": "decisions",
+      "kind": "writes"
+    },
+    {
+      "id": "agent>roadmap",
+      "from": "agent",
+      "to": "roadmap",
+      "kind": "ticks"
+    },
+    {
+      "id": "agent>inbox",
+      "from": "agent",
+      "to": "inbox",
+      "kind": "hands off"
+    },
+    {
+      "id": "agent>check",
+      "from": "agent",
+      "to": "check",
+      "kind": "runs"
+    },
+    {
+      "id": "hook>check",
+      "from": "hook",
+      "to": "check",
+      "kind": "runs"
+    },
+    {
+      "id": "ci>check",
+      "from": "ci",
+      "to": "check",
+      "kind": "runs"
+    },
+    {
+      "id": "notes>manager",
+      "from": "notes",
+      "to": "manager",
+      "kind": "has its header read by"
+    },
+    {
+      "id": "manager>roadmap",
+      "from": "manager",
+      "to": "roadmap",
+      "kind": "owns"
+    },
+    {
+      "id": "manager>spec",
+      "from": "manager",
+      "to": "spec",
+      "kind": "owns"
+    },
+    {
+      "id": "manager>product-areas",
+      "from": "manager",
+      "to": "product-areas",
+      "kind": "owns"
+    },
+    {
+      "id": "manager>inbox",
+      "from": "manager",
+      "to": "inbox",
+      "kind": "assigns"
+    },
+    {
+      "id": "roster>hr",
+      "from": "roster",
+      "to": "hr",
+      "kind": "is read by"
+    },
+    {
+      "id": "hr>charter",
+      "from": "hr",
+      "to": "charter",
+      "kind": "writes"
+    },
+    {
+      "id": "hr>notes",
+      "from": "hr",
+      "to": "notes",
+      "kind": "creates"
+    },
+    {
+      "id": "hr>inbox",
+      "from": "hr",
+      "to": "inbox",
+      "kind": "creates"
+    },
+    {
+      "id": "hr>roster",
+      "from": "hr",
+      "to": "roster",
+      "kind": "adds a row"
+    },
+    {
+      "id": "hr>claude-md",
+      "from": "hr",
+      "to": "claude-md",
+      "kind": "adds the team pointer"
+    }
+  ],
+  "rituals": [
+    {
+      "id": "start",
+      "name": "Start of a session",
+      "section": "Start of session",
+      "quote": "**As an agent** (`claude --agent <name>`): CLAUDE.md and the charter load by themselves; the agent reads its \"Reads at start\" list before anything else.",
+      "steps": [
+        {
+          "link": "founder>agent",
+          "caption": "The founder opens a session with one agent: claude --agent <name>."
+        },
+        {
+          "link": "claude-md>agent",
+          "caption": "CLAUDE.md loads by itself: what the project is and where things live."
+        },
+        {
+          "link": "charter>agent",
+          "caption": "So does the agent's charter: what it owns and what is off-limits."
+        },
+        {
+          "link": "notes>agent",
+          "caption": "It reads its notes, the snapshot of its area."
+        },
+        {
+          "link": "inbox>agent",
+          "caption": "And its inbox: work other agents handed it."
+        },
+        {
+          "link": "agent>founder",
+          "caption": "Then a short briefing, and the task. A few files, never everything."
+        }
+      ],
+      "sectionSlug": "start-of-session"
+    },
+    {
+      "id": "end",
+      "name": "End of a session",
+      "section": "End of session (or a milestone)",
+      "quote": "Commit the docs with the work (subject prefixed with the agent's name).",
+      "steps": [
+        {
+          "link": "agent>agent-log",
+          "caption": "A log entry: what was done, what was verified, what was not."
+        },
+        {
+          "link": "agent>code-guide",
+          "caption": "A code guide entry, if something was worth learning."
+        },
+        {
+          "link": "agent>notes",
+          "caption": "Its notes are rewritten, header first."
+        },
+        {
+          "link": "agent>status",
+          "caption": "The status file, if the project-level picture changed."
+        },
+        {
+          "link": "agent>decisions",
+          "caption": "A decision file for every new decision."
+        },
+        {
+          "link": "agent>roadmap",
+          "caption": "Its roadmap criteria are ticked."
+        },
+        {
+          "link": "agent>inbox",
+          "caption": "Work for other owners goes into their inboxes."
+        },
+        {
+          "link": "agent>check",
+          "caption": "The docs are committed with the work, through the checks."
+        }
+      ],
+      "sectionSlug": "end-of-session-or-a-milestone"
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff",
+      "section": "Charter recipe",
+      "quote": "Work outside this area goes as a dated item in the owner's `INBOX.md`, not as an edit.",
+      "steps": [
+        {
+          "link": "session>inbox",
+          "caption": "A session finds work in an area it does not own. It writes one line in the owner's inbox instead of editing."
+        },
+        {
+          "link": "inbox>agent",
+          "caption": "The owner reads its inbox at the start of its next session."
+        },
+        {
+          "link": "agent>notes",
+          "caption": "Accepted items move into its notes or the roadmap; the inbox is cleared."
+        }
+      ],
+      "sectionSlug": "charter-recipe"
+    },
+    {
+      "id": "delegate",
+      "name": "The manager hands out work",
+      "section": "First hire: the manager",
+      "quote": "it assigns agreed tasks by appending to the owner's INBOX",
+      "steps": [
+        {
+          "link": "founder>manager",
+          "caption": "The founder talks about direction with the manager."
+        },
+        {
+          "link": "notes>manager",
+          "caption": "Team view: it reads the 4-line header of every agent's notes, not their logs."
+        },
+        {
+          "link": "manager>roadmap",
+          "caption": "It plans in the roadmap, which it owns."
+        },
+        {
+          "link": "manager>inbox",
+          "caption": "It assigns each agreed task by appending to the owner's inbox. It writes no code."
+        },
+        {
+          "link": "inbox>agent",
+          "caption": "The owner picks the task up at its next start."
+        }
+      ],
+      "sectionSlug": "first-hire-the-manager"
+    },
+    {
+      "id": "hire",
+      "name": "Hiring an agent",
+      "section": "HR agent (user level: `~/.claude/agents/hr.md`)",
+      "quote": "On approval, write: the charter, `docs/team/<name>/` (NOTES with the 4-line header and a short first picture of the area, empty INBOX, `log/`), the roster row, and the team pointer in `CLAUDE.md`.",
+      "steps": [
+        {
+          "link": "founder>hr",
+          "caption": "The founder asks HR for a hire."
+        },
+        {
+          "link": "roster>hr",
+          "caption": "HR reads the roster and the existing charters, so that no two agents own the same path."
+        },
+        {
+          "link": "hr>charter",
+          "caption": "On approval it writes the charter."
+        },
+        {
+          "link": "hr>notes",
+          "caption": "The agent's memory: notes with the 4-line header,"
+        },
+        {
+          "link": "hr>inbox",
+          "caption": "an empty inbox,"
+        },
+        {
+          "link": "hr>roster",
+          "caption": "the roster row,"
+        },
+        {
+          "link": "hr>claude-md",
+          "caption": "and the team pointer in CLAUDE.md."
+        }
+      ],
+      "sectionSlug": "hr-agent-user-level-claudeagentshrmd"
+    },
+    {
+      "id": "checks",
+      "name": "Every change is checked",
+      "section": "Layer 0 · Foundation",
+      "quote": "Goal: from the first commit, every change goes through the same checks.",
+      "steps": [
+        {
+          "link": "agent>check",
+          "caption": "An agent runs the check command before handing work over."
+        },
+        {
+          "link": "hook>check",
+          "caption": "The pre-commit hook runs it again on every commit."
+        },
+        {
+          "link": "ci>check",
+          "caption": "And CI runs it on every push."
+        }
+      ],
+      "sectionSlug": "layer-0--foundation"
+    }
+  ]
+}
