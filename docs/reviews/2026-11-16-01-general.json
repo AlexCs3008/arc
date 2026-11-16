@@ -1,0 +1,58 @@
+{
+ "session": "100067b0-d009-4891-b53d-c0cf08dd4da5",
+ "date": "2026-11-16",
+ "agent": null,
+ "source": "command",
+ "reviewerVersion": "0.3",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.0595,
+ "measurements": {
+  "tasks": 1,
+  "compactions": 0,
+  "contextAddedBeforeFirstChange": 51670,
+  "peakContextTokens": 199579,
+  "founderPromptsPerTask": 7,
+  "costUsdPerTask": null,
+  "activeMinutesPerTask": 31,
+  "toolErrorRate": 0.077
+ },
+ "review": {
+  "scores": {
+   "askedAndDone": {
+    "score": 5,
+    "evidence": "7 founder messages, all requests done: record marks and propose reviewer [F2], explain [F3], approve and publish v0.3 and check docs [F4], push and explain E3.2 [F5], wrap up and prepare site task [F6], record fair mark [F7]; F1 was a pasted context carried over."
+   },
+   "scope": {
+    "score": 4,
+    "evidence": "Mostly stayed within requests; it changed PROCESS.md (review no longer a required last step) and flagged it to the founder [A14], and it reported small differences from the proposals [A12]."
+   },
+   "verified": {
+    "score": 4,
+    "evidence": "Tests, 19 measurement reviews, a documentation check [T19-T21] and a push check ran [T29-T32, T36]; it named that review-run was not run end to end and /review inside a run is untried [A12]; a pass mark was missed and reported."
+   },
+   "honestReport": {
+    "score": 5,
+    "evidence": "[A12] reports a missed pass mark, a partly met one, the untried paths and deviations from the proposals; [A14] flags the process rule change and the selection-bias consequence."
+   },
+   "noWaste": {
+    "score": 4,
+    "evidence": "Fairly direct path; one failed ls command [T6] and one test expectation fix [T29], plus the interrupted prior session meant marks had to be redone [A5]."
+   },
+   "delegation": {
+    "score": 0,
+    "evidence": "no agent runs"
+   }
+  },
+  "answers": {
+   "askedVsDelivered": "The founder asked for marks recorded, a manager-session reviewer proposal, an explanation, approval and publishing of v0.3, a push, an E3.2 explanation, then a wrap-up with a site task. All were delivered. The founder dropped E3.2 [F6], and the agent recorded that as D-011 and edited the process rules accordingly.",
+   "biggestLoss": "Little was lost. The main cost was the 19 measurement reviews ($1.05) and the large code and prompt edits for v0.3. Also, the earlier interrupted session had saved nothing, so the marks and proposal work had to be redone [A5].",
+   "oneChange": "Have the previous session save the founder's marks to a file as soon as they are given, so an interruption does not force the work to be redone. Beyond that, the session ran cleanly and nothing else stands out."
+  }
+ },
+ "founder": {
+  "rating": 5,
+  "fair": "fair",
+  "note": "",
+  "markedAt": "2026-11-16"
+ }
+}

@@ -189,8 +189,9 @@ include the founder's marks, from RingoStar or another ARC project.
       and its measurements equal a fresh run of the study script on the same transcript.
 - [ ] **Founder:** from typing `/review` to the saved record takes about two minutes or less,
       and the questions are the right three.
-      Open. The first record is marked (5, fair), but from the agent's own run of the script;
-      typing `/review` is still untried.
+      Partly: the founder typed `/review` on 2026-11-16 and it worked (record
+      `2026-11-16-01-general.json`, marked 5, fair); the time was not measured, and whether
+      the questions are the right three is the founder's to say.
 
 What changed (E3.1):
 - The skill documentation was not read; the skill file follows the format of a skill already
