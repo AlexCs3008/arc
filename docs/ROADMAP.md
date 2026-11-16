@@ -189,6 +189,8 @@ include the founder's marks, from RingoStar or another ARC project.
       and its measurements equal a fresh run of the study script on the same transcript.
 - [ ] **Founder:** from typing `/review` to the saved record takes about two minutes or less,
       and the questions are the right three.
+      Open. The first record is marked (5, fair), but from the agent's own run of the script;
+      typing `/review` is still untried.
 
 What changed (E3.1):
 - The skill documentation was not read; the skill file follows the format of a skill already
@@ -203,6 +205,10 @@ is directed and where the agents are started. Today a manager's digest shows eac
 one line and nothing of what the agent reported back. Needed, as a proposal for reviewer v0.3:
 each run in the digest as a block (the task the manager gave, the agent's report, its own
 measurements), a score for how well the manager delegated, and optionally a review of each run.
+
+Proposed 2026-11-16 as reviewer v0.3, waiting for the founder: P-003 (each run a block in the
+digest), P-004 (a sixth score, delegation), P-005 (one run reviewed by `/review-run`, only when
+the founder asks). Publishing them means measuring each on the RingoStar manager sessions.
 
 #### E3.2 · The fallback hook and the reminder
 1. Confirm in the documentation: the `SessionEnd` hook, what it receives, its time limit, and

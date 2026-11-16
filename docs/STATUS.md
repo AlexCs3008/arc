@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-15 (E3.1 built: the `/review` command)
+Updated: 2026-11-16 (reviewer v0.3 proposed: P-003, P-004, P-005)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -29,8 +29,11 @@ Updated: 2026-11-15 (E3.1 built: the `/review` command)
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- E3.1, your check: type `/review` at the end of a session here; mark the review of the session
-  that built it (`docs/reviews/2026-11-15-01-general.json`).
+- Reviewer v0.3 for manager sessions: approve or reject P-003 (agent runs as blocks in the
+  digest), P-004 (a delegation score) and P-005 (`/review-run`, one run reviewed when you ask),
+  in `arc/proposals/`. Each ends with the choices you may want to change.
+- E3.1, your check: type `/review` at the end of a session here. The review of the session
+  that built it is marked (5, fair, with your note).
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
 
@@ -45,7 +48,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Propose reviewer v0.3 for manager sessions" - agent runs as blocks, a delegation score.
+- "Approve P-003, P-004 and P-005 and publish reviewer v0.3" - or name the ones you approve.
 - "Implement E3.2" - the fallback hook and the reminder.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2 (after E3).
 - "Propose the first changes for ARC" - phase A1, from the observations above.

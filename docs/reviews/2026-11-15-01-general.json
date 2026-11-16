@@ -45,5 +45,10 @@
    "oneChange": "Give the review script a clear message and an automatic digest build when a digest is missing, and make check.sh run the new tests before each push. That would remove the failed first batch and catch the E3.1 failures earlier."
   }
  },
- "founder": null
+ "founder": {
+  "rating": 5,
+  "fair": "fair",
+  "note": "the review above is fair although no waste I say is a 4 not a 3 because the missing digest was a minor fix and a great bug to find. A note: used strongest model available at effort medium, I expect other session to average a lower score because of this reason.",
+  "markedAt": "2026-11-16"
+ }
 }
