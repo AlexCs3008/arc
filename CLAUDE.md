@@ -17,7 +17,7 @@ Current state and what's next: `docs/STATUS.md`.
 | `arc/CHANGELOG.md` | One entry per version, linking its proposals. |
 | `evals/` | Evaluation data: session reviews and measurements. |
 | `research/` | Research and studies, labelled and cited. |
-| `site/` | The public website (not started). |
+| `site/` | The public website: first version, local only (`site/README.md`). |
 | `scripts/check.sh` | The check command. |
 | `docs/PROCESS.md` | Working agreement: modes, planning, building, changing ARC, publishing. |
 | `docs/CODE_STANDARDS.md` | Code and writing rules. |

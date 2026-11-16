@@ -1,0 +1,31 @@
+{
+    "about": "The only files the website may read (D-003, D-012). Adding a path needs its own decision file. Redactions replace text at generation time in every file their pattern matches; published versions are never edited.",
+    "paths": [
+        { "pattern": "arc/versions/v*.md", "decision": "D-012" },
+        { "pattern": "arc/CHANGELOG.md", "decision": "D-012" },
+        { "pattern": "arc/proposals/P-*.md", "decision": "D-012" },
+        { "pattern": "arc/reviewer/PROMPT.md", "decision": "D-012" },
+        { "pattern": "arc/reviewer/versions/v*.md", "decision": "D-012" },
+        { "pattern": "arc/reviewer/CHANGELOG.md", "decision": "D-012" },
+        { "pattern": "evals/ringostar/sessions.json", "decision": "D-012" },
+        { "pattern": "evals/ringostar/reviews.json", "decision": "D-012" }
+    ],
+    "redactions": [
+        {
+            "file": "arc/versions/v*.md",
+            "text": "`AI Forward Deployed Engineer/undercover/guides/14_setting_up_a_project.md`",
+            "reason": "a path in a private folder"
+        },
+        {
+            "file": "arc/versions/v*.md",
+            "text": "`app/scripts/test.sh`",
+            "reason": "a path in a private repo"
+        },
+        {
+            "file": "arc/versions/v*.md",
+            "text": "`.claude/agents/manager.md`",
+            "reason": "a path in a private repo"
+        }
+    ],
+    "deny": ["REA projects", "AI Forward Deployed Engineer", "undercover/"]
+}

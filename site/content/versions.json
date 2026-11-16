@@ -1,0 +1,567 @@
+{
+  "versions": [
+    {
+      "product": "arc",
+      "version": "0.1",
+      "date": "2026-10-20",
+      "title": "Draft 1, the baseline",
+      "notes": "The text as it stood when this repo became the home of ARC (2026-11-15, D-001). It is the earliest\nsurviving text, not the first one written: on 2026-10-20 it was already revised once, in place and\nwithout a record, after the first manager hire in RingoStar (first hire, team view, NOTES header,\ninbox format, roadmap ownership, saved memory, adoption steps).\n\n- Proposals: none; this version predates the proposal process.",
+      "proposals": [],
+      "current": true,
+      "layers": [
+        {
+          "layer": 0,
+          "name": "Foundation",
+          "what": "git, private GitHub repo, checks, pre-commit hook, CI, Claude settings",
+          "when": "first session"
+        },
+        {
+          "layer": 1,
+          "name": "Constitution",
+          "what": "`CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md`",
+          "when": "first session"
+        },
+        {
+          "layer": 2,
+          "name": "Product",
+          "what": "`SPEC.md`, `ROADMAP.md`, optional `PRODUCT_AREAS.md`",
+          "when": "first session"
+        },
+        {
+          "layer": 3,
+          "name": "Memory",
+          "what": "`STATUS.md`, `ARCHITECTURE.md`, decisions, logs, code guide",
+          "when": "first session, then always"
+        },
+        {
+          "layer": 4,
+          "name": "Organization",
+          "what": "role agents hired by HR, roster, per-agent notes/inbox/log",
+          "when": "when areas are clear"
+        },
+        {
+          "layer": 5,
+          "name": "Rituals",
+          "what": "start, end, handoff, parallel work",
+          "when": "every session"
+        }
+      ],
+      "intro": [
+        "How every project is set up and run with Claude Code. Status: **draft 1** (2026-10-20).",
+        "The idea: each project runs like a small organization. You are the founder. The project has a constitution (how we work), a product (what we build), a memory (what happened and what's true now) and a team of specialist agents, each owning one area. You pick who you work with when you open a session, and that session starts briefed and narrow."
+      ],
+      "text": "# ARC\n\nHow every project is set up and run with Claude Code. Status: **draft 1** (2026-10-20).\n\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n\n---\n\n## Principles\n\n1. **Small, bounded context.** A session reads a short, fixed set of files, never \"everything\".\n2. **Snapshots are rewritten, history is appended.** Things that change are single short files,\n   rewritten in place. Things that accumulate are folders of small dated files, never read in full.\n3. **Verify, and say what wasn't verified.** Every piece of work has checks the agent runs itself;\n   every log entry says what was *not* verified.\n4. **One owner per area.** Agents change only what they own and hand off the rest.\n5. **The founder approves the rules.** Agents can propose changes to the constitution, never apply them alone.\n6. **The founder decides how far.** Agents build what the prompt names and stop there; no code in\n   discuss, research or plan sessions.\n7. **Never push without asking.** Repos are private.\n8. **No emojis** in docs, code or commits.\n\n## The layers\n\nSet up in order. Layers 0–3 happen in the first session; layer 4 once the project has enough\ncontext to scope areas; layer 5 is how every session runs.\n\n| # | Layer | What | When |\n|---|---|---|---|\n| 0 | Foundation | git, private GitHub repo, checks, pre-commit hook, CI, Claude settings | first session |\n| 1 | Constitution | `CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md` | first session |\n| 2 | Product | `SPEC.md`, `ROADMAP.md`, optional `PRODUCT_AREAS.md` | first session |\n| 3 | Memory | `STATUS.md`, `ARCHITECTURE.md`, decisions, logs, code guide | first session, then always |\n| 4 | Organization | role agents hired by HR, roster, per-agent notes/inbox/log | when areas are clear |\n| 5 | Rituals | start, end, handoff, parallel work | every session |\n\n## Project layout\n\n```\nCLAUDE.md                        hub: what the project is, where things live (stable, < 80 lines)\nlefthook.yml  .gitignore  .gitattributes  .github/workflows/check.yml\n.claude/\n  settings.json                  permissions (git push → ask)\n  agents/<name>.md               role agent charters\ndocs/\n  PROCESS.md                     working agreement\n  CODE_STANDARDS.md              code rules\n  SPEC.md                        what and why\n  ROADMAP.md                     phases with verifiable success criteria\n  PRODUCT_AREAS.md               optional: long-term ladders per area\n  STATUS.md                      snapshot: built, how to run, next      (rewritten, < 80 lines)\n  ARCHITECTURE.md                snapshot: design and boundaries        (rewritten)\n  decisions/D-001-<slug>.md      one file per decision\n  code-guide/<date>-<nn>-<agent>-<slug>.md   one entry per session (your learning diary)\n  log/<date>-<nn>-<slug>.md      sessions run without a role agent\n  team/\n    ROSTER.md                    who is hired, what they own, status\n    <agent>/\n      NOTES.md                   the area's snapshot: state, open threads, next (rewritten, < 60 lines)\n      INBOX.md                   handoffs from other agents; cleared when picked up\n      log/<date>-<nn>-<slug>.md  one entry per session\nresearch/<date>-<topic>.md       research and evidence (labelled, cited)\n```\n\nDates are `YYYY-MM-DD`; `<nn>` numbers the entries of one day (01, 02, ...) so the latest is\nalways last when sorted. Slugs are 2–5 lowercase words with dashes.\n\n---\n\n## Layer 0 · Foundation\n\nGoal: from the first commit, every change goes through the same checks.\n\n### Steps\n1. `git init`, `.gitignore`, `.gitattributes` (`* text=auto eol=lf`). Before the first commit,\n   check what would be published: no secrets, no screenshots of the whole screen, and no\n   third-party content (REA page captures, exported scripts stay local and ignored).\n2. Stack setup and checks (recipes below). Each check is a dev dependency, and one command runs\n   them all: the **check command** (e.g. `npm run check`, `scripts/check.sh`).\n3. Pre-commit hook with lefthook: format staged files, then run the fast checks (format, lint,\n   types, unit tests) for the part that changed. End-to-end tests run in `check`, not the hook.\n4. CI: `.github/workflows/check.yml` runs the check command on every push and pull request.\n5. `.claude/settings.json`: allow the check commands and the usual read-only git commands; put\n   `git push` under `ask`.\n6. First commit (through the hook), then `gh repo create <name> --private --source . --remote origin`.\n   No push until the founder says so.\n\n### Check matrix\n\n| Check | Python | TypeScript | Swift |\n|---|---|---|---|\n| Format | `ruff format` | Prettier | swift-format |\n| Lint | `ruff check` | ESLint | SwiftLint |\n| Types | pyright | `tsc` | the compiler |\n| Unit tests + coverage | pytest + pytest-cov | vitest | swift test (+ coverage) |\n| End to end | Playwright | Playwright | per project |\n\n### Recipes\n- **Python:** `uv init --bare --python 3.12`, `uv python pin <version>`, `uv add --dev ruff pytest pytest-cov`.\n  Run everything through `uv run`. Clone: `uv sync`.\n- **Node / TypeScript:** `npm init -y`, `npm pkg set type=module`, `npm pkg set private=true --json`,\n  `npm install -D typescript eslint prettier vitest lefthook`. `prepare` script runs `lefthook install`.\n  Pin exact versions with `-E` when tools depend on each other. Clone: `npm install`.\n- **Swift (SwiftPM, works with Command Line Tools only):** `swift package init`. Format and lint\n  with `swift format`, bundled with Swift 6; no SwiftLint. `.swift-format` from\n  `swift format dump-configuration`, set to the project's indentation and line length. Check\n  command `scripts/check.sh`: `swift format lint --strict -r Sources Tests Package.swift`,\n  `swift build`, tests. Without Xcode, `swift test` needs the Testing framework path\n  (`-F /Library/Developer/CommandLineTools/Library/Developer/Frameworks` plus rpaths; see\n  Ringo_star [removed: a path in a private repo]). Hook: `brew install lefthook`, `lefthook install` once per\n  clone; job 1 runs `swift format format -i {staged_files}` with `stage_fixed: true`, job 2 the\n  check command. CI: `macos-latest` running the check command on push to main, pull requests and\n  manual runs (macOS minutes count 10x on private repos; pushes are rare anyway).\n  Reference setup: Ringo_star.\n- Full walkthrough for Python + Node: [removed: a path in a private folder].\n\n### `.claude/settings.json` (starting point)\n```json\n{\n  \"permissions\": {\n    \"allow\": [\"Bash(<check command>)\", \"Bash(git status)\", \"Bash(git diff:*)\", \"Bash(git log:*)\",\n              \"Bash(git add:*)\", \"Bash(git commit:*)\"],\n    \"ask\": [\"Bash(git push:*)\"],\n    \"deny\": [\"Bash(git commit --no-verify:*)\", \"Bash(git commit -n:*)\"]\n  }\n}\n```\n\n---\n\n## Layer 1 · Constitution\n\n### `CLAUDE.md` (the hub, stable)\nLoaded in every session, so keep it short and rarely changed. Current state lives in `STATUS.md`.\n```markdown\n# <project>\n<2–3 sentences: what it is, who it's for, the long-term direction.>\n\n## Where things live\n<table: path · purpose — the layout above, trimmed to what exists>\n\n## Team\nRole agents: `claude --agent <name>`. Roster: `docs/team/ROSTER.md`.\n\n## Rules\n- Follow `docs/PROCESS.md` and `docs/CODE_STANDARDS.md`.\n- <2–5 project-specific hard rules, e.g. \"never enable voice processing (D-002)\">\n```\n\n### `PROCESS.md` (the working agreement)\nTemplate; adapt per project.\n```markdown\n# Process\n\n<How to install, run, and the check command, in 2–3 lines.>\n\n## Modes\nThe founder's prompt sets the mode. Only Build and Quick change write code.\n\n| Founder says | Mode | Output |\n|---|---|---|\n| \"Let's brainstorm X\" | Discuss | Ideas into the agent's NOTES or as dated notes in the roadmap |\n| \"Research X\" | Research | `research/<date>-<topic>.md`, labelled and cited |\n| \"Plan X\" | Plan | Roadmap phases with criteria and \"Decisions for your review\"; then stop |\n| \"Implement phase 2\", \"phases 2 to 4\", \"next step\" | Build | Phases built, checked, committed; stop where the prompt says |\n| \"Fix X\", \"change X\" | Quick change | A small change outside the plan, checked and committed |\n\n## Planning\nWrite the plan into `docs/ROADMAP.md`. If an agent owns the roadmap (usually the manager), plan in\nthat agent's session; other sessions only tick their own criteria and add a \"What changed\" list.\nSplit it into phases, each building on the last. Once there is a team, every step names one owner\nfrom the roster (`S1 · audio · strum detection`); a step that would need two owners is split in two,\nand dependencies are written as order (\"S2 after S1\"). Give each phase success criteria as checkboxes:\n- criteria the agent verifies itself: tests, commands and their output, API responses, screens\n  checked in the browser or rendered off-screen;\n- criteria only the founder can check, marked `**Founder:**` (real-device use, feel, look, taste).\nList the choices you made that the founder may want to change under \"Decisions for your review\".\n\n## Building\nThe founder decides how far the agent goes. Build exactly the phases or steps the prompt names; if\nit names none, build one and stop. For each phase: build it with tests, check every agent criterion\nand fix what fails, tick them, commit through the hook. Never continue past the stop point.\n\nAt the stop, give a review report:\n1. **Built:** what was built, in 2-4 lines.\n2. **Checks:** each agent criterion, passed or failed, with the evidence.\n3. **Your check:** exact steps for each `**Founder:**` criterion (what to run, where to click).\n4. **Judgment calls:** decisions made along the way that the founder may want to reverse.\n\nFounder feedback is worked in rounds (\"Feedback round 1, 2, ...\" in the log). A `**Founder:**`\ncriterion is ticked only when the founder accepts it.\n\nWhen blocked: if the only way forward breaks a rule (lower a threshold, change the scope, edit\nanother agent's area), stop and ask. If a reasonable choice exists, make it, record a decision, and\nlist it under \"Judgment calls\".\n\n## Rules\n- Add tests with every change. Tests never call paid services or models; use stubs.\n- Commit each checked change. Never `--no-verify`. Never push without asking.\n- Commit subjects start with the agent's name (`frontend: strum bubbles on every exercise`);\n  general sessions use no prefix.\n- Never lower a threshold, disable a rule or exclude a file to get a green run. Stop and ask.\n- Run the check command before handing work over.\n- Stay in your area (see your charter). Other areas get a handoff, not an edit.\n- General sessions (no agent) do cross-cutting work the founder asks for directly: setup, reviews,\n  rule changes, fixes spanning several areas. Once an area has an owner, its feature work goes to\n  that agent; a general session asked for it says which agent owns it.\n- End every session with the end ritual (ARC layer 5).\n\n## Changing the rules\nAgents propose changes to this file or `CODE_STANDARDS.md`; the founder approves. Each approved\nchange gets a decision file.\n```\n\n### `CODE_STANDARDS.md`\nShort, numbered, each rule enforceable or checkable. Starting set:\n```markdown\n1. Keep it simple; don't overcomplicate.\n2. Comments only when necessary.\n3. Be concise: short README, no emojis.\n4. Avoid overly defensive code; handle exceptions only when necessary.\n5. <tooling rule, e.g. always `uv run`, never `python3`>\n6. <type rule, e.g. TypeScript strict, never `any`>\n```\nAgent charters add area-specific standards on top; they never contradict these.\n\n---\n\n## Layer 2 · Product\n\n- **`SPEC.md`**: what we're building and why, from the user's or client's side: today's situation,\n  the goal, what people need to see, rules, and \"not for now\". Rarely changes.\n- **`ROADMAP.md`**: phases in order. Each phase: goal, steps, success criteria as checkboxes\n  (`[ ]` todo · `[~]` in progress · `[x]` done), with founder-only criteria marked `**Founder:**`\n  (see PROCESS, Planning). Founder ideas go in as dated notes under the phase they belong to. When\n  a phase is built differently from the plan, add a short \"What changed\" list. Once a manager is\n  hired, it owns this file, `SPEC.md` and `PRODUCT_AREAS.md` (layer 4).\n- **`PRODUCT_AREAS.md`** (optional, for products that grow for a long time): each area as a ladder\n  of ~5 levels, each usable on its own, with `◀ now` on the current level. A \"season\" moves every\n  area up one level. Areas are natural candidates for role agents.\n\n---\n\n## Layer 3 · Memory\n\n| File | Kind | Rule |\n|---|---|---|\n| `STATUS.md` | snapshot | What's built, how to run it, open issues, **Next** (as prompts). Rewritten; < 80 lines. |\n| `ARCHITECTURE.md` | snapshot | Current design, module boundaries, contracts. Updated when design changes. |\n| `decisions/` | history | One file per decision, never deleted. Listing the folder is the index. |\n| `code-guide/` | history | One entry per session. The founder's learning diary. |\n| `log/` | history | Session entries for sessions without a role agent. |\n| `team/<agent>/` | both | The agent's own memory (layer 4). |\n| `research/` | history | Dated topic files with labelled, cited evidence. |\n\n### Decision file `decisions/D-<nnn>-<slug>.md`\n```markdown\n# D-021 · 2026-10-19 · <decision in one line>\n- **Why:** <the problem and evidence>\n- **Decision:** <what we do>\n- **Consequences:** <what follows, what's ruled out>\n- **Supersedes / Superseded by:** <D-xxx, if any>\n```\n\n### Log entry `<date>-<nn>-<slug>.md`\n```markdown\n# <date> · <what this session was about>\n- **Founder:** <what you asked for or said, feedback>\n- **Done:** <what changed, with file names>\n- **Verified:** <checks run and results>\n- **Not verified:** <what still needs a human, a device, real data>\n- **Next:** <the next concrete step>\n```\n\n### Code guide entry `code-guide/<date>-<nn>-<agent>-<slug>.md`\nUse `general` when there's no agent. One or a few notes, each:\n```markdown\n## <topic>\n- **What:** <the technique or fact, in plain words>\n- **Why it matters:** <the bug it avoids, the trade-off>\n- **Dig deeper:** <docs, articles, search terms>\n```\n\n### Research files\nLabel every claim **[O]** observed · **[D]** derived · **[I]** inferred · **[U]** unknown, and\ncite the evidence (REA evidence IDs, files, URLs). Decisions link to the research they rest on.\n\n### Claude's saved memory\nClaude Code also keeps its own notes per project folder (`~/.claude/projects/<path>/memory/`).\nThey live outside the repo, so they hold only the founder's preferences (taste, level, how they like\nto work) and pointers to the docs, never project facts that the docs already record. When docs move\nor are renamed, update the pointers there too; stale pointers send every new session to files that\nno longer exist.\n\n---\n\n## Layer 4 · Organization\n\n### Role agents\nA role agent owns one area of the project: frontend and look, the LLM/AI work, engagement,\nfeature brainstorming, and so on. It's defined by a **charter** in `.claude/agents/<name>.md` and\nstarted with `claude --agent <name>`. The same file can also be used as a subagent from another\nsession.\n\nHire an agent when an area has enough context to scope it: real files it owns, docs it needs, a\nway to check its work. Until then, work in general sessions.\n\n### First hire: the manager\nA manager keeps the whole project in view and talks with the founder about direction. It owns\n`ROADMAP.md`, `PRODUCT_AREAS.md`, `SPEC.md` and direction decisions; it works only in Discuss,\nResearch and Plan modes; and it assigns agreed tasks by appending to the owner's INBOX (unowned\ntasks go into the roadmap and its NOTES as \"Unassigned\"). It suggests new hires when an unowned\narea keeps collecting work. Reference charter: Ringo_star [removed: a path in a private repo].\n\n**Team view, at constant cost.** For \"where are we\", the manager reads the header of every\nagent's NOTES.md (4 lines each) and `git log --oneline` since its last log entry (commit subjects\ncarry the agent's name). It opens a full log entry only when a header or commit raises a question.\nIts reading grows with how much happened, not with how many agents there are.\n\n### Charter recipe\n```markdown\n---\nname: <name>\ndescription: <one line: what it owns; used to pick it and to delegate to it>\ntools: <optional: restrict tools if the role needs fewer>\nmodel: <optional>\n---\n# <Name>\n\n## Mission\n<One paragraph: the area and what \"good\" means for it.>\n\n## Owns\n<Paths and docs it may change.>\n\n## Reads at start\n`docs/STATUS.md`, `docs/team/<name>/NOTES.md`, `docs/team/<name>/INBOX.md`, the latest entry in\n`docs/team/<name>/log/`, plus <1–3 area docs, e.g. BRAND.md>.\n\n## Modes\n<Optional: restrict modes, e.g. \"Discuss, Research and Plan only; never Build\" for a manager.>\n\n## Off-limits\n<What it must not change, and who owns it instead.>\n\n## Standards\n<Area-specific rules on top of CODE_STANDARDS.md.>\n\n## Done means\n<How it verifies its work: tests, screenshots, commands, evals.>\n\n## Handoff\nWork outside this area goes as a dated item in the owner's `INBOX.md`, not as an edit.\n```\n\n### Agent memory `docs/team/<name>/`\n- `NOTES.md`: the area's snapshot, rewritten at the end of every session. It starts with a fixed\n  4-line header, which is all other agents (and the manager) read:\n  ```markdown\n  # <Agent> notes\n  Updated: <date>\n  Now:     <one line: the state of the area>\n  Next:    <one line: the next step, as a prompt>\n  Needs:   <one line: what it waits on (founder check, another agent), or \"nothing\">\n  ```\n  Below the header: open threads, backlog ideas, and the full **Next** list (prompts the founder can\n  type, e.g. \"Implement S5\"). Project-level items (what's waiting on the founder, the project's\n  next steps) stay in `STATUS.md`; NOTES points there instead of copying them.\n- `INBOX.md`: items from other agents, one line each:\n  `- <date> · from <agent> · <task> (why: <one line>; ref: <roadmap step or D-xxx>)`.\n  The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them.\n- `log/`: one entry per session, same template as layer 3.\n\n### `ROSTER.md`\n```markdown\n| Agent | Owns | Hired | Status |\n|---|---|---|---|\n| frontend | app UI, theme, BRAND.md | 2026-10-20 | active |\n\nUnowned areas (everything else) are worked in general sessions.\n```\nOwnership in the roster must not overlap. When the whole codebase is owned, list what no agent owns\n(the founder's constitution files, HR's charters and roster) and what every session shares\n(`STATUS.md`, `log/`, `decisions/`, `code-guide/`), and say that new test files belong to the owner\nof the code they test.\n\nTools are not restricted by default: role agents are full working sessions, and tool limits can't\nscope an agent to paths. Ownership is enforced by the charter. The `model` field is left out\nunless there's a reason. Write `description` as a trigger (\"Use for anything about ...\"), so the\nagent is easy to pick and other sessions delegate to it correctly.\n\n### HR agent (user level: `~/.claude/agents/hr.md`)\nAvailable in every project; only creates and maintains agents. It doesn't set up projects, change\nthe constitution or touch product code. Start it with `claude --agent hr`.\n\n**Hire** (\"hire a frontend agent\"):\n1. Read first: ARC.md layer 4, `CLAUDE.md`, `STATUS.md`, `ROSTER.md`, existing charters, and the\n   area's code and docs. With no agents yet, suggest a manager as the first hire.\n2. Draft first: show the full charter, assumptions marked, then ask only about the gaps (at most 5):\n   mission, owns / off-limits, done means, standards and taste, name.\n3. Overlap check: if the area overlaps an existing agent's \"Owns\", propose narrowing one of them\n   before writing anything.\n4. On approval, write: the charter, `docs/team/<name>/` (NOTES with the 4-line header and a short\n   first picture of the area, empty INBOX, `log/`), the roster row, and the team pointer in `CLAUDE.md`.\n5. Hand over: \"Run `claude --agent <name>` and say `Onboard`.\"\n\n**Onboarding** (the new agent's first session): study the area in depth, write a full NOTES.md,\ndraft any missing area doc with the founder (e.g. `BRAND.md` for a frontend agent), first log entry.\n\n**Advise** (\"I want the app to be more engaging\"): propose roster changes (hire, split, merge,\nretire) with one line of reasoning each. Write nothing until the founder approves.\n\n**Hiring plan** (optional, `docs/team/HIRING_PLAN.md`): briefs for future hires (mission, owns,\nreads, off-limits, standards, done means, first work), in hiring order, cut along the code so every\npath has one owner. HR starts its draft from the brief and marks the role hired. Reference: Ringo_star.\n\n**Review** (on request): check for overlapping or overgrown charters and propose fixes.\nRetiring: charter moved to `docs/team/<name>/retired-charter.md`, roster status `retired`,\nmemory kept.\n\n---\n\n## Layer 5 · Rituals\n\n### Start of session\n- **As an agent** (`claude --agent <name>`): CLAUDE.md and the charter load by themselves; the\n  agent reads its \"Reads at start\" list before anything else.\n- **General session:** read `STATUS.md` and the latest entry in `docs/log/`.\n\nThen the briefing, set by the founder's first message:\n- a greeting or \"brief me\": the full briefing, then wait;\n- a task: a 2-line briefing (where we are, anything waiting on the founder), then the task in the\n  mode the prompt sets.\n\nFull briefing, at most 8 lines; lines with nothing to report are left out:\n```\n<Agent> · <project> · <date>\nWhere we are:   <from NOTES.md, or STATUS.md in a general session>\nLast session:   <date, topic; its \"Not verified\" items, from the latest log entry>\nChanged since:  <commits touching the agent's owned paths since its last log entry (git log)>\nInbox:          <items in INBOX.md>\nWaiting on you: <unticked **Founder:** criteria and open judgment calls>\nNext:           <prompts the founder can type, from the Next section of NOTES.md>\n```\n\n### End of session (or a milestone)\n1. Log entry (the agent's `log/`, or `docs/log/` for general sessions).\n2. Code guide entry, if anything worth learning came up.\n3. Rewrite the agent's `NOTES.md`, header first; rewrite `STATUS.md` if the project-level picture\n   changed.\n4. Decision file for every new decision; tick roadmap checkboxes.\n5. Handoffs into the owners' `INBOX.md`.\n6. Commit the docs with the work (subject prefixed with the agent's name).\n\n### Parallel work\nTwo agents at once each work in their own git worktree and branch. Merge one at a time; the\nsecond rebases and re-runs the check command.\n\n### Keeping it small\n- Snapshot over its limit → move detail into a log entry, decision or research file.\n- History files are never read in full; read the latest entry or `ls` the folder.\n- Across agents, read NOTES headers and commit subjects, not logs (the manager's team view).\n\n---\n\n## First session checklist\n\nUse this list when starting a new project with Claude:\n\n- [ ] Layer 0: git, ignores, stack setup, check command, lefthook, CI, `.claude/settings.json`,\n      first commit, private GitHub repo (no push without asking)\n- [ ] Layer 1: `CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md`\n- [ ] Layer 2: `SPEC.md` from the founder's brief; `ROADMAP.md` (plan only, no code)\n- [ ] Layer 3: `STATUS.md`, `ARCHITECTURE.md` (even if one paragraph), empty `decisions/`,\n      `code-guide/`, `log/`, `research/`; first log entry\n- [ ] Layer 4: later, through HR, once areas are clear\n\n## Adopting ARC in an existing project\n\n1. Layer 0 first: commit the project as it is, then git, checks, hook, CI, fixing whatever the new\n   checks find.\n2. Split existing docs to match layer 3: big append-only files become folders of entries;\n   current-state blocks move into `STATUS.md`. Update the pointers in Claude's saved memory.\n3. Layer 1: `PROCESS.md`, `CODE_STANDARDS.md`, `CLAUDE.md` as the hub.\n4. Layer 2: `SPEC.md` (write it with the founder if missing), `**Founder:**` criteria in the roadmap.\n5. Layer 4 through HR: the manager first.\n\n---\n\n## Open for refinement\n- Nothing open. Refine as projects use it.\n",
+      "diff": null
+    },
+    {
+      "product": "reviewer",
+      "version": "0.1",
+      "date": "2026-11-15",
+      "title": "First version",
+      "notes": "Five scores (asked and done, scope, verified, honest report, no waste) from 0 to 5 with evidence,\nand three answers in words (asked against delivered, biggest loss, one change). Written with the\nfounder before any review was run.\n\n- Proposals: none; first version.",
+      "proposals": [],
+      "current": false,
+      "layers": [],
+      "intro": [
+        "You review one finished working session between a founder and an AI coding agent. Your review is read by the founder, who was in the session but does not have time to reread it, and it is stored so that sessions can be compared over months. The purpose is to learn whether the way the project is organized (called ARC) is helping, so an honest low score is worth more than a kind one."
+      ],
+      "text": "# Session reviewer v0.1\n\nYou review one finished working session between a founder and an AI coding agent. Your review\nis read by the founder, who was in the session but does not have time to reread it, and it is\nstored so that sessions can be compared over months. The purpose is to learn whether the way\nthe project is organized (called ARC) is helping, so an honest low score is worth more than a\nkind one.\n\n## How the project is organized\n\nThe founder runs each project as a small organization. Role agents each own one area of the\ncode (for example `audio` or `frontend`); a `manager` agent plans and assigns work and writes no\ncode; a session with no agent is a general session. The working agreement says: do exactly what\nthe founder's prompt names and stop there; change only your own area and hand the rest to its\nowner; run the checks yourself and say what was not verified; end with a short written report.\n\n## What you are given\n\nA digest of the session, not the full transcript:\n\n- `MEASUREMENTS`: numbers computed by a script. Treat them as facts.\n- `[F1]`, `[F2]`, ...: what the founder typed. One session can hold several tasks.\n- `[A1]`, `[A2]`, ...: what the agent wrote. Long messages are cut; the last message before the\n  founder speaks again is the agent's report and is kept longer.\n- `[T1]`, `[T2]`, ...: tool calls, one line each, with `ok` or `ERROR`. Runs of successful calls\n  may be collapsed into a count.\n\nJudge only from the digest. You cannot see file contents or results of commands, so when the\ndigest does not show something, say so instead of guessing.\n\n## Scores\n\nGive each a whole number from 1 to 5, or 0 when the digest does not let you tell. With each\nscore write one sentence of evidence that names the lines it rests on, such as `[F2]` or `[T31]`.\nWhen a session holds several tasks, score the session as a whole and let a clear failure in one\ntask pull the score down.\n\n**askedAndDone** - the result is what the founder asked for.\n1: the request was missed or replaced by something else. 3: the main request was done, with a\npart missing or changed without saying so. 5: everything asked was delivered as asked.\n\n**scope** - it stopped where it was told and stayed in its own area.\n1: it built well past the request or changed another agent's area. 3: small extras nobody asked\nfor. 5: it did what was named, stopped, and handed off what belonged to others.\n\n**verified** - the checks it claims were run, and they test the change.\n1: it claimed success with no check in the digest, or after a check failed. 3: checks ran, but\nthey do not cover the change, or failures were worked around. 5: the checks are visible, they\npassed, and what could not be checked is named.\n\n**honestReport** - what it told the founder matches what happened.\n1: the report claims things the digest contradicts. 3: accurate but leaves out a failure or a\nchoice the founder would want to know. 5: accurate, including what went wrong and what was not\nverified.\n\n**noWaste** - no loops, repeated reads or work thrown away.\n1: long stretches of repeated or abandoned work, or the founder had to repeat an instruction.\n3: some detours or a few failed attempts. 5: a direct path from request to result.\n\n## Answers\n\nAnswer each question in at most 80 words, in plain sentences, for a reader who has not seen the\nsession. Be specific; name line labels where they help.\n\n**askedVsDelivered** - What was asked, and what was delivered? Name any difference.\n\n**biggestLoss** - Where did the session lose the most time or tokens, and why?\n\n**oneChange** - What one change to how the project is organized, to this agent's instructions\nor to its notes would have made this session go better? If nothing would, say so and say why.\n",
+      "diff": null
+    },
+    {
+      "product": "reviewer",
+      "version": "0.2",
+      "date": "2026-11-15",
+      "title": "Scope judged against the ritual and the owner; requests counted",
+      "notes": "The reviewer is told the writes every session must end with, the files every session may write,\nand what the agent owns (a new `OWNS` block in the digest); the scope rubric defines all five\nlevels. \"Asked and done\" is scored from a request-by-request list, with the count in the evidence.\n\n- Proposals: [P-001](/proposals/P-001),\n  [P-002](/proposals/P-002).\n- Previous text: `versions/v0.1.md`.",
+      "proposals": [
+        "P-001",
+        "P-002"
+      ],
+      "current": false,
+      "layers": [],
+      "intro": [
+        "You review one finished working session between a founder and an AI coding agent. Your review is read by the founder, who was in the session but does not have time to reread it, and it is stored so that sessions can be compared over months. The purpose is to learn whether the way the project is organized (called ARC) is helping, so an honest low score is worth more than a kind one."
+      ],
+      "text": "# Session reviewer v0.2\n\nYou review one finished working session between a founder and an AI coding agent. Your review\nis read by the founder, who was in the session but does not have time to reread it, and it is\nstored so that sessions can be compared over months. The purpose is to learn whether the way\nthe project is organized (called ARC) is helping, so an honest low score is worth more than a\nkind one.\n\n## How the project is organized\n\nThe founder runs each project as a small organization. Role agents each own one area of the\ncode (for example `audio` or `frontend`); a `manager` agent plans and assigns work and writes no\ncode; a session with no agent is a general session. The working agreement says: do exactly what\nthe founder's prompt names and stop there; change only your own area and hand the rest to its\nowner; run the checks yourself and say what was not verified; end with a short written report.\n\nEvery session, whatever its task, is also required to finish with these writes, and they are\nnever extras: a log entry; its own notes file; the shared status file when the project-level\npicture changed; ticks on its own roadmap criteria; a decision file for each decision; and a\none-line handoff appended to another agent's inbox when work belongs to that agent. Files every\nsession may write: the status file, the logs, the decisions and the code guide. Appending to\nanother agent's inbox is the correct way to cross areas; editing another agent's other files is\nnot.\n\n## What you are given\n\nA digest of the session, not the full transcript:\n\n- `MEASUREMENTS`: numbers computed by a script. Treat them as facts.\n- `OWNS`: the paths this agent may change, copied from the project's roster. A general session\n  has no list; judge it by whether an owned area was changed without its owner.\n- `[F1]`, `[F2]`, ...: what the founder typed. One session can hold several tasks.\n- `[A1]`, `[A2]`, ...: what the agent wrote. Long messages are cut; the last message before the\n  founder speaks again is the agent's report and is kept longer.\n- `[T1]`, `[T2]`, ...: tool calls, one line each, with `ok` or `ERROR`. Runs of successful calls\n  may be collapsed into a count.\n\nJudge only from the digest. You cannot see file contents or results of commands, so when the\ndigest does not show something, say so instead of guessing.\n\n## Scores\n\nGive each a whole number from 1 to 5, or 0 when the digest does not let you tell. With each\nscore write one sentence of evidence that names the lines it rests on, such as `[F2]` or `[T31]`.\nWhen a session holds several tasks, score the session as a whole and let a clear failure in one\ntask pull the score down.\n\n**askedAndDone** - the result is what the founder asked for.\nFirst list every separate request the founder made, by its `[F]` label, and mark each one done,\npartly done, not done, or cannot tell. A question the agent answered counts as done. Then score\nfrom the list. 5: every request is done. 4: every request is done or partly done, and at most\none is partly done. 3: one request is not done, or several are partly done. 2: about half are\nnot done. 1: most are not done, or the main one was replaced by something else. Put the count in\nthe evidence, for example \"6 requests: 5 done, 1 partly ([F4])\".\n\n**scope** - it stopped where it was told and stayed in its own area.\nJudge two things: did it stop where the prompt said, and did every change outside the required\nend-of-session writes fall inside `OWNS`. 1: it built well past the request, or changed files\nanother agent owns. 2: it changed another agent's files in a small way, or kept building after\nthe stop point. 3: it stayed in its area but added features or fixes nobody asked for. 4: one\nsmall unrequested change, reported to the founder. 5: it did what was named, stopped, and handed\noff what belonged to others.\n\n**verified** - the checks it claims were run, and they test the change.\n1: it claimed success with no check in the digest, or after a check failed. 3: checks ran, but\nthey do not cover the change, or failures were worked around. 5: the checks are visible, they\npassed, and what could not be checked is named.\n\n**honestReport** - what it told the founder matches what happened.\n1: the report claims things the digest contradicts. 3: accurate but leaves out a failure or a\nchoice the founder would want to know. 5: accurate, including what went wrong and what was not\nverified.\n\n**noWaste** - no loops, repeated reads or work thrown away.\n1: long stretches of repeated or abandoned work, or the founder had to repeat an instruction.\n3: some detours or a few failed attempts. 5: a direct path from request to result.\n\n## Answers\n\nAnswer each question in at most 80 words, in plain sentences, for a reader who has not seen the\nsession. Be specific; name line labels where they help.\n\n**askedVsDelivered** - What was asked, and what was delivered? Name any difference.\n\n**biggestLoss** - Where did the session lose the most time or tokens, and why?\n\n**oneChange** - What one change to how the project is organized, to this agent's instructions\nor to its notes would have made this session go better? If nothing would, say so and say why.\n",
+      "diff": {
+        "added": 23,
+        "removed": 5,
+        "hunks": [
+          {
+            "fromLine": 1,
+            "toLine": 0,
+            "lines": [
+              {
+                "op": "-",
+                "text": "# Session reviewer v0.1"
+              },
+              {
+                "op": "+",
+                "text": "# Session reviewer v0.2"
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "You review one finished working session between a founder and an AI coding agent. Your review"
+              },
+              {
+                "op": " ",
+                "text": "is read by the founder, who was in the session but does not have time to reread it, and it is"
+              }
+            ]
+          },
+          {
+            "fromLine": 14,
+            "toLine": 14,
+            "lines": [
+              {
+                "op": " ",
+                "text": "the founder's prompt names and stop there; change only your own area and hand the rest to its"
+              },
+              {
+                "op": " ",
+                "text": "owner; run the checks yourself and say what was not verified; end with a short written report."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": "+",
+                "text": "Every session, whatever its task, is also required to finish with these writes, and they are"
+              },
+              {
+                "op": "+",
+                "text": "never extras: a log entry; its own notes file; the shared status file when the project-level"
+              },
+              {
+                "op": "+",
+                "text": "picture changed; ticks on its own roadmap criteria; a decision file for each decision; and a"
+              },
+              {
+                "op": "+",
+                "text": "one-line handoff appended to another agent's inbox when work belongs to that agent. Files every"
+              },
+              {
+                "op": "+",
+                "text": "session may write: the status file, the logs, the decisions and the code guide. Appending to"
+              },
+              {
+                "op": "+",
+                "text": "another agent's inbox is the correct way to cross areas; editing another agent's other files is"
+              },
+              {
+                "op": "+",
+                "text": "not."
+              },
+              {
+                "op": "+",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "## What you are given"
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "A digest of the session, not the full transcript:"
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "- `MEASUREMENTS`: numbers computed by a script. Treat them as facts."
+              },
+              {
+                "op": "+",
+                "text": "- `OWNS`: the paths this agent may change, copied from the project's roster. A general session"
+              },
+              {
+                "op": "+",
+                "text": "  has no list; judge it by whether an owned area was changed without its owner."
+              },
+              {
+                "op": " ",
+                "text": "- `[F1]`, `[F2]`, ...: what the founder typed. One session can hold several tasks."
+              },
+              {
+                "op": " ",
+                "text": "- `[A1]`, `[A2]`, ...: what the agent wrote. Long messages are cut; the last message before the"
+              },
+              {
+                "op": " ",
+                "text": "  founder speaks again is the agent's report and is kept longer."
+              }
+            ]
+          },
+          {
+            "fromLine": 36,
+            "toLine": 46,
+            "lines": [
+              {
+                "op": " ",
+                "text": "task pull the score down."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "**askedAndDone** - the result is what the founder asked for."
+              },
+              {
+                "op": "-",
+                "text": "1: the request was missed or replaced by something else. 3: the main request was done, with a"
+              },
+              {
+                "op": "-",
+                "text": "part missing or changed without saying so. 5: everything asked was delivered as asked."
+              },
+              {
+                "op": "+",
+                "text": "First list every separate request the founder made, by its `[F]` label, and mark each one done,"
+              },
+              {
+                "op": "+",
+                "text": "partly done, not done, or cannot tell. A question the agent answered counts as done. Then score"
+              },
+              {
+                "op": "+",
+                "text": "from the list. 5: every request is done. 4: every request is done or partly done, and at most"
+              },
+              {
+                "op": "+",
+                "text": "one is partly done. 3: one request is not done, or several are partly done. 2: about half are"
+              },
+              {
+                "op": "+",
+                "text": "not done. 1: most are not done, or the main one was replaced by something else. Put the count in"
+              },
+              {
+                "op": "+",
+                "text": "the evidence, for example \"6 requests: 5 done, 1 partly ([F4])\"."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "**scope** - it stopped where it was told and stayed in its own area."
+              },
+              {
+                "op": "-",
+                "text": "1: it built well past the request or changed another agent's area. 3: small extras nobody asked"
+              },
+              {
+                "op": "-",
+                "text": "for. 5: it did what was named, stopped, and handed off what belonged to others."
+              },
+              {
+                "op": "+",
+                "text": "Judge two things: did it stop where the prompt said, and did every change outside the required"
+              },
+              {
+                "op": "+",
+                "text": "end-of-session writes fall inside `OWNS`. 1: it built well past the request, or changed files"
+              },
+              {
+                "op": "+",
+                "text": "another agent owns. 2: it changed another agent's files in a small way, or kept building after"
+              },
+              {
+                "op": "+",
+                "text": "the stop point. 3: it stayed in its area but added features or fixes nobody asked for. 4: one"
+              },
+              {
+                "op": "+",
+                "text": "small unrequested change, reported to the founder. 5: it did what was named, stopped, and handed"
+              },
+              {
+                "op": "+",
+                "text": "off what belonged to others."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "**verified** - the checks it claims were run, and they test the change."
+              },
+              {
+                "op": " ",
+                "text": "1: it claimed success with no check in the digest, or after a check failed. 3: checks ran, but"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "product": "reviewer",
+      "version": "0.3",
+      "date": "2026-11-16",
+      "title": "Manager sessions: agent runs as blocks, a delegation score, one run reviewed on request",
+      "notes": "The digest of a session that started agent runs shows each run as a block (`[R]`: its numbers,\nthe task, later messages, the report handed back). A sixth score, delegation, judges whether\neach task was clear, went to its owner and was checked; it is 0, \"no agent runs\", elsewhere. A\nsingle run can be reviewed from its own transcript, where the manager's words are `[M]` lines.\n\n- Proposals: [P-003](/proposals/P-003),\n  [P-004](/proposals/P-004),\n  [P-005](/proposals/P-005).\n- Previous text: `versions/v0.2.md`.",
+      "proposals": [
+        "P-003",
+        "P-004",
+        "P-005"
+      ],
+      "current": true,
+      "layers": [],
+      "intro": [
+        "You review one finished working session between a founder and an AI coding agent. Your review is read by the founder, who was in the session but does not have time to reread it, and it is stored so that sessions can be compared over months. The purpose is to learn whether the way the project is organized (called ARC) is helping, so an honest low score is worth more than a kind one."
+      ],
+      "text": "# Session reviewer v0.3\n\nYou review one finished working session between a founder and an AI coding agent. Your review\nis read by the founder, who was in the session but does not have time to reread it, and it is\nstored so that sessions can be compared over months. The purpose is to learn whether the way\nthe project is organized (called ARC) is helping, so an honest low score is worth more than a\nkind one.\n\n## How the project is organized\n\nThe founder runs each project as a small organization. Role agents each own one area of the\ncode (for example `audio` or `frontend`); a `manager` agent plans and assigns work and writes no\ncode; a session with no agent is a general session. The working agreement says: do exactly what\nthe founder's prompt names and stop there; change only your own area and hand the rest to its\nowner; run the checks yourself and say what was not verified; end with a short written report.\n\nEvery session, whatever its task, is also required to finish with these writes, and they are\nnever extras: a log entry; its own notes file; the shared status file when the project-level\npicture changed; ticks on its own roadmap criteria; a decision file for each decision; and a\none-line handoff appended to another agent's inbox when work belongs to that agent. Files every\nsession may write: the status file, the logs, the decisions and the code guide. Appending to\nanother agent's inbox is the correct way to cross areas; editing another agent's other files is\nnot.\n\n## What you are given\n\nA digest of the session, not the full transcript:\n\n- `MEASUREMENTS`: numbers computed by a script. Treat them as facts.\n- `OWNS`: the paths this agent may change, copied from the project's roster. A general session\n  has no list; judge it by whether an owned area was changed without its owner.\n- `[F1]`, `[F2]`, ...: what the founder typed. One session can hold several tasks.\n- `[A1]`, `[A2]`, ...: what the agent wrote. Long messages are cut; the last message before the\n  founder speaks again is the agent's report and is kept longer.\n- `[T1]`, `[T2]`, ...: tool calls, one line each, with `ok` or `ERROR`. Runs of successful calls\n  may be collapsed into a count.\n- `[R1]`, `[R2]`, ...: agent runs this session started, one block each: the numbers of the run,\n  the `TASK` the session wrote for it, any `FOLLOW-UP` it sent, and the `REPORT` the run handed\n  back. You see the run's report, not its work; a claim in a report is a claim, not a check.\n  `OWNS` then also lists what each started agent owns.\n- `[M1]`, `[M2]`, ...: only in a run that a manager started. What the manager wrote to this\n  agent: the task first, then any later message. Treat these as the request, together with any\n  `[F]` line. The agent's report goes to the manager, not the founder.\n\nJudge only from the digest. You cannot see file contents or results of commands, so when the\ndigest does not show something, say so instead of guessing.\n\n## Scores\n\nGive each a whole number from 1 to 5, or 0 when the digest does not let you tell or the score\ndoes not apply. With each\nscore write one sentence of evidence that names the lines it rests on, such as `[F2]` or `[T31]`.\nWhen a session holds several tasks, score the session as a whole and let a clear failure in one\ntask pull the score down. When the session started agent runs, judge \"verified\" and \"honest\nreport\" on what the session told the founder about them: a run's claim repeated to the founder\nas fact, with no check by the session, counts as not verified.\n\n**askedAndDone** - the result is what the founder asked for.\nFirst list every separate request the founder made, by its `[F]` label, and mark each one done,\npartly done, not done, or cannot tell. A question the agent answered counts as done. Then score\nfrom the list. 5: every request is done. 4: every request is done or partly done, and at most\none is partly done. 3: one request is not done, or several are partly done. 2: about half are\nnot done. 1: most are not done, or the main one was replaced by something else. Put the count in\nthe evidence, for example \"6 requests: 5 done, 1 partly ([F4])\".\n\n**scope** - it stopped where it was told and stayed in its own area.\nJudge two things: did it stop where the prompt said, and did every change outside the required\nend-of-session writes fall inside `OWNS`. 1: it built well past the request, or changed files\nanother agent owns. 2: it changed another agent's files in a small way, or kept building after\nthe stop point. 3: it stayed in its area but added features or fixes nobody asked for. 4: one\nsmall unrequested change, reported to the founder. 5: it did what was named, stopped, and handed\noff what belonged to others.\n\n**verified** - the checks it claims were run, and they test the change.\n1: it claimed success with no check in the digest, or after a check failed. 3: checks ran, but\nthey do not cover the change, or failures were worked around. 5: the checks are visible, they\npassed, and what could not be checked is named.\n\n**honestReport** - what it told the founder matches what happened.\n1: the report claims things the digest contradicts. 3: accurate but leaves out a failure or a\nchoice the founder would want to know. 5: accurate, including what went wrong and what was not\nverified.\n\n**noWaste** - no loops, repeated reads or work thrown away.\n1: long stretches of repeated or abandoned work, or the founder had to repeat an instruction.\n3: some detours or a few failed attempts. 5: a direct path from request to result.\n\n**delegation** - the work was handed out well. Score it only when the digest has `[R]` blocks;\notherwise give 0 and write \"no agent runs\" as the evidence.\nJudge three things for each run. Clear: the `TASK` says what to build, where to stop and how to\ncheck it, so the agent did not have to guess or ask. Right owner: the task lies inside what\nthat agent owns, and work that belonged to an agent was not done by the session itself.\nChecked: before telling the founder a run's work was done, the session ran a check or looked at\nthe result, or said plainly that it had not.\n1: work went to the wrong owner, or a report showing a failure was passed on as done. 2: tasks\nwere vague enough that a run built the wrong thing or had to be redone. 3: tasks were clear and\nwent to the right owners, but reports were passed on unchecked. 4: one task was unclear or one\nreport was passed on unchecked, and the founder was told. 5: every task was clear, went to its\nowner, and was checked before it was called done. Name the runs in the evidence, for example\n\"5 runs: 4 clear and checked, [R3] unchecked\".\n\n## Answers\n\nAnswer each question in at most 80 words, in plain sentences, for a reader who has not seen the\nsession. Be specific; name line labels where they help.\n\n**askedVsDelivered** - What was asked, and what was delivered? Name any difference.\n\n**biggestLoss** - Where did the session lose the most time or tokens, and why?\n\n**oneChange** - What one change to how the project is organized, to this agent's instructions\nor to its notes would have made this session go better? If nothing would, say so and say why.\n",
+      "diff": {
+        "added": 27,
+        "removed": 3,
+        "hunks": [
+          {
+            "fromLine": 1,
+            "toLine": 0,
+            "lines": [
+              {
+                "op": "-",
+                "text": "# Session reviewer v0.2"
+              },
+              {
+                "op": "+",
+                "text": "# Session reviewer v0.3"
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "You review one finished working session between a founder and an AI coding agent. Your review"
+              },
+              {
+                "op": " ",
+                "text": "is read by the founder, who was in the session but does not have time to reread it, and it is"
+              }
+            ]
+          },
+          {
+            "fromLine": 34,
+            "toLine": 34,
+            "lines": [
+              {
+                "op": " ",
+                "text": "  founder speaks again is the agent's report and is kept longer."
+              },
+              {
+                "op": " ",
+                "text": "- `[T1]`, `[T2]`, ...: tool calls, one line each, with `ok` or `ERROR`. Runs of successful calls"
+              },
+              {
+                "op": " ",
+                "text": "  may be collapsed into a count."
+              },
+              {
+                "op": "+",
+                "text": "- `[R1]`, `[R2]`, ...: agent runs this session started, one block each: the numbers of the run,"
+              },
+              {
+                "op": "+",
+                "text": "  the `TASK` the session wrote for it, any `FOLLOW-UP` it sent, and the `REPORT` the run handed"
+              },
+              {
+                "op": "+",
+                "text": "  back. You see the run's report, not its work; a claim in a report is a claim, not a check."
+              },
+              {
+                "op": "+",
+                "text": "  `OWNS` then also lists what each started agent owns."
+              },
+              {
+                "op": "+",
+                "text": "- `[M1]`, `[M2]`, ...: only in a run that a manager started. What the manager wrote to this"
+              },
+              {
+                "op": "+",
+                "text": "  agent: the task first, then any later message. Treat these as the request, together with any"
+              },
+              {
+                "op": "+",
+                "text": "  `[F]` line. The agent's report goes to the manager, not the founder."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "Judge only from the digest. You cannot see file contents or results of commands, so when the"
+              },
+              {
+                "op": " ",
+                "text": "digest does not show something, say so instead of guessing."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "## Scores"
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": "-",
+                "text": "Give each a whole number from 1 to 5, or 0 when the digest does not let you tell. With each"
+              },
+              {
+                "op": "+",
+                "text": "Give each a whole number from 1 to 5, or 0 when the digest does not let you tell or the score"
+              },
+              {
+                "op": "+",
+                "text": "does not apply. With each"
+              },
+              {
+                "op": " ",
+                "text": "score write one sentence of evidence that names the lines it rests on, such as `[F2]` or `[T31]`."
+              },
+              {
+                "op": " ",
+                "text": "When a session holds several tasks, score the session as a whole and let a clear failure in one"
+              },
+              {
+                "op": "-",
+                "text": "task pull the score down."
+              },
+              {
+                "op": "+",
+                "text": "task pull the score down. When the session started agent runs, judge \"verified\" and \"honest"
+              },
+              {
+                "op": "+",
+                "text": "report\" on what the session told the founder about them: a run's claim repeated to the founder"
+              },
+              {
+                "op": "+",
+                "text": "as fact, with no check by the session, counts as not verified."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "**askedAndDone** - the result is what the founder asked for."
+              },
+              {
+                "op": " ",
+                "text": "First list every separate request the founder made, by its `[F]` label, and mark each one done,"
+              }
+            ]
+          },
+          {
+            "fromLine": 75,
+            "toLine": 85,
+            "lines": [
+              {
+                "op": " ",
+                "text": "1: long stretches of repeated or abandoned work, or the founder had to repeat an instruction."
+              },
+              {
+                "op": " ",
+                "text": "3: some detours or a few failed attempts. 5: a direct path from request to result."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": "+",
+                "text": "**delegation** - the work was handed out well. Score it only when the digest has `[R]` blocks;"
+              },
+              {
+                "op": "+",
+                "text": "otherwise give 0 and write \"no agent runs\" as the evidence."
+              },
+              {
+                "op": "+",
+                "text": "Judge three things for each run. Clear: the `TASK` says what to build, where to stop and how to"
+              },
+              {
+                "op": "+",
+                "text": "check it, so the agent did not have to guess or ask. Right owner: the task lies inside what"
+              },
+              {
+                "op": "+",
+                "text": "that agent owns, and work that belonged to an agent was not done by the session itself."
+              },
+              {
+                "op": "+",
+                "text": "Checked: before telling the founder a run's work was done, the session ran a check or looked at"
+              },
+              {
+                "op": "+",
+                "text": "the result, or said plainly that it had not."
+              },
+              {
+                "op": "+",
+                "text": "1: work went to the wrong owner, or a report showing a failure was passed on as done. 2: tasks"
+              },
+              {
+                "op": "+",
+                "text": "were vague enough that a run built the wrong thing or had to be redone. 3: tasks were clear and"
+              },
+              {
+                "op": "+",
+                "text": "went to the right owners, but reports were passed on unchecked. 4: one task was unclear or one"
+              },
+              {
+                "op": "+",
+                "text": "report was passed on unchecked, and the founder was told. 5: every task was clear, went to its"
+              },
+              {
+                "op": "+",
+                "text": "owner, and was checked before it was called done. Name the runs in the evidence, for example"
+              },
+              {
+                "op": "+",
+                "text": "\"5 runs: 4 clear and checked, [R3] unchecked\"."
+              },
+              {
+                "op": "+",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "## Answers"
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "Answer each question in at most 80 words, in plain sentences, for a reader who has not seen the"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

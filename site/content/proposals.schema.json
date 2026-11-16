@@ -1,0 +1,14 @@
+{
+  "about": "Every proposal to change ARC or the reviewer. Written by scripts/site-content.mjs.",
+  "tables": {
+    "proposals": {
+      "id": {"type": "string", "is": "P-nnn"},
+      "date": {"type": "string"},
+      "title": {"type": "string"},
+      "status": {"type": "string", "is": "first word of the status: proposed, approved, rejected or applied"},
+      "statusText": {"type": "string"},
+      "appliedIn": {"type": "object|null", "is": "{product, version} once applied"},
+      "fields": {"type": "object", "is": "the proposal's fields in order, as {label, text}; text is markdown"}
+    }
+  }
+}

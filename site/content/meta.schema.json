@@ -1,0 +1,17 @@
+{
+  "about": "What site content was generated from. Written by scripts/site-content.mjs.",
+  "tables": {
+    "allowlist": {
+      "pattern": {"type": "string", "is": "a path pattern from site/allowlist.json"},
+      "decision": {"type": "string", "is": "the decision that made it public"}
+    },
+    "sources": {
+      "path": {"type": "string", "is": "an allowlisted file the generator opened"},
+      "sha256": {"type": "string", "is": "first 12 hex characters of its hash"}
+    },
+    "redactions": {
+      "file": {"type": "string"},
+      "reason": {"type": "string", "is": "shown on the site as [removed: reason]"}
+    }
+  }
+}

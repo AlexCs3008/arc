@@ -1,7 +1,7 @@
 # Architecture
 
-Code so far: the check command, the RingoStar study and the session reviewer. The website is
-planned (W1, below) and not built.
+Code so far: the check command, the RingoStar study, the session reviewer and the first version of
+the website (W2, local only).
 
 ## Areas
 
@@ -77,9 +77,11 @@ scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.
 `scripts/check.sh`: snapshot size limits (`CLAUDE.md` and `STATUS.md` under 80 lines, each
 `NOTES.md` under 60), published versions unchanged and recorded, `arc/ARC.md` equal to the newest
 version, no emojis in any tracked or new file, the script tests pass, and every data file in `evals/` matches
-the schema next to it.
+the schema next to it; the site's content is current, matches its schemas and leaks nothing; the
+site's type check, lint, format check and build pass (`npm --prefix site run check`). The
+pre-commit hook runs the site's checks only when files in `site/` are staged; CI always runs them.
 
-## The website (planned in W1; not built)
+## The website (first version built in W2; not deployed)
 
 ```
 allowlisted files --scripts/site-content.mjs--> site/content/*.json --Next.js build--> Vercel
@@ -88,7 +90,8 @@ allowlisted files --scripts/site-content.mjs--> site/content/*.json --Next.js bu
 
 ### The allowlist
 `site/allowlist.json`, approved by the founder (D-012). Each entry is a path pattern and the
-decision that added it; redactions are exact-string rules with a reason. Proposed first entries:
+decision that added it; redactions are exact-string rules with a file pattern and a reason; the
+deny list names private folders the leak check looks for. Entries:
 `arc/versions/v*.md`, `arc/CHANGELOG.md`, `arc/proposals/P-*.md`, `arc/reviewer/PROMPT.md`,
 `arc/reviewer/versions/v*.md`, `arc/reviewer/CHANGELOG.md`, `evals/ringostar/sessions.json`,
 `evals/ringostar/reviews.json`. Everything else is private.
@@ -101,11 +104,18 @@ The generator writes these files, each with a written schema the check validates
 | `meta.json` | when and from which commit it was generated, the allowlist entries used, the redactions applied | git, the allowlist |
 | `versions.json` | per product (`arc`, `reviewer`): each version's number, date, title, changelog text, proposal ids, full text, and the line diff from the version before | `versions/`, `CHANGELOG.md` |
 | `proposals.json` | per proposal: id, date, title, status, what it applies to, and the observation, change, expected effect, measured by and result as markdown; links to private files turned into plain text | `arc/proposals/` |
-| `architecture.json` | nodes, links and rituals for each ARC version (see below) | `site/model/architecture.json`, checked against the version's text |
+| `architecture.json` (W3) | nodes, links and rituals for each ARC version (see below) | `site/model/architecture.json`, checked against the version's text |
 | `evidence.json` | RingoStar per conversation (dates, agent, minutes, prompts, tool calls, compactions, cost, before or after ARC) and the reviewer scores by version and model, with the totals the site shows | `evals/ringostar/*.json` |
 
 The current version is the newest of `versions.json`. Diffs are line diffs computed by the
-generator, so no dependency is needed.
+generator, so no dependency is needed. `meta.json` holds no date, so regenerating unchanged files
+gives the same bytes; the check regenerates in memory and fails on any difference, on a schema
+mismatch (`site/content/*.schema.json`) and on a leak.
+
+The site's code (`site/app`, `site/components`, `site/lib/content.ts`) imports only these JSON
+files; a test (`scripts/test/site-boundary.test.mjs`) fails if any site source imports a path
+outside `site/` or the file system. All pages are static. The 3D object on `/`
+(`components/LayersScene.tsx`) loads only in the browser, and only on that page.
 
 ### The architecture view
 ARC's text is prose, so the shape of the architecture is written by hand once per ARC version in
@@ -133,5 +143,7 @@ full text. A note before v0.1 says it was revised once in place, without a recor
 proposal cites link to the evidence page.
 
 ### Pages
-`/` (what ARC is, from the newest version's opening), `/architecture`, `/history`,
-`/arc/[version]` and `/reviewer/[version]` (text and diff), `/proposals/[id]`, `/evidence`.
+Built in W2: `/` (what ARC is, from the newest version's opening, and the layers as glass plates
+that come apart on scroll), `/history` (a plain list for now), `/arc/[version]` and
+`/reviewer/[version]` (changelog entry, proposals, diff, full text), `/proposals/[id]`.
+Planned: `/architecture` (W3), the timeline in `/history` (W4), `/evidence` (W5).

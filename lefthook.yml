@@ -1,5 +1,9 @@
-# Pre-commit: run the check command. Set up once per clone: lefthook install
+# Pre-commit: the check command, and the site's checks when site/ files are staged.
+# Set up once per clone: lefthook install
 pre-commit:
   jobs:
     - name: check
-      run: scripts/check.sh
+      run: CHECK_SITE=0 scripts/check.sh
+    - name: site
+      glob: "site/**"
+      run: npm --prefix site run --silent check

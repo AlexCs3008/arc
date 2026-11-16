@@ -1,0 +1,18 @@
+{
+  "about": "Every published version of ARC and of the session reviewer. Written by scripts/site-content.mjs.",
+  "tables": {
+    "versions": {
+      "product": {"type": "string", "is": "arc or reviewer"},
+      "version": {"type": "string", "is": "major.minor, without the v"},
+      "date": {"type": "string|null", "is": "from the changelog; null when the changelog has no entry"},
+      "title": {"type": "string|null"},
+      "notes": {"type": "string|null", "is": "the changelog entry, markdown, links to private files made plain"},
+      "proposals": {"type": "object", "is": "ids of the proposals the version applied"},
+      "current": {"type": "boolean", "is": "the newest version of its product"},
+      "layers": {"type": "object", "is": "ARC only: rows of the layers table (layer, name, what, when)"},
+      "intro": {"type": "object", "is": "the paragraphs before the first section, each on one line"},
+      "text": {"type": "string", "is": "the full text, markdown, after redactions"},
+      "diff": {"type": "object|null", "is": "line diff from the version before: added, removed, hunks of {fromLine, toLine, lines of {op, text}}"}
+    }
+  }
+}

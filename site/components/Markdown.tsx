@@ -1,0 +1,63 @@
+import Link from 'next/link';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+interface MdNode {
+    type: string;
+    value?: string;
+    children?: MdNode[];
+    data?: { hName?: string; hProperties?: Record<string, string> };
+}
+
+const REMOVED = /(\[removed: [^\]]+\])/;
+
+// Shows "[removed: reason]" (a redaction, D-012) in its own style.
+function remarkRedactions() {
+    const visit = (node: MdNode) => {
+        if (!node.children) return;
+        node.children = node.children.flatMap((child): MdNode[] => {
+            if (child.type !== 'text' || !child.value || !REMOVED.test(child.value)) {
+                visit(child);
+                return [child];
+            }
+            return child.value
+                .split(REMOVED)
+                .filter(Boolean)
+                .map((part) =>
+                    REMOVED.test(part)
+                        ? {
+                              type: 'emphasis',
+                              data: { hName: 'span', hProperties: { className: 'redacted' } },
+                              children: [{ type: 'text', value: part }],
+                          }
+                        : { type: 'text', value: part },
+                );
+        });
+    };
+    return (tree: MdNode) => visit(tree);
+}
+
+export default function Markdown({ children }: { children: string }) {
+    return (
+        <div className="prose">
+            <ReactMarkdown
+                remarkPlugins={[remarkGfm, remarkRedactions]}
+                components={{
+                    a: ({ href, children }) =>
+                        href?.startsWith('/') ? (
+                            <Link href={href}>{children}</Link>
+                        ) : (
+                            <a href={href}>{children}</a>
+                        ),
+                    table: ({ children }) => (
+                        <div className="table-scroll">
+                            <table>{children}</table>
+                        </div>
+                    ),
+                }}
+            >
+                {children}
+            </ReactMarkdown>
+        </div>
+    );
+}

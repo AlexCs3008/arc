@@ -1,0 +1,12 @@
+{
+  "about": "Numbers from projects run on ARC (D-003: numbers and agent names only). Written by scripts/site-content.mjs.",
+  "tables": {
+    "projects": {
+      "project": {"type": "string"},
+      "sessions": {"type": "object", "is": "one row per saved conversation; the fields are those of evals/<project>/sessions.schema.json named in the generator"},
+      "logEntries": {"type": "number"},
+      "reviews": {"type": "object", "is": "rows of evals/<project>/reviews.json"},
+      "totals": {"type": "object", "is": "conversations, beforeArc, afterArc, agentRuns, reviews, reviewCostUsd"}
+    }
+  }
+}

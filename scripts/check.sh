@@ -54,5 +54,20 @@ fi
 rm -f /tmp/arc-check-tests.$$
 node scripts/validate-evals.mjs || fail=1
 
+# Website: content up to date and free of leaks (D-012, D-014), then the site's own checks.
+# The pre-commit hook sets CHECK_SITE=0 and runs the site checks only when site/ is staged.
+node scripts/site-content.mjs --check || fail=1
+if [ "${CHECK_SITE:-1}" = 1 ]; then
+    if [ ! -d site/node_modules ]; then
+        echo "FAIL site/node_modules is missing; run: npm --prefix site ci"
+        fail=1
+    elif ! npm --prefix site run --silent check >/tmp/arc-check-site.$$ 2>&1; then
+        tail -30 /tmp/arc-check-site.$$
+        echo "FAIL site checks (npm --prefix site run check)"
+        fail=1
+    fi
+    rm -f /tmp/arc-check-site.$$
+fi
+
 [ "$fail" -eq 0 ] && echo "check: ok"
 exit "$fail"

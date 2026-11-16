@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-16 (website planned, W1; waiting for the founder's two checks before W2)
+Updated: 2026-11-16 (website W1 approved; W2, the first version, built and run locally)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -16,21 +16,23 @@ Updated: 2026-11-16 (website planned, W1; waiting for the founder's two checks b
   A manager's review shows each run as a block and has a sixth score, delegation (P-003, P-004).
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
-- The website plan (W1): allowlist D-012, visual direction D-013 (three sketches in
-  `docs/site-directions.html`), content generation D-014, the content model in
-  `docs/ARCHITECTURE.md`, phases W2 to W6 in the roadmap. `site/` is still empty.
-- A private GitHub repo as `origin`. The W1 plan is committed, not pushed.
+- The website: plan approved (W1: allowlist D-012, direction A D-013, generation D-014). First
+  version built (W2): `scripts/site-content.mjs` writes `site/content/` from the allowlist; the
+  site has the home page with the 3D layers, ARC and reviewer versions, proposals, a plain
+  history. Not deployed.
+- A private GitHub repo as `origin`. W1 and W2 are committed, not pushed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
 - Study: `node scripts/ringostar-study.mjs <ringo_star> <its transcripts folder> evals/ringostar/sessions.json`
 - Review a session: `node scripts/session-digest.mjs <transcript> ringostar`, then
   `node scripts/review-session.mjs <id> ringostar`
-- After a fresh clone: `lefthook install`
+- After a fresh clone: `lefthook install` and `npm --prefix site ci`
+- Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
 
 ## Waiting on the founder
-- W1, before W2 can start: approve the allowlist (D-012, with three yes-or-no questions at
-  its end) and choose the visual direction (open `docs/site-directions.html`; A recommended).
+- W2, your check: `npm --prefix site ci` once, then `npm --prefix site run dev` and open
+  localhost:3000. Does the home page look like direction A, and do the text pages read well?
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
@@ -53,8 +55,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- After your two W1 checks: "Allowlist approved (answers to a, b, c); direction A. Implement
-  W2". Read first: D-012 to D-014, "The website" in `docs/ARCHITECTURE.md`, Track W.
+- After your W2 check: "Implement W3" (the architecture view in 3D). Read first: "The
+  architecture view" in `docs/ARCHITECTURE.md`, Track W, D-013.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Research how other teams structure agent work" - phase R1.

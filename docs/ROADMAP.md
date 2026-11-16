@@ -340,7 +340,7 @@ What changed:
   in the chosen direction with its 3D object, and the text pages. The explorable architecture
   and the timeline stay W3 and W4.
 
-### W2 · Content generator and the first version of the site
+### W2 · Content generator and the first version of the site (built 2026-11-16; founder's check open)
 After the founder approves D-012 and chooses in D-013. Builds the parts every later page needs,
 and a site that runs locally (nothing deployed).
 
@@ -357,21 +357,36 @@ Steps:
    site's packages; the hook runs the site checks only when files in `site/` are staged.
 
 Success criteria:
-- [ ] Every allowlist entry names a decision file that exists (tested).
-- [ ] Generator tests on a fixture repo: text from a file outside the allowlist never reaches
+- [x] Every allowlist entry names a decision file that exists (tested).
+- [x] Generator tests on a fixture repo: text from a file outside the allowlist never reaches
       the output; a redaction rule that no longer matches fails; the leak check catches a planted
       home path, an e-mail address and a line from `evals/local/`. No test reads the real repo
       outside the fixture.
-- [ ] The check fails when `site/content/` is stale (shown once: change an allowlisted file
+- [x] The check fails when `site/content/` is stale (shown once: change an allowlisted file
       without regenerating, see it fail, restore).
-- [ ] `tsc --noEmit` in strict mode, ESLint with `no-explicit-any` as an error, and
+- [x] `tsc --noEmit` in strict mode, ESLint with `no-explicit-any` as an error, and
       `next build` pass inside `scripts/check.sh`, locally and in CI.
-- [ ] No file in `site/` outside `content/` imports or reads a path outside `site/` (a test).
-- [ ] Every page above renders from content, checked in Chrome at 1440 and 390 pixels wide with
+- [x] No file in `site/` outside `content/` imports or reads a path outside `site/` (a test).
+- [x] Every page above renders from content, checked in Chrome at 1440 and 390 pixels wide with
       no console errors; with reduced motion on, the 3D object stands still.
-- [ ] `site/README.md`, a few lines: how to regenerate, run and check.
+- [x] `site/README.md`, a few lines: how to regenerate, run and check.
 - [ ] **Founder:** run `npm --prefix site run dev`, open `localhost:3000`: the home page looks
       like the direction you chose, and the text pages read well.
+
+What changed (W2):
+- Versions: Next.js 16.4.6, React 19.3.1, three 0.187.0, React Three Fiber 9.8.2,
+  react-markdown 10.1.0, Geist 1.9.2; TypeScript 6.0.3, not 7.0.2 (the newest), because the
+  ESLint TypeScript rules support only versions below 6.1; ESLint 9.39.5 for the same reason.
+- Redaction rules take a file pattern, so a later ARC version that keeps a removed path is
+  covered too; a rule that matches no file fails. The leak check allows generic paths such as
+  `~/.claude/agents/` and looks for home paths, e-mail addresses, the deny list and lines of
+  `evals/local/`.
+- The page check in Chrome was done headless: SwiftShader (software WebGL) drew the 3D object
+  only now and then, so the 3D shots use the Mac's GPU. Pages were checked at 1440 and 390
+  pixels wide (390 inside a frame, since headless Chrome will not make a window that narrow):
+  no horizontal overflow, no console errors. One console warning remains, from React Three
+  Fiber itself: three.js says its `Clock` is deprecated.
+- `evidence.json` is generated already (W5 uses it); `architecture.json` waits for W3.
 
 ### W3 · Architecture view
 `/architecture`: the layers, files and actors of the current version in 3D, as planned in
