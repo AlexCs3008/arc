@@ -340,7 +340,7 @@ What changed:
   in the chosen direction with its 3D object, and the text pages. The explorable architecture
   and the timeline stay W3 and W4.
 
-### W2 · Content generator and the first version of the site (built 2026-11-16; founder's check open)
+### W2 · Content generator and the first version of the site (done 2026-11-16)
 After the founder approves D-012 and chooses in D-013. Builds the parts every later page needs,
 and a site that runs locally (nothing deployed).
 
@@ -370,8 +370,9 @@ Success criteria:
 - [x] Every page above renders from content, checked in Chrome at 1440 and 390 pixels wide with
       no console errors; with reduced motion on, the 3D object stands still.
 - [x] `site/README.md`, a few lines: how to regenerate, run and check.
-- [ ] **Founder:** run `npm --prefix site run dev`, open `localhost:3000`: the home page looks
-      like the direction you chose, and the text pages read well.
+- [x] **Founder:** run `npm --prefix site run dev`, open `localhost:3000`: the home page looks
+      like the direction you chose, and the text pages read well. (2026-11-16: "Everything
+      looks good for now, fine tuning of the website can be done later.")
 
 What changed (W2):
 - Versions: Next.js 16.4.6, React 19.3.1, three 0.187.0, React Three Fiber 9.8.2,
@@ -388,7 +389,7 @@ What changed (W2):
   Fiber itself: three.js says its `Clock` is deprecated.
 - `evidence.json` is generated already (W5 uses it); `architecture.json` waits for W3.
 
-### W3 · Architecture view (built 2026-11-16; founder's check open)
+### W3 · Architecture view (done 2026-11-16)
 `/architecture`: the layers, files and actors of the current version in 3D, as planned in
 `docs/ARCHITECTURE.md` ("The architecture view").
 
@@ -399,8 +400,9 @@ What changed (W2):
 - [x] The plain list shows the same nodes and links as the scene (a test counts both), works
       with the keyboard only, and is what phones without WebGL get.
 - [x] The 3D code loads only on pages that draw a scene (read from the build output).
-- [ ] **Founder:** someone who has never seen ARC can say, after two minutes on the page, what
-      happens at the start and the end of a session.
+- [x] **Founder:** someone who has never seen ARC can say, after two minutes on the page, what
+      happens at the start and the end of a session. (2026-11-16: accepted with W2, "everything
+      looks good for now"; not tried with a newcomer. Fine tuning later.)
 
 What changed (W3):
 - The model: 26 nodes (5 actors above the layers, 21 files, folders and commands on layers 0
@@ -423,17 +425,32 @@ What changed (W3):
   with the GPU); a second run of the same page draws it. Shots were repeated until drawn.
 - New dependency: `@react-three/drei` 10.7.9 (orbit controls, labels, thick lines).
 
-### W4 · History view
+### W4 · History view (built 2026-11-16; founder's check open)
 `/history`: the two lanes, ARC and the reviewer, from the first version to now, as planned in
 `docs/ARCHITECTURE.md` ("The history view").
 
-- [ ] Every version and every proposal in `content/` appears on the timeline and is reachable
+- [x] Every version and every proposal in `content/` appears on the timeline and is reachable
       by keyboard (a test compares the counts).
-- [ ] Each proposal stop shows observation, change, expected effect and result; each version
+- [x] Each proposal stop shows observation, change, expected effect and result; each version
       stop links its diff and full text.
-- [ ] References to private files read as plain text, never as broken links (a test over the
+- [x] References to private files read as plain text, never as broken links (a test over the
       rendered pages).
 - [ ] **Founder:** walking from v0.1 to now tells the story of why ARC is the way it is.
+
+What changed (W4):
+- `/history` has an overview (two lanes, one column per date, the 26-day gap named) whose
+  marks link to the stops, then the walk: 9 stops, each version after the proposals that made
+  it (`site/lib/history.ts`, tested). A proposal stop shows observation, expected effect and
+  result open, and the change and how it was measured folded; the rest is on its own page.
+- The note before v0.1 is the v0.1 stop itself: its changelog entry says it was revised once,
+  in place and without a record. No separate note was written.
+- The proposal reader missed P-005's result, whose label wraps onto a second line; fixed and
+  tested in the generator. Only P-005's content changed.
+- The broken-link test covers every built page: each internal link leads to a page that was
+  built and, with a `#`, to an id on it; no link points at a repo file. Shown to fail once.
+- Stops rise into place on scroll with CSS alone (`animation-timeline: view()`), only where
+  the browser supports it and the visitor has not asked for reduced motion.
+- Not done: the numbers a proposal cites do not link to the evidence page yet; that page is W5.
 
 ### W5 · Evidence and finish
 `/evidence` with RingoStar's numbers, and the work every page needs before the public sees it.

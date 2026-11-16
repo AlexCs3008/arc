@@ -176,3 +176,8 @@ test('the architecture model is checked against the version text', () => {
     fails({ rituals: [{ id: 'r', name: 'R', section: 'Rituals', quote: 'Read', steps: [{ link: 'b>a', caption: 'c' }] }] }, /unknown link b>a/);
     fails({ nodes: [...model().nodes, { id: 'c', label: 'C', kind: 'file', layer: 7, section: 'After', quote: 'Other' }] }, /layer 7/);
 });
+
+test('a field label may wrap onto the next line', () => {
+    const p = parseProposal('# P-009 · 2026-12-01 · T\n- **Status:** proposed\n- **Result (a long note that\n  wraps):** it worked\n  in the end.\n');
+    assert.deepEqual(p.fields, [{ label: 'Result (a long note that wraps)', text: 'it worked\nin the end.' }]);
+});

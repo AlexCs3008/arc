@@ -48,3 +48,68 @@ test('no page loads the 3D code up front; it is fetched only when a scene mounts
     for (const file of pages)
         for (const c of three) assert.ok(!readFileSync(file, 'utf8').includes(c), `${file} loads ${c}`);
 });
+
+const versions: { product: string; version: string; diff: unknown }[] = JSON.parse(
+    readFileSync(join(site, 'content/versions.json'), 'utf8'),
+).versions;
+const proposals: { id: string }[] = JSON.parse(
+    readFileSync(join(site, 'content/proposals.json'), 'utf8'),
+).proposals;
+
+// The <li> of each stop on /history, by its data-id.
+function stops(kind: string): Map<string, string> {
+    const html = page('history.html');
+    const out = new Map<string, string>();
+    for (const m of html.matchAll(new RegExp(`<li[^>]*data-stop="${kind}" data-id="([^"]+)"[^>]*>`, 'g'))) {
+        const start = m.index ?? 0;
+        const end = html.indexOf('data-stop="', start + m[0].length);
+        out.set(m[1], html.slice(start, end < 0 ? undefined : end));
+    }
+    return out;
+}
+
+test('every version and every proposal is a stop on the history walk', () => {
+    assert.deepEqual(
+        [...stops('version').keys()].sort(),
+        versions.map((v) => `${v.product}-${v.version}`).sort(),
+    );
+    assert.deepEqual([...stops('proposal').keys()].sort(), proposals.map((p) => p.id).sort());
+});
+
+test('each proposal stop shows observation, change, expected effect and result', () => {
+    for (const [id, html] of stops('proposal')) {
+        for (const key of ['observation', 'change', 'expected', 'result']) {
+            assert.ok(html.includes(`data-field="${key}"`), `${id} has no ${key}`);
+        }
+        assert.ok(!html.includes('Not recorded yet'), `${id} is missing a field`);
+    }
+});
+
+test('each version stop links its full text, and its diff when there is one', () => {
+    const all = stops('version');
+    for (const v of versions) {
+        const html = all.get(`${v.product}-${v.version}`) ?? '';
+        const path = `/${v.product}/${v.version}`;
+        assert.ok(html.includes(`href="${path}#full-text"`), `${path} full text`);
+        if (v.diff) assert.ok(html.includes(`href="${path}#changes"`), `${path} changes`);
+    }
+});
+
+test('every internal link on every page leads to a built page and, with a #, to an id on it', () => {
+    const pages = htmlFiles(app).filter((f) => !f.includes('_global-error') && !f.includes('_not-found'));
+    const target = (path: string) => join(app, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+    let checked = 0;
+    for (const file of pages) {
+        const html = readFileSync(file, 'utf8');
+        for (const [, href] of html.matchAll(/<a[^>]* href="([^"]+)"/g)) {
+            assert.ok(!/\.md(#|$)|^(\.\.?\/)/.test(href), `${file}: ${href} points at a repo file`);
+            if (!href.startsWith('/') && !href.startsWith('#')) continue;
+            const [path, hash] = href.split('#');
+            const dest = path ? target(path) : file;
+            const text = readFileSync(dest, 'utf8');
+            if (hash) assert.ok(text.includes(`id="${hash}"`), `${file}: ${href} has no #${hash}`);
+            checked++;
+        }
+    }
+    assert.ok(checked > 100, `only ${checked} links checked`);
+});

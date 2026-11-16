@@ -52,12 +52,12 @@ export default function VersionPage({ product, version }: { product: Product; ve
                 </section>
             )}
             {v.diff && before && (
-                <section className="block">
+                <section className="block" id="changes">
                     <h2>What changed</h2>
                     <Diff diff={v.diff} from={before.version} />
                 </section>
             )}
-            <section className="block">
+            <section className="block" id="full-text">
                 <h2>Full text</h2>
                 <Markdown>{v.text}</Markdown>
             </section>

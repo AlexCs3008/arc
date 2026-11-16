@@ -103,11 +103,16 @@ export function parseProposal(text) {
     const lines = text.split('\n');
     const m = lines[0].match(/^# (P-\d{3}) · (\d{4}-\d{2}-\d{2}) · (.+)$/);
     if (!m) throw new Error(`proposal heading not understood: ${lines[0]}`);
+    // A field starts with "- **Label:**" at the start of a line; the label itself may wrap.
     const fields = [];
-    for (const line of lines.slice(1)) {
-        const f = line.match(/^- \*\*(.+?):\*\* ?(.*)$/);
-        if (f) fields.push({ label: f[1], text: f[2] });
-        else if (fields.length) fields[fields.length - 1].text += '\n' + line.replace(/^ {2}/, '');
+    for (const chunk of lines.slice(1).join('\n').split(/^- \*\*/m).slice(1)) {
+        const end = chunk.indexOf(':**');
+        if (end < 0) throw new Error(`proposal ${m[1]}: a field has no ":**" after its label`);
+        const body = chunk.slice(end + 3).split('\n');
+        fields.push({
+            label: chunk.slice(0, end).replace(/\s*\n\s*/g, ' '),
+            text: body.map((l, i) => (i === 0 ? l : l.replace(/^ {2}/, ''))).join('\n'),
+        });
     }
     for (const f of fields) f.text = f.text.trim();
     const status = fields.find((f) => f.label === 'Status')?.text ?? '';

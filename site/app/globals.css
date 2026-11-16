@@ -466,59 +466,6 @@ details.diff summary {
     color: var(--faint);
 }
 
-.timeline {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: var(--read);
-}
-
-.timeline > li {
-    position: relative;
-    padding: 0 0 36px 28px;
-    border-left: 1px solid var(--line);
-}
-
-.timeline > li::before {
-    content: '';
-    position: absolute;
-    left: -5px;
-    top: 7px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-.timeline h3 {
-    margin: 0 0 4px;
-    font-size: 20px;
-    letter-spacing: -0.02em;
-}
-
-.timeline h3 a {
-    text-decoration: none;
-}
-
-.timeline p {
-    margin: 0 0 8px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.timeline ul {
-    margin: 8px 0 0;
-    padding-left: 18px;
-    font-size: 15px;
-    color: var(--muted);
-}
-
-.lanes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-}
-
 @media (max-width: 860px) {
     .hero {
         height: auto;
@@ -536,8 +483,7 @@ details.diff summary {
     }
 
     .layers,
-    .cards,
-    .lanes {
+    .cards {
         grid-template-columns: 1fr;
     }
 
@@ -812,5 +758,200 @@ details.diff summary {
 
     .arch-panel {
         max-height: none;
+    }
+}
+
+/* History */
+.overview {
+    margin: 8px 0 72px;
+    overflow-x: auto;
+}
+
+.overview-grid {
+    display: grid;
+    gap: 1px;
+    min-width: 560px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.overview-grid > span,
+.overview-cell,
+.overview-name {
+    background: var(--bg);
+    padding: 14px 16px;
+}
+
+.overview-date {
+    font:
+        13px var(--font-geist-mono),
+        ui-monospace,
+        monospace;
+    color: var(--muted);
+}
+
+.overview-gap {
+    color: var(--faint);
+}
+
+.overview-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.overview-name span {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--faint);
+}
+
+.overview-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-content: center;
+}
+
+.mark {
+    font:
+        12px var(--font-geist-mono),
+        ui-monospace,
+        monospace;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 3px 9px;
+}
+
+.mark.version {
+    background: var(--fg);
+    color: #000;
+    font-weight: 500;
+}
+
+.mark.proposal {
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mark:hover {
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.walk {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--read);
+}
+
+.stop {
+    position: relative;
+    padding: 0 0 64px 36px;
+    border-left: 1px solid var(--line);
+    scroll-margin-top: 72px;
+}
+
+.stop::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.stop.version::before {
+    left: -9px;
+    top: 4px;
+    width: 17px;
+    height: 17px;
+    background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    box-shadow: none;
+}
+
+.stop h3 {
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 6px 0 14px;
+}
+
+.stop.version h3 {
+    font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.stop h3 a {
+    text-decoration: none;
+}
+
+.stop h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+}
+
+.stop .prose {
+    font-size: 16px;
+}
+
+.stop-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 14px;
+    margin: 16px 0 0;
+}
+
+.stop-links a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.field {
+    margin: 0 0 18px;
+}
+
+.field h4,
+.field summary {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.field summary {
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+details.field[open] summary {
+    color: var(--muted);
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .stop {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }

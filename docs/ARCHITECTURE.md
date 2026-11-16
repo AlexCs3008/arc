@@ -134,7 +134,7 @@ from the section, never written fresh.
 - **A visitor can:** turn and zoom; pull the layers apart; click a node for its quoted text and
   its section; play a ritual; read the same content as a plain list.
 
-### The history view
+### The history view (built in W4)
 Two lanes on one timeline, ARC and the reviewer, because most change so far is the reviewer's
 (three versions, five proposals) while ARC is still at v0.1. Each version is a stop; between two
 stops are the proposals that made the second. A visitor walks it in order: a version's changelog
@@ -147,5 +147,6 @@ Built in W2: `/` (what ARC is, from the newest version's opening, and the layers
 that come apart on scroll), `/history` (a plain list for now), `/arc/[version]` and
 `/reviewer/[version]` (changelog entry, proposals, diff, full text), `/proposals/[id]`.
 Built in W3: `/architecture` (the scene, its panel, the six rituals, and the same content as a
-list). Planned: the timeline in `/history` (W4), `/evidence` (W5).
+list). Built in W4: `/history` (an overview in two lanes and the walk, stop by stop).
+Planned: `/evidence` (W5).
 `site/test/` checks the built pages against the content after `next build`.

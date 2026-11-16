@@ -205,7 +205,11 @@
         },
         {
           "label": "Not proposed here",
-          "text": "reviewing every run automatically, or folding run reviews into the\nmanager's scores. The founder chose to decide case by case.\n- **Result (2026-11-16, 3 runs reviewed twice: the longest `a38a44e1`, the shortest\n`a99f3a44`, and `a017c095`, which received a later message):** three of four agent marks met.\n(a) Met: digests of 8,794, 2,275 and 5,173 tokens; no review cost more than 0.07 dollars.\n(b) Met: the two reviews of each run differ by at most 1 on every score.\n(c) Partly met: all six \"asked and done\" sentences name `[M]` lines; only two carry a count\nof requests. A run usually has one request, the task, and the reviewer then skips the count.\n(d) Met: tests show a session's record and a run's record are found apart, and reviewing a\nsession writes one record.\n(e) Open, **Founder:** read one run's review next to its manager's in `SUMMARY.md`.\nNot tried: `/review-run` typed by a person, and `/review` typed inside an open run."
+          "text": "reviewing every run automatically, or folding run reviews into the\nmanager's scores. The founder chose to decide case by case."
+        },
+        {
+          "label": "Result (2026-11-16, 3 runs reviewed twice: the longest `a38a44e1`, the shortest `a99f3a44`, and `a017c095`, which received a later message)",
+          "text": "three of four agent marks met.\n(a) Met: digests of 8,794, 2,275 and 5,173 tokens; no review cost more than 0.07 dollars.\n(b) Met: the two reviews of each run differ by at most 1 on every score.\n(c) Partly met: all six \"asked and done\" sentences name `[M]` lines; only two carry a count\nof requests. A run usually has one request, the task, and the reviewer then skips the count.\n(d) Met: tests show a session's record and a run's record are found apart, and reviewing a\nsession writes one record.\n(e) Open, **Founder:** read one run's review next to its manager's in `SUMMARY.md`.\nNot tried: `/review-run` typed by a person, and `/review` typed inside an open run."
         }
       ]
     }
