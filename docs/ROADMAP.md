@@ -478,6 +478,75 @@ What changed (W5):
   faint text colour raised for contrast. Reports in `evals/local/lighthouse/`.
 - Shared cards point at `http://localhost:3000` until the domain is set (`SITE_URL`, W6).
 
+### Fine tuning before the deploy · F1 to F5 (planned 2026-11-16; D-015)
+The founder read the first version and changed its direction: a light, matte, story-led site
+that says it is a study. Read first: D-015, `research/2026-11-16-site-first-visit.md` (what three
+first-time visitors understood, and ten proposed changes), `research/2026-11-16-site-references.md`
+(what to take from other sites), and `docs/FOUNDER_NOTES.md` (read only). The site as built in W5
+is the starting point; its screenshots and a page-visit script are in
+`evals/local/site-fine-tuning/` (not committed).
+
+Every phase keeps: `scripts/check.sh` passing; no number typed into a page; the site reading only
+`site/content/`; a plain version of every 3D view; reduced motion respected; each page looked at
+in the browser at laptop and phone width before it is called done.
+
+#### F1 · Theme, frame and windows
+- [ ] Light theme tokens: an off-white ground, dark text, six matte colours, one per layer, used
+      for that layer everywhere. Contrast passes the accessibility audit.
+- [ ] Header with the new menu (the story, how it works, the reviewer, evidence, changes) and the
+      current page marked. Footer names the author with a link to the GitHub profile.
+- [ ] A window component: opens over the page, scrolls inside, closes with a button, the Escape
+      key and a click outside, returns focus, and has its own address so it can be linked.
+- [ ] The full text of every ARC and reviewer version, and every proposal, opens in a window,
+      with a contents list and the archive note below the text. The old pages still resolve.
+- [ ] No table or strip is cut off at phone width without a visible way to reach the rest.
+- [ ] **Founder:** the colours and the type are what you meant by light, colourful and matte.
+
+#### F2 · The home page as a tour
+- [ ] About seven screens that move sideways with buttons, arrow keys and swipe, with a visible
+      position and the length said at the start: the question and the state of the study; the
+      problem (from `docs/BRIEF.md`); the idea in one labelled picture of the six layers; a day
+      with ARC (the rituals); how it is checked (the reviewer); what is known and not known so
+      far; what comes next and who is behind it.
+- [ ] Each screen has one idea, a few sentences and one picture. Each of ARC's words is explained
+      where it first appears; layer cards say what the layer is for, file names beneath.
+- [ ] The layer labels are never cut off at any width from 360 to 1920.
+- [ ] With reduced motion, or without scripts, the tour reads as a plain page from top to bottom.
+- [ ] **Founder:** the tour tells the story you want, and the sentence about RingoStar is one you
+      are willing to publish.
+
+#### F3 · How it works
+- [ ] The architecture view in the new look, opening with one ritual lit instead of every line;
+      the scene and its caption fit one laptop screen and one phone screen together.
+- [ ] The long lists under the scene fold away or move into windows.
+- [ ] The React error on this page ("Attempted to synchronously unmount a root") is gone, and
+      `THREE.Clock` is replaced.
+- [ ] **Founder:** the view is prettier than before and still easy to follow.
+
+#### F4 · The reviewer, changes and evidence
+- [ ] A page for the session reviewer: what it is, what it sees and cannot see, its six scores,
+      which model runs it, what it costs, its limits. Built from the reviewer's published text
+      and the review numbers.
+- [ ] Changes (was History): says plainly that every proposal so far changed the reviewer and
+      ARC's text is still v0.1. Versions on a sideways rail; each proposal as three plain lines
+      (noticed, changed, result) with the full record in a window.
+- [ ] Evidence: "what this shows" and "what it cannot show yet" in words above the numbers; one
+      line saying the reviewer's scores changed because its rubric changed; the table of every
+      conversation gone or folded into one summary row; a session id opens that session's
+      numbers in a window.
+- [ ] The mismatches are fixed or explained: the score scale said two ways, 7 agents against
+      eight rows, 19 scorecards against 20, "ARC v0.1" in the footer of reviewer pages.
+- [ ] **Founder:** the evidence page claims nothing the numbers do not show (carried from W5), and
+      the changes page tells why things are the way they are (carried from W4).
+
+#### F5 · Finish and walk it again
+- [ ] Lighthouse, mobile, on every menu page: accessibility at least 95, performance at least 80.
+- [ ] Titles, descriptions and the share image match the new look and wording.
+- [ ] The first-visit walk is repeated with three fresh agents on a model other than Fable, with
+      the same three visitors and questions; a short comparison is added to `research/`.
+- [ ] `docs/ARCHITECTURE.md` ("The website") and `site/README.md` describe the site as it now is.
+- [ ] **Founder:** this is what you want the public to see. Then W6.
+
 ### W6 · First deploy to Vercel
 On the founder's word.
 
