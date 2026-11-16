@@ -31,9 +31,8 @@ Updated: 2026-11-16 (reviewer v0.3 published; reviews only when the founder asks
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
-- Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read the
-  delegation line of `6f28dcef` and `7d4b47d0` (fair?), and one run's review next to its
-  manager's. Try `/review-run` in a manager session, and `/review` inside an open run.
+- Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read one run's
+  review next to its manager's (the delegation line is marked fair). Try `/review-run` in a manager session, and `/review` inside an open run.
 - E3.1, your check: type `/review` at the end of a session here. The review of the session
   that built it is marked (5, fair, with your note).
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
