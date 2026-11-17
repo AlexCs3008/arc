@@ -598,20 +598,23 @@ Needs the founder first: logged in to Vercel in this terminal, and the project n
 - [x] Through `vercel curl`, every menu page and one window per kind answer 200; the share card's
       address uses `SITE_URL`; `/history` still leads to `/changes`; an unknown page is a 404.
 - [x] The address goes to the founder, with what to open first.
-- [ ] **Founder:** logged in to Vercel, the deployed site is what you want the public to see, at
-      laptop and phone width.
+- [x] **Founder:** logged in to Vercel, the deployed site is what you want the public to see, at
+      laptop and phone width (2026-11-17: "make the site public").
 
 #### W6.3 · Public
 Only on the founder's word.
-- [ ] Protection is changed so the production address opens without a login while preview and
+- [x] Protection is changed so the production address opens without a login while preview and
       deployment addresses still ask for one. Vercel's API names Standard Protection
       `all_except_custom_domains`, which may keep a `.vercel.app` address closed; if it does, the
       setting is (Legacy) Standard Protection, which leaves up-to-date production addresses open.
-      Checked by requests without a login, not assumed.
-- [ ] Lighthouse, mobile, on every menu page of the live site: accessibility at least 95,
-      performance at least 80 (as F5 required locally).
-- [ ] `robots.txt` and `sitemap.xml` answer on the live address; a page shows its share card.
-- [ ] `docs/STATUS.md` and `site/README.md` say how to deploy again: regenerate content, run the
+      Checked by requests without a login, not assumed: Standard Protection was enough;
+      `arc-study-self.vercel.app` answers 200, the team and deployment addresses redirect to login.
+- [x] Lighthouse, mobile, on every menu page of the live site: accessibility at least 95,
+      performance at least 80 (as F5 required locally). All five pages: 100 in all four categories
+      (`LIGHTHOUSE_URL` added to `scripts/site-lighthouse.mjs`).
+- [x] `robots.txt` and `sitemap.xml` answer on the live address; a page shows its share card
+      (its address uses the live site; the image answers 200). No `noindex` on production.
+- [x] `docs/STATUS.md` and `site/README.md` say how to deploy again: regenerate content, run the
       check, commit, `vercel` from `site/` for a protected preview, `vercel --prod` only on the
       founder's word.
 - [ ] **Founder:** the public address works for you from a browser where you are not logged in.

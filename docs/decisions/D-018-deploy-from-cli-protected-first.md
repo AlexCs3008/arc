@@ -16,5 +16,6 @@
   before the first deploy, W6.2 stops; even then only allowlisted content would be exposed.
 - **As built (2026-11-17):** project `arc-study`, address `arc-study-self.vercel.app` (the plain
   name was taken). The CLI made the project with no framework; it is set to Next.js on the
-  project, not in a file.
+  project, not in a file. Public since 2026-11-17 with Standard Protection, which left the
+  `.vercel.app` production address open as hoped.
 - **Supersedes / Superseded by:** none. Refines W6 as first written in the roadmap (D-012, D-014).

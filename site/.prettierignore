@@ -3,3 +3,4 @@ node_modules
 content
 package-lock.json
 next-env.d.ts
+.vercel

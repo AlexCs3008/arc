@@ -1,5 +1,6 @@
 // Runs Lighthouse (mobile) on the built site and saves the reports in evals/local/lighthouse/.
 //   npm --prefix site run build && node scripts/site-lighthouse.mjs [path ...]
+// With LIGHTHOUSE_URL set (for example the live site), it checks that address instead (W6.3).
 // Fails when accessibility is under 95 or performance under 80 on any page (W5).
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -7,17 +8,26 @@ import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = join(root, 'evals/local/lighthouse');
-const paths = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/history', '/architecture', '/evidence'];
+const paths = process.argv.slice(2).length
+    ? process.argv.slice(2)
+    : ['/', '/architecture', '/reviewer', '/evidence', '/changes'];
 const PORT = 3200;
+const remote = process.env.LIGHTHOUSE_URL?.replace(/\/+$/, '');
+const base = remote ?? `http://localhost:${PORT}`;
 const LIMITS = { accessibility: 95, performance: 80 };
 
 mkdirSync(out, { recursive: true });
-const server = spawn(join(root, 'site/node_modules/.bin/next'), ['start', '-p', String(PORT)], { cwd: join(root, 'site'), stdio: 'ignore' });
+const server = remote
+    ? null
+    : spawn(join(root, 'site/node_modules/.bin/next'), ['start', '-p', String(PORT)], {
+          cwd: join(root, 'site'),
+          stdio: 'ignore',
+      });
 let failed = false;
 try {
     for (let i = 0; i < 50; i++) {
         try {
-            await fetch(`http://localhost:${PORT}/`);
+            await fetch(`${base}/`);
             break;
         } catch {
             await new Promise((r) => setTimeout(r, 200));
@@ -27,7 +37,7 @@ try {
         const name = path === '/' ? 'home' : path.slice(1).replace(/\//g, '-');
         const file = join(out, `${name}.json`);
         execFileSync(join(root, 'site/node_modules/.bin/lighthouse'), [
-            `http://localhost:${PORT}${path}`,
+            `${base}${path}`,
             '--output=json',
             `--output-path=${file}`,
             '--chrome-flags=--headless=new',
@@ -46,6 +56,6 @@ try {
         }
     }
 } finally {
-    server.kill();
+    server?.kill();
 }
 process.exit(failed ? 1 : 0);

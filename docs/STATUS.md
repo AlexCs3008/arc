@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-17 (website version 1 deployed behind a Vercel login, W6.1 and W6.2; not public)
+Updated: 2026-11-17 (website version 1 public at https://arc-study-self.vercel.app; W6 done)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -26,13 +26,12 @@ Updated: 2026-11-17 (website version 1 deployed behind a Vercel login, W6.1 and 
   it is a study; the home page a seven-screen tour; long texts in windows (D-016); the 3D view in
   plain three.js (D-017); the reviewer page; Changes (was History); evidence in words. Second
   visitor walk: `research/2026-11-16-site-second-visit.md`. Accepted by the founder as version 1
-  of the website (2026-11-17). Deployed to Vercel (W6.1, W6.2; D-018) at
-  https://arc-study-self.vercel.app, behind a Vercel login: not public yet.
+  of the website (2026-11-17). Public since 2026-11-17 at https://arc-study-self.vercel.app
+  (W6, D-018); Lighthouse 100 on all five menu pages of the live site.
 - A private GitHub repo as `origin`. Everything up to F5 is pushed (2026-11-16); the W6 plan and
-  W6.1 to W6.2 are committed, not pushed.
-- Vercel project `arc-study`, linked from `site/` only, no Git connection, protection on all
-  deployments. Deploy again: `vercel` from `site/` (a protected preview); production only on
-  your word.
+  W6.1 to W6.3 are pushed (2026-11-17).
+- Vercel project `arc-study`, linked from `site/` only, no Git connection. Standard
+  Protection: the production address is public, previews need a Vercel login.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -41,11 +40,13 @@ Updated: 2026-11-17 (website version 1 deployed behind a Vercel login, W6.1 and 
   `node scripts/review-session.mjs <id> ringostar`
 - After a fresh clone: `lefthook install` and `npm --prefix site ci`
 - Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
+- Deploy: see `site/README.md`, "Deploying". `vercel` from `site/` is a protected preview;
+  `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- W6.2, your check: logged in to Vercel, open https://arc-study-self.vercel.app at laptop and
-  phone width; say whether it is what you want the public to see. Then "Make the site public"
-  (W6.3).
+- W6.3, your check: open https://arc-study-self.vercel.app in a private window (not logged in to
+  Vercel) and on your phone. A custom domain, if you want one, is your choice; it needs one
+  redeploy with a new `SITE_URL`.
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
@@ -68,8 +69,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Make the site public" (W6.3) - after your check of the protected site. Read first: W6.3 in
-  the roadmap and D-018.
+- "Work through the waiting items" - the older items above (the old `ARC.md` link, D-008, the
+  reviewer and E2.3 checks), which you set aside for another session.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Research how other teams structure agent work" - phase R1.
