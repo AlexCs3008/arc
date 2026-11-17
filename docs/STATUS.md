@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-17 (website version 1 accepted; W6 deploy planned, D-018; not deployed)
+Updated: 2026-11-17 (website version 1 deployed behind a Vercel login, W6.1 and W6.2; not public)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -26,8 +26,13 @@ Updated: 2026-11-17 (website version 1 accepted; W6 deploy planned, D-018; not d
   it is a study; the home page a seven-screen tour; long texts in windows (D-016); the 3D view in
   plain three.js (D-017); the reviewer page; Changes (was History); evidence in words. Second
   visitor walk: `research/2026-11-16-site-second-visit.md`. Accepted by the founder as version 1
-  of the website (2026-11-17). Not deployed; W6 is planned (D-018).
-- A private GitHub repo as `origin`. Everything up to F5 is pushed (2026-11-16); nothing is deployed.
+  of the website (2026-11-17). Deployed to Vercel (W6.1, W6.2; D-018) at
+  https://arc-study-self.vercel.app, behind a Vercel login: not public yet.
+- A private GitHub repo as `origin`. Everything up to F5 is pushed (2026-11-16); the W6 plan and
+  W6.1 to W6.2 are committed, not pushed.
+- Vercel project `arc-study`, linked from `site/` only, no Git connection, protection on all
+  deployments. Deploy again: `vercel` from `site/` (a protected preview); production only on
+  your word.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -38,9 +43,9 @@ Updated: 2026-11-17 (website version 1 accepted; W6 deploy planned, D-018; not d
 - Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
 
 ## Waiting on the founder
-- W6, before it can start: log in to Vercel in a terminal here (`! vercel login`) and choose the
-  project name, which sets the address `<name>.vercel.app` (proposed: `arc-study`). The other W6
-  choices are under "Decisions for your review (W6)" in the roadmap.
+- W6.2, your check: logged in to Vercel, open https://arc-study-self.vercel.app at laptop and
+  phone width; say whether it is what you want the public to see. Then "Make the site public"
+  (W6.3).
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
@@ -63,8 +68,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Implement W6.1 and W6.2" - ready the upload and make a protected first deploy, after you have
-  logged in to Vercel and named the project. Read first: W6 in the roadmap and D-018.
+- "Make the site public" (W6.3) - after your check of the protected site. Read first: W6.3 in
+  the roadmap and D-018.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Research how other teams structure agent work" - phase R1.

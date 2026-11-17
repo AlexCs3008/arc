@@ -570,36 +570,44 @@ Checked in Vercel's documentation on 2026-11-17, and relied on below **[O]**:
   pages the public cannot yet see.
 
 #### W6.1 · Ready to upload (local)
-- [ ] `site/package.json` pins `engines.node` to `24.x`, matching CI and the check command.
-- [ ] `site/.vercelignore` is an allowlist (`/*`, then `!` lines): only what `next build` needs.
+- [x] `site/package.json` pins `engines.node` to `24.x`, matching CI and the check command.
+- [x] `site/.vercelignore` is an allowlist (`/*`, then `!` lines): only what `next build` needs.
       A dry run lists every file that would go up; none is outside `site/`, and none is a test,
-      a build cache, `node_modules` or an environment file.
-- [ ] `robots.txt` and `sitemap.xml` from the app, both built from `SITE_URL`; the sitemap names
-      every menu page and every window's own address.
-- [ ] A test that fails if `SITE_URL` is missing in a production build, so share cards never
+      a build cache, `node_modules` or an environment file (62 files: `app`, `components`,
+      `content`, `lib` and four config files; `.env.local` among the ignored).
+- [x] `robots.txt` and `sitemap.xml` from the app, both built from `SITE_URL`; the sitemap names
+      every menu page and every window's own address (a build test compares it with every page
+      built, shown failing once).
+- [x] A test that fails if `SITE_URL` is missing in a production build, so share cards never
       point at `localhost` (shown failing once).
-- [ ] `scripts/check.sh` passes.
+- [x] `scripts/check.sh` passes.
 
 #### W6.2 · A protected first deploy
 Needs the founder first: logged in to Vercel in this terminal, and the project name chosen.
-- [ ] The project is created from the CLI with the chosen name, linked from `site/` only, with no
-      Git repository connected (D-018). `.vercel/` stays out of git.
-- [ ] Before anything is deployed, the project's protection reads back as "All Deployments" with
-      Vercel Authentication. If it does not, stop.
-- [ ] `SITE_URL` is set for Production to the project's address, `https://<name>.vercel.app`.
-- [ ] The first deploy runs from `site/`; its build log shows Node 24 and `next build` passing.
-- [ ] A request without a login gets the Vercel login page, not the site, on the project address
-      and on the deployment's own address.
-- [ ] Through `vercel curl`, every menu page and one window per kind answer 200; the share card's
-      address uses `SITE_URL`; `/history` still leads to `/changes`.
-- [ ] The address goes to the founder, with what to open first.
+- [x] The project is created from the CLI with the chosen name, linked from `site/` only, with no
+      Git repository connected (D-018). `.vercel/` stays out of git. The CLI made the project
+      with no framework, which the dry run showed as "Other"; it is set to Next.js on the project.
+- [x] Before anything is deployed, the project's protection reads back as "All Deployments" with
+      Vercel Authentication (`deploymentType: all`, set through the API). If it does not, stop.
+- [x] `SITE_URL` is set for Production to the project's address. `arc-study.vercel.app` belongs
+      to someone else; Vercel gave the project `https://arc-study-self.vercel.app`.
+- [x] The first deploy runs from `site/`; its build log shows `next build` passing (99 pages);
+      the deployment's settings show Node 24.x.
+- [x] A request without a login gets the Vercel login page, not the site, on the project address
+      and on the deployment's own address (302 to `vercel.com/sso-api`).
+- [x] Through `vercel curl`, every menu page and one window per kind answer 200; the share card's
+      address uses `SITE_URL`; `/history` still leads to `/changes`; an unknown page is a 404.
+- [x] The address goes to the founder, with what to open first.
 - [ ] **Founder:** logged in to Vercel, the deployed site is what you want the public to see, at
       laptop and phone width.
 
 #### W6.3 · Public
 Only on the founder's word.
-- [ ] Protection is switched to Standard Protection: the production address opens without a
-      login; preview and deployment addresses still ask for one.
+- [ ] Protection is changed so the production address opens without a login while preview and
+      deployment addresses still ask for one. Vercel's API names Standard Protection
+      `all_except_custom_domains`, which may keep a `.vercel.app` address closed; if it does, the
+      setting is (Legacy) Standard Protection, which leaves up-to-date production addresses open.
+      Checked by requests without a login, not assumed.
 - [ ] Lighthouse, mobile, on every menu page of the live site: accessibility at least 95,
       performance at least 80 (as F5 required locally).
 - [ ] `robots.txt` and `sitemap.xml` answer on the live address; a page shows its share card.
@@ -617,8 +625,8 @@ Decisions for your review (W6):
 - **Protect production for the first look, then open it** rather than deploy a public first
   version and a protected preview after it. What the founder reviews is exactly what goes public,
   with no rebuild.
-- **The project name** sets the address, `<name>.vercel.app`. Proposed: `arc-study`. If the name
-  is taken, Vercel adds a suffix; the address is read back from the CLI, not assumed.
+- **The project name** sets the address, `<name>.vercel.app`. Chosen: `arc-study`; the address
+  is `arc-study-self.vercel.app` because the plain one was taken.
 - **Search engines may index the public site** (`robots.txt` allows all). Previews are never
   indexed: Vercel marks them `noindex` and protects them.
 - **No analytics** on the site for now. Adding any is a decision of its own.

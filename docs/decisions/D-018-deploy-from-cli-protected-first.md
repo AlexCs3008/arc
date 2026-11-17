@@ -14,4 +14,7 @@
 - **Consequences:** Vercel never holds the repo, and a push never deploys. Each deploy is a
   command someone runs, and CI does not deploy. If the protection setting fails to read back
   before the first deploy, W6.2 stops; even then only allowlisted content would be exposed.
+- **As built (2026-11-17):** project `arc-study`, address `arc-study-self.vercel.app` (the plain
+  name was taken). The CLI made the project with no framework; it is set to Next.js on the
+  project, not in a file.
 - **Supersedes / Superseded by:** none. Refines W6 as first written in the roadmap (D-012, D-014).
