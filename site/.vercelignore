@@ -1,0 +1,10 @@
+# Upload only what `next build` needs (D-018). Everything else in site/ stays local.
+/*
+!app
+!components
+!lib
+!content
+!next.config.ts
+!package.json
+!package-lock.json
+!tsconfig.json

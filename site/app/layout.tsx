@@ -6,6 +6,7 @@ import { GeistMono } from 'geist/font/mono';
 import Menu from '@/components/Menu';
 import LayerMark from '@/components/LayerMark';
 import { AUTHOR } from '@/lib/site';
+import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
 const serif = localFont({
@@ -15,11 +16,8 @@ const serif = localFont({
     display: 'swap',
 });
 
-// The public address is chosen at the first deploy (W6); until then, links in shared cards point here.
-const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000';
-
 export const metadata: Metadata = {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL(siteUrl(process.env)),
     title: { default: 'ARC', template: '%s · ARC' },
     description:
         'An open study of AI coding agents at work: ARC runs a software project with Claude Code as a small organization, and a reviewer checks whether that helps.',

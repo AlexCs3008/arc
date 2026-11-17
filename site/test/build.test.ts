@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { layout, type Architecture } from '../lib/architecture.ts';
 
 const site = join(import.meta.dirname, '..');
@@ -179,4 +179,17 @@ test('the 3D scene is plain three.js: no React renderer for it, no THREE.Clock',
     const scene = readFileSync(join(site, 'components/ArchitectureScene.tsx'), 'utf8');
     assert.ok(!/\bClock\b/.test(scene), 'THREE.Clock is used');
     assert.ok(scene.includes('THREE.Timer'));
+});
+
+test('the sitemap names every page that was built, and nothing else', () => {
+    const built = htmlFiles(app)
+        .map((f) => '/' + relative(app, f).replace(/\.html$/, ''))
+        .filter((p) => !p.startsWith('/_') && !p.startsWith('/(.)'))
+        .map((p) => (p === '/index' ? '' : p))
+        .sort();
+    const listed = [...page('sitemap.xml.body').matchAll(/<loc>[^<]*?:\/\/[^/<]+([^<]*)<\/loc>/g)]
+        .map((m) => m[1])
+        .sort();
+    assert.deepEqual(listed, built);
+    assert.match(page('robots.txt.body'), /^Sitemap: \S+\/sitemap\.xml$/m);
 });
