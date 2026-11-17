@@ -1,4 +1,4 @@
-# 2026-11-16 · F1: the light theme, the new frame and windows for long texts
+# 2026-11-16 · F1 to F5: the fine tuning of the site before its first deploy
 
 - **Founder:** "Implement F1 to F5: the fine tuning of the website before its first deploy. Stop
   after F1 for my check of the look, then continue through F5 when I say so."
@@ -66,4 +66,11 @@
     correct as written: four marks are the agent's, the fifth is the founder's; its plain line
     says so.
   - The dev server once looped reloading `/evidence`; a stale `.next/dev` cache, moved aside.
-- **Next:** F5.
+- **F5, finish and walk it again:** the share image, titles and descriptions in the new wording;
+  Lighthouse mobile on the five menu pages: accessibility 100 and performance 100 on each (the
+  tour dots were widened to pass the target-size audit). `docs/ARCHITECTURE.md` ("The website")
+  and `site/README.md` rewritten. The first-visit walk repeated with three Sonnet agents:
+  `research/2026-11-16-site-second-visit.md`. All three now say it is a study, name the author,
+  RingoStar and what comes next. Fixed from their reports: the counts reconciled on the tour,
+  charter, notes and inbox explained, the evidence table's terms explained, the 3D page's margin.
+- **Next:** the founder's checks for F2 to F5, then W6 on the founder's word.

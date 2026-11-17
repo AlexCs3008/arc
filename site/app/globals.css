@@ -535,7 +535,11 @@ h3 {
     }
 
     .tour-dot {
-        width: 18px;
+        width: 24px;
+    }
+
+    .back-word {
+        display: none;
     }
 
     .tour-bar-row {
@@ -1039,7 +1043,7 @@ dialog.window::backdrop {
 
 /* Architecture */
 .wrap.wide {
-    max-width: 1440px;
+    max-width: 1280px;
 }
 
 .arch-head {

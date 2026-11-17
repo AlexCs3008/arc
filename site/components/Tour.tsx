@@ -77,10 +77,11 @@ export default function Tour({ titles, children }: { titles: string[]; children:
                         <button
                             type="button"
                             className="button secondary"
+                            aria-label="Back"
                             onClick={() => go(index - 1)}
                             disabled={index === 0}
                         >
-                            <span aria-hidden="true">&larr;</span> Back
+                            <span aria-hidden="true">&larr;</span> <span className="back-word">Back</span>
                         </button>
                         <div className="tour-dots">
                             {titles.map((t, i) => (

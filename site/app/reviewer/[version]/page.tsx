@@ -16,7 +16,7 @@ export async function generateMetadata({
     const { version } = await params;
     return {
         title: `${productName.reviewer} v${version}`,
-        description: findVersion('reviewer', version)?.title ?? undefined,
+        description: `The full text of ${productName.reviewer} v${version}, in its original words: ${findVersion('reviewer', version)?.title ?? ''}.`,
     };
 }
 

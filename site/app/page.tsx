@@ -103,8 +103,9 @@ export default function Home() {
                         it: how the agents perform, how to measure that, and what to change.
                     </p>
                     <p className="state">
-                        Where it stands: one project, {t.conversations} saved conversations, {reviewed} of
-                        them scored by a reviewer that is still being tuned, and no conclusion yet.
+                        Where it stands: one project, {t.conversations} saved conversations ({t.beforeArc}{' '}
+                        before ARC, {t.afterArc} with it), {reviewed} of them scored by a reviewer that is
+                        still being tuned, and no conclusion yet.
                     </p>
                     <p className="byline">
                         By {AUTHOR.name} &middot; <a href={AUTHOR.url}>GitHub: {AUTHOR.github}</a>
@@ -183,7 +184,8 @@ export default function Home() {
                     <p>
                         These fixed steps are ARC&apos;s rituals. At the start an agent reads a few short
                         files, never everything. At the end it writes down what it did, what it checked and
-                        what it did not.
+                        what it did not. Each agent has a charter (its job description: what it owns and must
+                        not touch), notes (where it left off) and an inbox (work other agents handed it).
                     </p>
                     {start && (
                         <ol className="steps">
@@ -222,12 +224,14 @@ export default function Home() {
                     <h3>Known</h3>
                     <ul>
                         <li>
-                            One project has run on ARC for {t.afterArc} saved conversations, with{' '}
-                            {inWords(agents.length)} agents at work.
+                            One project has run on ARC for {t.afterArc} saved conversations:{' '}
+                            {t.afterArc - t.agentRuns} the founder started and {t.agentRuns} agent runs a
+                            manager started, with {inWords(agents.length)} agents at work.
                         </li>
                         <li>
-                            The reviewer has written {t.reviews} scorecards for ${t.reviewCostUsd.toFixed(2)}{' '}
-                            in all.{' '}
+                            The reviewer has written {t.reviews} scorecards on {reviewed} of these
+                            conversations (some twice, to see whether it agrees with itself), for $
+                            {t.reviewCostUsd.toFixed(2)} in all.{' '}
                             {toReviewer === proposals.length
                                 ? `All ${inWords(proposals.length)} changes made so far went to the reviewer, the measuring tool;`
                                 : `${cap(inWords(toReviewer))} of the ${inWords(proposals.length)} changes made so far went to the reviewer;`}{' '}

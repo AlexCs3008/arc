@@ -541,11 +541,11 @@ in the browser at laptop and phone width before it is called done.
       the changes page tells why things are the way they are (carried from W4).
 
 #### F5 · Finish and walk it again
-- [ ] Lighthouse, mobile, on every menu page: accessibility at least 95, performance at least 80.
-- [ ] Titles, descriptions and the share image match the new look and wording.
-- [ ] The first-visit walk is repeated with three fresh agents on a model other than Fable, with
+- [x] Lighthouse, mobile, on every menu page: accessibility at least 95, performance at least 80.
+- [x] Titles, descriptions and the share image match the new look and wording.
+- [x] The first-visit walk is repeated with three fresh agents on a model other than Fable, with
       the same three visitors and questions; a short comparison is added to `research/`.
-- [ ] `docs/ARCHITECTURE.md` ("The website") and `site/README.md` describe the site as it now is.
+- [x] `docs/ARCHITECTURE.md` ("The website") and `site/README.md` describe the site as it now is.
 - [ ] **Founder:** this is what you want the public to see. Then W6.
 
 ### W6 · First deploy to Vercel

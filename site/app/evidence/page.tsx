@@ -122,7 +122,9 @@ export default function EvidencePage() {
                     Medians per conversation. With {inWords(before.n)} conversations before ARC, these columns
                     describe; they do not compare. The work differed from one conversation to the next, and a
                     longer or costlier conversation is not a worse one. A manager&apos;s cost includes the
-                    agent runs it started, which record none of their own.
+                    agent runs it started, which record none of their own. Active minutes leave out pauses of
+                    five minutes or more; the context filling up means the conversation grew too long for the
+                    model and was summarized.
                 </p>
                 <Sideways label="Before ARC and with it">
                     <table className="data">

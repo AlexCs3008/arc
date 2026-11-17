@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-16 (website: W2 to W5 built; fine tuning F1 built, F2 to F5 next, D-015, D-016; not deployed)
+Updated: 2026-11-16 (website: W2 to W5 and the fine tuning F1 to F5 built, D-015 to D-017; not deployed)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -22,11 +22,10 @@ Updated: 2026-11-16 (website: W2 to W5 built; fine tuning F1 built, F2 to F5 nex
   history. W3: `/architecture`, ARC v0.1 in 3D with six rituals, every label quoted from the
   text, and a plain list. W4: `/history`, every version and proposal in order. W5: `/evidence`,
   metadata, share image; Lighthouse 100 on four pages. Not deployed.
-- The fine tuning of the site (D-015, roadmap F1 to F5): a light, matte, story-led site that
-  says it is a study. Built: F1 (light theme, layer colours, menu, author, windows; D-016), F2
-  (the home page as a seven-screen tour), F3 (the architecture scene in plain three.js; D-017). Behind it: `research/2026-11-16-site-references.md`
-  and `research/2026-11-16-site-first-visit.md`. Screenshots of the site as built and a
-  page-visit script are in `evals/local/site-fine-tuning/` (not committed).
+- The fine tuning of the site (D-015, roadmap F1 to F5) is built: a light, matte site that says
+  it is a study; the home page a seven-screen tour; long texts in windows (D-016); the 3D view in
+  plain three.js (D-017); the reviewer page; Changes (was History); evidence in words. Second
+  visitor walk: `research/2026-11-16-site-second-visit.md`. Not deployed.
 - A private GitHub repo as `origin`. W1 to W5 are committed, not pushed.
 
 ## How to run
@@ -38,8 +37,9 @@ Updated: 2026-11-16 (website: W2 to W5 built; fine tuning F1 built, F2 to F5 nex
 - Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
 
 ## Waiting on the founder
-- The W4 and W5 checks (history tells why; evidence claims nothing extra) are carried into F4,
-  because both pages are reworked there.
+- F2 to F5, your checks (roadmap): the tour tells the story you want and the RingoStar sentence
+  may be published; the 3D view is prettier and easy to follow; evidence claims nothing extra and
+  Changes tells why; this is what you want the public to see. Then W6.
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
@@ -62,7 +62,6 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Continue with F2 to F5" (the fine tuning of the site, D-015), after your F1 check.
 - "Implement W6" (first deploy to Vercel, on your word; preview first), after F5. Read first:
   W6 in the roadmap; check Vercel's current documentation before relying on it.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.

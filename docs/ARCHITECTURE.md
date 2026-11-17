@@ -81,7 +81,7 @@ the schema next to it; the site's content is current, matches its schemas and le
 site's type check, lint, format check and build pass (`npm --prefix site run check`). The
 pre-commit hook runs the site's checks only when files in `site/` are staged; CI always runs them.
 
-## The website (first version built in W2; not deployed)
+## The website (built in W2 to W5, reworked in F1 to F5; not deployed)
 
 ```
 allowlisted files --scripts/site-content.mjs--> site/content/*.json --Next.js build--> Vercel
@@ -114,39 +114,60 @@ mismatch (`site/content/*.schema.json`) and on a leak.
 
 The site's code (`site/app`, `site/components`, `site/lib/content.ts`) imports only these JSON
 files; a test (`scripts/test/site-boundary.test.mjs`) fails if any site source imports a path
-outside `site/` or the file system. All pages are static. The 3D object on `/`
-(`components/LayersScene.tsx`) loads only in the browser, and only on that page.
+outside `site/` or the file system. All pages are static. Every number a page shows is computed
+from the content files; a test fails on a digit typed into a page.
 
-### The architecture view (built in W3)
+Text written for the site, not taken from the repo (D-015): the tour on `/`, the purpose of each
+layer and the author (`site/lib/site.ts`), the three plain lines of each proposal
+(`site/lib/story.ts`), and the short explanations on each page. It is public, and the original
+text is always one click away.
+
+### The look (F1, D-015, D-016)
+A light, matte theme: off-white ground, dark text, and one colour per ARC layer (a plain value
+for shapes, a darker "ink" for text), used wherever that layer appears: the figures, the 3D
+plates, the layer headings in ARC's text and its contents list. Newsreader (a serif, served by
+the site) for headings, Geist for text and labels.
+
+### Windows (F1)
+A long text opens over the page instead of sending the reader away. Each version of ARC and of
+the reviewer, each proposal and each RingoStar conversation has its own page (`/arc/[version]`,
+`/reviewer/[version]`, `/proposals/[id]`, `/sessions/[id]`), and a click inside the site opens
+that page in a window through an intercepted route in the `@modal` slot
+(`app/@modal/(.)…`). The window is a `<dialog>` (`components/Window.tsx`): it has the page's
+address, scrolls inside, closes with its button, Escape or a click outside (one step back in
+history), and returns focus to the link that opened it. A link from one window to another
+replaces it. Versions show a contents list, and the note on where the text comes from below it.
+
+### The home page as a tour (F2)
+Seven screens, each one idea, a few sentences and one drawn SVG figure built from the content
+files (`components/Figures.tsx`): the question and the state of the study, the problem, the six
+layers, the start-of-session ritual, the reviewer, what is known, what comes next.
+`components/Tour.tsx` turns the screens into a sideways track (scroll snap, buttons, arrow keys,
+swipe); without scripts or with reduced motion they are one plain page.
+
+### The architecture view (W3, reworked in F3, D-017)
 ARC's text is prose, so the shape of the architecture is written by hand once per ARC version in
-`site/model/architecture.json`; the generator checks it and writes `content/architecture.json`. Each node names the section of ARC it comes from, and a test
-fails if that section heading does not exist in that version's text; the panel text is quoted
-from the section, never written fresh.
-- **Layers:** the six layers (0 Foundation to 5 Rituals) as planes.
-- **Nodes on a layer:** files and folders (`CLAUDE.md`, `PROCESS.md`, `STATUS.md`, `NOTES.md`,
-  `INBOX.md`, `log/`, `decisions/`, `ROSTER.md`, charters, the check command, ...).
-- **Actors:** the founder, a general session, the manager, a role agent, HR, the reviewer.
-- **Links, typed:** reads at start, writes at end, hands off to, hires, assigns, approves,
-  checks, reviews.
-- **Rituals:** an ordered list of links (start of session, end of session, a handoff, the manager
-  delegating, hiring, a change to ARC itself), played as movement along the links with one
+`site/model/architecture.json`; the generator checks it and writes `content/architecture.json`.
+Each node names the section of ARC it comes from, and a test fails if that section heading does
+not exist in that version's text; the panel quotes the section.
+- **Layers, nodes, actors, typed links and rituals** as before: six plates, the files and
+  folders on them, the founder and the agents above, and six rituals as ordered links with one
   caption per step.
-- **A visitor can:** turn and zoom; pull the layers apart; click a node for its quoted text and
-  its section; play a ritual; read the same content as a plain list.
+- **The scene** is plain three.js (`components/ArchitectureScene.tsx`): `THREE.Timer`, three's
+  `OrbitControls`, and one HTML layer of labels moved by projecting each node every frame. It
+  opens with the first ritual lit at step one; the active link is drawn thick with moving dots.
+  The three.js code loads only on this page, in the browser.
+- **In words below it:** the rituals as cards; every node with its quote and every link, folded.
 
-### The history view (built in W4)
-Two lanes on one timeline, ARC and the reviewer, because most change so far is the reviewer's
-(three versions, five proposals) while ARC is still at v0.1. Each version is a stop; between two
-stops are the proposals that made the second. A visitor walks it in order: a version's changelog
-line, then each proposal (observation, change, expected effect, result), then the diff, then the
-full text. A note before v0.1 says it was revised once in place, without a record. The numbers a
-proposal cites link to the evidence page.
+### Changes (W4, reworked in F4)
+`/changes` (the old `/history` redirects): a sentence on the state (so far every proposal changed
+the reviewer; ARC is still v0.1), the timeline strip in two lanes, every version on a sideways
+rail, and every proposal in three plain lines (noticed, changed, result) with the full record in
+a window.
 
 ### Pages
-Built in W2: `/` (what ARC is, from the newest version's opening, and the layers as glass plates
-that come apart on scroll), `/history` (a plain list for now), `/arc/[version]` and
-`/reviewer/[version]` (changelog entry, proposals, diff, full text), `/proposals/[id]`.
-Built in W3: `/architecture` (the scene, its panel, the six rituals, and the same content as a
-list). Built in W4: `/history` (an overview in two lanes and the walk, stop by stop).
-Planned: `/evidence` (W5).
-`site/test/` checks the built pages against the content after `next build`.
+`/` (the tour), `/architecture` ("How it works"), `/reviewer` (what the reviewer is, sees and
+cannot see, its scores and answers quoted from its text, model, cost, limits), `/evidence` (what
+the numbers show and cannot show, four totals, medians before and with ARC, the reviewer's means
+with how often two runs agree, and a link per conversation), `/changes`, and the window pages
+above. `site/test/` checks the built pages against the content after `next build`.

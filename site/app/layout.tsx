@@ -21,7 +21,8 @@ const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000';
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: { default: 'ARC', template: '%s · ARC' },
-    description: 'A way of running any software project with Claude Code as a small organization.',
+    description:
+        'An open study of AI coding agents at work: ARC runs a software project with Claude Code as a small organization, and a reviewer checks whether that helps.',
     openGraph: { type: 'website', siteName: 'ARC' },
     twitter: { card: 'summary_large_image' },
 };
