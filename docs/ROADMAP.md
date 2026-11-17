@@ -513,8 +513,9 @@ in the browser at laptop and phone width before it is called done.
       where it first appears; layer cards say what the layer is for, file names beneath.
 - [x] The layer labels are never cut off at any width from 360 to 1920.
 - [x] With reduced motion, or without scripts, the tour reads as a plain page from top to bottom.
-- [ ] **Founder:** the tour tells the story you want, and the sentence about RingoStar is one you
-      are willing to publish.
+- [x] **Founder:** the tour tells the story you want, and the sentence about RingoStar is one you
+      are willing to publish (accepted 2026-11-17, F2 to F5
+      together: "This is what I want the public to see").
 
 #### F3 · How it works
 - [x] The architecture view in the new look, opening with one ritual lit instead of every line;
@@ -522,7 +523,8 @@ in the browser at laptop and phone width before it is called done.
 - [x] The long lists under the scene fold away or move into windows.
 - [x] The React error on this page ("Attempted to synchronously unmount a root") is gone, and
       `THREE.Clock` is replaced.
-- [ ] **Founder:** the view is prettier than before and still easy to follow.
+- [x] **Founder:** the view is prettier than before and still easy to follow (accepted 2026-11-17, F2 to F5
+      together: "This is what I want the public to see").
 
 #### F4 · The reviewer, changes and evidence
 - [x] A page for the session reviewer: what it is, what it sees and cannot see, its six scores,
@@ -537,8 +539,9 @@ in the browser at laptop and phone width before it is called done.
       numbers in a window.
 - [x] The mismatches are fixed or explained: the score scale said two ways, 7 agents against
       eight rows, 19 scorecards against 20, "ARC v0.1" in the footer of reviewer pages.
-- [ ] **Founder:** the evidence page claims nothing the numbers do not show (carried from W5), and
-      the changes page tells why things are the way they are (carried from W4).
+- [x] **Founder:** the evidence page claims nothing the numbers do not show (carried from W5), and
+      the changes page tells why things are the way they are (carried from W4) (accepted 2026-11-17, F2 to F5
+      together: "This is what I want the public to see").
 
 #### F5 · Finish and walk it again
 - [x] Lighthouse, mobile, on every menu page: accessibility at least 95, performance at least 80.
@@ -546,16 +549,79 @@ in the browser at laptop and phone width before it is called done.
 - [x] The first-visit walk is repeated with three fresh agents on a model other than Fable, with
       the same three visitors and questions; a short comparison is added to `research/`.
 - [x] `docs/ARCHITECTURE.md` ("The website") and `site/README.md` describe the site as it now is.
-- [ ] **Founder:** this is what you want the public to see. Then W6.
+- [x] **Founder:** this is what you want the public to see. Then W6 (accepted 2026-11-17, F2 to F5
+      together: "This is what I want the public to see").
 
-### W6 · First deploy to Vercel
-On the founder's word.
+### W6 · First deploy to Vercel (planned 2026-11-17; D-018)
+The founder accepted the fine-tuned site as version 1 of the website (2026-11-17). W6 puts it
+online in three steps, each one the founder can look at. Read first: D-018, D-003, D-012.
 
-- [ ] Before the design depends on them, checked in Vercel's current documentation: the project
-      root setting, the Node version, the build command, and preview protection.
-- [ ] A protected preview deploy first; its address goes to the founder.
-- [ ] Production only after the founder says so; the domain is the founder's choice.
-- [ ] **Founder:** the preview is what you want the public to see.
+Checked in Vercel's documentation on 2026-11-17, and relied on below **[O]**:
+- The first deployment of a new project is always a production deployment, even from the CLI
+  without `--prod`. A "preview first" is therefore made by protecting production, not by
+  deploying a preview.
+- New projects start with Standard Protection: previews need a Vercel login, production domains
+  are public. The "All Deployments" scope with Vercel Authentication protects production too; it
+  is available on every plan, Hobby included, at no charge.
+- The default Node version for new projects is 26; `engines.node` in `package.json` overrides it.
+- The CLI uploads the folder it is run in, minus `.vercelignore` and a default list; it does not
+  read `.gitignore`. `vercel deploy --dry` shows what would be deployed without uploading.
+- `vercel curl` reaches a protected deployment with an automatic bypass, so the agent can check
+  pages the public cannot yet see.
+
+#### W6.1 · Ready to upload (local)
+- [ ] `site/package.json` pins `engines.node` to `24.x`, matching CI and the check command.
+- [ ] `site/.vercelignore` is an allowlist (`/*`, then `!` lines): only what `next build` needs.
+      A dry run lists every file that would go up; none is outside `site/`, and none is a test,
+      a build cache, `node_modules` or an environment file.
+- [ ] `robots.txt` and `sitemap.xml` from the app, both built from `SITE_URL`; the sitemap names
+      every menu page and every window's own address.
+- [ ] A test that fails if `SITE_URL` is missing in a production build, so share cards never
+      point at `localhost` (shown failing once).
+- [ ] `scripts/check.sh` passes.
+
+#### W6.2 · A protected first deploy
+Needs the founder first: logged in to Vercel in this terminal, and the project name chosen.
+- [ ] The project is created from the CLI with the chosen name, linked from `site/` only, with no
+      Git repository connected (D-018). `.vercel/` stays out of git.
+- [ ] Before anything is deployed, the project's protection reads back as "All Deployments" with
+      Vercel Authentication. If it does not, stop.
+- [ ] `SITE_URL` is set for Production to the project's address, `https://<name>.vercel.app`.
+- [ ] The first deploy runs from `site/`; its build log shows Node 24 and `next build` passing.
+- [ ] A request without a login gets the Vercel login page, not the site, on the project address
+      and on the deployment's own address.
+- [ ] Through `vercel curl`, every menu page and one window per kind answer 200; the share card's
+      address uses `SITE_URL`; `/history` still leads to `/changes`.
+- [ ] The address goes to the founder, with what to open first.
+- [ ] **Founder:** logged in to Vercel, the deployed site is what you want the public to see, at
+      laptop and phone width.
+
+#### W6.3 · Public
+Only on the founder's word.
+- [ ] Protection is switched to Standard Protection: the production address opens without a
+      login; preview and deployment addresses still ask for one.
+- [ ] Lighthouse, mobile, on every menu page of the live site: accessibility at least 95,
+      performance at least 80 (as F5 required locally).
+- [ ] `robots.txt` and `sitemap.xml` answer on the live address; a page shows its share card.
+- [ ] `docs/STATUS.md` and `site/README.md` say how to deploy again: regenerate content, run the
+      check, commit, `vercel` from `site/` for a protected preview, `vercel --prod` only on the
+      founder's word.
+- [ ] **Founder:** the public address works for you from a browser where you are not logged in.
+
+A custom domain is not part of W6. It can be added later without a rebuild; `SITE_URL` changes
+with it and needs one new deploy.
+
+Decisions for your review (W6):
+- **Deploy from the CLI, out of `site/` only, with no Git connection** (D-018). Vercel never sees
+  the private repo; nothing deploys on a push. The price: every deploy is a command someone runs.
+- **Protect production for the first look, then open it** rather than deploy a public first
+  version and a protected preview after it. What the founder reviews is exactly what goes public,
+  with no rebuild.
+- **The project name** sets the address, `<name>.vercel.app`. Proposed: `arc-study`. If the name
+  is taken, Vercel adds a suffix; the address is read back from the CLI, not assumed.
+- **Search engines may index the public site** (`robots.txt` allows all). Previews are never
+  indexed: Vercel marks them `noindex` and protects them.
+- **No analytics** on the site for now. Adding any is a decision of its own.
 
 Decisions for your review (W1):
 - **Direction A** (Keynote) is recommended over B and C; the reasons are in D-013.

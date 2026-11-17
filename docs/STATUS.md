@@ -1,12 +1,12 @@
 # Status
 
-Updated: 2026-11-16 (website: W2 to W5 and the fine tuning F1 to F5 built, D-015 to D-017; not deployed)
+Updated: 2026-11-17 (website version 1 accepted; W6 deploy planned, D-018; not deployed)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
 - The proposal and version process, written in `docs/PROCESS.md` (not yet used).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with three tracks, architecture, decisions D-001 to D-017.
+- Spec, roadmap with three tracks, architecture, decisions D-001 to D-018.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
@@ -25,7 +25,8 @@ Updated: 2026-11-16 (website: W2 to W5 and the fine tuning F1 to F5 built, D-015
 - The fine tuning of the site (D-015, roadmap F1 to F5) is built: a light, matte site that says
   it is a study; the home page a seven-screen tour; long texts in windows (D-016); the 3D view in
   plain three.js (D-017); the reviewer page; Changes (was History); evidence in words. Second
-  visitor walk: `research/2026-11-16-site-second-visit.md`. Not deployed.
+  visitor walk: `research/2026-11-16-site-second-visit.md`. Accepted by the founder as version 1
+  of the website (2026-11-17). Not deployed; W6 is planned (D-018).
 - A private GitHub repo as `origin`. Everything up to F5 is pushed (2026-11-16); nothing is deployed.
 
 ## How to run
@@ -37,9 +38,9 @@ Updated: 2026-11-16 (website: W2 to W5 and the fine tuning F1 to F5 built, D-015
 - Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
 
 ## Waiting on the founder
-- F2 to F5, your checks (roadmap): the tour tells the story you want and the RingoStar sentence
-  may be published; the 3D view is prettier and easy to follow; evidence claims nothing extra and
-  Changes tells why; this is what you want the public to see. Then W6.
+- W6, before it can start: log in to Vercel in a terminal here (`! vercel login`) and choose the
+  project name, which sets the address `<name>.vercel.app` (proposed: `arc-study`). The other W6
+  choices are under "Decisions for your review (W6)" in the roadmap.
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
   `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
   HR keep reading the old file, which equals v0.1.
@@ -62,8 +63,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Implement W6" (first deploy to Vercel, on your word; preview first), after F5. Read first:
-  W6 in the roadmap; check Vercel's current documentation before relying on it.
+- "Implement W6.1 and W6.2" - ready the upload and make a protected first deploy, after you have
+  logged in to Vercel and named the project. Read first: W6 in the roadmap and D-018.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.
 - "Research how other teams structure agent work" - phase R1.
