@@ -26,7 +26,7 @@ Updated: 2026-11-16 (website: W2 to W5 and the fine tuning F1 to F5 built, D-015
   it is a study; the home page a seven-screen tour; long texts in windows (D-016); the 3D view in
   plain three.js (D-017); the reviewer page; Changes (was History); evidence in words. Second
   visitor walk: `research/2026-11-16-site-second-visit.md`. Not deployed.
-- A private GitHub repo as `origin`. W1 to W5 are committed, not pushed.
+- A private GitHub repo as `origin`. Everything up to F5 is pushed (2026-11-16); nothing is deployed.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)

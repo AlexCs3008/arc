@@ -73,4 +73,5 @@
   `research/2026-11-16-site-second-visit.md`. All three now say it is a study, name the author,
   RingoStar and what comes next. Fixed from their reports: the counts reconciled on the tour,
   charter, notes and inbox explained, the evidence table's terms explained, the 3D page's margin.
+- **Pushed** to the private `origin` on the founder's word; nothing deployed.
 - **Next:** the founder's checks for F2 to F5, then W6 on the founder's word.
