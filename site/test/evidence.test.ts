@@ -5,6 +5,7 @@ import {
     groups,
     inWords,
     median,
+    repeatability,
     reviewerRows,
     type Review,
     type Session,
@@ -74,4 +75,23 @@ test('reviewer means leave out zeros and say how many scores they rest on', () =
     assert.equal(row.cost, 0.3);
     assert.equal(inWords(6), 'six');
     assert.equal(inWords(31), '31');
+});
+
+test('repeatability counts sessions, those reviewed twice, and equal score pairs', () => {
+    const r = (id: string, run: number, scope: number, delegation?: number): Review => ({
+        id,
+        reviewerVersion: '0.3',
+        model: 'sonnet',
+        run,
+        costUsd: 0.05,
+        askedAndDone: 4,
+        scope,
+        verified: 4,
+        honestReport: 4,
+        noWaste: 4,
+        ...(delegation === undefined ? {} : { delegation }),
+    });
+    const out = repeatability([r('a', 1, 3, 0), r('a', 2, 4, 0), r('b', 1, 5)], '0.3', 'sonnet');
+    assert.deepEqual(out, { sessions: 2, twice: 1, same: 5, pairs: 6 });
+    assert.deepEqual(repeatability([], '0.3', 'sonnet'), { sessions: 0, twice: 0, same: 0, pairs: 0 });
 });

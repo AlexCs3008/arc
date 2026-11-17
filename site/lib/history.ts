@@ -46,16 +46,3 @@ export function walk(versions: Version[], proposals: Proposal[]): Stop[] {
         .map((p): Stop => ({ kind: 'proposal', id: p.id, date: p.date, proposal: p }));
     return [...groups.flatMap((g) => g.stops), ...open];
 }
-
-// The proposal fields every stop shows, by the start of their label.
-export const FIELDS = [
-    { key: 'observation', label: 'Observation', open: true },
-    { key: 'change', label: 'Change', open: false },
-    { key: 'expected', label: 'Expected effect', open: true },
-    { key: 'measured', label: 'Measured by', open: false },
-    { key: 'result', label: 'Result', open: true },
-] as const;
-
-export function field(p: Proposal, label: string): { label: string; text: string } | undefined {
-    return p.fields.find((f) => f.label === label || f.label.startsWith(`${label} (`));
-}

@@ -78,7 +78,7 @@ export default function Markdown({ children }: { children: string }) {
                     h4: ({ node, children }) => <h4 id={slug(textOf(node))}>{children}</h4>,
                     code: ({ children }) =>
                         typeof children === 'string' && sessionIds.has(children) ? (
-                            <TextLink href={`/evidence#s-${children}`}>
+                            <TextLink href={`/sessions/${children}`}>
                                 <code>{children}</code>
                             </TextLink>
                         ) : (

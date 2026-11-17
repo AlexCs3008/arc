@@ -525,17 +525,17 @@ in the browser at laptop and phone width before it is called done.
 - [ ] **Founder:** the view is prettier than before and still easy to follow.
 
 #### F4 · The reviewer, changes and evidence
-- [ ] A page for the session reviewer: what it is, what it sees and cannot see, its six scores,
+- [x] A page for the session reviewer: what it is, what it sees and cannot see, its six scores,
       which model runs it, what it costs, its limits. Built from the reviewer's published text
       and the review numbers.
-- [ ] Changes (was History): says plainly that every proposal so far changed the reviewer and
+- [x] Changes (was History): says plainly that every proposal so far changed the reviewer and
       ARC's text is still v0.1. Versions on a sideways rail; each proposal as three plain lines
       (noticed, changed, result) with the full record in a window.
-- [ ] Evidence: "what this shows" and "what it cannot show yet" in words above the numbers; one
+- [x] Evidence: "what this shows" and "what it cannot show yet" in words above the numbers; one
       line saying the reviewer's scores changed because its rubric changed; the table of every
       conversation gone or folded into one summary row; a session id opens that session's
       numbers in a window.
-- [ ] The mismatches are fixed or explained: the score scale said two ways, 7 agents against
+- [x] The mismatches are fixed or explained: the score scale said two ways, 7 agents against
       eight rows, 19 scorecards against 20, "ARC v0.1" in the footer of reviewer pages.
 - [ ] **Founder:** the evidence page claims nothing the numbers do not show (carried from W5), and
       the changes page tells why things are the way they are (carried from W4).

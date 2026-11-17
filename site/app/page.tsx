@@ -263,7 +263,7 @@ export default function Home() {
                         <Link className="button" href={versionPath(arc)} scroll={false}>
                             Read ARC v{arc.version}
                         </Link>
-                        <Link className="button secondary" href="/history">
+                        <Link className="button secondary" href="/changes">
                             Every change so far
                         </Link>
                     </p>

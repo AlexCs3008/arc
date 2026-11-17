@@ -47,4 +47,23 @@
   hidden and the camera moves so no plate label leaves the canvas at 360 or 390. The rituals are
   cards; the file list and the 37 lines of "what moves" are folded. No console errors or warnings
   in the browser.
-- **Next:** F4.
+- **F4, the reviewer, changes and evidence:**
+  - `/reviewer`: what it is, what it sees and cannot see, its six scores and three answers quoted
+    from its own text, the models and cost from the review data, its limits, every version.
+  - `/changes` (was `/history`, which now redirects): opens by saying all five proposals changed
+    the reviewer and ARC is still v0.1; the timeline strip is kept; versions on a sideways rail;
+    each proposal as three plain lines written for the site (`site/lib/story.ts`) with the full
+    record in a window.
+  - `/evidence`: "what this shows" and "what it cannot show yet" above the numbers; a line saying
+    the reviewer's means moved because its rules changed; a "same score twice" column (107 of 130
+    pairs in all); the table of every conversation replaced by one summary line and a link per
+    conversation, each opening a new window with that conversation's numbers and scores
+    (`/sessions/<id>`). Session ids inside proposals open the same window.
+  - Mismatches: the scale is said one way everywhere (one to five, zero for "cannot tell"); the
+    agents tile names the general sessions beside the seven agents and the eight-row table is
+    gone; each reviewer row says how its scorecards were made (v0.3: 19, from 14 sessions, 5 of
+    them twice); the footer no longer names an ARC version (F1). P-005's "three of four" is
+    correct as written: four marks are the agent's, the fifth is the founder's; its plain line
+    says so.
+  - The dev server once looped reloading `/evidence`; a stale `.next/dev` cache, moved aside.
+- **Next:** F5.

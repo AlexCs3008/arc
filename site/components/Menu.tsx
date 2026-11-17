@@ -9,7 +9,8 @@ const owns = (href: string, path: string) =>
         ? path === '/'
         : path === href ||
           path.startsWith(`${href}/`) ||
-          (href === '/history' && (path.startsWith('/arc/') || path.startsWith('/proposals/')));
+          (href === '/changes' && (path.startsWith('/arc/') || path.startsWith('/proposals/'))) ||
+          (href === '/evidence' && path.startsWith('/sessions/'));
 
 export default function Menu() {
     const path = usePathname();

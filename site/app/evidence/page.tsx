@@ -2,16 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Sideways from '@/components/Sideways';
 import { evidence } from '@/lib/content';
-import { byAgent, groups, inWords, reviewerRows, SCORES, type Group } from '@/lib/evidence';
+import { byAgent, groups, inWords, repeatability, reviewerRows, SCORES, type Group } from '@/lib/evidence';
 
 export const metadata: Metadata = {
     title: 'Evidence',
     description:
-        'Numbers from the first project run on ARC: its conversations with Claude Code and the reviewer’s scores.',
+        'Numbers from the first project run on ARC: what they show, what they cannot show yet, and the reviewer’s scores.',
 };
 
 const dollars = (n: number | null) => (n === null ? 'none' : `$${n.toFixed(2)}`);
 const plain = (n: number | null) => (n === null ? 'none' : String(n));
+const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 const METRICS: { label: string; value: (g: Group) => string }[] = [
     { label: 'Active minutes', value: (g) => plain(g.minutes) },
@@ -27,8 +29,18 @@ export default function EvidencePage() {
     const g = groups(project.sessions);
     const [before] = g;
     const agents = byAgent(project.sessions);
-    const reviewers = reviewerRows(project.reviews);
     const named = agents.filter((a) => a.agent !== 'general');
+    const general = agents.find((a) => a.agent === 'general')?.n ?? 0;
+    const reviewers = reviewerRows(project.reviews).map((r) => ({
+        ...r,
+        repeat: repeatability(project.reviews, r.version, r.model),
+    }));
+    const same = sum(reviewers.map((r) => r.repeat.same));
+    const pairs = sum(reviewers.map((r) => r.repeat.pairs));
+    const sessions = [...project.sessions].sort(
+        (a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id),
+    );
+    const costs = sessions.map((s) => s.costUsd).filter((c): c is number => c !== null);
 
     return (
         <div className="wrap">
@@ -42,6 +54,39 @@ export default function EvidencePage() {
                 </p>
             </header>
 
+            <section className="two-lists" aria-label="What the numbers show and cannot show">
+                <div>
+                    <h2>What this shows</h2>
+                    <ul>
+                        <li>
+                            How the work was spread: {t.conversations} saved conversations, {t.beforeArc}{' '}
+                            before ARC and {t.afterArc} with it; {t.agentRuns} of those were agent runs a
+                            manager started.
+                        </li>
+                        <li>How long a conversation took and what it cost, as medians below.</li>
+                        <li>
+                            That the reviewer mostly agrees with itself: run twice on the same session, it
+                            gave the same score {same} times in {pairs}.
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>What it cannot show yet</h2>
+                    <ul>
+                        <li>
+                            Whether ARC made the work better or cheaper. Only {inWords(before.n)}{' '}
+                            conversations came before ARC, the work differed every time, and nothing was held
+                            fixed.
+                        </li>
+                        <li>
+                            Whether the reviewer is right. Its scores are a model&apos;s: a Claude model
+                            grading work done by Claude. Only a few have been checked by a person so far.
+                        </li>
+                        <li>Whether any of it holds for other projects: all of it comes from one.</li>
+                    </ul>
+                </div>
+            </section>
+
             <section className="tiles" aria-label="Totals">
                 <div className="tile">
                     <span className="tile-value">{t.conversations}</span>
@@ -54,7 +99,10 @@ export default function EvidencePage() {
                 <div className="tile">
                     <span className="tile-value">{named.length}</span>
                     <span className="tile-label">agents at work</span>
-                    <span className="tile-note">{named.map((a) => a.agent).join(', ')}.</span>
+                    <span className="tile-note">
+                        {named.map((a) => `${a.agent} ${a.n}`).join(', ')}; and {general} general sessions
+                        with no agent.
+                    </span>
                 </div>
                 <div className="tile">
                     <span className="tile-value">{project.logEntries}</span>
@@ -103,36 +151,17 @@ export default function EvidencePage() {
                 </Sideways>
             </section>
 
-            <section className="block wide-block" aria-labelledby="who">
-                <h2 id="who">Who did the work</h2>
-                <Sideways label="Who did the work">
-                    <table className="data narrow-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Agent</th>
-                                <th scope="col">Conversations</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {agents.map((a) => (
-                                <tr key={a.agent}>
-                                    <th scope="row">{a.agent === 'general' ? 'general session' : a.agent}</th>
-                                    <td>{a.n}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </Sideways>
-            </section>
-
             <section className="block wide-block" aria-labelledby="scores">
                 <h2 id="scores">The reviewer&apos;s scores</h2>
                 <p className="prose">
-                    Mean score per reviewer version and model, on its scale of one to five. A zero means the
-                    reviewer could not tell, or the score did not apply, and is left out; the small number
-                    under each mean is how many scores it rests on. The reviewer is a model: these are its
-                    scores, not the founder&apos;s. Some sessions were reviewed more than once, to test
-                    repeatability.
+                    Mean score per reviewer version and model. Each score is a whole number from one to five;
+                    a zero means the reviewer could not tell, or the score did not apply, and is left out. The
+                    small number under each mean is how many scores it rests on.
+                </p>
+                <p className="prose callout">
+                    The means move from one version to the next because the reviewer&apos;s rules changed, not
+                    because the work changed: the versions scored mostly the same sessions. Read a column as a
+                    test of the reviewer, not of ARC.
                 </p>
                 <Sideways label="The reviewer's scores">
                     <table className="data">
@@ -144,6 +173,7 @@ export default function EvidencePage() {
                                         {s.label}
                                     </th>
                                 ))}
+                                <th scope="col">Same score twice</th>
                                 <th scope="col">Cost</th>
                             </tr>
                         </thead>
@@ -151,8 +181,18 @@ export default function EvidencePage() {
                             {reviewers.map((r) => (
                                 <tr key={`${r.version}-${r.model}`}>
                                     <th scope="row">
-                                        <Link href={`/reviewer/${r.version}`}>v{r.version}</Link>, {r.model}
-                                        <span className="n">{r.n} scorecards</span>
+                                        <Link href={`/reviewer/${r.version}`} scroll={false}>
+                                            v{r.version}
+                                        </Link>
+                                        , {r.model}
+                                        <span className="n">
+                                            {r.n} scorecards: {r.repeat.sessions} sessions
+                                            {r.repeat.twice > 0
+                                                ? r.repeat.twice === r.repeat.sessions
+                                                    ? ', each twice'
+                                                    : `, ${r.repeat.twice} of them twice`
+                                                : ', once each'}
+                                        </span>
                                     </th>
                                     {SCORES.map((s) => {
                                         const m = r.means[s.key];
@@ -163,6 +203,11 @@ export default function EvidencePage() {
                                             </td>
                                         );
                                     })}
+                                    <td>
+                                        {r.repeat.pairs
+                                            ? `${r.repeat.same} of ${r.repeat.pairs}`
+                                            : 'not run twice'}
+                                    </td>
                                     <td>{dollars(r.cost)}</td>
                                 </tr>
                             ))}
@@ -173,43 +218,28 @@ export default function EvidencePage() {
 
             <section className="block wide-block" aria-labelledby="all">
                 <h2 id="all">Every conversation</h2>
-                <p className="prose">All {project.sessions.length}, oldest first.</p>
-                <Sideways label="Every conversation">
-                    <table className="data">
-                        <thead>
-                            <tr>
-                                <th scope="col">Id</th>
-                                <th scope="col">Started</th>
-                                <th scope="col">Agent</th>
-                                <th scope="col">ARC</th>
-                                <th scope="col">Started by</th>
-                                <th scope="col">Minutes</th>
-                                <th scope="col">Prompts</th>
-                                <th scope="col">Tool calls</th>
-                                <th scope="col">Cost</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {[...project.sessions]
-                                .sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id))
-                                .map((s) => (
-                                    <tr key={s.id} id={`s-${s.id}`}>
-                                        <th scope="row">
-                                            <code>{s.id}</code>
-                                        </th>
-                                        <td>{s.start}</td>
-                                        <td>{s.agent ?? 'general'}</td>
-                                        <td>{s.arc ? 'yes' : 'no'}</td>
-                                        <td>{s.parent ? <code>{s.parent}</code> : 'the founder'}</td>
-                                        <td>{s.activeMinutes}</td>
-                                        <td>{s.founderPrompts}</td>
-                                        <td>{s.toolCalls}</td>
-                                        <td>{dollars(s.costUsd)}</td>
-                                    </tr>
-                                ))}
-                        </tbody>
-                    </table>
-                </Sideways>
+                <p className="prose">
+                    {cap(inWords(sessions.length))} conversations together:{' '}
+                    {sum(sessions.map((s) => s.activeMinutes))} active minutes,{' '}
+                    {sum(sessions.map((s) => s.founderPrompts))} prompts from the founder,{' '}
+                    {sum(sessions.map((s) => s.toolCalls))} tool calls, and {dollars(sum(costs))} where the
+                    cost was recorded ({costs.length} of {sessions.length}). Open any one for its numbers and
+                    its scores, oldest first.
+                </p>
+                <ul className="session-chips">
+                    {sessions.map((s) => (
+                        <li key={s.id}>
+                            <Link
+                                href={`/sessions/${s.id}`}
+                                scroll={false}
+                                className={`session-chip${s.arc ? '' : ' before'}`}
+                            >
+                                <code>{s.id}</code>
+                                <span>{s.agent ?? 'general'}</span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </section>
         </div>
     );

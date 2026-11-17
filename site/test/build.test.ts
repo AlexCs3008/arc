@@ -56,9 +56,9 @@ const proposals: { id: string }[] = JSON.parse(
     readFileSync(join(site, 'content/proposals.json'), 'utf8'),
 ).proposals;
 
-// The <li> of each stop on /history, by its data-id.
+// The <li> of each version or proposal on /changes, by its data-id.
 function stops(kind: string): Map<string, string> {
-    const html = page('history.html');
+    const html = page('changes.html');
     const out = new Map<string, string>();
     for (const m of html.matchAll(new RegExp(`<li[^>]*data-stop="${kind}" data-id="([^"]+)"[^>]*>`, 'g'))) {
         const start = m.index ?? 0;
@@ -68,7 +68,7 @@ function stops(kind: string): Map<string, string> {
     return out;
 }
 
-test('every version and every proposal is a stop on the history walk', () => {
+test('every version and every proposal is on the changes page', () => {
     assert.deepEqual(
         [...stops('version').keys()].sort(),
         versions.map((v) => `${v.product}-${v.version}`).sort(),
@@ -76,16 +76,16 @@ test('every version and every proposal is a stop on the history walk', () => {
     assert.deepEqual([...stops('proposal').keys()].sort(), proposals.map((p) => p.id).sort());
 });
 
-test('each proposal stop shows observation, change, expected effect and result', () => {
+test('each proposal says what was noticed, what changed and the result, and opens its full record', () => {
     for (const [id, html] of stops('proposal')) {
-        for (const key of ['observation', 'change', 'expected', 'result']) {
-            assert.ok(html.includes(`data-field="${key}"`), `${id} has no ${key}`);
+        for (const key of ['noticed', 'changed', 'result']) {
+            assert.ok(html.includes(`data-line="${key}"`), `${id} has no ${key}`);
         }
-        assert.ok(!html.includes('Not recorded yet'), `${id} is missing a field`);
+        assert.ok(html.includes(`href="/proposals/${id}"`), `${id} full record`);
     }
 });
 
-test('each version stop links its full text, and its diff when there is one', () => {
+test('each version links its full text, and its diff when there is one', () => {
     const all = stops('version');
     for (const v of versions) {
         const html = all.get(`${v.product}-${v.version}`) ?? '';
@@ -93,6 +93,15 @@ test('each version stop links its full text, and its diff when there is one', ()
         assert.ok(html.includes(`href="${path}"`), `${path} full text`);
         if (v.diff) assert.ok(html.includes(`href="${path}#changes"`), `${path} changes`);
     }
+});
+
+test('every conversation opens in a window, and proposals link their session ids there', () => {
+    const e = JSON.parse(readFileSync(join(site, 'content/evidence.json'), 'utf8')).projects[0];
+    for (const s of e.sessions as { id: string }[]) {
+        assert.match(page(`(.)sessions/${s.id}.html`), /<dialog[^>]*class="window"/);
+        assert.ok(page(`sessions/${s.id}.html`).includes(s.id));
+    }
+    assert.ok(page('proposals/P-004.html').includes('href="/sessions/6f28dcef"'));
 });
 
 test('every internal link on every page leads to a built page and, with a #, to an id on it', () => {

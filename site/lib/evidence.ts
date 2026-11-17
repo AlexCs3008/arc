@@ -183,3 +183,33 @@ const WORDS = [
 export function inWords(n: number): string {
     return WORDS[n] ?? String(n);
 }
+
+export interface Repeat {
+    sessions: number;
+    twice: number;
+    same: number;
+    pairs: number;
+}
+
+// For one reviewer version and model: how many sessions were reviewed, how many of them twice,
+// and on those, how often the two runs gave the same score (zeros included: "cannot tell" twice
+// is the same answer).
+export function repeatability(reviews: Review[], version: string, model: string): Repeat {
+    const rows = reviews.filter((r) => r.reviewerVersion === version && r.model === model);
+    const bySession = new Map<string, Review[]>();
+    for (const r of rows) bySession.set(r.id, [...(bySession.get(r.id) ?? []), r]);
+    let same = 0;
+    let pairs = 0;
+    let twice = 0;
+    for (const runs of bySession.values()) {
+        if (runs.length < 2) continue;
+        twice++;
+        const [a, b] = runs;
+        for (const { key } of SCORES) {
+            if (a[key] === undefined || b[key] === undefined) continue;
+            pairs++;
+            if (a[key] === b[key]) same++;
+        }
+    }
+    return { sessions: bySession.size, twice, same, pairs };
+}
