@@ -517,10 +517,10 @@ in the browser at laptop and phone width before it is called done.
       are willing to publish.
 
 #### F3 · How it works
-- [ ] The architecture view in the new look, opening with one ritual lit instead of every line;
+- [x] The architecture view in the new look, opening with one ritual lit instead of every line;
       the scene and its caption fit one laptop screen and one phone screen together.
-- [ ] The long lists under the scene fold away or move into windows.
-- [ ] The React error on this page ("Attempted to synchronously unmount a root") is gone, and
+- [x] The long lists under the scene fold away or move into windows.
+- [x] The React error on this page ("Attempted to synchronously unmount a root") is gone, and
       `THREE.Clock` is replaced.
 - [ ] **Founder:** the view is prettier than before and still easy to follow.
 

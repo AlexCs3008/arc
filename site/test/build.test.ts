@@ -163,3 +163,11 @@ test('the home page is a tour of seven screens, each with a heading and a drawn 
             `layer ${l.name} label`,
         );
 });
+
+test('the 3D scene is plain three.js: no React renderer for it, no THREE.Clock', () => {
+    const pkg = JSON.parse(readFileSync(join(site, 'package.json'), 'utf8'));
+    assert.ok(!Object.keys(pkg.dependencies).some((d) => d.startsWith('@react-three/')));
+    const scene = readFileSync(join(site, 'components/ArchitectureScene.tsx'), 'utf8');
+    assert.ok(!/\bClock\b/.test(scene), 'THREE.Clock is used');
+    assert.ok(scene.includes('THREE.Timer'));
+});

@@ -6,7 +6,7 @@ Updated: 2026-11-16 (website: W2 to W5 built; fine tuning F1 built, F2 to F5 nex
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
 - The proposal and version process, written in `docs/PROCESS.md` (not yet used).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with three tracks, architecture, decisions D-001 to D-016.
+- Spec, roadmap with three tracks, architecture, decisions D-001 to D-017.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
@@ -23,8 +23,8 @@ Updated: 2026-11-16 (website: W2 to W5 built; fine tuning F1 built, F2 to F5 nex
   text, and a plain list. W4: `/history`, every version and proposal in order. W5: `/evidence`,
   metadata, share image; Lighthouse 100 on four pages. Not deployed.
 - The fine tuning of the site (D-015, roadmap F1 to F5): a light, matte, story-led site that
-  says it is a study. F1 built: light theme, six layer colours, the new menu, the author in the
-  footer, long texts in windows (D-016). F2 to F5 not built. Behind it: `research/2026-11-16-site-references.md`
+  says it is a study. Built: F1 (light theme, layer colours, menu, author, windows; D-016), F2
+  (the home page as a seven-screen tour), F3 (the architecture scene in plain three.js; D-017). Behind it: `research/2026-11-16-site-references.md`
   and `research/2026-11-16-site-first-visit.md`. Screenshots of the site as built and a
   page-visit script are in `evals/local/site-fine-tuning/` (not committed).
 - A private GitHub repo as `origin`. W1 to W5 are committed, not pushed.
@@ -38,8 +38,6 @@ Updated: 2026-11-16 (website: W2 to W5 built; fine tuning F1 built, F2 to F5 nex
 - Site: `node scripts/site-content.mjs` after changing an allowlisted file; `npm --prefix site run dev`
 
 ## Waiting on the founder
-- F1, your check: the colours and the type are what you meant by light, colourful and matte
-  (`npm --prefix site run dev`, then any page; open a version from "Changes").
 - The W4 and W5 checks (history tells why; evidence claims nothing extra) are carried into F4,
   because both pages are reworked there.
 - Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to

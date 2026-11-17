@@ -39,4 +39,12 @@
   Checked in headless Chrome at 320, 360, 390, 768, 1440 and 1920 wide: no label of any figure
   leaves the screen and the page never scrolls sideways (the tour bar overflowed at 360 and was
   fixed). The RingoStar sentence is on screen two, waiting for the founder's word.
-- **Next:** F3.
+- **F3, how it works:** the scene rewritten in plain three.js (D-017): `THREE.Timer`, three's
+  `OrbitControls`, one HTML layer of labels moved by projection; React Three Fiber and drei
+  removed, which removes the React unmount error and `THREE.Clock`. The page opens with "Start of
+  a session" lit at step one; the active line is drawn thick with moving dots, the rest faint.
+  Scene and caption fit 1440 by 900 and 390 by 844 together; on a phone the instruction line is
+  hidden and the camera moves so no plate label leaves the canvas at 360 or 390. The rituals are
+  cards; the file list and the 37 lines of "what moves" are folded. No console errors or warnings
+  in the browser.
+- **Next:** F4.

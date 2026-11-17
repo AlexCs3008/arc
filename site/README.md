@@ -1,6 +1,6 @@
 # ARC website
 
-Next.js, React Three Fiber, TypeScript (D-005). The site reads only `content/`, which
+Next.js, TypeScript, and three.js for the one 3D view (D-005, D-017). The site reads only `content/`, which
 `scripts/site-content.mjs` generates from the files named in `allowlist.json` (D-012, D-014).
 
 - Install: `npm --prefix site ci`

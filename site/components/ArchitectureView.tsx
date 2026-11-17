@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import type { Architecture } from '@/lib/architecture';
 import { inline } from '@/lib/inline';
+import Sideways from '@/components/Sideways';
 
 const ArchitectureScene = dynamic(() => import('@/components/ArchitectureScene'), { ssr: false });
 
@@ -23,7 +24,7 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
     const [webgl, setWebgl] = useState<boolean | null>(null);
     const [still, setStill] = useState(false);
     const [selected, setSelected] = useState<string | null>(null);
-    const [ritualId, setRitualId] = useState<string | null>(null);
+    const [ritualId, setRitualId] = useState<string | null>(arch.rituals[0]?.id ?? null);
     const [step, setStep] = useState(0);
     const [playing, setPlaying] = useState(false);
     const [apart, setApart] = useState(true);
@@ -88,28 +89,30 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
 
     return (
         <section className="arch" aria-label="Architecture, in 3D">
-            <div className="arch-controls" role="group" aria-label="Rituals">
-                <span className="eyebrow">Play a ritual</span>
-                {arch.rituals.map((r) => (
+            <Sideways label="Rituals">
+                <div className="arch-controls" role="group" aria-label="Rituals">
+                    <span className="eyebrow">Play a ritual</span>
+                    {arch.rituals.map((r) => (
+                        <button
+                            key={r.id}
+                            type="button"
+                            className={`chip${r.id === ritualId ? ' on' : ''}`}
+                            aria-pressed={r.id === ritualId}
+                            onClick={() => startRitual(r.id)}
+                        >
+                            {r.name}
+                        </button>
+                    ))}
                     <button
-                        key={r.id}
                         type="button"
-                        className={`chip${r.id === ritualId ? ' on' : ''}`}
-                        aria-pressed={r.id === ritualId}
-                        onClick={() => startRitual(r.id)}
+                        className="chip ghost"
+                        aria-pressed={!apart}
+                        onClick={() => setApart((a) => !a)}
                     >
-                        {r.name}
+                        {apart ? 'Stack the layers' : 'Pull the layers apart'}
                     </button>
-                ))}
-                <button
-                    type="button"
-                    className="chip ghost"
-                    aria-pressed={!apart}
-                    onClick={() => setApart((a) => !a)}
-                >
-                    {apart ? 'Stack the layers' : 'Pull the layers apart'}
-                </button>
-            </div>
+                </div>
+            </Sideways>
 
             <div className="arch-stage">
                 <div className={`arch-canvas${apart ? '' : ' stacked'}${narrow ? ' narrow' : ''}`}>
@@ -174,11 +177,15 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
                                         setPlaying(false);
                                     }}
                                 >
-                                    Close
+                                    Show every line
                                 </button>
                             </div>
                             <blockquote className="quote">{inline(ritual.quote)}</blockquote>
-                            <Link className="source" href={`/arc/${arch.version}#${ritual.sectionSlug}`}>
+                            <Link
+                                className="source"
+                                href={`/arc/${arch.version}#${ritual.sectionSlug}`}
+                                scroll={false}
+                            >
                                 ARC v{arch.version}, “{inline(ritual.section)}”
                             </Link>
                         </div>
@@ -190,7 +197,11 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
                             </p>
                             <h2>{node.label}</h2>
                             <blockquote className="quote">{inline(node.quote)}</blockquote>
-                            <Link className="source" href={`/arc/${arch.version}#${node.sectionSlug}`}>
+                            <Link
+                                className="source"
+                                href={`/arc/${arch.version}#${node.sectionSlug}`}
+                                scroll={false}
+                            >
                                 ARC v{arch.version}, “{inline(node.section)}”
                             </Link>
                             {connections.length > 0 && (
