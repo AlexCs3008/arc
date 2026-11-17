@@ -500,18 +500,19 @@ in the browser at laptop and phone width before it is called done.
 - [x] The full text of every ARC and reviewer version, and every proposal, opens in a window,
       with a contents list and the archive note below the text. The old pages still resolve.
 - [x] No table or strip is cut off at phone width without a visible way to reach the rest.
-- [ ] **Founder:** the colours and the type are what you meant by light, colourful and matte.
+- [x] **Founder:** the colours and the type are what you meant by light, colourful and matte
+      (accepted 2026-11-16: "It looks great").
 
 #### F2 · The home page as a tour
-- [ ] About seven screens that move sideways with buttons, arrow keys and swipe, with a visible
+- [x] About seven screens that move sideways with buttons, arrow keys and swipe, with a visible
       position and the length said at the start: the question and the state of the study; the
       problem (from `docs/BRIEF.md`); the idea in one labelled picture of the six layers; a day
       with ARC (the rituals); how it is checked (the reviewer); what is known and not known so
       far; what comes next and who is behind it.
-- [ ] Each screen has one idea, a few sentences and one picture. Each of ARC's words is explained
+- [x] Each screen has one idea, a few sentences and one picture. Each of ARC's words is explained
       where it first appears; layer cards say what the layer is for, file names beneath.
-- [ ] The layer labels are never cut off at any width from 360 to 1920.
-- [ ] With reduced motion, or without scripts, the tour reads as a plain page from top to bottom.
+- [x] The layer labels are never cut off at any width from 360 to 1920.
+- [x] With reduced motion, or without scripts, the tour reads as a plain page from top to bottom.
 - [ ] **Founder:** the tour tells the story you want, and the sentence about RingoStar is one you
       are willing to publish.
 

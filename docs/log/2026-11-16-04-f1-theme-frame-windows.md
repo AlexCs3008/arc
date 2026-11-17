@@ -29,4 +29,14 @@
   - The home page's 3D labels are still cut at the right edge (F2), and the architecture page
     still logs the React unmount error (F3).
 - **Judgment calls:** see D-016; also the interim `/reviewer` page and keeping `/history` until F4.
-- **Next:** the founder checks the look; then F2.
+- **Feedback round 1:** "It looks great please keep going" (F1 look accepted; continue to F5).
+- **F2, the home page as a tour:** seven screens (the question and the state of the study, the
+  problem, the idea, a day with ARC, how it is checked, what is known, what comes next), each with
+  a drawn SVG figure built from the content files: the study loop, one session against three
+  agents, the six layers, the start ritual, the reviewer and its scorecard, every conversation as
+  a square, the versions on a line. The 3D hero is gone. The tour moves with buttons, arrow keys
+  and swipe (a scroll-snapped track); without scripts or with reduced motion it is a plain page.
+  Checked in headless Chrome at 320, 360, 390, 768, 1440 and 1920 wide: no label of any figure
+  leaves the screen and the page never scrolls sideways (the tour bar overflowed at 360 and was
+  fixed). The RingoStar sentence is on screen two, waiting for the founder's word.
+- **Next:** F3.

@@ -145,3 +145,21 @@ test('the footer names the author and links the GitHub profile', () => {
     assert.ok(html.includes('Alejandro Alonso R.'));
     assert.ok(html.includes('href="https://github.com/AlexCS3008"'));
 });
+
+test('the home page is a tour of seven screens, each with a heading and a drawn figure', () => {
+    const html = page('index.html');
+    const screens = html.split('<section class="screen"').slice(1);
+    assert.equal(screens.length, 7);
+    for (const s of screens) {
+        assert.match(s, /<h2[^>]*>/);
+        assert.match(s, /<svg[^>]*class="figure"[^>]*role="img"[^>]*aria-label="[^"]+"/);
+    }
+    const layers = JSON.parse(readFileSync(join(site, 'content/versions.json'), 'utf8')).versions.find(
+        (v: { product: string; current: boolean }) => v.product === 'arc' && v.current,
+    ).layers as { layer: number; name: string }[];
+    for (const l of layers)
+        assert.ok(
+            html.replace(/<!-- -->/g, '').includes(`>${l.layer} ${l.name}</text>`),
+            `layer ${l.name} label`,
+        );
+});

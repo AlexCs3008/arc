@@ -40,3 +40,16 @@ export function layerOfHeading(text: string): number | null {
     const m = text.match(/^Layer (\d) ·/);
     return m ? Number(m[1]) : null;
 }
+
+// What each layer is for, in words written for the site; ARC's own words are one click away.
+export const LAYER_PURPOSE: Record<number, string> = {
+    0: 'Checks that run on every change, so a mistake is caught before it is kept.',
+    1: 'How we work: the rules every session follows.',
+    2: 'What we build, and in what order.',
+    3: 'What happened and what is true now, in short files a session reads first.',
+    4: 'A team of agents, each owning one part of the project.',
+    5: 'How every session starts, ends and hands work on.',
+};
+
+export const RINGOSTAR =
+    'a Mac app the author is building to practise guitar: it listens through the microphone, recognises the chords played, and scores them for accuracy and timing, like a game';
