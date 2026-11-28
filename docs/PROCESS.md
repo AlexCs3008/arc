@@ -78,8 +78,8 @@ the allowlist is a decision with its own file. Deploys to production need the fo
 - Role agents start commit subjects with their name; general sessions use no prefix.
 - Never lower a limit, disable a rule or exclude a file to get a green run. Stop and ask.
 - Run the check command before handing work over.
-- Change nothing outside this folder. If RingoStar, the HR agent or the old `ARC.md` need to
-  change, describe the change and leave it to the founder.
+- Change nothing outside this folder. If RingoStar, the HR agent or the link at
+  `REA projects/ARC.md` need to change, describe the change and leave it to the founder.
 - From other projects, take numbers and agent names only (D-003).
 - Research labels every claim **[O]** observed, **[D]** derived, **[I]** inferred or **[U]**
   unknown, and cites the evidence.

@@ -288,8 +288,8 @@ Success criteria:
 - [ ] Each proposal cites evidence a reader can open, and names how its effect will be measured.
 - [ ] `arc/versions/v0.2.md`, its checksum and a changelog entry exist; the check command passes.
 - [ ] Every proposal has a final status; rejected ones are kept.
-- [ ] A written note of the changes the founder must make outside this repo for v0.2 to be in
-      use (the old `ARC.md`, the HR agent).
+- [ ] A written note of any change outside this repo needed for v0.2 to be in use (RingoStar and
+      HR already read `arc/ARC.md` through a link, 2026-11-21).
 - [ ] **Founder:** each approved change reads the way you want ARC to read.
 
 ### A2 · Projects know their version

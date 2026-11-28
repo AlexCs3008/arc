@@ -1,9 +1,22 @@
-// The review record: one file per reviewed session, kept in the project it is about.
+// The review record: one file per reviewed session. ARC's own records are kept in its
+// docs/reviews/; another project's are kept in ARC, so that project's folder is never changed.
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { SCORES, ANSWERS } from './review.mjs';
 
 export const FAIRNESS = ['fair', 'partly', 'wrong'];
+
+// The name of a project's set under evals/local/: "ringo_star" becomes "ringostar".
+export function projectSet(project) {
+    return basename(resolve(project)).toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+// Where a project's review records go. ARC's own: docs/reviews/, committed. Another project's:
+// evals/local/<set>/records/ in ARC, never committed, since a review quotes that project's work.
+export function reviewsDirFor(project, arcRoot) {
+    if (resolve(project) === resolve(arcRoot)) return join(resolve(arcRoot), 'docs/reviews');
+    return join(resolve(arcRoot), 'evals/local', projectSet(project), 'records');
+}
 
 // A small JSON Schema checker: type (also a list of types), properties, required,
 // additionalProperties: false, enum, minimum, maximum. Enough for the record schema.

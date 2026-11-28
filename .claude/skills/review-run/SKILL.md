@@ -11,14 +11,14 @@ only when the founder asks, one at a time.
 1. If the founder named no run, list them and ask which one, then stop until they answer:
 
    ```
-   node scripts/review-run.mjs ${CLAUDE_SESSION_ID}
+   node /Users/alejandroalonso/projects/ARC/scripts/review-run.mjs ${CLAUDE_SESSION_ID}
    ```
 
 2. Review the run they named (an agent's name, or a run id from the list when an agent ran
    more than once):
 
    ```
-   node scripts/review-run.mjs ${CLAUDE_SESSION_ID} <agent name or run id>
+   node /Users/alejandroalonso/projects/ARC/scripts/review-run.mjs ${CLAUDE_SESSION_ID} <agent name or run id>
    ```
 
 3. Show the founder the output exactly as printed. Do not summarize it, soften it or argue
@@ -31,9 +31,12 @@ only when the founder asks, one at a time.
    path printed after "Saved:":
 
    ```
-   node scripts/mark-review.mjs <record file> <rating> <fair|partly|wrong> "<note>"
+   node /Users/alejandroalonso/projects/ARC/scripts/mark-review.mjs <record file> <rating> <fair|partly|wrong> "<note>"
    ```
 
-6. Commit the record in `docs/reviews/` together with the session's other docs.
+6. Where the record went depends on the project:
+   - In ARC: it is in `docs/reviews/`; commit it together with the session's other docs.
+   - In any other project: it is in ARC's `evals/local/<project>/records/`, which is never
+     committed. Nothing was written in this project's folder; do not commit anything for it.
 
 If the reviewer run fails, say so with the error and do not write a record by hand.

@@ -7,10 +7,10 @@ description: Review this session with the ARC session reviewer and record the fo
 The founder wants to read the review while the session is fresh and add their own marks. Keep
 this short: it should take them about a minute.
 
-1. Run from the project's root folder:
+1. Run from the root folder of the project this session works in (ARC or any other project):
 
    ```
-   node scripts/review-here.mjs ${CLAUDE_SESSION_ID}
+   node /Users/alejandroalonso/projects/ARC/scripts/review-here.mjs ${CLAUDE_SESSION_ID}
    ```
 
    If the founder gave a session id after `/review`, use that id instead; it is an older
@@ -28,10 +28,13 @@ this short: it should take them about a minute.
 4. Record their answer, with the note in their own words, unchanged:
 
    ```
-   node scripts/mark-review.mjs <session id> <rating> <fair|partly|wrong> "<note>"
+   node /Users/alejandroalonso/projects/ARC/scripts/mark-review.mjs <session id> <rating> <fair|partly|wrong> "<note>"
    ```
 
-5. Commit the record in `docs/reviews/` together with the session's other docs.
+5. Where the record went depends on the project:
+   - In ARC: it is in `docs/reviews/`; commit it together with the session's other docs.
+   - In any other project: it is in ARC's `evals/local/<project>/records/`, which is never
+     committed. Nothing was written in this project's folder; do not commit anything for it.
 
 ## When you are an agent run
 
@@ -41,7 +44,7 @@ instead, with your own agent name; if it answers that there are several runs of 
 lists their ids: pick yours and run it again with the id.
 
 ```
-node scripts/review-run.mjs ${CLAUDE_SESSION_ID} <your agent name>
+node /Users/alejandroalonso/projects/ARC/scripts/review-run.mjs ${CLAUDE_SESSION_ID} <your agent name>
 ```
 
 In step 4 use the path printed after "Saved:" in place of the session id. This path has not

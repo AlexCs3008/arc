@@ -52,8 +52,9 @@ Part of ARC, versioned in `arc/reviewer/` (D-009). Two steps, both by hand for n
 
 At the end of a session the same two steps run as one command, `/review`
 (`.claude/skills/review/`): `scripts/review-here.mjs` finds the running session's transcript by its
-id, leaves the review step itself out, runs the reviewer and saves a record in the project's
-`docs/reviews/` (shape: `arc/reviewer/record.schema.json`); `scripts/mark-review.mjs` adds the
+id, leaves the review step itself out, runs the reviewer and saves a record (shape:
+`arc/reviewer/record.schema.json`): for ARC's own sessions in `docs/reviews/`, for any other
+project in `evals/local/<project>/records/` here (D-019); `scripts/mark-review.mjs` adds the
 founder's rating, fairness mark and note (D-010). Transcripts are read through `loadTranscript`,
 which drops attempts the founder resubmitted.
 
@@ -67,6 +68,9 @@ reviewed by itself only when the founder asks: `/review-run` (`.claude/skills/re
 words are `[M]` lines, and saves a record with `parent` and `run`. The same documentation says
 skills typed with a run's transcript open go to that run's agent, so `/review` typed there
 reviews the run (written into the skill, not yet tried).
+
+Both commands work in every project: `~/.claude/skills/review` and `review-run` are links to
+`.claude/skills/` here, and the skills call this repo's scripts by full path (D-019).
 
 For the trial on past sessions, the full review, with its answers in words, is saved in `evals/local/<set>/reviews/`. Only the
 scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`.

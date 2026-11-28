@@ -35,9 +35,10 @@ Current state and what's next: `docs/STATUS.md`.
 
 | Path | What |
 |---|---|
-| `/Users/alejandroalonso/projects/REA projects/ARC.md` | The old location of ARC; identical to v0.1 until the founder links it here. |
+| `/Users/alejandroalonso/projects/REA projects/ARC.md` | The old location of ARC; since 2026-11-21 a link to `arc/ARC.md`, so RingoStar reads the current text. |
 | `/Users/alejandroalonso/projects/REA projects/ringo_star` | First project run on ARC; the source of field evidence. |
 | `~/.claude/agents/hr.md` | The user-level HR agent that hires role agents. |
+| `~/.claude/skills/review`, `review-run` | Links to `.claude/skills/` here, so both commands work in every project (D-019). |
 
 Read these, never change them, unless the founder asks for that change by name.
 

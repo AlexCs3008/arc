@@ -1,17 +1,21 @@
 # Status
 
-Updated: 2026-11-17 (website version 1 public at https://arc-study-self.vercel.app; W6 done)
+Updated: 2026-11-21 (RingoStar and HR read `arc/ARC.md` through a link; site public since 2026-11-17)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
+- RingoStar and the HR agent read `arc/ARC.md` here (2026-11-21): `REA projects/ARC.md` is a
+  link to it, and `~/.claude/agents/hr.md` names the new path. A new version reaches them with no
+  further step.
 - The proposal and version process, written in `docs/PROCESS.md` (not yet used).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with three tracks, architecture, decisions D-001 to D-018.
+- Spec, roadmap with three tracks, architecture, decisions D-001 to D-019.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
   sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
-- `/review`: reviews the running session and records your marks in `docs/reviews/` (E3.1).
+- `/review`: reviews the running session and records your marks (E3.1). Works in every project;
+  ARC's records in `docs/reviews/`, other projects' in `evals/local/<project>/records/` (D-019).
 - `/review-run`: reviews one agent run the session started. Both only when you ask (D-011).
   A manager's review shows each run as a block and has a sixth score, delegation (P-003, P-004).
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
@@ -47,12 +51,9 @@ Updated: 2026-11-17 (website version 1 public at https://arc-study-self.vercel.a
 - W6.3, your check: open https://arc-study-self.vercel.app in a private window (not logged in to
   Vercel) and on your phone. A custom domain, if you want one, is your choice; it needs one
   redeploy with a new `SITE_URL`.
-- Outside this repo, when you choose: replace `REA projects/ARC.md` with a link to
-  `arc/ARC.md` here, and point `~/.claude/agents/hr.md` at the new path. Until then RingoStar and
-  HR keep reading the old file, which equals v0.1.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
 - Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read one run's
-  review next to its manager's (the delegation line is marked fair). Try `/review-run` in a manager session, and `/review` inside an open run (neither tried).
+  review next to its manager's (the delegation line is marked fair). Try `/review-run` in a RingoStar manager session (possible since D-019), and `/review` inside an open run (neither tried).
 - E3.1, your check: `/review` worked when you typed it (2026-11-16). Still yours to say: it
   takes about two minutes or less, and the questions are the right three.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
@@ -69,7 +70,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Work through the waiting items" - the older items above (the old `ARC.md` link, D-008, the
+- "Work through the waiting items" - the older items above (D-008, the
   reviewer and E2.3 checks), which you set aside for another session.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
 - "Propose the first changes for ARC" - phase A1, from the observations above.

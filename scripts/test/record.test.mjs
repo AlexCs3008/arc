@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, markRecord, renderRecord } from '../lib/record.mjs';
+import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, markRecord, renderRecord, projectSet, reviewsDirFor } from '../lib/record.mjs';
 import { buildDigest } from '../lib/digest.mjs';
 import { SCORES } from '../lib/review.mjs';
 import { loadRuns, pickRun } from '../lib/runs.mjs';
@@ -153,4 +153,11 @@ test('the review of a run leaves its own review step out', () => {
     assert.equal(cutAtReview(inRun).length, 2);
     const asked = [founder('Go'), { type: 'assistant', message: { id: '9', usage: {}, content: [{ type: 'tool_use', id: 't', name: 'Skill', input: { skill: 'review-run' } }] } }];
     assert.equal(cutAtReview(asked).length, 1);
+});
+
+test("ARC's own records go to docs/reviews; another project's stay in ARC, out of that project", () => {
+    const arc = '/home/me/ARC/';
+    assert.equal(reviewsDirFor('/home/me/ARC', arc), '/home/me/ARC/docs/reviews');
+    assert.equal(reviewsDirFor('/home/me/REA projects/ringo_star', arc), '/home/me/ARC/evals/local/ringostar/records');
+    assert.equal(projectSet('/home/me/REA projects/ringo_star/'), 'ringostar');
 });
