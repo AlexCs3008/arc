@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-21 (RingoStar and HR read `arc/ARC.md` through a link; site public since 2026-11-17)
+Updated: 2026-11-28 (Track T planned: the outfitter; 11 new review records from RingoStar)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -9,7 +9,7 @@ Updated: 2026-11-21 (RingoStar and HR read `arc/ARC.md` through a link; site pub
   further step.
 - The proposal and version process, written in `docs/PROCESS.md` (not yet used).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with three tracks, architecture, decisions D-001 to D-019.
+- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-019.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
@@ -18,24 +18,17 @@ Updated: 2026-11-21 (RingoStar and HR read `arc/ARC.md` through a link; site pub
   ARC's records in `docs/reviews/`, other projects' in `evals/local/<project>/records/` (D-019).
 - `/review-run`: reviews one agent run the session started. Both only when you ask (D-011).
   A manager's review shows each run as a block and has a sixth score, delegation (P-003, P-004).
+- New review data, not yet analyzed: 11 RingoStar records in `evals/local/ringostar/records/`
+  (2026-11-21 to 27): 3 sessions marked 4, 5, 4, all fair; 8 agent runs, unmarked. With ARC's two
+  that makes the 5 marked sessions E3.3 waits for. Founder: the commands "worked well".
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
-- The website: plan approved (W1: allowlist D-012, direction A D-013, generation D-014). First
-  version built (W2): `scripts/site-content.mjs` writes `site/content/` from the allowlist; the
-  site has the home page with the 3D layers, ARC and reviewer versions, proposals, a plain
-  history. W3: `/architecture`, ARC v0.1 in 3D with six rituals, every label quoted from the
-  text, and a plain list. W4: `/history`, every version and proposal in order. W5: `/evidence`,
-  metadata, share image; Lighthouse 100 on four pages. Not deployed.
-- The fine tuning of the site (D-015, roadmap F1 to F5) is built: a light, matte site that says
-  it is a study; the home page a seven-screen tour; long texts in windows (D-016); the 3D view in
-  plain three.js (D-017); the reviewer page; Changes (was History); evidence in words. Second
-  visitor walk: `research/2026-11-16-site-second-visit.md`. Accepted by the founder as version 1
-  of the website (2026-11-17). Public since 2026-11-17 at https://arc-study-self.vercel.app
-  (W6, D-018); Lighthouse 100 on all five menu pages of the live site.
-- A private GitHub repo as `origin`. Everything up to F5 is pushed (2026-11-16); the W6 plan and
-  W6.1 to W6.3 are pushed (2026-11-17).
-- Vercel project `arc-study`, linked from `site/` only, no Git connection. Standard
-  Protection: the production address is public, previews need a Vercel login.
+- The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
+  allowlist by `scripts/site-content.mjs`; a light, matte study site with a seven-screen tour,
+  ARC v0.1 in 3D, the reviewer, Changes and evidence. Accepted 2026-11-17; public at
+  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages.
+- A private GitHub repo as `origin`; pushed up to the 2026-11-21 work (2026-11-28). Vercel
+  project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
@@ -48,12 +41,14 @@ Updated: 2026-11-21 (RingoStar and HR read `arc/ARC.md` through a link; site pub
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
+- Track T, the outfitter: the plan in `docs/ROADMAP.md`, "Decisions for your review (T)" (name,
+  when it runs, it recommends and you install, two places in the charter).
 - W6.3, your check: open https://arc-study-self.vercel.app in a private window (not logged in to
   Vercel) and on your phone. A custom domain, if you want one, is your choice; it needs one
   redeploy with a new `SITE_URL`.
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
 - Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read one run's
-  review next to its manager's (the delegation line is marked fair). Try `/review-run` in a RingoStar manager session (possible since D-019), and `/review` inside an open run (neither tried).
+  review next to its manager's (the delegation line is marked fair). `/review-run` worked in RingoStar manager sessions (2026-11-21, 2026-11-27); `/review` inside an open run not yet tried.
 - E3.1, your check: `/review` worked when you typed it (2026-11-16). Still yours to say: it
   takes about two minutes or less, and the questions are the right three.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
@@ -70,6 +65,9 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
+- "Analyze the new reviews" - the 11 RingoStar records and E3.3's comparison, ending in
+  observations for ARC.
+- "Implement T1" - the outfitter v0.1, once the Track T decisions are yours.
 - "Work through the waiting items" - the older items above (D-008, the
   reviewer and E2.3 checks), which you set aside for another session.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.
