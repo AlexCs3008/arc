@@ -1,14 +1,13 @@
 # Status
 
-Updated: 2026-11-29 (P-006 to P-012 approved, P-007 to P-009 revised first; v0.2 not yet published)
+Updated: 2026-11-29 (ARC v0.2 published: P-006 to P-012)
 
 ## What exists
-- ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
+- ARC v0.2 (2026-11-29, P-006 to P-012) as `arc/ARC.md` and `arc/versions/v0.2.md`; v0.1 kept.
 - RingoStar and the HR agent read `arc/ARC.md` here through links (2026-11-21), so a new
   version's text reaches them at once. A rule reaches RingoStar's agents only once their charters,
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
-- The proposal and version process (`docs/PROCESS.md`): used for the reviewer (P-001 to P-005).
-  ARC's own first proposals, P-006 to P-012, approved 2026-11-29; not yet published.
+- The proposal and version process (`docs/PROCESS.md`): used for the reviewer (P-001 to P-005) and ARC v0.2.
 - The check command, the pre-commit hook and CI.
 - Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-020.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
@@ -27,8 +26,8 @@ Updated: 2026-11-29 (P-006 to P-012 approved, P-007 to P-009 revised first; v0.2
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
-  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. The new proposals are
-  in its generated content and go public at the next deploy (D-012), which needs your word.
+  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. v0.2 and its proposals
+  are in its generated content, public at the next deploy, on your word; the 3D view is still v0.1.
 - A private GitHub repo as `origin`; pushed up to the 2026-11-21 work (2026-11-28). Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
@@ -43,8 +42,9 @@ Updated: 2026-11-29 (P-006 to P-012 approved, P-007 to P-009 revised first; v0.2
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- After v0.2 is published: an HR review of RingoStar's manager charter and roster, so the new
-  rules reach its agents (each proposal's "Reaches RingoStar through" line). Yours to start.
+- v0.2 in RingoStar, yours: `claude --agent hr` there with the review message (given 2026-11-29;
+  the v0.2 changelog entry lists what changes), then ask its manager to plan the app path's stand-in.
+- A1, your check: read ARC v0.2, "Running agents" and "The app path"; it should read as you want.
 - Observation 22 waits on your answer: was a547898f meant to run as the manager?
 - T1, your check: read `arc/outfitter/outfitter.md`; then T2 is yours to start: in RingoStar,
   `claude --agent outfitter`, "Outfit audio" (or another onboarded agent).
@@ -69,10 +69,11 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Publish ARC v0.2" - apply P-006 to P-012 to `arc/ARC.md`, freeze it, changelog, one commit.
+- "Measure ARC v0.2" - after the HR review, once 5 sessions with runs (8 reviewed runs) exist.
+- "Propose a version line for ARC" - its header still says "draft 1" (observation 5).
 - "Mark the 8 runs" - your marks on the run reviews (`research/2026-11-28-new-reviews.md`,
   "What I need from you"), then "Propose reviewer v0.4" from its reviewer changes.
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
 - "Work through the waiting items" - the older items above (D-008, the reviewer and E2.3 checks).
-- "Propose the onboarding guide for ARC" - more proposals for ARC v0.2.
+- "Propose the onboarding guide for ARC" - proposals for ARC v0.3.
 - "Research how other teams structure agent work" - phase R1.

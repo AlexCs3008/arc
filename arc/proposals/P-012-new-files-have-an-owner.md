@@ -1,5 +1,5 @@
 # P-012 · 2026-11-29 · Every new file has an owner: the agent whose step created it
-- **Status:** approved by the founder 2026-11-29
+- **Status:** applied in v0.2 (approved by the founder 2026-11-29)
 - **Observation:** observation 21: new files in shared code have no owner
   (`research/2026-11-28-new-reviews.md`, section 3, "By agent"; the git counts made on
   2026-11-29, method in the log of that day).

@@ -38,49 +38,49 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
         noticed:
             'The manager was starting agents itself, two dozen runs across five sessions, while ARC still said it only leaves tasks in an inbox.',
         changed:
-            'Approved: ARC says what a run is. One agent, one agreed task, in the background and in its own copy of the code; a run that stops is resumed, not started again.',
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            'ARC says what a run is. One agent, one agreed task, in the background and in its own copy of the code; a run that stops is resumed, not started again.',
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
     'P-007': {
         noticed:
             'Half of the reviewed runs said their task had left something out: the files to read, a pass mark, or work another agent had not finished yet.',
         changed:
-            'Approved: every task says where to stop, what done means in numbers, what to read first, what it waits for, and when to commit. How to build it is left to the agent.',
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            'Every task says where to stop, what done means in numbers, what to read first, what it waits for, and when to commit. How to build it is left to the agent.',
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
     'P-008': {
         noticed:
             'The five-hour usage limit stopped two sessions, each time cutting two runs at once. The limit is one budget for every session on the account, and only the founder can see how much is left.',
         changed:
-            'Approved: the manager runs as many agents at once as there is independent work, and a stop is reported to the founder and resumed after the reset.',
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            'The manager runs as many agents at once as there is independent work, and a stop is reported to the founder and resumed after the reset.',
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
     'P-009': {
         noticed:
             "Every run inherited the manager's model, Opus, even a seven-minute fix. The runs did most of the work, so they used most of the budget.",
         changed:
-            'Approved: the manager picks the model for each run by how demanding the step is, such as Opus for complex work and Sonnet for routine work, and says why.',
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            'The manager picks the model for each run by how demanding the step is, such as Opus for complex work and Sonnet for routine work, and says why.',
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
     'P-010': {
         noticed:
             'In all three sessions that started runs, some work reached the founder without the manager checking it. Once, the founder found a crash that every check had missed.',
         changed:
-            'Approved: before passing work on, the manager reruns the checks itself and tells the founder what it checked, what it is only repeating, and what nobody has tried.',
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            'Before passing work on, the manager reruns the checks itself and tells the founder what it checked, what it is only repeating, and what nobody has tried.',
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
     'P-011': {
         noticed:
             'Agents seldom ran the app the way the founder uses it, so the founder was its only real tester. One crash reached the founder that a test of the app itself would have caught.',
         changed:
-            "Approved: the agent that builds a change drives it through the app; the founder tries only what needs the founder's own device or account, listed in the plan.",
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            "The agent that builds a change drives it through the app; the founder tries only what needs the founder's own device or account, listed in the plan.",
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
     'P-012': {
         noticed:
             'New files in code several agents share belonged to no one, and agents lost points for touching them. The list of who owns what had not changed since its first day.',
         changed:
-            'Approved: a new file belongs to the agent that created it, which adds it to its own line in the list.',
-        result: 'Approved by the founder; it goes into the next version of ARC.',
+            'A new file belongs to the agent that created it, which adds it to its own line in the list.',
+        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
     },
 };

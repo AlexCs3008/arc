@@ -3,6 +3,32 @@
 One entry per published version, newest first. Each entry links the proposals it applied.
 The website's history view is built from this file, `versions/` and `proposals/`.
 
+## v0.2 · 2026-11-29 · The manager runs agents; the app is checked the way the founder uses it
+
+The first version made through the proposal process, from what 13 reviewed sessions and runs in
+RingoStar showed. The manager may start role agents as runs, and a new section, "Running agents",
+says how: what a run is, what its task carries, that runs go side by side only when their work is
+independent, that the manager chooses each run's model by how demanding the step is, and that it
+checks a run's work before passing it to the founder. Layer 0 gains "The app path": the check
+command drives the app itself, and only what needs the founder's device or account is left to the
+founder, named when the step is planned. The roster says who owns new files.
+
+- Proposals: [P-006](proposals/P-006-the-manager-starts-runs.md),
+  [P-007](proposals/P-007-what-a-runs-task-carries.md),
+  [P-008](proposals/P-008-independent-runs-side-by-side.md),
+  [P-009](proposals/P-009-the-manager-picks-each-runs-model.md),
+  [P-010](proposals/P-010-the-manager-checks-before-passing-on.md),
+  [P-011](proposals/P-011-agents-drive-the-app-path.md),
+  [P-012](proposals/P-012-new-files-have-an-owner.md).
+- P-007, P-008 and P-009 were revised before approval, after a study of whether runs should be
+  split into smaller changes (it found they should not, by size).
+- To use it in a project already running ARC: the manager's charter needs the "Running agents"
+  rules, since a manager does not read `ARC.md` by itself; each role charter's "Done means" and
+  "Off-limits" change (the app path; an agent's own new files in its roster row); the roster
+  needs the rule on new files and an owner for files no row names; and the app path, if the
+  project lacks one, becomes a roadmap step. HR does the charters and the roster.
+- Previous text: `versions/v0.1.md`.
+
 ## v0.1 · 2026-10-20 · Draft 1, the baseline
 
 The text as it stood when this repo became the home of ARC (2026-11-15, D-001). It is the earliest

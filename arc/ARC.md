@@ -96,7 +96,16 @@ Goal: from the first commit, every change goes through the same checks.
 | Lint | `ruff check` | ESLint | SwiftLint |
 | Types | pyright | `tsc` | the compiler |
 | Unit tests + coverage | pytest + pytest-cov | vitest | swift test (+ coverage) |
-| End to end | Playwright | Playwright | per project |
+| End to end (the app path, below) | Playwright | Playwright | a test target on the app itself |
+
+### The app path
+The check command also drives the app itself, not only its libraries: its screens, controls
+and settings, through the app's own target, the way the founder uses them. The test target
+for this is set up in layer 0, so no step waits for one. Where the real path needs something
+only the founder has (a device permission, hardware, an account), the project keeps a
+stand-in an agent can run (a recorded input in place of a live device) and lists what the
+stand-in does not cover. Those items become `**Founder:**` criteria of the step that needs
+them, written when the step is planned, and the report says they were not verified.
 
 ### Recipes
 - **Python:** `uv init --bare --python 3.12`, `uv python pin <version>`, `uv add --dev ruff pytest pytest-cov`.
@@ -311,14 +320,56 @@ way to check its work. Until then, work in general sessions.
 ### First hire: the manager
 A manager keeps the whole project in view and talks with the founder about direction. It owns
 `ROADMAP.md`, `PRODUCT_AREAS.md`, `SPEC.md` and direction decisions; it works only in Discuss,
-Research and Plan modes; and it assigns agreed tasks by appending to the owner's INBOX (unowned
-tasks go into the roadmap and its NOTES as "Unassigned"). It suggests new hires when an unowned
-area keeps collecting work. Reference charter: Ringo_star `.claude/agents/manager.md`.
+Research and Plan modes and never builds. It hands an agreed task to its owner in one of two
+ways: an item appended to the owner's INBOX, picked up when that agent next starts, or a run,
+when the founder says so ("start the agents", "send S3 to audio"; see Running agents).
+Unowned tasks go into the roadmap and its NOTES as "Unassigned". It suggests new hires when an
+unowned area keeps collecting work. Reference charter: Ringo_star `.claude/agents/manager.md`.
 
 **Team view, at constant cost.** For "where are we", the manager reads the header of every
 agent's NOTES.md (4 lines each) and `git log --oneline` since its last log entry (commit subjects
 carry the agent's name). It opens a full log entry only when a header or commit raises a question.
 Its reading grows with how much happened, not with how many agents there are.
+
+### Running agents
+A run is a role agent started from the manager's session for one agreed task (a roadmap step,
+or a fix the founder asked for): the Agent tool with the agent's name. It runs in the
+background, so the founder keeps talking with the manager. It does not see the manager's
+conversation; it knows what its charter, its reading and the task tell it. It works in its own
+git worktree and branch, merged one at a time (layer 5, Parallel work), stops where the task
+says, and hands a report back to the manager. The founder can open a run and type into it. A
+run that stops before its report (a usage limit, an error) is resumed with a message to it
+that says where it stopped; it is not started again.
+
+**The task.** A run's task carries what the run would otherwise have to find or guess, and
+leaves how to build it to the run:
+- the step and where to stop;
+- what done means, with numbers where the criterion is measured ("under 200 ms on the
+  reference file", not "fast");
+- the files, docs and decisions to read first, by path;
+- what the step depends on. A step that needs work another agent has not merged yet (a test
+  target, a spec) starts after that work is merged;
+- commit points: each checked piece is committed, so a run that stops leaves its work committed.
+
+**How many at once.** The manager may start as many runs at once as there is independent
+work: steps that do not need each other's results and do not change the same files. Runs draw
+on the same plan limits as the session that starts them, and the 5-hour and weekly limits are
+shared by every session on the founder's account and by claude.ai. When a usage limit stops
+runs, the manager tells the founder which runs stopped, what each left uncommitted and when the
+limit resets, and resumes them after the reset.
+
+**Which model.** A run started without a model runs on the manager's own. So the manager
+chooses a model for every run it starts, by how demanding the step is: for example `opus` for
+a complex step, `sonnet` for routine work, `haiku` for mechanical work. The choice and its
+reason go in one line of the task. (The `model` of the Agent call outranks the charter's
+`model` field, and a resumed run keeps it.)
+
+**Before passing it on.** When a run reports, the manager checks before telling the founder:
+the run's commits are on the main branch, the check command passes there (run by the manager),
+and the change the founder will meet first is looked at the way the founder will meet it (a
+render, the page, the app path). Its message to the founder says, for each run, what the
+manager checked itself (the command, or what it looked at), what it repeats from the run's
+report without checking, and what nobody has checked, with the steps for the founder.
 
 ### Charter recipe
 ```markdown
@@ -350,7 +401,8 @@ model: <optional>
 <Area-specific rules on top of CODE_STANDARDS.md.>
 
 ## Done means
-<How it verifies its work: tests, screenshots, commands, evals.>
+<How it verifies its work: tests, screenshots, commands, evals. Work the founder will meet in
+the app is driven through the app path (layer 0) before it is reported done.>
 
 ## Handoff
 Work outside this area goes as a dated item in the owner's `INBOX.md`, not as an edit.
@@ -384,8 +436,11 @@ Unowned areas (everything else) are worked in general sessions.
 ```
 Ownership in the roster must not overlap. When the whole codebase is owned, list what no agent owns
 (the founder's constitution files, HR's charters and roster) and what every session shares
-(`STATUS.md`, `log/`, `decisions/`, `code-guide/`), and say that new test files belong to the owner
-of the code they test.
+(`STATUS.md`, `log/`, `decisions/`, `code-guide/`), and say who owns new files: a new test file
+belongs to the owner of the code it tests, and any other new file to the agent whose step created
+it. Write ownership as folders or name patterns where the code allows (`Sources/Core/Billing*`),
+so a new file falls under a row by itself. Where it does not, the agent adds its new file to its
+own row in the same commit; that is the one change to the roster an agent makes without HR.
 
 Tools are not restricted by default: role agents are full working sessions, and tool limits can't
 scope an agent to paths. Ownership is enforced by the charter. The `model` field is left out
@@ -470,8 +525,8 @@ second rebases and re-runs the check command.
 
 Use this list when starting a new project with Claude:
 
-- [ ] Layer 0: git, ignores, stack setup, check command, lefthook, CI, `.claude/settings.json`,
-      first commit, private GitHub repo (no push without asking)
+- [ ] Layer 0: git, ignores, stack setup, check command with the app path, lefthook, CI,
+      `.claude/settings.json`, first commit, private GitHub repo (no push without asking)
 - [ ] Layer 1: `CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md`
 - [ ] Layer 2: `SPEC.md` from the founder's brief; `ROADMAP.md` (plan only, no code)
 - [ ] Layer 3: `STATUS.md`, `ARCHITECTURE.md` (even if one paragraph), empty `decisions/`,

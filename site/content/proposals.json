@@ -217,9 +217,12 @@
       "id": "P-006",
       "date": "2026-11-29",
       "title": "The manager may start role agents as runs, and ARC says what a run is",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Set",
@@ -259,9 +262,12 @@
       "id": "P-007",
       "date": "2026-11-29",
       "title": "A run's task carries its inputs, what done means, its order and commit points",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29, in the trimmed form below",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29, in the trimmed form below)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Set",
@@ -301,9 +307,12 @@
       "id": "P-008",
       "date": "2026-11-29",
       "title": "Runs go side by side when their work is independent; a usage-limit stop is reported and resumed",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29, in the revised form below",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29, in the revised form below)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Set",
@@ -347,9 +356,12 @@
       "id": "P-009",
       "date": "2026-11-29",
       "title": "The manager chooses the model of every run by how demanding the step is",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29, in the revised form below",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29, in the revised form below)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Set",
@@ -393,9 +405,12 @@
       "id": "P-010",
       "date": "2026-11-29",
       "title": "The manager checks a run's work before passing it to the founder",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Set",
@@ -431,9 +446,12 @@
       "id": "P-011",
       "date": "2026-11-29",
       "title": "The agent that builds a change drives it through the app; the founder only what needs them",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Observation",
@@ -465,9 +483,12 @@
       "id": "P-012",
       "date": "2026-11-29",
       "title": "Every new file has an owner: the agent whose step created it",
-      "status": "approved",
-      "statusText": "approved by the founder 2026-11-29",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.2 (approved by the founder 2026-11-29)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.2"
+      },
       "fields": [
         {
           "label": "Observation",

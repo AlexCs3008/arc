@@ -1,5 +1,5 @@
 # P-010 · 2026-11-29 · The manager checks a run's work before passing it to the founder
-- **Status:** approved by the founder 2026-11-29
+- **Status:** applied in v0.2 (approved by the founder 2026-11-29)
 - **Set:** fifth of five on how the manager runs agents (P-006 to P-010). Placed in the section
   P-006 creates; without P-006 it lands at the end of the manager's part of layer 4.
 - **Observation:** the delegation line of all 3 sessions that started runs names a gap in how

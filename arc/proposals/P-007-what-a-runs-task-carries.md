@@ -1,5 +1,5 @@
 # P-007 · 2026-11-29 · A run's task carries its inputs, what done means, its order and commit points
-- **Status:** approved by the founder 2026-11-29, in the trimmed form below
+- **Status:** applied in v0.2 (approved by the founder 2026-11-29, in the trimmed form below)
 - **Set:** second of five on how the manager runs agents (P-006 to P-010). Placed in the section
   P-006 creates; without P-006 it lands at the end of the manager's part of layer 4.
 - **Observation:** observation 20: a run's task can be clear and still incomplete

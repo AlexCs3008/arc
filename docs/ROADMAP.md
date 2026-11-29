@@ -298,12 +298,13 @@ Success criteria:
 - [x] Each proposal cites evidence a reader can open, and names how its effect will be measured.
       (P-006 to P-012: research files, record ids, and counts whose method is in the log of
       2026-11-29.)
-- [ ] `arc/versions/v0.2.md`, its checksum and a changelog entry exist; the check command passes.
+- [x] `arc/versions/v0.2.md`, its checksum and a changelog entry exist; the check command passes.
+      (Published 2026-11-29.)
 - [x] Every proposal has a final status; rejected ones are kept. (P-006 to P-012 approved
       2026-11-29; none rejected.)
-- [ ] A written note of any change outside this repo needed for v0.2 to be in use (RingoStar and
-      HR already read `arc/ARC.md` through a link, 2026-11-21). Each of P-006 to P-012 has a
-      "Reaches RingoStar through" line; the note is collected from the approved ones.
+- [x] A written note of any change outside this repo needed for v0.2 to be in use (RingoStar and
+      HR already read `arc/ARC.md` through a link, 2026-11-21): in the v0.2 entry of
+      `arc/CHANGELOG.md`, and each proposal's "Reaches RingoStar through" line.
 - [ ] **Founder:** each approved change reads the way you want ARC to read.
 
 ### A2 · Projects know their version

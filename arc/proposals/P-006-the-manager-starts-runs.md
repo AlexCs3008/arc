@@ -1,5 +1,5 @@
 # P-006 · 2026-11-29 · The manager may start role agents as runs, and ARC says what a run is
-- **Status:** approved by the founder 2026-11-29
+- **Status:** applied in v0.2 (approved by the founder 2026-11-29)
 - **Set:** first of five on how the manager runs agents (P-006 to P-010). The other four add one
   paragraph each to the section this one creates; each can be approved alone.
 - **Observation:** observation 12 (E1, 2026-11-15): the manager starts role agents itself, and

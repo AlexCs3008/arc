@@ -37,7 +37,7 @@
   "sources": [
     {
       "path": "arc/CHANGELOG.md",
-      "sha256": "62b12e47bfe0"
+      "sha256": "c929a5e392f7"
     },
     {
       "path": "arc/proposals/P-001-reviewer-knows-the-ritual-and-the-owner.md",
@@ -61,31 +61,31 @@
     },
     {
       "path": "arc/proposals/P-006-the-manager-starts-runs.md",
-      "sha256": "0db40e357e28"
+      "sha256": "64412787cc39"
     },
     {
       "path": "arc/proposals/P-007-what-a-runs-task-carries.md",
-      "sha256": "3d8264cf7cae"
+      "sha256": "0940a6b55fff"
     },
     {
       "path": "arc/proposals/P-008-independent-runs-side-by-side.md",
-      "sha256": "0980bdbfff9c"
+      "sha256": "418251194b16"
     },
     {
       "path": "arc/proposals/P-009-the-manager-picks-each-runs-model.md",
-      "sha256": "a9fcabab7ac7"
+      "sha256": "855d63856328"
     },
     {
       "path": "arc/proposals/P-010-the-manager-checks-before-passing-on.md",
-      "sha256": "72430a11a868"
+      "sha256": "3d31e7c6fe82"
     },
     {
       "path": "arc/proposals/P-011-agents-drive-the-app-path.md",
-      "sha256": "af820a3ce54e"
+      "sha256": "b896c106ac7d"
     },
     {
       "path": "arc/proposals/P-012-new-files-have-an-owner.md",
-      "sha256": "096143a13532"
+      "sha256": "fdbd20c8129a"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",
@@ -108,6 +108,10 @@
       "sha256": "c57e301798d3"
     },
     {
+      "path": "arc/versions/v0.2.md",
+      "sha256": "2aa0c4e8354e"
+    },
+    {
       "path": "evals/ringostar/reviews.json",
       "sha256": "604d3aa656a4"
     },
@@ -127,6 +131,18 @@
     },
     {
       "file": "arc/versions/v0.1.md",
+      "reason": "a path in a private repo"
+    },
+    {
+      "file": "arc/versions/v0.2.md",
+      "reason": "a path in a private folder"
+    },
+    {
+      "file": "arc/versions/v0.2.md",
+      "reason": "a path in a private repo"
+    },
+    {
+      "file": "arc/versions/v0.2.md",
       "reason": "a path in a private repo"
     }
   ]

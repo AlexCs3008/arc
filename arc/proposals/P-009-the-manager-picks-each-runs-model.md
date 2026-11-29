@@ -1,5 +1,5 @@
 # P-009 · 2026-11-29 · The manager chooses the model of every run by how demanding the step is
-- **Status:** approved by the founder 2026-11-29, in the revised form below
+- **Status:** applied in v0.2 (approved by the founder 2026-11-29, in the revised form below)
 - **Set:** fourth of five on how the manager runs agents (P-006 to P-010). Placed in the section
   P-006 creates; without P-006 it lands at the end of the manager's part of layer 4.
 - **Observation:** observation 18, its second half: every run used its session's model
