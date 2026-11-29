@@ -768,7 +768,8 @@ After the agent's next five sessions, reviewed with `/review` or `/review-run` a
 - [ ] **Founder:** the agent works better with its toolkit, or it does not.
 
 ### T4 · Into ARC
-- P-006: layer 4 gets the outfitter and `TOOLKIT.md` in the team folder, with T2 and T3 as its
+- A proposal (the next free number; P-006 went to the manager's runs): layer 4 gets the
+  outfitter and `TOOLKIT.md` in the team folder, with T2 and T3 as its
   evidence; published through A1's process.
 - HR's hand-over gets one line: "Once onboarded, run `claude --agent outfitter` and say
   `Outfit <name>`." `hr.md` changes only on your word.
@@ -787,7 +788,7 @@ installs, agreed on charter edits" (D-020).
 - **Two places in the charter.** HR owns charters; the outfitter changes only the "Reads at
   start" line and `mcpServers`, after your yes. The alternative is to hand both to HR.
 - **Source in this repo, linked into `~/.claude/agents/`** (as D-019 did for the review
-  commands), versioned like the reviewer. It enters ARC's text only through P-006, after a trial.
+  commands), versioned like the reviewer. It enters ARC's text only through a proposal, after a trial.
 - **One session, no helpers, no `model` set** in v0.1. T2 measures the cost; a cheaper model or
   helpers follow from that number.
 - **Outputs stay in the project;** this repo gets numbers only.

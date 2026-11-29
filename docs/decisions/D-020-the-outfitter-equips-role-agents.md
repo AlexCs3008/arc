@@ -14,3 +14,5 @@
   only (D-003). It enters ARC's text through P-006 after the trial (T2, T3). The agent file holds
   this machine's path to ARC, like the review skills (D-019).
 - **Supersedes / Superseded by:** none.
+- **Note (2026-11-29):** "P-006" above was the number planned for the outfitter's proposal; it
+  went to the manager's runs (ARC v0.2). The outfitter's proposal takes the next free number.
