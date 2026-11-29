@@ -212,6 +212,276 @@
           "text": "three of four agent marks met.\n(a) Met: digests of 8,794, 2,275 and 5,173 tokens; no review cost more than 0.07 dollars.\n(b) Met: the two reviews of each run differ by at most 1 on every score.\n(c) Partly met: all six \"asked and done\" sentences name `[M]` lines; only two carry a count\nof requests. A run usually has one request, the task, and the reviewer then skips the count.\n(d) Met: tests show a session's record and a run's record are found apart, and reviewing a\nsession writes one record.\n(e) Open, **Founder:** read one run's review next to its manager's in `SUMMARY.md`.\nNot tried: `/review-run` typed by a person, and `/review` typed inside an open run."
         }
       ]
+    },
+    {
+      "id": "P-006",
+      "date": "2026-11-29",
+      "title": "The manager may start role agents as runs, and ARC says what a run is",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "first of five on how the manager runs agents (P-006 to P-010). The other four add one\nparagraph each to the section this one creates; each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 12 (E1, 2026-11-15): the manager starts role agents itself, and\nARC does not describe it. ARC's manager \"works only in Discuss, Research and Plan modes\" and\n\"assigns agreed tasks by appending to the owner's INBOX\". The new reviews confirm it strongly\n(`research/2026-11-28-new-reviews.md`, sections 1 and 6):\n- 3 of 3 RingoStar sessions that directed work from 2026-11-21 to 2026-11-26 started runs, 13\n  in all: frontend 6, audio 5, release 1, engagement 1 (e5bdba2b 6, 8933dc95 2, a547898f 5).\n  With the 11 runs of 2026-11-12 (6f28dcef, 7d4b47d0), 24 runs in 5 sessions.\n- All 13 were started the same way: the Agent tool with a role agent's name, set to run in the\n  background. Their tasks were 1,736 to 3,834 characters. (Counted 2026-11-29 from the\n  transcripts.)\n- 4 runs were stopped by the usage limit before they reported. All 4 were resumed with a\n  message to the run, and all 4 then finished and reported (digests of e5bdba2b, a547898f).\n- In e5bdba2b the 5th run's unfinished work sat in the main checkout, and the 6th run had to be\n  told to work around it in its own worktree (the digest's follow-up messages).\n- The reviewer has scored delegation since v0.3 (P-004), so ARC's text is the only part of the\n  system that does not know runs exist."
+        },
+        {
+          "label": "Change",
+          "text": "two edits in layer 4.\n1. \"First hire: the manager\". Old:\n   ```\n   ### First hire: the manager\n   A manager keeps the whole project in view and talks with the founder about direction. It owns\n   `ROADMAP.md`, `PRODUCT_AREAS.md`, `SPEC.md` and direction decisions; it works only in Discuss,\n   Research and Plan modes; and it assigns agreed tasks by appending to the owner's INBOX (unowned\n   tasks go into the roadmap and its NOTES as \"Unassigned\"). It suggests new hires when an unowned\n   area keeps collecting work. Reference charter: Ringo_star `.claude/agents/manager.md`.\n   ```\n   New:\n   ```\n   ### First hire: the manager\n   A manager keeps the whole project in view and talks with the founder about direction. It owns\n   `ROADMAP.md`, `PRODUCT_AREAS.md`, `SPEC.md` and direction decisions; it works only in Discuss,\n   Research and Plan modes and never builds. It hands an agreed task to its owner in one of two\n   ways: an item appended to the owner's INBOX, picked up when that agent next starts, or a run,\n   when the founder says so (\"start the agents\", \"send S3 to audio\"; see Running agents).\n   Unowned tasks go into the roadmap and its NOTES as \"Unassigned\". It suggests new hires when an\n   unowned area keeps collecting work. Reference charter: Ringo_star `.claude/agents/manager.md`.\n   ```\n2. A new section before \"Charter recipe\". Old:\n   ```\n   ### Charter recipe\n   ```\n   New:\n   ```\n   ### Running agents\n   A run is a role agent started from the manager's session for one agreed task (a roadmap step,\n   or a fix the founder asked for): the Agent tool with the agent's name. It runs in the\n   background, so the founder keeps talking with the manager. It does not see the manager's\n   conversation; it knows what its charter, its reading and the task tell it. It works in its own\n   git worktree and branch, merged one at a time (layer 5, Parallel work), stops where the task\n   says, and hands a report back to the manager. The founder can open a run and type into it. A\n   run that stops before its report (a usage limit, an error) is resumed with a message to it\n   that says where it stopped; it is not started again.\n\n   ### Charter recipe\n   ```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "a manager hired or reviewed under the new version is told how to do what\nRingoStar's manager already does, including the two things it had to work out alone: a worktree\nfor every run, and resuming a stopped run instead of starting it again."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) when HR next reviews RingoStar's manager against the new version, its\ncharter describes runs as this section does (yes or no). (b) In the next 5 sessions that start\nruns: every run's task names one roster owner (13 of 13 now), every run stopped before its\nreport is resumed rather than started again (4 of 4 now), and no run's unfinished work sits in\nthe main checkout (1 case in 13 runs now). Read from the digests."
+        },
+        {
+          "label": "Checked against the documentation (2026-11-29)",
+          "text": "code.claude.com/docs/en/sub-agents.\n\"Each subagent runs in its own context window with a custom system prompt, specific tool\naccess, and independent permissions.\" Frontmatter reference, `background`: \"By default, custom\nsubagents Claude spawns from the main conversation already start in the background\". That the\nfounder can open a run and type into it was checked for P-005 on the same page. How a stopped\nrun is resumed was read only in a summary of the page, so the text rests on what the 4 resumed\nruns did, not on the page."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its manager charter, which does not mention runs or models\n(checked 2026-11-29). HR changes charters; asking HR to review the manager is the founder's step."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "whether a session without the manager setting may start runs\n(observation 22, waiting on the founder's answer). Background sessions (`claude --bg`), which\nRingoStar has not used for runs."
+        }
+      ]
+    },
+    {
+      "id": "P-007",
+      "date": "2026-11-29",
+      "title": "A run's task carries its inputs, pass marks, order and commit points",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "second of five on how the manager runs agents (P-006 to P-010). Placed in the section\nP-006 creates; without P-006 it lands at the end of the manager's part of layer 4."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 20: a run's task can be clear and still incomplete\n(`research/2026-11-28-new-reviews.md`, sections 3 and \"Candidate observations\", item 3).\n- 4 of 8 run reviews name, as their one change, something the task or the order of runs should\n  have given the run: the key files and a split that commits the work in pieces\n  (11-21-01-frontend); a pass tolerance the criterion did not state, which the run kept tuning\n  towards (11-21-04-audio, no waste 3); a spec that a run started at the same moment was still\n  producing (11-27-03-frontend); a test target another owner should have added first\n  (11-21-05-audio).\n- The delegation line called every task clear in 3 of 3 sessions (11-22-01-manager,\n  11-26-01-manager, 11-27-01-general). The tasks were 1,736 to 3,834 characters, so they were\n  not short; they left things out.\n- The three largest amounts of context read before a first change are frontend runs: 127k,\n  134k and 138k tokens (11-27-03, 11-27-02, 11-21-01).\n- Of the 4 runs a usage limit stopped, the 2 that had started changing code had their work\n  uncommitted when they stopped (the resume messages in the digests of e5bdba2b and a547898f);\n  the other 2 had changed nothing yet.\n- ARC has no recipe for what a run's task carries; the charter recipe covers what an agent\n  knows about its area, not about one step."
+        },
+        {
+          "label": "Change",
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**The task.** A run's task carries what the run would otherwise have to find or guess:\n- the step, its owner, and where to stop;\n- the pass marks, as numbers where the criterion is measured (\"under 200 ms on the reference\n  file\", not \"fast\");\n- the files, docs and decisions to read first, by path;\n- what the step depends on, where that work is and whether it is merged. A step that needs\n  another owner's work first (a test target, a spec) starts after that work is merged, not\n  beside it;\n- how to check it, and what is left for the founder;\n- commit points: each checked piece is committed, so a run that stops leaves its work committed;\n- what the report says: the checks with their output, and what was not verified.\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "runs stop paying for what their task left out: tuning towards a mark\nnobody wrote down, reading widely for files the manager already knew, building beside work\nthat is not there yet, and losing uncommitted work to a stop."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) in the next 8 reviewed runs (the founder picks them, D-011), the one\nchange points at the task or the order of runs in at most 1 (4 of 8 now). (b) Runs stopped\nbefore their report with uncommitted work: 0 (2 of 4 stopped runs now). Read from the reviews\nand the digests. Also watched, with no pass mark: context read before the first change in\nfrontend runs (127k to 138k tokens in 3 of 4 now)."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its manager charter (HR, the founder's step), as P-006."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "a reviewer change so that \"clear\" in the delegation score also asks\nwhether the task was complete; that is a candidate for reviewer v0.4 (the same study, reviewer\nchange 3)."
+        }
+      ]
+    },
+    {
+      "id": "P-008",
+      "date": "2026-11-29",
+      "title": "One long run at a time, and a usage-limit stop is reported and resumed",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "third of five on how the manager runs agents (P-006 to P-010). Placed in the section\nP-006 creates; without P-006 it lands at the end of the manager's part of layer 4."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 18: runs are stopped by the usage limit and ARC does not plan for\nit (`research/2026-11-28-new-reviews.md`, \"Candidate observations\", item 1; the numbers on the\nwindow were counted on 2026-11-29 from the transcripts, method in the log of that day).\n- 4 of 13 runs were stopped by the 5-hour limit, in 2 of the 3 sessions that started runs\n  (e5bdba2b, a547898f; records 11-21-01-frontend, 11-21-06-release, 11-22-01-manager,\n  11-27-01-general). Each stop cut two runs at once; in e5bdba2b one of them had started 10\n  seconds before.\n- The stops lasted 2 h 08 min and 2 h 37 min, from the limit message to the resume.\n- The limit is one budget for the whole account, not for one session. In the 5 hours before\n  each stop, the transcripts on the founder's machine hold 523k and 563k output tokens, almost\n  all on Opus 5.5. Before the first stop, 95% came from the stopped session and its runs.\n  Before the second, 57% came from an earlier session, 8933dc95, whose 2 runs ran one after the\n  other and ended just before; the stopped session, a547898f, was cut 17 minutes after it\n  started its runs.\n- So running one at a time did not keep the next session from being stopped, and what running\n  two at once changed is how many runs one stop cut: two each time. Three sessions cannot show\n  more than that.\n- The founder rated both sessions with a stop 4 and the three without 5, and the note on one\n  asks for the manager to manage tokens and models\n  (`research/2026-11-28-reviewer-against-founder.md`)."
+        },
+        {
+          "label": "Change",
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**How many at once.** A run draws on the same plan limits as the session that starts it, and\nthe 5-hour and weekly limits are shared by every session on the founder's account and by\nclaude.ai. The founder can see how much is left (`/usage`); the manager cannot.\n- One long run at a time. A long run is a build step with code and tests; a short run (a fix\n  with a known cause, a docs-only step, a read-only check) may run beside it. Two long runs at\n  once only when the founder asks for it, having looked at `/usage`.\n- When a usage limit stops runs, the manager tells the founder which runs stopped, what each\n  left uncommitted and when the limit resets, and resumes them after the reset, long runs one\n  at a time.\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "a stop cuts at most one long run, so there is one piece of unfinished\nwork to pick up instead of two, and the founder learns of a stop, and of what it left, from the\nmanager. Fewer stops is mostly the job of P-009."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 5 sessions that start runs, from the limit messages in the\ntranscripts: (a) long runs cut per stop: at most 1 (2 per stop now); (b) every stop is followed\nby a message to the founder naming the stopped runs, what they left uncommitted and the reset\ntime (read in the digests). Also recorded, with no pass mark: stops per session (2 of 3 now)\nand the founder's rating of sessions with a stop (4 and 4 now)."
+        },
+        {
+          "label": "Checked against the documentation (2026-11-29)",
+          "text": "- code.claude.com/docs/en/sub-agents: a subagent \"also sends its own requests, which count\n  toward the same usage limits as your main conversation.\"\n- support.claude.com, \"Use Claude Code with your Pro, Max, or Ultra plan\" (article 11145838):\n  \"Pro and Max plans have a five-hour session limit and a weekly limit.\" \"These limits are\n  shared across Claude and Claude Code, meaning all activity in both tools counts against the\n  same limits.\"\n- code.claude.com/docs/en/costs, \"Using the `/usage` command\": \"Subscribers see plan usage\n  bars, activity stats, and a usage breakdown on the same screen.\"\n- code.claude.com/docs/en/statusline: a status line script receives\n  `rate_limits.five_hour.used_percentage`, the \"Percentage of the 5-hour or 7-day rate limit\n  consumed, from 0 to 100\". I found no documented way for the session itself to read it.\n- Not stated in the documentation: how the limit is measured. Output tokens are used above as\n  a stand-in for it, and use of claude.ai in the same hours is not in the transcripts."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its manager charter (HR, the founder's step), as P-006."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "a way for the manager to read the 5-hour figure itself (a status line\nscript that saves it where a session can read it). That is a tool, so it is a job for the\noutfitter (Track T); once it exists, \"having looked at `/usage`\" can become a figure the\nmanager checks. A number above one long run: two long runs at once finished without a stop\nonce (the 2nd and 3rd runs of e5bdba2b), and were both cut once (a547898f)."
+        }
+      ]
+    },
+    {
+      "id": "P-009",
+      "date": "2026-11-29",
+      "title": "The manager names the model of every run, Sonnet unless the step needs more",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "fourth of five on how the manager runs agents (P-006 to P-010). Placed in the section\nP-006 creates; without P-006 it lands at the end of the manager's part of layer 4."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 18, its second half: every run used its session's model\n(`research/2026-11-28-new-reviews.md`, \"Candidate observations\", item 1; shares counted\n2026-11-29 from the transcripts).\n- 13 of 13 runs ran on Opus 5.5, the model of the session that started them. None was started\n  with a model. They include a 7-minute fix with 29 tool calls (11-21-05-audio) and a docs-only\n  study (11-27-03-frontend).\n- The runs made most of the use: 87%, 85% and 85% of the output tokens of e5bdba2b, 8933dc95\n  and a547898f with their runs.\n- ARC's charter recipe says the `model` field \"is left out unless there's a reason\", and says\n  nothing about the model of a run.\n- The same happened in this repo: three visitor agents ran on the session's own model before\n  the founder asked for cheaper ones (`docs/log/2026-11-16-03-site-fine-tuning-research.md`),\n  the day a session here stopped at the usage limit (`docs/log/2026-11-16-02-plan-site.md`).\n- The founder's note on 11-22-01-manager asks for the manager to manage tokens and models."
+        },
+        {
+          "label": "Change",
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**Which model.** A run started without a model runs on the manager's own. So the manager names\none for every run it starts (the `model` of the Agent call; it outranks the charter's `model`\nfield, and a resumed run keeps it):\n- `sonnet` by default: a planned build step, a fix, a docs or research step;\n- `opus` when the step's own work is an architecture decision the plan left open, or a defect\n  whose cause is unknown, with the reason in one line of the task;\n- `haiku` for mechanical work: moving or renaming files, collecting numbers.\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "the part of the work that uses most of the budget moves to a cheaper\nmodel, so a session with several runs is less likely to reach the limit, and Opus is spent\nwhere the documentation says it pays."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 5 sessions that start runs, read from the transcripts: (a) every\nrun is started with a model (0 of 13 now); (b) usage-limit stops: 0 (2 of 3 sessions now; shared\nwith P-008, so if both are applied this number cannot tell them apart). A guard, so a cheaper\nmodel is not paid for in quality: in the next 8 reviewed runs, asked and done and verified are\nboth at least 4 in at least 7 (7 of 7 finished runs now, all on Opus), and the founder finds no\nmore defects after a reported pass than before (P-011, 1 in 3 sessions now)."
+        },
+        {
+          "label": "Checked against the documentation (2026-11-29)",
+          "text": "- code.claude.com/docs/en/sub-agents, \"Choose a model\": \"By default, a subagent you define runs\n  on the same model as the conversation that starts it.\" The order Claude Code follows: \"The\n  per-invocation `model` parameter, which Claude can pass when it starts the subagent. On an\n  Agent tool call, the parameter takes a model alias, not a full model ID or `inherit`\", then\n  the charter's `model` field, then the `CLAUDE_CODE_SUBAGENT_MODEL` variable, then the main\n  conversation's model. \"If Claude passed an alias, the subagent keeps that alias when it\n  resumes or receives a follow-up message.\"\n- code.claude.com/docs/en/costs, \"Choose the right model\": \"Sonnet handles most coding tasks\n  well and costs less than Opus. Reserve Opus for complex architectural decisions or\n  multi-step reasoning.\" \"For simple subagent tasks, specify `model: haiku` in your subagent\n  configuration.\"\n- Not stated in the documentation: how much less of the plan limit a Sonnet run uses than an\n  Opus run. That is why (b) is measured, not assumed."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its manager charter (HR, the founder's step), as P-006."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "setting `model` in role agents' charters, which may also change the\nsessions the founder starts with `claude --agent` (not checked). A project-wide fallback\nthrough `CLAUDE_CODE_SUBAGENT_MODEL` (documented on the same page), worth adding only if (a)\nshows the manager forgetting."
+        }
+      ]
+    },
+    {
+      "id": "P-010",
+      "date": "2026-11-29",
+      "title": "The manager checks a run's work before passing it to the founder",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "fifth of five on how the manager runs agents (P-006 to P-010). Placed in the section\nP-006 creates; without P-006 it lands at the end of the manager's part of layer 4."
+        },
+        {
+          "label": "Observation",
+          "text": "the delegation line of all 3 sessions that started runs names a gap in how\nthe session checked its runs' work before telling the founder (records in\n`research/2026-11-28-new-reviews.md`, section 3, \"Each run next to the session that started it\").\n- e5bdba2b (11-22-01-manager): two runs were passed on as done without anyone driving the app's\n  new controls. The founder met a crash in the next hour, which cost a 7-minute fix run. The\n  runs that built the work scored verified 5 and 4 in their own reviews (11-21-02-audio,\n  11-21-03-frontend): a run's own checks did not cover how its work met the rest of the app.\n- 8933dc95 (11-26-01-manager): the session built the code, read the commit log and looked at\n  one image; it did not rerun the check command. Verified 3.\n- a547898f (11-27-01-general): the check command was run after each run, but one run's numbers\n  were relayed without a recheck.\n- The one change of 11-22-01-manager and of 11-26-01-manager both ask for this. ARC has no rule\n  for it: the manager \"works only in Discuss, Research and Plan modes\", and the end-of-step\n  report is written for an agent that built the work itself."
+        },
+        {
+          "label": "Change",
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**Before passing it on.** When a run reports, the manager checks before telling the founder:\nthe run's commits are on the main branch, the check command passes there (run by the manager),\nand the change the founder will meet first is looked at the way the founder will meet it (a\nrender, the page, the app path). Its message to the founder says, for each run, what the\nmanager checked itself (the command, or what it looked at), what it repeats from the run's\nreport without checking, and what nobody has checked, with the steps for the founder.\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "\"done\" from the manager means the manager has seen it; a claim it could\nnot check reaches the founder labelled as the run's claim, and what only the founder can try\narrives with steps instead of being met by surprise."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the reviews of the next 5 sessions that start runs: (a) verified is at least\n4 in each (4, 3 and 4 now); (b) the delegation evidence names work passed on without the\nmanager's own check in at most 1 (3 of 3 now); (c) the session's messages that report runs\ncarry the three parts (checked by the manager, the run's claims, not checked) in 5 of 5, read\nin the digests."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its manager charter (HR, the founder's step), as P-006."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "who drives the app as the founder uses it; that is P-011, and \"the app\npath\" above refers to it. Showing a run's review what happened after it (the same study,\nreviewer change 4)."
+        }
+      ]
+    },
+    {
+      "id": "P-011",
+      "date": "2026-11-29",
+      "title": "The agent that builds a change drives it through the app; the founder only what needs them",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "observation 19: the live app is checked only by the founder\n(`research/2026-11-28-new-reviews.md`, \"Candidate observations\", item 2, and section 6).\n- 6 of 11 RingoStar records say the agent never ran the app the way the founder uses it\n  (11-21-03-frontend, 11-21-05-audio, 11-22-01-manager, 11-26-01-manager, 11-27-01-general,\n  11-27-02-frontend). 4 of them name a device permission only the founder may grant; 1 names\n  the missing test target on the app itself, so the new test sat outside the check command\n  until the 6th run of e5bdba2b added one (11-21-05-audio, 11-21-06-release).\n- Once, a defect passed every check and reached the founder: the 1st and 2nd runs of e5bdba2b\n  passed their checks (verified 5 and 4 in their own reviews), but nothing drove the app's new\n  controls, and the founder met a crash. It is that session's biggest loss (11-22-01-manager).\n- The fix run's new test crashed on the old code twice and passed on the new\n  (11-21-05-audio). So this defect needed no device permission to be caught, only a test that\n  drives the app itself.\n- ARC leaves the app's own check open: the check matrix says \"per project\" for end to end in\n  Swift, and the charter's \"Done means\" names tests, screenshots, commands and evals, not the\n  path the founder uses."
+        },
+        {
+          "label": "Change",
+          "text": "four edits.\n1. Layer 0, the check matrix. Old:\n   ```\n   | End to end | Playwright | Playwright | per project |\n   ```\n   New:\n   ```\n   | End to end (the app path, below) | Playwright | Playwright | a test target on the app itself |\n   ```\n2. Layer 0, a new section before \"Recipes\". Old:\n   ```\n   ### Recipes\n   ```\n   New:\n   ```\n   ### The app path\n   The check command also drives the app itself, not only its libraries: its screens, controls\n   and settings, through the app's own target, the way the founder uses them. The test target\n   for this is set up in layer 0, so no step waits for one. Where the real path needs something\n   only the founder has (a device permission, hardware, an account), the project keeps a\n   stand-in an agent can run (a recorded input in place of a live device) and lists what the\n   stand-in does not cover. Those items become `**Founder:**` criteria of the step that needs\n   them, written when the step is planned, and the report says they were not verified.\n\n   ### Recipes\n   ```\n3. Layer 4, the charter recipe. Old:\n   ```\n   ## Done means\n   <How it verifies its work: tests, screenshots, commands, evals.>\n   ```\n   New:\n   ```\n   ## Done means\n   <How it verifies its work: tests, screenshots, commands, evals. Work the founder will meet in\n   the app is driven through the app path (layer 0) before it is reported done.>\n   ```\n4. The first session checklist. Old:\n   ```\n   - [ ] Layer 0: git, ignores, stack setup, check command, lefthook, CI, `.claude/settings.json`,\n         first commit, private GitHub repo (no push without asking)\n   ```\n   New:\n   ```\n   - [ ] Layer 0: git, ignores, stack setup, check command with the app path, lefthook, CI,\n         `.claude/settings.json`, first commit, private GitHub repo (no push without asking)\n   ```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "the answer to \"who checks the app as the founder uses it\" becomes: the\nagent that built the change, through the app's own target, and the founder only for what needs\nthe founder's device or account, known before the step starts. Defects of the kind that reached\nthe founder on 11-21 are caught by the check command."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) defects the founder finds in the app after a run or session reported the\nwork as passing, counted from the founder's prompts: 0 in the next 5 sessions that start runs\n(1 in 3 now). (b) In the next 8 reviewed runs that change the app, the report says how the\nchange was driven through the app path, or names the `**Founder:**` criterion it leaves, in 8 of\n8; a review saying the app was never run, with neither, in 0 (6 of 11 records now)."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its process file (the founder's), the charters' \"Done means\"\n(HR), and its roadmap (the manager). Its test target on the app exists since 2026-11-21; a\nstand-in for the device permission does not, and would be a roadmap step for its owner."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "a tool that drives the running app (a job for the outfitter, Track T).\nThe manager's own check before passing work on is P-010."
+        }
+      ]
+    },
+    {
+      "id": "P-012",
+      "date": "2026-11-29",
+      "title": "Every new file has an owner: the agent whose step created it",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "observation 21: new files in shared code have no owner\n(`research/2026-11-28-new-reviews.md`, section 3, \"By agent\"; the git counts made on\n2026-11-29, method in the log of that day).\n- 3 of 4 frontend run reviews lose the scope point over a file in the shared core library that\n  the roster does not list (11-21-01-frontend, 11-21-03-frontend, 11-27-02-frontend). By git\n  history, 2 of the 3 files were created by frontend's own runs (2026-11-21 and 2026-11-26) and\n  1 by an audio run the same day as the review.\n- RingoStar's roster has not changed since it was written on 2026-10-20. Since then 20 of the 37\n  files in the shared core library were created, and none of the 20 is named in it: 10 created\n  by frontend, 6 by audio, 4 by content. (Matched by file name against the roster's rows.)\n- The roster names that library's files one by one, so every new file there falls outside it.\n- ARC's roster rule says who owns new test files and nothing about other new files. HR owns the\n  roster, and nothing in ARC prompts an update when an agent adds a file.\n- Part of the lost points may be the reviewer reading the roster literally; the same study\n  proposes, for reviewer v0.4, that an unlisted path is a question to report, not a deduction."
+        },
+        {
+          "label": "Change",
+          "text": "layer 4, `ROSTER.md`. Old:\n```\nOwnership in the roster must not overlap. When the whole codebase is owned, list what no agent owns\n(the founder's constitution files, HR's charters and roster) and what every session shares\n(`STATUS.md`, `log/`, `decisions/`, `code-guide/`), and say that new test files belong to the owner\nof the code they test.\n```\nNew:\n```\nOwnership in the roster must not overlap. When the whole codebase is owned, list what no agent owns\n(the founder's constitution files, HR's charters and roster) and what every session shares\n(`STATUS.md`, `log/`, `decisions/`, `code-guide/`), and say who owns new files: a new test file\nbelongs to the owner of the code it tests, and any other new file to the agent whose step created\nit. Write ownership as folders or name patterns where the code allows (`Sources/Core/Billing*`),\nso a new file falls under a row by itself. Where it does not, the agent adds its new file to its\nown row in the same commit; that is the one change to the roster an agent makes without HR.\n```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "the roster stays true as the code grows, without an HR session for every\nnew file, and a file one agent created and another later changes has an owner to hand off to."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) in the next 8 reviewed runs, scope evidence that names a path the roster\ndoes not list: 0 (3 of 8 now). (b) In RingoStar's shared core library, files created after the\nrule reaches its roster that no row covers: 0, by the same name match and git history."
+        },
+        {
+          "label": "Reaches RingoStar through",
+          "text": "its roster, which HR owns: the rule, and the 20 files already\nunlisted, in one HR review. Both are the founder's step."
+        },
+        {
+          "label": "Alternative considered",
+          "text": "HR adds new files at its next review. RingoStar's roster has had\nno review in 40 days while 20 files were added, so the update would come long after the file."
+        }
+      ]
     }
   ]
 }

@@ -25,7 +25,7 @@ From applying ARC to this repo:
 
 From E1 (the study has the numbers):
 11. One conversation often holds several tasks, and those are the ones that compact.
-12. The manager now starts role agents itself; ARC and its charter do not describe that.
+12. The manager now starts role agents itself; ARC and its charter do not describe that. (P-006)
 13. "Not verified" is filled in 35 of 39 entries and never closed, so it tells nothing.
 
 From the reviewer trial:
@@ -41,13 +41,14 @@ From building the review command:
 From the new reviews (2026-11-28; `research/2026-11-28-new-reviews.md`, record ids there):
 18. Runs are stopped by the usage limit and ARC does not plan for it: 4 of 13 runs, in the 2 of
     3 sessions that started runs two at a time; every run used its session's model. The founder
-    asks for the manager to manage tokens and models.
+    asks for the manager to manage tokens and models. (P-008, P-009)
 19. The live app is checked only by the founder: 6 of 11 RingoStar records say the agent never
-    ran it; once, a defect passed every check and reached the founder.
+    ran it; once, a defect passed every check and reached the founder. (P-011)
 20. A run's task can be clear and still incomplete: 4 of 8 run reviews name something the task
     or the order of runs should have given them, while delegation called every task clear.
+    (P-007; checking a run's work before relaying it: P-010)
 21. New files in shared code have no owner: 3 of 4 frontend run reviews lose the scope point over
-    a file the roster does not list. ARC's rule covers new test files only.
+    a file the roster does not list. ARC's rule covers new test files only. (P-012)
 22. A general session ran the team: one of the three sessions that started runs had no agent
     set, so the manager's rules did not formally apply.
 The same data confirms 12 (strongly), 14 (more weakly) and 17 (the fix misses one case).
