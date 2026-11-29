@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-28 (T1 built: the outfitter v0.1, linked into every project; 11 new reviews)
+Updated: 2026-11-28 (the 13 marked and unmarked reviews analyzed; E3.3's comparison written)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -21,9 +21,9 @@ Updated: 2026-11-28 (T1 built: the outfitter v0.1, linked into every project; 11
 - The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
   `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
-- New review data, not yet analyzed: 11 RingoStar records in `evals/local/ringostar/records/`
-  (2026-11-21 to 27): 3 sessions marked 4, 5, 4, all fair; 8 agent runs, unmarked. With ARC's two
-  that makes the 5 marked sessions E3.3 waits for. Founder: the commands "worked well".
+- The 13 reviews analyzed (`research/2026-11-28-new-reviews.md`; E3.3's comparison in
+  `research/2026-11-28-reviewer-against-founder.md`): 5 marked fair, one run reviewed before it
+  finished, scope and delegation barely vary; observations 18 to 22, reviewer changes listed.
 - P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
   scope now varies; "asked and done" still takes only two values.
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
@@ -59,7 +59,7 @@ Updated: 2026-11-28 (T1 built: the outfitter v0.1, linked into every project; 11
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
 
 ## Observations waiting for a proposal
-17 so far, from RingoStar, from applying ARC here, from E1 and from the reviewer:
+22 so far, from RingoStar, from applying ARC here, from E1, the reviewer and the new reviews:
 `research/2026-11-15-observations-for-arc.md`. Input for phase A1 and the onboarding guide.
 
 ## Areas and owners
@@ -69,8 +69,8 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Analyze the new reviews" - the 11 RingoStar records and E3.3's comparison, ending in
-  observations for ARC.
+- "Mark the 8 runs" - your marks on the run reviews (`research/2026-11-28-new-reviews.md`,
+  "What I need from you"), then "Propose reviewer v0.4" from its reviewer changes.
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
 - "Work through the waiting items" - the older items above (D-008, the
   reviewer and E2.3 checks), which you set aside for another session.

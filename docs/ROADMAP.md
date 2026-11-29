@@ -244,8 +244,9 @@ Not built. Kept as written, in case the founder wants it later.
 the founder's rating and fairness mark, version, model, cost) into `evals/<set>/reviews.json`.
 
 - [ ] `evals/arc/reviews.json` with a schema; a test proves no answer or note text is copied.
-- [ ] After 5 marked sessions (the founder picks which sessions to review, D-011; say so): `research/<date>-reviewer-against-founder.md` puts the founder's
+- [x] After 5 marked sessions (the founder picks which sessions to review, D-011; say so): `research/<date>-reviewer-against-founder.md` puts the founder's
       rating next to the reviewer's scores for each, and says what it shows and what it cannot.
+      Done 2026-11-28: `research/2026-11-28-reviewer-against-founder.md` (3 RingoStar, 2 ARC).
 - [ ] **Founder:** the comparison matches your sense of those sessions.
 
 Decisions for your review (E3):
