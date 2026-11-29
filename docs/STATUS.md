@@ -26,8 +26,8 @@ Updated: 2026-11-29 (ARC v0.2 published: P-006 to P-012)
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
-  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. v0.2 and its proposals
-  are in its generated content, public at the next deploy, on your word; the 3D view is still v0.1.
+  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-11-29
+  with ARC v0.2 and P-006 to P-012; the 3D architecture view still models v0.1.
 - A private GitHub repo as `origin`; pushed up to ARC v0.2 (2026-11-29). Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
