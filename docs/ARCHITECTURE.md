@@ -76,6 +76,20 @@ For the trial on past sessions, the full review, with its answers in words, is s
 scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`.
 `evals/local/` is ignored by git; the scripts refuse to write digests or full reviews anywhere else.
 
+## The outfitter (T1, D-020)
+
+A user-level agent that equips an onboarded role agent with vetted tools. Its text is
+`arc/outfitter/outfitter.md` (version on its title line, `CHANGELOG.md` beside it);
+`~/.claude/agents/outfitter.md` links to it, so `claude --agent outfitter` runs the current text
+in every project. In a project it writes only `docs/team/<name>/TOOLKIT.md`, the dated evidence in
+`docs/team/<name>/toolkit/`, an INBOX item, its log entry, and, after the founder's yes, the
+charter's "Reads at start" line and inline `mcpServers` entries. Nothing it writes comes here.
+
+`scripts/outbound-queries.mjs` (`scripts/lib/outbound.mjs`) lists what a session sent outside
+this machine (web searches, fetched addresses, MCP calls, shell commands with an address), from
+its transcript and the runs it started, and flags any request that names a term from a local
+list. It prints and writes nothing.
+
 ## The check command
 
 `scripts/check.sh`: snapshot size limits (`CLAUDE.md` and `STATUS.md` under 80 lines, each

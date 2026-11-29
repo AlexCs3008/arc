@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-28 (Track T planned: the outfitter; 11 new review records from RingoStar)
+Updated: 2026-11-28 (T1 built: the outfitter v0.1, linked into every project; 11 new reviews)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -9,7 +9,7 @@ Updated: 2026-11-28 (Track T planned: the outfitter; 11 new review records from 
   further step.
 - The proposal and version process, written in `docs/PROCESS.md` (not yet used).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-019.
+- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-020.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.3 (`arc/reviewer/`; v0.1 and v0.2 kept in `versions/`), the digest and review scripts; ten RingoStar
@@ -18,6 +18,9 @@ Updated: 2026-11-28 (Track T planned: the outfitter; 11 new review records from 
   ARC's records in `docs/reviews/`, other projects' in `evals/local/<project>/records/` (D-019).
 - `/review-run`: reviews one agent run the session started. Both only when you ask (D-011).
   A manager's review shows each run as a block and has a sixth score, delegation (P-003, P-004).
+- The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
+  `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
+  privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
 - New review data, not yet analyzed: 11 RingoStar records in `evals/local/ringostar/records/`
   (2026-11-21 to 27): 3 sessions marked 4, 5, 4, all fair; 8 agent runs, unmarked. With ARC's two
   that makes the 5 marked sessions E3.3 waits for. Founder: the commands "worked well".
@@ -41,8 +44,9 @@ Updated: 2026-11-28 (Track T planned: the outfitter; 11 new review records from 
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- Track T, the outfitter: the plan in `docs/ROADMAP.md`, "Decisions for your review (T)" (name,
-  when it runs, it recommends and you install, two places in the charter).
+- T1, your check: read `arc/outfitter/outfitter.md`; it should read the way you want the
+  outfitter to work. Then T2 is yours to start: in RingoStar, `claude --agent outfitter`,
+  "Outfit audio" (or another onboarded agent).
 - W6.3, your check: open https://arc-study-self.vercel.app in a private window (not logged in to
   Vercel) and on your phone. A custom domain, if you want one, is your choice; it needs one
   redeploy with a new `SITE_URL`.
@@ -67,7 +71,7 @@ worth making once two tracks are running at the same time.
 Prompts you can type:
 - "Analyze the new reviews" - the 11 RingoStar records and E3.3's comparison, ending in
   observations for ARC.
-- "Implement T1" - the outfitter v0.1, once the Track T decisions are yours.
+- "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
 - "Work through the waiting items" - the older items above (D-008, the
   reviewer and E2.3 checks), which you set aside for another session.
 - "Propose the onboarding guide for ARC" - the proposals that make up ARC v0.2.

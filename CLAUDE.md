@@ -15,6 +15,7 @@ Current state and what's next: `docs/STATUS.md`.
 | `arc/versions/` | Every published version, never edited (`SHA256SUMS` guards them). |
 | `arc/proposals/` | One file per proposed change to ARC, `P-<nnn>-<slug>.md`. |
 | `arc/CHANGELOG.md` | One entry per version, linking its proposals. |
+| `arc/outfitter/` | The outfitter agent, which equips role agents with tools (D-020). |
 | `evals/` | Evaluation data: session reviews and measurements. |
 | `research/` | Research and studies, labelled and cited. |
 | `site/` | The public website: first version, local only (`site/README.md`). |
@@ -22,7 +23,7 @@ Current state and what's next: `docs/STATUS.md`.
 | `docs/PROCESS.md` | Working agreement: modes, planning, building, changing ARC, publishing. |
 | `docs/CODE_STANDARDS.md` | Code and writing rules. |
 | `docs/SPEC.md` | What we are building and why. |
-| `docs/ROADMAP.md` | Three tracks (versions, evaluation, website) with success criteria. |
+| `docs/ROADMAP.md` | Four tracks (versions, evaluation, website, tools for role agents) with success criteria. |
 | `docs/STATUS.md` | Snapshot: what exists, how to run it, what's next. |
 | `docs/ARCHITECTURE.md` | How the parts connect. |
 | `docs/decisions/` | One file per decision, `D-<nnn>-<slug>.md`, never deleted. |
@@ -39,6 +40,7 @@ Current state and what's next: `docs/STATUS.md`.
 | `/Users/alejandroalonso/projects/REA projects/ringo_star` | First project run on ARC; the source of field evidence. |
 | `~/.claude/agents/hr.md` | The user-level HR agent that hires role agents. |
 | `~/.claude/skills/review`, `review-run` | Links to `.claude/skills/` here, so both commands work in every project (D-019). |
+| `~/.claude/agents/outfitter.md` | A link to `arc/outfitter/outfitter.md`, so the outfitter runs in every project (D-020). |
 
 Read these, never change them, unless the founder asks for that change by name.
 

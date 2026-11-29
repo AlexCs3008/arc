@@ -696,29 +696,38 @@ Checked against code.claude.com/docs/en/sub-agents (2026-11-28) **[O]**: user ag
 `~/.claude/agents/`, and a project agent with the same name takes their place. Added or edited
 agent files are picked up within seconds. A charter's `mcpServers` can define a server inline,
 connected only for that agent. An agent run with `claude --agent` may start subagents if its
-`tools` allow `Agent`. A subagent never gets `AskUserQuestion`. Not stated **[U]**: whether a
-linked agent file loads, and whether `mcpServers` applies when the agent is the main session
-rather than a subagent. T1 checks both before anything depends on them.
+`tools` allow `Agent`. A subagent never gets `AskUserQuestion`. A second, word-for-word reading
+of the page: `mcpServers` applies also when the agent is the main session, "under the same
+trust rule for the agent file's folder". Not stated **[U]**: whether a linked agent file loads.
+T1 tried both (below).
 
-### T1 · The outfitter, version 0.1
+### T1 · The outfitter, version 0.1 (built 2026-11-28; founder's check open)
 - `arc/outfitter/outfitter.md`: the agent file (frontmatter, then the charter, its version on
   the title line). It holds the modes Outfit and Refresh, the toolkit and evidence formats, the
   rubric and the rules above. Later changes go through proposals, as the reviewer's do;
   `arc/outfitter/CHANGELOG.md` starts with v0.1.
 - `~/.claude/agents/outfitter.md`, a link to it, created on your word (it is outside this repo).
 - `scripts/outbound-queries.mjs <transcript> <terms file>`: lists every web search and fetched
-  address in a session and flags any that contain a listed term (the project's name, its agent
-  names, your name). It prints locally and writes nothing.
+  address in a session (and in the runs it started), MCP calls and shell commands with an
+  address, and flags any that contain a listed term (the project's name, its product names, your
+  name; agent names like `audio` are common words and would flag every query). It prints
+  locally, writes nothing, and exits 1 when something is flagged.
 
-- [ ] The two open facts checked by trying them: the linked agent is listed and starts from
-      RingoStar's folder; an inline `mcpServers` entry (a stub server) is connected under
-      `claude --agent`. If it is not, adopted servers go in the project's `.mcp.json`, and the
-      charter says so.
-- [ ] `outbound-queries.mjs` with tests on a stub transcript, shown to fail once on a planted
-      query that names the project.
-- [ ] A test that the agent file has its required sections and that the link, where present,
-      points at this repo's file.
-- [ ] `scripts/check.sh` passes.
+- [x] The two open facts checked by trying them (`claude -p --no-session-persistence`, Haiku):
+      from RingoStar's folder, `--agent outfitter` answered with "# Outfitter v0.1" and its
+      Mission's first sentence; RingoStar's git status and HEAD were the same after, and no
+      session was saved. A stub MCP server defined inline in a charter was started and its
+      tool called (`mcp__stub__ping`, the server's own log shows `tools/call`) under
+      `claude --agent`, both for a user agent and for a project agent in this repo; for a
+      project agent in a never-trusted folder it was not started, as the trust rule says.
+      RingoStar is a folder you work in, so its charters can carry `mcpServers`.
+- [x] `outbound-queries.mjs` with tests on a stub transcript (`scripts/test/outbound.test.mjs`);
+      on a planted query "Ringo Star audio engine" it printed `FLAG ringo_star` and exited 1;
+      without it, 0.
+- [x] `scripts/test/outfitter.test.mjs`: frontmatter, the title's version equal to the
+      changelog's newest, every section, and the user-level file a link to this one. Shown to
+      fail once each: a renamed section, and a copy in place of the link (under a stub home).
+- [x] `scripts/check.sh` passes.
 - [ ] **Founder:** the charter reads the way you want the outfitter to work.
 
 ### T2 · First outfitting, on one RingoStar agent
@@ -752,7 +761,8 @@ After the agent's next five sessions, reviewed with `/review` or `/review-run` a
 - Later, not planned: a catalog of vetted tools shared across projects (facts about tools only,
   nothing about a project); several searches at once, on Sonnet, if one run is too slow.
 
-Decisions for your review (T):
+Decisions for your review (T). Founder, 2026-11-28: "outfitter, after onboarding, agreed on
+installs, agreed on charter edits" (D-020).
 - **The name.** "Outfitter": HR hires, the outfitter equips. "premium-context" works as well; it
   is a one-word change before T1.
 - **After onboarding, not at hire.** The search starts from the real stack. The price: the
