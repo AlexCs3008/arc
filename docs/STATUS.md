@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-29 (P-006 to P-012 written; then a study of whether to split runs smaller)
+Updated: 2026-11-29 (P-006 to P-012 approved, P-007 to P-009 revised first; v0.2 not yet published)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -8,7 +8,7 @@ Updated: 2026-11-29 (P-006 to P-012 written; then a study of whether to split ru
   version's text reaches them at once. A rule reaches RingoStar's agents only once their charters,
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
 - The proposal and version process (`docs/PROCESS.md`): used for the reviewer (P-001 to P-005).
-  ARC's own first proposals, P-006 to P-012, written 2026-11-29; none approved yet.
+  ARC's own first proposals, P-006 to P-012, approved 2026-11-29; not yet published.
 - The check command, the pre-commit hook and CI.
 - Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-020.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
@@ -43,9 +43,8 @@ Updated: 2026-11-29 (P-006 to P-012 written; then a study of whether to split ru
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- P-006 to P-012: approve or reject each (`arc/proposals/`). Read first
-  `research/2026-11-29-sizing-agent-runs.md`, section 5: it suggests trimming P-007, dropping
-  P-008's cap and reworking P-009 around the advisor. Most need an HR review in RingoStar.
+- After v0.2 is published: an HR review of RingoStar's manager charter and roster, so the new
+  rules reach its agents (each proposal's "Reaches RingoStar through" line). Yours to start.
 - Observation 22 waits on your answer: was a547898f meant to run as the manager?
 - T1, your check: read `arc/outfitter/outfitter.md`; then T2 is yours to start: in RingoStar,
   `claude --agent outfitter`, "Outfit audio" (or another onboarded agent).
@@ -70,7 +69,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Rework P-007 to P-009 from the sizing study", or approve or reject each; then "Publish ARC v0.2".
+- "Publish ARC v0.2" - apply P-006 to P-012 to `arc/ARC.md`, freeze it, changelog, one commit.
 - "Mark the 8 runs" - your marks on the run reviews (`research/2026-11-28-new-reviews.md`,
   "What I need from you"), then "Propose reviewer v0.4" from its reviewer changes.
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.

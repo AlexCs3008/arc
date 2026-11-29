@@ -290,13 +290,17 @@ Steps:
 
 Founder, 2026-11-29: propose from observations 12 and 18 to 21; 12, 18 and 20 as one set on
 how the manager runs agents; 22 waits on the founder's answer. Written as P-006 to P-012.
+Founder, 2026-11-29, after `research/2026-11-29-sizing-agent-runs.md`: all seven approved;
+P-007 trimmed, P-008 without a cap (as many runs as there is independent work), P-009 with the
+manager choosing each run's model by how demanding the step is.
 
 Success criteria:
-- [~] Each proposal cites evidence a reader can open, and names how its effect will be measured.
+- [x] Each proposal cites evidence a reader can open, and names how its effect will be measured.
       (P-006 to P-012: research files, record ids, and counts whose method is in the log of
       2026-11-29.)
 - [ ] `arc/versions/v0.2.md`, its checksum and a changelog entry exist; the check command passes.
-- [ ] Every proposal has a final status; rejected ones are kept.
+- [x] Every proposal has a final status; rejected ones are kept. (P-006 to P-012 approved
+      2026-11-29; none rejected.)
 - [ ] A written note of any change outside this repo needed for v0.2 to be in use (RingoStar and
       HR already read `arc/ARC.md` through a link, 2026-11-21). Each of P-006 to P-012 has a
       "Reaches RingoStar through" line; the note is collected from the approved ones.

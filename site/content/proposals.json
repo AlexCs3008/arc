@@ -217,8 +217,8 @@
       "id": "P-006",
       "date": "2026-11-29",
       "title": "The manager may start role agents as runs, and ARC says what a run is",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29",
       "appliedIn": null,
       "fields": [
         {
@@ -258,9 +258,9 @@
     {
       "id": "P-007",
       "date": "2026-11-29",
-      "title": "A run's task carries its inputs, pass marks, order and commit points",
-      "status": "proposed",
-      "statusText": "proposed",
+      "title": "A run's task carries its inputs, what done means, its order and commit points",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29, in the trimmed form below",
       "appliedIn": null,
       "fields": [
         {
@@ -273,7 +273,11 @@
         },
         {
           "label": "Change",
-          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**The task.** A run's task carries what the run would otherwise have to find or guess:\n- the step, its owner, and where to stop;\n- the pass marks, as numbers where the criterion is measured (\"under 200 ms on the reference\n  file\", not \"fast\");\n- the files, docs and decisions to read first, by path;\n- what the step depends on, where that work is and whether it is merged. A step that needs\n  another owner's work first (a test target, a spec) starts after that work is merged, not\n  beside it;\n- how to check it, and what is left for the founder;\n- commit points: each checked piece is committed, so a run that stops leaves its work committed;\n- what the report says: the checks with their output, and what was not verified.\n\n### Charter recipe\n```"
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**The task.** A run's task carries what the run would otherwise have to find or guess, and\nleaves how to build it to the run:\n- the step and where to stop;\n- what done means, with numbers where the criterion is measured (\"under 200 ms on the\n  reference file\", not \"fast\");\n- the files, docs and decisions to read first, by path;\n- what the step depends on. A step that needs work another agent has not merged yet (a test\n  target, a spec) starts after that work is merged;\n- commit points: each checked piece is committed, so a run that stops leaves its work committed.\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Revised 2026-11-29",
+          "text": "after `research/2026-11-29-sizing-agent-runs.md`, trimmed to what the\nruns missed. Two items were removed: how to check (the charter's \"Done means\" and P-011 carry\nit) and what the report says (P-010 asks the manager to check rather than relay). The sources\nwarn against managers that prescribe too much, so the task now says what, not how."
         },
         {
           "label": "Expected effect",
@@ -296,9 +300,9 @@
     {
       "id": "P-008",
       "date": "2026-11-29",
-      "title": "One long run at a time, and a usage-limit stop is reported and resumed",
-      "status": "proposed",
-      "statusText": "proposed",
+      "title": "Runs go side by side when their work is independent; a usage-limit stop is reported and resumed",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29, in the revised form below",
       "appliedIn": null,
       "fields": [
         {
@@ -307,19 +311,23 @@
         },
         {
           "label": "Observation",
-          "text": "observation 18: runs are stopped by the usage limit and ARC does not plan for\nit (`research/2026-11-28-new-reviews.md`, \"Candidate observations\", item 1; the numbers on the\nwindow were counted on 2026-11-29 from the transcripts, method in the log of that day).\n- 4 of 13 runs were stopped by the 5-hour limit, in 2 of the 3 sessions that started runs\n  (e5bdba2b, a547898f; records 11-21-01-frontend, 11-21-06-release, 11-22-01-manager,\n  11-27-01-general). Each stop cut two runs at once; in e5bdba2b one of them had started 10\n  seconds before.\n- The stops lasted 2 h 08 min and 2 h 37 min, from the limit message to the resume.\n- The limit is one budget for the whole account, not for one session. In the 5 hours before\n  each stop, the transcripts on the founder's machine hold 523k and 563k output tokens, almost\n  all on Opus 5.5. Before the first stop, 95% came from the stopped session and its runs.\n  Before the second, 57% came from an earlier session, 8933dc95, whose 2 runs ran one after the\n  other and ended just before; the stopped session, a547898f, was cut 17 minutes after it\n  started its runs.\n- So running one at a time did not keep the next session from being stopped, and what running\n  two at once changed is how many runs one stop cut: two each time. Three sessions cannot show\n  more than that.\n- The founder rated both sessions with a stop 4 and the three without 5, and the note on one\n  asks for the manager to manage tokens and models\n  (`research/2026-11-28-reviewer-against-founder.md`)."
+          "text": "observation 18: runs are stopped by the usage limit and ARC does not plan for\nit (`research/2026-11-28-new-reviews.md`, \"Candidate observations\", item 1; the numbers on the\nwindow were counted on 2026-11-29 from the transcripts, method in the log of that day).\n- 4 of 13 runs were stopped by the 5-hour limit, in 2 of the 3 sessions that started runs\n  (e5bdba2b, a547898f; records 11-21-01-frontend, 11-21-06-release, 11-22-01-manager,\n  11-27-01-general). Each stop cut two runs at once; in e5bdba2b one of them had started 10\n  seconds before.\n- The stops lasted 2 h 08 min and 2 h 37 min, from the limit message to the resume.\n- The limit is one budget for the whole account, not for one session. In the 5 hours before\n  each stop, the transcripts on the founder's machine hold 523k and 563k output tokens, almost\n  all on Opus 5.5. Before the first stop, 95% came from the stopped session and its runs.\n  Before the second, 57% came from an earlier session, 8933dc95, whose 2 runs ran one after the\n  other and ended just before; the stopped session, a547898f, was cut 17 minutes after it\n  started its runs.\n- So running one at a time did not keep the next session from being stopped; what running two\n  at once changed is how many runs one stop cut.\n- One pair of runs side by side went wrong for another reason: one built against a spec the\n  other was still writing (11-27-03-frontend).\n- The founder rated both sessions with a stop 4 and the three without 5, and the note on one\n  asks for the manager to manage tokens and models\n  (`research/2026-11-28-reviewer-against-founder.md`)."
         },
         {
           "label": "Change",
-          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**How many at once.** A run draws on the same plan limits as the session that starts it, and\nthe 5-hour and weekly limits are shared by every session on the founder's account and by\nclaude.ai. The founder can see how much is left (`/usage`); the manager cannot.\n- One long run at a time. A long run is a build step with code and tests; a short run (a fix\n  with a known cause, a docs-only step, a read-only check) may run beside it. Two long runs at\n  once only when the founder asks for it, having looked at `/usage`.\n- When a usage limit stops runs, the manager tells the founder which runs stopped, what each\n  left uncommitted and when the limit resets, and resumes them after the reset, long runs one\n  at a time.\n\n### Charter recipe\n```"
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**How many at once.** The manager may start as many runs at once as there is independent\nwork: steps that do not need each other's results and do not change the same files. Runs draw\non the same plan limits as the session that starts them, and the 5-hour and weekly limits are\nshared by every session on the founder's account and by claude.ai. When a usage limit stops\nruns, the manager tells the founder which runs stopped, what each left uncommitted and when the\nlimit resets, and resumes them after the reset.\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Revised 2026-11-29",
+          "text": "the first text allowed one long run at a time. The founder's word: the\nmanager runs as many as it wants, as long as the work is independent. The sizing study agrees:\nthe limit is one budget for the account, so a cap costs time without preventing stops, and the\nsources find parallel work sound only when it is independent\n(`research/2026-11-29-sizing-agent-runs.md`, sections 3 and 5)."
         },
         {
           "label": "Expected effect",
-          "text": "a stop cuts at most one long run, so there is one piece of unfinished\nwork to pick up instead of two, and the founder learns of a stop, and of what it left, from the\nmanager. Fewer stops is mostly the job of P-009."
+          "text": "independent work runs in parallel at full speed, dependent work no longer\nstarts beside what it needs, and the founder learns of a stop, and of what it left, from the\nmanager."
         },
         {
           "label": "Measured by",
-          "text": "in the next 5 sessions that start runs, from the limit messages in the\ntranscripts: (a) long runs cut per stop: at most 1 (2 per stop now); (b) every stop is followed\nby a message to the founder naming the stopped runs, what they left uncommitted and the reset\ntime (read in the digests). Also recorded, with no pass mark: stops per session (2 of 3 now)\nand the founder's rating of sessions with a stop (4 and 4 now)."
+          "text": "in the next 5 sessions that start runs: (a) runs started beside a run whose\nresult they need: 0 (1 now, 11-27-03-frontend); (b) every usage-limit stop is followed by a\nmessage to the founder naming the stopped runs, what they left uncommitted and the reset time\n(read in the digests). Also recorded, with no pass mark: runs at once, stops per session (2 of\n3 now), runs cut per stop (2 now) and the founder's rating of sessions with a stop (4 and 4)."
         },
         {
           "label": "Checked against the documentation (2026-11-29)",
@@ -331,16 +339,16 @@
         },
         {
           "label": "Not proposed here",
-          "text": "a way for the manager to read the 5-hour figure itself (a status line\nscript that saves it where a session can read it). That is a tool, so it is a job for the\noutfitter (Track T); once it exists, \"having looked at `/usage`\" can become a figure the\nmanager checks. A number above one long run: two long runs at once finished without a stop\nonce (the 2nd and 3rd runs of e5bdba2b), and were both cut once (a547898f)."
+          "text": "a way for the manager to read the 5-hour figure itself (a status line\nscript that saves it where a session can read it). That is a tool, so it is a job for the\noutfitter (Track T)."
         }
       ]
     },
     {
       "id": "P-009",
       "date": "2026-11-29",
-      "title": "The manager names the model of every run, Sonnet unless the step needs more",
-      "status": "proposed",
-      "statusText": "proposed",
+      "title": "The manager chooses the model of every run by how demanding the step is",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29, in the revised form below",
       "appliedIn": null,
       "fields": [
         {
@@ -353,19 +361,23 @@
         },
         {
           "label": "Change",
-          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**Which model.** A run started without a model runs on the manager's own. So the manager names\none for every run it starts (the `model` of the Agent call; it outranks the charter's `model`\nfield, and a resumed run keeps it):\n- `sonnet` by default: a planned build step, a fix, a docs or research step;\n- `opus` when the step's own work is an architecture decision the plan left open, or a defect\n  whose cause is unknown, with the reason in one line of the task;\n- `haiku` for mechanical work: moving or renaming files, collecting numbers.\n\n### Charter recipe\n```"
+          "text": "a paragraph at the end of \"Running agents\" (P-006), before \"Charter recipe\". Old:\n```\n### Charter recipe\n```\nNew:\n```\n**Which model.** A run started without a model runs on the manager's own. So the manager\nchooses a model for every run it starts, by how demanding the step is: for example `opus` for\na complex step, `sonnet` for routine work, `haiku` for mechanical work. The choice and its\nreason go in one line of the task. (The `model` of the Agent call outranks the charter's\n`model` field, and a resumed run keeps it.)\n\n### Charter recipe\n```"
+        },
+        {
+          "label": "Revised 2026-11-29",
+          "text": "the first text made `sonnet` the default and named the cases for\n`opus`. The founder's word: the manager chooses, Opus for a complex task, Sonnet for a cheaper\none, and so on. The sizing study's alternative, runs on Sonnet with Opus as advisor, was not\nchosen (`research/2026-11-29-sizing-agent-runs.md`, section 5)."
         },
         {
           "label": "Expected effect",
-          "text": "the part of the work that uses most of the budget moves to a cheaper\nmodel, so a session with several runs is less likely to reach the limit, and Opus is spent\nwhere the documentation says it pays."
+          "text": "the model follows the step instead of the session, so routine runs, which\nmake most of the use, stop running on the most expensive model by accident, and complex steps\nstill get Opus."
         },
         {
           "label": "Measured by",
-          "text": "in the next 5 sessions that start runs, read from the transcripts: (a) every\nrun is started with a model (0 of 13 now); (b) usage-limit stops: 0 (2 of 3 sessions now; shared\nwith P-008, so if both are applied this number cannot tell them apart). A guard, so a cheaper\nmodel is not paid for in quality: in the next 8 reviewed runs, asked and done and verified are\nboth at least 4 in at least 7 (7 of 7 finished runs now, all on Opus), and the founder finds no\nmore defects after a reported pass than before (P-011, 1 in 3 sessions now)."
+          "text": "in the next 5 sessions that start runs, read from the transcripts: (a) every\nrun is started with a model and a reason in its task (0 of 13 now); (b) the mix of models,\nrecorded (13 of 13 Opus now); (c) usage-limit stops: fewer than now (2 of 3 sessions; shared\nwith P-008, so the two cannot be told apart). A guard, so a cheaper model is not paid for in\nquality: in the next 8 reviewed runs, asked and done and verified are both at least 4 in at\nleast 7 (7 of 7 finished runs now, all on Opus), and the founder finds no more defects after a\nreported pass than before (P-011, 1 in 3 sessions now)."
         },
         {
           "label": "Checked against the documentation (2026-11-29)",
-          "text": "- code.claude.com/docs/en/sub-agents, \"Choose a model\": \"By default, a subagent you define runs\n  on the same model as the conversation that starts it.\" The order Claude Code follows: \"The\n  per-invocation `model` parameter, which Claude can pass when it starts the subagent. On an\n  Agent tool call, the parameter takes a model alias, not a full model ID or `inherit`\", then\n  the charter's `model` field, then the `CLAUDE_CODE_SUBAGENT_MODEL` variable, then the main\n  conversation's model. \"If Claude passed an alias, the subagent keeps that alias when it\n  resumes or receives a follow-up message.\"\n- code.claude.com/docs/en/costs, \"Choose the right model\": \"Sonnet handles most coding tasks\n  well and costs less than Opus. Reserve Opus for complex architectural decisions or\n  multi-step reasoning.\" \"For simple subagent tasks, specify `model: haiku` in your subagent\n  configuration.\"\n- Not stated in the documentation: how much less of the plan limit a Sonnet run uses than an\n  Opus run. That is why (b) is measured, not assumed."
+          "text": "- code.claude.com/docs/en/sub-agents, \"Choose a model\": \"By default, a subagent you define runs\n  on the same model as the conversation that starts it.\" The order Claude Code follows: \"The\n  per-invocation `model` parameter, which Claude can pass when it starts the subagent. On an\n  Agent tool call, the parameter takes a model alias, not a full model ID or `inherit`\", then\n  the charter's `model` field, then the `CLAUDE_CODE_SUBAGENT_MODEL` variable, then the main\n  conversation's model. \"If Claude passed an alias, the subagent keeps that alias when it\n  resumes or receives a follow-up message.\"\n- code.claude.com/docs/en/costs, \"Choose the right model\": \"Sonnet handles most coding tasks\n  well and costs less than Opus. Reserve Opus for complex architectural decisions or\n  multi-step reasoning.\" \"For simple subagent tasks, specify `model: haiku` in your subagent\n  configuration.\"\n- Not stated in the documentation: how much less of the plan limit a Sonnet run uses than an\n  Opus run. That is why (c) is measured, not assumed."
         },
         {
           "label": "Reaches RingoStar through",
@@ -373,7 +385,7 @@
         },
         {
           "label": "Not proposed here",
-          "text": "setting `model` in role agents' charters, which may also change the\nsessions the founder starts with `claude --agent` (not checked). A project-wide fallback\nthrough `CLAUDE_CODE_SUBAGENT_MODEL` (documented on the same page), worth adding only if (a)\nshows the manager forgetting."
+          "text": "setting `model` in role agents' charters, which may also change the\nsessions the founder starts with `claude --agent` (not checked). The advisor (Claude Code's\n`advisorModel`), which could be tried later beside this rule."
         }
       ]
     },
@@ -381,8 +393,8 @@
       "id": "P-010",
       "date": "2026-11-29",
       "title": "The manager checks a run's work before passing it to the founder",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29",
       "appliedIn": null,
       "fields": [
         {
@@ -419,8 +431,8 @@
       "id": "P-011",
       "date": "2026-11-29",
       "title": "The agent that builds a change drives it through the app; the founder only what needs them",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29",
       "appliedIn": null,
       "fields": [
         {
@@ -453,8 +465,8 @@
       "id": "P-012",
       "date": "2026-11-29",
       "title": "Every new file has an owner: the agent whose step created it",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved by the founder 2026-11-29",
       "appliedIn": null,
       "fields": [
         {

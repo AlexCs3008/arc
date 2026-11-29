@@ -1,5 +1,5 @@
-# P-007 · 2026-11-29 · A run's task carries its inputs, pass marks, order and commit points
-- **Status:** proposed
+# P-007 · 2026-11-29 · A run's task carries its inputs, what done means, its order and commit points
+- **Status:** approved by the founder 2026-11-29, in the trimmed form below
 - **Set:** second of five on how the manager runs agents (P-006 to P-010). Placed in the section
   P-006 creates; without P-006 it lands at the end of the manager's part of layer 4.
 - **Observation:** observation 20: a run's task can be clear and still incomplete
@@ -26,20 +26,22 @@
   ```
   New:
   ```
-  **The task.** A run's task carries what the run would otherwise have to find or guess:
-  - the step, its owner, and where to stop;
-  - the pass marks, as numbers where the criterion is measured ("under 200 ms on the reference
-    file", not "fast");
+  **The task.** A run's task carries what the run would otherwise have to find or guess, and
+  leaves how to build it to the run:
+  - the step and where to stop;
+  - what done means, with numbers where the criterion is measured ("under 200 ms on the
+    reference file", not "fast");
   - the files, docs and decisions to read first, by path;
-  - what the step depends on, where that work is and whether it is merged. A step that needs
-    another owner's work first (a test target, a spec) starts after that work is merged, not
-    beside it;
-  - how to check it, and what is left for the founder;
-  - commit points: each checked piece is committed, so a run that stops leaves its work committed;
-  - what the report says: the checks with their output, and what was not verified.
+  - what the step depends on. A step that needs work another agent has not merged yet (a test
+    target, a spec) starts after that work is merged;
+  - commit points: each checked piece is committed, so a run that stops leaves its work committed.
 
   ### Charter recipe
   ```
+- **Revised 2026-11-29:** after `research/2026-11-29-sizing-agent-runs.md`, trimmed to what the
+  runs missed. Two items were removed: how to check (the charter's "Done means" and P-011 carry
+  it) and what the report says (P-010 asks the manager to check rather than relay). The sources
+  warn against managers that prescribe too much, so the task now says what, not how.
 - **Expected effect:** runs stop paying for what their task left out: tuning towards a mark
   nobody wrote down, reading widely for files the manager already knew, building beside work
   that is not there yet, and losing uncommitted work to a stop.

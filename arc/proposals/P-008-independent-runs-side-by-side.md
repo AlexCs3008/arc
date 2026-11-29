@@ -1,5 +1,5 @@
-# P-008 · 2026-11-29 · One long run at a time, and a usage-limit stop is reported and resumed
-- **Status:** proposed
+# P-008 · 2026-11-29 · Runs go side by side when their work is independent; a usage-limit stop is reported and resumed
+- **Status:** approved by the founder 2026-11-29, in the revised form below
 - **Set:** third of five on how the manager runs agents (P-006 to P-010). Placed in the section
   P-006 creates; without P-006 it lands at the end of the manager's part of layer 4.
 - **Observation:** observation 18: runs are stopped by the usage limit and ARC does not plan for
@@ -16,9 +16,10 @@
     Before the second, 57% came from an earlier session, 8933dc95, whose 2 runs ran one after the
     other and ended just before; the stopped session, a547898f, was cut 17 minutes after it
     started its runs.
-  - So running one at a time did not keep the next session from being stopped, and what running
-    two at once changed is how many runs one stop cut: two each time. Three sessions cannot show
-    more than that.
+  - So running one at a time did not keep the next session from being stopped; what running two
+    at once changed is how many runs one stop cut.
+  - One pair of runs side by side went wrong for another reason: one built against a spec the
+    other was still writing (11-27-03-frontend).
   - The founder rated both sessions with a stop 4 and the three without 5, and the note on one
     asks for the manager to manage tokens and models
     (`research/2026-11-28-reviewer-against-founder.md`).
@@ -28,26 +29,28 @@
   ```
   New:
   ```
-  **How many at once.** A run draws on the same plan limits as the session that starts it, and
-  the 5-hour and weekly limits are shared by every session on the founder's account and by
-  claude.ai. The founder can see how much is left (`/usage`); the manager cannot.
-  - One long run at a time. A long run is a build step with code and tests; a short run (a fix
-    with a known cause, a docs-only step, a read-only check) may run beside it. Two long runs at
-    once only when the founder asks for it, having looked at `/usage`.
-  - When a usage limit stops runs, the manager tells the founder which runs stopped, what each
-    left uncommitted and when the limit resets, and resumes them after the reset, long runs one
-    at a time.
+  **How many at once.** The manager may start as many runs at once as there is independent
+  work: steps that do not need each other's results and do not change the same files. Runs draw
+  on the same plan limits as the session that starts them, and the 5-hour and weekly limits are
+  shared by every session on the founder's account and by claude.ai. When a usage limit stops
+  runs, the manager tells the founder which runs stopped, what each left uncommitted and when the
+  limit resets, and resumes them after the reset.
 
   ### Charter recipe
   ```
-- **Expected effect:** a stop cuts at most one long run, so there is one piece of unfinished
-  work to pick up instead of two, and the founder learns of a stop, and of what it left, from the
-  manager. Fewer stops is mostly the job of P-009.
-- **Measured by:** in the next 5 sessions that start runs, from the limit messages in the
-  transcripts: (a) long runs cut per stop: at most 1 (2 per stop now); (b) every stop is followed
-  by a message to the founder naming the stopped runs, what they left uncommitted and the reset
-  time (read in the digests). Also recorded, with no pass mark: stops per session (2 of 3 now)
-  and the founder's rating of sessions with a stop (4 and 4 now).
+- **Revised 2026-11-29:** the first text allowed one long run at a time. The founder's word: the
+  manager runs as many as it wants, as long as the work is independent. The sizing study agrees:
+  the limit is one budget for the account, so a cap costs time without preventing stops, and the
+  sources find parallel work sound only when it is independent
+  (`research/2026-11-29-sizing-agent-runs.md`, sections 3 and 5).
+- **Expected effect:** independent work runs in parallel at full speed, dependent work no longer
+  starts beside what it needs, and the founder learns of a stop, and of what it left, from the
+  manager.
+- **Measured by:** in the next 5 sessions that start runs: (a) runs started beside a run whose
+  result they need: 0 (1 now, 11-27-03-frontend); (b) every usage-limit stop is followed by a
+  message to the founder naming the stopped runs, what they left uncommitted and the reset time
+  (read in the digests). Also recorded, with no pass mark: runs at once, stops per session (2 of
+  3 now), runs cut per stop (2 now) and the founder's rating of sessions with a stop (4 and 4).
 - **Checked against the documentation (2026-11-29):**
   - code.claude.com/docs/en/sub-agents: a subagent "also sends its own requests, which count
     toward the same usage limits as your main conversation."
@@ -65,6 +68,4 @@
 - **Reaches RingoStar through:** its manager charter (HR, the founder's step), as P-006.
 - **Not proposed here:** a way for the manager to read the 5-hour figure itself (a status line
   script that saves it where a session can read it). That is a tool, so it is a job for the
-  outfitter (Track T); once it exists, "having looked at `/usage`" can become a figure the
-  manager checks. A number above one long run: two long runs at once finished without a stop
-  once (the 2nd and 3rd runs of e5bdba2b), and were both cut once (a547898f).
+  outfitter (Track T).

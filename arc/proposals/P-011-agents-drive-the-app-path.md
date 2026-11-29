@@ -1,5 +1,5 @@
 # P-011 · 2026-11-29 · The agent that builds a change drives it through the app; the founder only what needs them
-- **Status:** proposed
+- **Status:** approved by the founder 2026-11-29
 - **Observation:** observation 19: the live app is checked only by the founder
   (`research/2026-11-28-new-reviews.md`, "Candidate observations", item 2, and section 6).
   - 6 of 11 RingoStar records say the agent never ran the app the way the founder uses it

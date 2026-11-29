@@ -1,5 +1,5 @@
-# P-009 · 2026-11-29 · The manager names the model of every run, Sonnet unless the step needs more
-- **Status:** proposed
+# P-009 · 2026-11-29 · The manager chooses the model of every run by how demanding the step is
+- **Status:** approved by the founder 2026-11-29, in the revised form below
 - **Set:** fourth of five on how the manager runs agents (P-006 to P-010). Placed in the section
   P-006 creates; without P-006 it lands at the end of the manager's part of layer 4.
 - **Observation:** observation 18, its second half: every run used its session's model
@@ -22,25 +22,28 @@
   ```
   New:
   ```
-  **Which model.** A run started without a model runs on the manager's own. So the manager names
-  one for every run it starts (the `model` of the Agent call; it outranks the charter's `model`
-  field, and a resumed run keeps it):
-  - `sonnet` by default: a planned build step, a fix, a docs or research step;
-  - `opus` when the step's own work is an architecture decision the plan left open, or a defect
-    whose cause is unknown, with the reason in one line of the task;
-  - `haiku` for mechanical work: moving or renaming files, collecting numbers.
+  **Which model.** A run started without a model runs on the manager's own. So the manager
+  chooses a model for every run it starts, by how demanding the step is: for example `opus` for
+  a complex step, `sonnet` for routine work, `haiku` for mechanical work. The choice and its
+  reason go in one line of the task. (The `model` of the Agent call outranks the charter's
+  `model` field, and a resumed run keeps it.)
 
   ### Charter recipe
   ```
-- **Expected effect:** the part of the work that uses most of the budget moves to a cheaper
-  model, so a session with several runs is less likely to reach the limit, and Opus is spent
-  where the documentation says it pays.
+- **Revised 2026-11-29:** the first text made `sonnet` the default and named the cases for
+  `opus`. The founder's word: the manager chooses, Opus for a complex task, Sonnet for a cheaper
+  one, and so on. The sizing study's alternative, runs on Sonnet with Opus as advisor, was not
+  chosen (`research/2026-11-29-sizing-agent-runs.md`, section 5).
+- **Expected effect:** the model follows the step instead of the session, so routine runs, which
+  make most of the use, stop running on the most expensive model by accident, and complex steps
+  still get Opus.
 - **Measured by:** in the next 5 sessions that start runs, read from the transcripts: (a) every
-  run is started with a model (0 of 13 now); (b) usage-limit stops: 0 (2 of 3 sessions now; shared
-  with P-008, so if both are applied this number cannot tell them apart). A guard, so a cheaper
-  model is not paid for in quality: in the next 8 reviewed runs, asked and done and verified are
-  both at least 4 in at least 7 (7 of 7 finished runs now, all on Opus), and the founder finds no
-  more defects after a reported pass than before (P-011, 1 in 3 sessions now).
+  run is started with a model and a reason in its task (0 of 13 now); (b) the mix of models,
+  recorded (13 of 13 Opus now); (c) usage-limit stops: fewer than now (2 of 3 sessions; shared
+  with P-008, so the two cannot be told apart). A guard, so a cheaper model is not paid for in
+  quality: in the next 8 reviewed runs, asked and done and verified are both at least 4 in at
+  least 7 (7 of 7 finished runs now, all on Opus), and the founder finds no more defects after a
+  reported pass than before (P-011, 1 in 3 sessions now).
 - **Checked against the documentation (2026-11-29):**
   - code.claude.com/docs/en/sub-agents, "Choose a model": "By default, a subagent you define runs
     on the same model as the conversation that starts it." The order Claude Code follows: "The
@@ -54,9 +57,8 @@
     multi-step reasoning." "For simple subagent tasks, specify `model: haiku` in your subagent
     configuration."
   - Not stated in the documentation: how much less of the plan limit a Sonnet run uses than an
-    Opus run. That is why (b) is measured, not assumed.
+    Opus run. That is why (c) is measured, not assumed.
 - **Reaches RingoStar through:** its manager charter (HR, the founder's step), as P-006.
 - **Not proposed here:** setting `model` in role agents' charters, which may also change the
-  sessions the founder starts with `claude --agent` (not checked). A project-wide fallback
-  through `CLAUDE_CODE_SUBAGENT_MODEL` (documented on the same page), worth adding only if (a)
-  shows the manager forgetting.
+  sessions the founder starts with `claude --agent` (not checked). The advisor (Claude Code's
+  `advisorModel`), which could be tried later beside this rule.
