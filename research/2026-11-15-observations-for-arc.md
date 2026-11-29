@@ -51,4 +51,11 @@ From the new reviews (2026-11-28; `research/2026-11-28-new-reviews.md`, record i
     a file the roster does not list. ARC's rule covers new test files only. (P-012)
 22. A general session ran the team: one of the three sessions that started runs had no agent
     set, so the manager's rules did not formally apply.
+
 The same data confirms 12 (strongly), 14 (more weakly) and 17 (the fix misses one case).
+
+From the study of run sizes (2026-11-29; `research/2026-11-29-sizing-agent-runs.md`):
+23. Runs re-read their start-up on every turn: 43k to 225k tokens read before the first edit,
+    and halving it would save 28% of re-read tokens where splitting a run in two saves none.
+    About 29% of that reading is project docs, ARC's start reading among them, which was written
+    for sessions the founder opens, not for runs that arrive with a task.

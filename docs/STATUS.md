@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-29 (ARC's first proposals, P-006 to P-012, written; waiting on your approval)
+Updated: 2026-11-29 (P-006 to P-012 written; then a study of whether to split runs smaller)
 
 ## What exists
 - ARC draft 1 in the repo, unchanged, as `arc/ARC.md` and the frozen `arc/versions/v0.1.md`.
@@ -24,8 +24,7 @@ Updated: 2026-11-29 (ARC's first proposals, P-006 to P-012, written; waiting on 
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
 - The 13 reviews analyzed (`research/2026-11-28-new-reviews.md`, E3.3 in
   `research/2026-11-28-reviewer-against-founder.md`): 5 marked fair; observations 18 to 22.
-- P-001 and P-002 approved, applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`):
-  scope now varies; "asked and done" still takes only two values.
+- P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. The new proposals are
@@ -44,8 +43,9 @@ Updated: 2026-11-29 (ARC's first proposals, P-006 to P-012, written; waiting on 
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- P-006 to P-012: approve or reject each (`arc/proposals/`). Each says what it needs outside
-  this repo, mostly an HR review of RingoStar's manager charter and roster.
+- P-006 to P-012: approve or reject each (`arc/proposals/`). Read first
+  `research/2026-11-29-sizing-agent-runs.md`, section 5: it suggests trimming P-007, dropping
+  P-008's cap and reworking P-009 around the advisor. Most need an HR review in RingoStar.
 - Observation 22 waits on your answer: was a547898f meant to run as the manager?
 - T1, your check: read `arc/outfitter/outfitter.md`; then T2 is yours to start: in RingoStar,
   `claude --agent outfitter`, "Outfit audio" (or another onboarded agent).
@@ -60,8 +60,8 @@ Updated: 2026-11-29 (ARC's first proposals, P-006 to P-012, written; waiting on 
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
 
 ## Observations waiting for a proposal
-22 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are now P-006 to
-P-012; 22 waits on your answer; the rest are input for the onboarding guide.
+23 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;
+22 waits on your answer; 23 (runs re-read their start-up) is new; the rest feed the onboarding guide.
 
 ## Areas and owners
 No agents yet. Ready for an owner once its first phase starts: `evals/` with `research/` (E1),
@@ -70,7 +70,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Approve P-0xx" or "Reject P-0xx", for each of P-006 to P-012; then "Publish ARC v0.2".
+- "Rework P-007 to P-009 from the sizing study", or approve or reject each; then "Publish ARC v0.2".
 - "Mark the 8 runs" - your marks on the run reviews (`research/2026-11-28-new-reviews.md`,
   "What I need from you"), then "Propose reviewer v0.4" from its reviewer changes.
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.

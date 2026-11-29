@@ -269,6 +269,8 @@ A regular pass over the reviews that drafts proposals for the founder. Then othe
 ### R1 · First research run, by hand
 "Research how other teams structure agent work": one cited file in `research/`, ending in
 candidate proposals. Repeated weekly by hand until the prompt is stable (D-007).
+Founder, 2026-11-29: a first cited study on one question, whether runs should be split into
+smaller changes: `research/2026-11-29-sizing-agent-runs.md`. The broad weekly run is not done yet.
 
 ### R2 · Scheduled research
 The same prompt as a weekly cloud task, once the repo is pushed to GitHub.
