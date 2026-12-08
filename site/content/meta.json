@@ -108,6 +108,18 @@
       "sha256": "d43dbd2e98d1"
     },
     {
+      "path": "arc/proposals/P-018-one-full-check-at-a-time.md",
+      "sha256": "a809021633df"
+    },
+    {
+      "path": "arc/proposals/P-019-the-working-place-note.md",
+      "sha256": "5a2fbc661dc8"
+    },
+    {
+      "path": "arc/proposals/P-020-a-budget-for-open-ended-work.md",
+      "sha256": "e68a3fdf0d8b"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "e2739d7249da"
     },

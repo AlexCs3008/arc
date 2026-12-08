@@ -760,6 +760,132 @@
           "text": "(a) and (b) met,\n(c) open.\n(a) Met: the run lists of the five reviewed manager sessions after the cut-off have 10, 10, 2,\n9 and 1 entries (f2e75a80, 4c2b2c3a, b7596d2b, 2536ec87, bcf613d3). For the 14 reviewed runs,\neach entry's minutes, peak context and summaries equal the run's own record, 14 of 14. All 32\nruns handed back a report.\n(b) Met: the model in each entry holds the model named in the run's task, 32 of 32. The mix\nread from the lists: Sonnet 16, Opus 13, Fable 2, Haiku 1, the count made by hand for P-009.\nAlso seen in the comparisons made today: `ranOn` is filled in 13 of 13 (Claude Code 2.1.332\nto 2.1.339; the manager sessions ran on Fable or Opus), and an outfitter session's ten\nweb-fetch runs are listed like any other runs.\n(c) Open: the next study of the records."
         }
       ]
+    },
+    {
+      "id": "P-018",
+      "date": "2026-12-08",
+      "title": "Runs side by side share one machine: one full check at a time, and no more runs than it carries",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "first of three for ARC v0.3 on what v0.2's runs met in use (P-018 to P-020); each can\nbe approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 24 (`research/2026-12-08-new-reviews.md`): work can be\nindependent while the machine is shared.\n- Waiting on the project's full check, or on a test that fails under load, is the biggest\n  loss in 7 of the 15 runs reviewed after ARC v0.2 (12-07-03-frontend, 12-07-04-audio,\n  12-07-06-release, 12-07-08-engagement, 12-08-02-audio, 12-08-03-frontend,\n  12-08-04-frontend). Four name load from other runs; two name only the length of the check;\n  one made its own load.\n- All seven are runs of one session, 2536ec87, which ran up to 4 at once (12-08-01-manager:\n  234 active minutes, 15 founder prompts, founder rating 4, biggest loss the shared machine).\n  12-04-01-manager names the same with 2 runs at once. So the evidence is two days.\n- In 3 reviews a failure under load was read as a flaky test and run again; one run was then\n  sent to fix the test and spent 127 minutes without making it fail (12-08-03-frontend).\n- The test count in the evidence grew from about 210 to 589 in ten days and a full check from\n  about 4 to 6.5 minutes; in that project the commit hook runs the full check, in every\n  worktree. Layer 0, step 3, already says the hook runs the fast checks for the part that\n  changed and the end-to-end tests run in the check command; the project's hook does more\n  than ARC asks.\n- Measured under reviewer v0.4 on three of those runs: 49 of 96, 10 of 35 and 19 of 23 active\n  minutes were spent in commands longer than a minute (P-015's Result).\n- ARC v0.2 says the manager may start as many runs as there is independent work, and that\n  runs share the usage limits. It says nothing about the machine."
+        },
+        {
+          "label": "Change",
+          "text": "1. Layer 0, \"Steps\", step 2. Old:\n   ```\n   2. Stack setup and checks (recipes below). Each check is a dev dependency, and one command runs\n      them all: the **check command** (e.g. `npm run check`, `scripts/check.sh`).\n   ```\n   New:\n   ```\n   2. Stack setup and checks (recipes below). Each check is a dev dependency, and one command runs\n      them all: the **check command** (e.g. `npm run check`, `scripts/check.sh`). It takes a lock\n      for the machine, so two full checks never run at once: a second one waits its turn and\n      says who holds the lock (worktrees share the machine, layer 5).\n   ```\n2. Layer 4, \"Running agents\", at the end of \"How many at once\". Old:\n   ```\n   limit resets, and resumes them after the reset.\n   ```\n   New:\n   ```\n   limit resets, and resumes them after the reset.\n   Independent work still shares one machine. The manager starts no more runs at once than\n   the machine carries without checks failing or queueing longer than they run. A check that\n   fails while other runs are working is run again alone before the failure is called flaky\n   or anyone is sent to fix it.\n   ```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "runs stop losing their time to each other's checks, a failure caused by\nload is no longer chased as a fault, and the manager counts the machine, next to the work and\nthe usage limit, when it decides how many runs to start."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 10 reviewed runs from sessions that ran 3 or more runs at once:\n(a) runs whose biggest loss is waiting on a check or on load: at most 2 (7 of 15 now); (b)\nreviews in which a failure under load was rerun or fixed as flaky without a run alone: 0 (3\nnow). Recorded, no pass mark: `longCommandMinutes` over active minutes on those runs (0.29 to\n0.83 on the three measured), runs at once per session (from the record's `runs`), and the\nfounder's rating of those sessions."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "its check command (the lock) and the manager's charter (the\ntwo sentences), at HR's next review. In RingoStar the check command and the hook belong to\nrelease. Whether that project's hook goes back to the fast checks of layer 0, step 3, is its\nown decision; with the lock alone, nine runs queue for one check each."
+        },
+        {
+          "label": "Checked against the documentation (2026-12-08, code.claude.com/docs/en/hooks, by a Sonnet agent)",
+          "text": "Claude Code has no built-in way to let one command run at a time across sessions;\nmatching hooks run in parallel. A lock held by the project's own check script is the simple\nway. Outside practice, read the same day: a machine-wide lock or a queue around heavy checks\nis what practitioners running parallel agents report using; no source was found for an agent\nthat schedules other agents' processes (the founder's first idea), and the one that speaks to\nit says fixed code first, a model only where judgment is needed."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "a scheduler agent; a fixed cap on runs (P-008 removed one, on the\nfounder's word, and the right number depends on the machine and the check); how a project\nmakes its tests steady under load."
+        }
+      ]
+    },
+    {
+      "id": "P-019",
+      "date": "2026-12-08",
+      "title": "Every run reads one short note about the place it works in",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "second of three for ARC v0.3 (P-018 to P-020); each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 25 (`research/2026-12-08-new-reviews.md`), and P-007's Result:\nwhat runs lack now is not about their step but about where they work.\n- 12 of the 15 runs reviewed after ARC v0.2 name blocked commands: 9 blocked by worktree\n  isolation, 6 by blocked waits (sleep, Monitor), 3 both. Before, 0 of 8. The tool error rate\n  is above 0 in 15 of 15 (median 0.042), against 1 of 8.\n- 7 of 15 one-change answers ask for a fact the run was not given: which paths it may use,\n  that the commit hook already runs the check, how to wait for a long command. P-007 (a) is\n  not met for this reason: 5 of its 8 answers still point at the task, and over all 14 runs 9\n  do.\n- Two runs ran the full check by hand and then again through the hook (12-07-06-release,\n  12-08-02-audio); one wrote a wait loop that never ended (12-07-03-frontend).\n- These facts are the same for every run of a project, so writing them into each task repeats\n  them, and leaving them out costs each run the same retries."
+        },
+        {
+          "label": "Change",
+          "text": "1. Layer 4, \"Agent memory\", a new entry after `log/`:\n   ```\n   - `docs/team/RUNS.md` (one for the team, kept by the manager, under 25 lines): what every\n     run needs to know about the place it works in, and nothing about any step. Where a run\n     may work and what is blocked (its worktree; commands in the main checkout are refused);\n     where shared data and scratch files are reached from a worktree; what the commit hook\n     runs, so nothing is run twice; how to wait for a long command (start it in the\n     background and go on when it reports; no sleep loops, no polling); tests known to fail\n     under load. When a run's report names a blocked command or a fact it lacked, the manager\n     adds the line.\n   ```\n2. Layer 4, \"Running agents\", \"The task\", the third bullet. Old:\n   ```\n   - the files, docs and decisions to read first, by path;\n   ```\n   New:\n   ```\n   - the files, docs and decisions to read first, by path, starting with `docs/team/RUNS.md`;\n   ```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "a run learns the rules of its working place once, at its start, instead\nof by being refused; the manager's tasks stay about the step."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 10 reviewed runs started after the note exists: (a) runs whose\nreview names a blocked command: at most 4 (12 of 15 now); (b) median tool error rate under\n0.02 (0.042 now); (c) one-change answers that ask for a fact about the working place: at most\n1 (7 of 15 now); (d) runs that run the full check by hand and again through the hook: 0 (2\nnow). This replaces P-007 (a), whose mark counted every answer that pointed at the task,\nwhatever it lacked; P-007 (b) stays."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "the manager, who writes the note and names it in its tasks;\nHR's next review adds the sentence to the manager's charter."
+        },
+        {
+          "label": "Checked against the documentation (2026-12-08, code.claude.com/docs/en: worktrees, sub-agents, tools-reference, and the changelog for 2.1.330 to 2.1.339, by a Sonnet agent)",
+          "text": "- A run with worktree isolation is refused edits in the main checkout, commands whose working\n  folder is the main checkout, and git commands redirected there; one check on a command's\n  shape cannot be turned off. Paths outside both follow the normal permission settings.\n- Long foreground sleeps are blocked. The documented ways to wait are a background command\n  (the agent is told when it ends) and the Monitor tool; both are available to runs.\n- No changelog entry in that range adds a new guard; 2.1.337 fixes one false refusal. So the\n  rise in blocked commands is not explained by one change [U]. A note cannot lift a guard; it\n  can say the way that works."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "permission or sandbox settings for a project (its own choice); adding\nthe note to every charter's \"Reads at start\" (the task already names it, and charters are\nHR's)."
+        }
+      ]
+    },
+    {
+      "id": "P-020",
+      "date": "2026-12-08",
+      "title": "A run's task carries a budget, and work that may not end says what happens at it",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Set",
+          "text": "third of three for ARC v0.3 (P-018 to P-020); each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "observation 26 (`research/2026-12-08-new-reviews.md`), and the founder's\nquestion of 2026-12-08: the manager cannot see inside a run.\n- One run was sent to steady a test it could never make fail. The manager had sized it as a\n  short step; it ran 127 active minutes, rebuilt its approach three times and ended with the\n  cause not confirmed (12-08-03-frontend: asked and done 3, no waste 2). The founder asked\n  the manager at three hours whether that was expected; the manager's review names the run\n  as sized too small (12-08-01-manager).\n- Three tuning runs ran 51 to 74 minutes in try-and-measure loops toward marks that in two\n  cases ended unchanged (12-03-02-audio, 12-03-03-audio, 12-03-04-audio); one review asks\n  the manager to say which marks may be left unmet.\n- A task carries where to stop when the step is done. It says nothing for work that may not\n  get done: finding a fault, tuning toward a number.\n- Nothing records what the manager expected a run to take. Since reviewer v0.4 a manager's\n  record lists every run with its minutes (P-017), but there is no planned number to set\n  beside them: 14 of the 59 runs after v0.2 can be judged, the reviewed ones, and only by\n  reading.\n- The session that starts a run sees only its final report; the run's transcript is a file\n  beside the session's own (documentation, below). So a manager can look, but ARC does not\n  say when."
+        },
+        {
+          "label": "Change",
+          "text": "1. Layer 4, \"Running agents\", \"The task\", a new bullet after \"the step and where to stop\".\n   Old:\n   ```\n   - the step and where to stop;\n   ```\n   New:\n   ```\n   - the step and where to stop;\n   - a budget, as one line `Budget: <n> minutes`: the manager's estimate of the run's working\n     time. For work that may not end (finding a fault, tuning toward a number) the task also\n     says what happens at the budget: commit what is checked, report what was tried and what\n     is known, and stop. A fault the run cannot make show is reported as that, not fixed\n     blind;\n   ```\n2. Layer 4, \"Running agents\", at the end of the first paragraph. Old:\n   ```\n   that says where it stopped; it is not started again.\n   ```\n   New:\n   ```\n   that says where it stopped; it is not started again. The manager does not watch a run\n   while it is inside its budget. When a run is well past it with no report, the manager\n   reads the last steps of the run's transcript and tells the founder what it is doing and\n   whether to let it go on.\n   ```"
+        },
+        {
+          "label": "Expected effect",
+          "text": "open-ended work ends with what was learned instead of running until\nsomeone asks; the founder hears about an overrun from the manager; and every run has a\nplanned number next to its actual one."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 5 sessions that start runs, read from the records' `runs`\n(reviewer v0.4), with a `planned` field added from the task's budget line: (a) tasks with a\nbudget line: all; (b) runs past twice their budget with no message from the manager to the\nfounder about it: 0 (1 now, the 127-minute run); (c) recorded, no pass mark: actual over\nplanned minutes for every run, reviewed or not, which also gives P-009 its missing\ncomparison (minutes and scores per model on steps of like size). This replaces the guard of\nP-009, which missed on two Opus runs and one Fable run and so says nothing about cheaper\nmodels."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "the manager's charter at HR's next review. In this repo:\nthe `planned` field in `scripts/lib/runs.mjs`, and a small script that prints, for each run\nof a session, the minutes since its last step, its last tool calls and its context size,\nwith no model use, so \"reads the last steps\" costs the manager a few lines. Both are built\nwhen this proposal is published."
+        },
+        {
+          "label": "Checked against the documentation (2026-12-08, code.claude.com/docs/en/sub-agents and tools-reference, by a Sonnet agent)",
+          "text": "a session does not see a run's tool calls, only its\nfinal result; a run's transcript is saved at\n`<session id>/subagents/agent-<agent id>.jsonl`. No tool gives the starting session a\nprogress summary of a run. An agent's definition can carry `maxTurns`, at which the run\nstops and returns what it has, and can be resumed; no limit in minutes is documented. Whether\na message reaches a run while it is working is not documented [U]."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "- A count of failed attempts as a stop rule: a tuning run is not a count of failures, and a\n  count would stop a capable model that is close (the skeptic's reading, 2026-12-08).\n- `maxTurns` in charters as a hard stop: a backstop the founder can add; turns do not map to\n  minutes.\n- Smaller steps as a rule (observation 28): the six runs summarized mid-run all sit at 356k\n  to 367k tokens, Claude Code's default window since 2.1.334, which the founder can set.\n- Screenshots of a run: the transcript holds more than the screen."
+        }
+      ]
     }
   ]
 }

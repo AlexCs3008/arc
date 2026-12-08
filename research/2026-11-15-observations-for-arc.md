@@ -64,13 +64,13 @@ From the new reviews (2026-12-08; `research/2026-12-08-new-reviews.md`, record i
 24. Parallel runs share one machine and one slow full check that fails under load: 7 of 15 new
     runs lose most to waiting on it or on a flaky test (7 of the 9 runs of one session), and in
     3 reviews failures under load were read as flakiness and rerun. ARC says runs go side by
-    side when the work is independent, and nothing about the machine.
+    side when the work is independent, and nothing about the machine. Proposed: P-018.
 25. Runs are blocked by standing facts nobody gave them: 12 of 15 new runs name blocked commands
     (0 of 8 before), and 7 of 15 one-change answers ask for such a fact (allowed paths, that the
-    hook already runs the check, how to wait). Cause unknown: a Claude Code change or a setting.
+    hook already runs the check, how to wait). Cause unknown: a Claude Code change or a setting. Proposed: P-019.
 26. Open-ended work has no end rule: one run chasing a test it could not make fail ran 127
     minutes against about 60 planned, and three tuning runs ran 51 to 74 minutes. The task
-    carries a stop point per step.
+    carries a stop point per step. Proposed: P-020.
 27. The outfitter has no rule for a source it cannot read: failed fetches are named in 6 of 6
     sessions and are the main loss in 3; and its charter line and commit, which its
     instructions allow, are scored as scope faults in 6 of 6 because the reviewer is not told.

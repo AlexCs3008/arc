@@ -116,4 +116,24 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             "Each record says what the session ran on, and a manager's record lists every run it started with its numbers.",
         result: 'In reviewer v0.4. Five manager sessions now list all 32 of their runs, and the numbers match the 14 runs that were reviewed one by one.',
     },
+    'P-018': {
+        noticed:
+            'Agents working side by side slowed each other down: in 7 of 15 runs the biggest loss was waiting on a full check that several were running at once.',
+        changed:
+            'Proposed: one full check at a time on a machine, and no more agents at once than the machine carries.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
+    'P-019': {
+        noticed:
+            'Twelve of 15 runs had commands refused, because nobody had told them the rules of the place they work in.',
+        changed: 'Proposed: one short note about the working place, read by every run before it starts.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
+    'P-020': {
+        noticed:
+            'One run chased a fault it could not reproduce for over two hours against one planned, and the founder was the one who noticed.',
+        changed:
+            'Proposed: every task carries a time budget, open-ended work says what happens when it is reached, and the manager looks at a run that goes well past it.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
 };
