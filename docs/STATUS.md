@@ -23,12 +23,12 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 an
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
 - The first 13 reviews: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`.
 - 29 more reviews studied (`research/2026-12-08-new-reviews.md`) and ARC v0.2 measured
-  (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012. Not deployed.
+  (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012.
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
-  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-11-29
-  with ARC v0.2 and P-006 to P-012; the 3D architecture view still models v0.1.
+  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-08
+  with ARC v0.3, reviewer v0.4 and P-013 to P-020; the 3D architecture view still models v0.1.
 - A private GitHub repo as `origin`; pushed up to ARC v0.2 (2026-11-29). Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
