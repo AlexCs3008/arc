@@ -59,3 +59,29 @@ From the study of run sizes (2026-11-29; `research/2026-11-29-sizing-agent-runs.
     and halving it would save 28% of re-read tokens where splitting a run in two saves none.
     About 29% of that reading is project docs, ARC's start reading among them, which was written
     for sessions the founder opens, not for runs that arrive with a task.
+
+From the new reviews (2026-12-08; `research/2026-12-08-new-reviews.md`, record ids there):
+24. Parallel runs share one machine and one slow full check that fails under load: 7 of 15 new
+    runs lose most to waiting on it or on a flaky test (7 of the 9 runs of one session), and in
+    3 reviews failures under load were read as flakiness and rerun. ARC says runs go side by
+    side when the work is independent, and nothing about the machine.
+25. Runs are blocked by standing facts nobody gave them: 12 of 15 new runs name blocked commands
+    (0 of 8 before), and 7 of 15 one-change answers ask for such a fact (allowed paths, that the
+    hook already runs the check, how to wait). Cause unknown: a Claude Code change or a setting.
+26. Open-ended work has no end rule: one run chasing a test it could not make fail ran 127
+    minutes against about 60 planned, and three tuning runs ran 51 to 74 minutes. The task
+    carries a stop point per step.
+27. The outfitter has no rule for a source it cannot read: failed fetches are named in 6 of 6
+    sessions and are the main loss in 3; and its charter line and commit, which its
+    instructions allow, are scored as scope faults in 6 of 6 because the reviewer is not told.
+    (Touches `arc/outfitter/outfitter.md`, not ARC.md.)
+28. Runs now fill their context and compact: 6 of 15 new runs, 0 of 8 before, all between 356k
+    and 367k tokens.
+29. A model per run is in use and follows the size of the step: on the 9 runs of one session
+    the Sonnet and Opus scores match (median sum 19), Sonnet's peak context is under 174k in 5
+    of 5, and the tasks differ in size, so no like-for-like pair exists. (P-009)
+
+The same data confirms 12 (strongly: 33 runs from 6 manager sessions, and 31 fetch runs from 5
+outfitter sessions), 14 (stronger: 6 of 15 against 1 of 8), 19 (8 of 29 records) and 20 (8 of 15
+against 4 of 8), and weakens 3 (every hired agent has work) and 18 (1 of 32 runs stopped by the
+usage limit, with the founder's plan changed on 2026-12-03 as a confound).

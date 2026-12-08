@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-29 (ARC v0.2 published: P-006 to P-012)
+Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied)
 
 ## What exists
 - ARC v0.2 (2026-11-29, P-006 to P-012) as `arc/ARC.md` and `arc/versions/v0.2.md`; v0.1 kept.
@@ -21,8 +21,9 @@ Updated: 2026-11-29 (ARC v0.2 published: P-006 to P-012)
 - The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
   `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
-- The 13 reviews analyzed (`research/2026-11-28-new-reviews.md`, E3.3 in
-  `research/2026-11-28-reviewer-against-founder.md`): 5 marked fair; observations 18 to 22.
+- The first 13 reviews: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`.
+- 29 more reviews studied (`research/2026-12-08-new-reviews.md`) and ARC v0.2 measured
+  (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012. Not deployed.
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
@@ -59,8 +60,8 @@ Updated: 2026-11-29 (ARC v0.2 published: P-006 to P-012)
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
 
 ## Observations waiting for a proposal
-23 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;
-22 waits on your answer; 23 (runs re-read their start-up) is new; the rest feed the onboarding guide.
+29 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;
+22 waits on your answer; 24 to 29 are new (2026-12-08); the rest feed the onboarding guide.
 
 ## Areas and owners
 No agents yet. Ready for an owner once its first phase starts: `evals/` with `research/` (E1),
@@ -69,10 +70,9 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Measure ARC v0.2" - after the HR review, once 5 sessions with runs (8 reviewed runs) exist.
+- "Propose X for ARC" from observations 24 to 29; "Propose reviewer v0.4" from both studies.
+- "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" - its header still says "draft 1" (observation 5).
-- "Mark the 8 runs" - your marks on the run reviews (`research/2026-11-28-new-reviews.md`,
-  "What I need from you"), then "Propose reviewer v0.4" from its reviewer changes.
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
 - "Work through the waiting items" - the older items above (D-008, the reviewer and E2.3 checks).
 - "Propose the onboarding guide for ARC" - proposals for ARC v0.3.
