@@ -153,11 +153,11 @@
     },
     {
       "path": "evals/ringostar/reviews.json",
-      "sha256": "604d3aa656a4"
+      "sha256": "28b04c362073"
     },
     {
       "path": "evals/ringostar/sessions.json",
-      "sha256": "15ac8a73f492"
+      "sha256": "81742d4414de"
     }
   ],
   "redactions": [

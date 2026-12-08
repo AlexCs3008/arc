@@ -33,3 +33,22 @@ read as HTML (the new ritual with its eight steps, 28 nodes, 44 lines).
 **Seen, not done:** the public numbers (35 conversations, 14 scored) are older than the 40
 records now held; refreshing them changes what is public, so it waits for the founder.
 Nothing pushed or deployed.
+
+## Later: the public numbers refreshed, and deployed
+
+The founder: "Refresh those ... Architecture looks good. Deploy."
+- `evals/ringostar/sessions.json` rebuilt by the study script: 35 conversations (to 2026-11-12)
+  became 151 (to 2026-12-08), 4 before ARC and 147 with it, 89 of them agent runs. Two changes
+  to the script first: runs of helpers without a charter (page fetches, 39 of them) are left
+  out, and a run copied under a continued session is counted once (2 were doubled). Four new
+  columns, in the schema: model, Claude Code version, long commands and their minutes.
+- `evals/ringostar/reviews.json`: a new script, `scripts/publish-review-scores.mjs`, adds the
+  scores of the 40 records and of the 13 second reviews under v0.4. 69 scorecards on 14
+  conversations became 122 on 54, 8.53 dollars in all. Scores, version, model and cost only;
+  the reviews' words and the founder's marks stay private (D-010).
+- Wording: runs are "started by those sessions" (6 of 89 were not a manager's); the reviewer
+  page names Opus and no longer starts a sentence with nothing when no model is on every version.
+- **Not verified:** a session continued under a new id is still counted as a conversation of
+  its own, with the earlier part's numbers in it; how many there are was not counted.
+- **Not published:** the founder's ratings. They would answer the page's open question
+  (do the scores match a person's), but they are a new kind of public content.

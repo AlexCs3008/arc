@@ -225,8 +225,8 @@ export default function Home() {
                     <ul>
                         <li>
                             One project has run on ARC for {t.afterArc} saved conversations:{' '}
-                            {t.afterArc - t.agentRuns} the founder started and {t.agentRuns} agent runs a
-                            manager started, with {inWords(agents.length)} agents at work.
+                            {t.afterArc - t.agentRuns} the founder started and {t.agentRuns} agent runs that
+                            those sessions started, with {inWords(agents.length)} agents at work.
                         </li>
                         <li>
                             The reviewer has written {t.reviews} scorecards on {reviewed} of these

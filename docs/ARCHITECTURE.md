@@ -85,7 +85,8 @@ Both commands work in every project: `~/.claude/skills/review` and `review-run` 
 `.claude/skills/` here, and the skills call this repo's scripts by full path (D-019).
 
 For the trial on past sessions, the full review, with its answers in words, is saved in `evals/local/<set>/reviews/`. Only the
-scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`.
+scores, the reviewer version, the model and the cost go to `evals/<set>/reviews.json`;
+`scripts/publish-review-scores.mjs` adds the same numbers from the founder's review records.
 `evals/local/` is ignored by git; the scripts refuse to write digests or full reviews anywhere else.
 
 ## The outfitter (T1, D-020)

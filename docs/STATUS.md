@@ -28,13 +28,14 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 an
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-08
-  with ARC v0.3, reviewer v0.4 and P-013 to P-020. Not deployed: the architecture view at v0.3.
+  with ARC v0.3, the architecture view at v0.3, and numbers to 2026-12-08 (151 conversations).
 - A private GitHub repo as `origin`; pushed up to ARC v0.3 (2026-12-08). Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
-- Study: `node scripts/ringostar-study.mjs <ringo_star> <its transcripts folder> evals/ringostar/sessions.json`
+- Public numbers: `node scripts/ringostar-study.mjs <ringo_star> <its transcripts folder> evals/ringostar/sessions.json`,
+  then `node scripts/publish-review-scores.mjs ringostar`
 - What a session's runs are doing: `node scripts/run-status.mjs [session id]`; `--wait` ends at an overrun
 - Review a session: `node scripts/session-digest.mjs <transcript> ringostar`, then
   `node scripts/review-session.mjs <id> ringostar`
@@ -74,6 +75,5 @@ Prompts you can type:
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" - its header still says "draft 1" (observation 5).
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- "Work through the waiting items" - the older items above (D-008, the reviewer and E2.3 checks).
 - "Propose the onboarding guide for ARC" - proposals for ARC v0.4.
 - "Research how other teams structure agent work" - phase R1.

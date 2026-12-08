@@ -25,6 +25,10 @@
    "contextAtFirstChange": {"type": "number|null", "is": "context size when the first change was made"},
    "filesRead": {"type": "number", "is": "distinct files opened with the Read tool"},
    "filesChanged": {"type": "number", "is": "distinct files changed with Edit or Write"},
+   "model": {"type": "string|null", "is": "the model that wrote most of the session's messages"},
+   "claudeCodeVersion": {"type": "string|null", "is": "version of Claude Code the session ran on"},
+   "longCommands": {"type": "number", "is": "tool calls that took more than a minute to return"},
+   "longCommandMinutes": {"type": "number", "is": "time those calls took; calls that overlap are each counted"},
    "commits": {"type": "number", "is": "commits with this agent's prefix made during the session"},
    "logEntries": {"type": "number", "is": "this agent's log entries dated within the session's days"}
   },

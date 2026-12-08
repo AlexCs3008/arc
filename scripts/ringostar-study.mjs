@@ -14,6 +14,8 @@ const teamDir = join(repo, 'docs/team');
 const agents = readdirSync(teamDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
+// The agents ARC knows: the project's team, and the two that work in every project.
+const hasCharter = (name) => agents.includes(name) || name === 'hr' || name === 'outfitter';
 const ownerOf = (subject) => agents.find((a) => subject.startsWith(`${a}:`)) ?? null;
 
 const commits = execFileSync('git', ['-C', repo, 'log', '--format=%aI\t%s'], { encoding: 'utf8' })
@@ -66,6 +68,8 @@ const subagentRows = (file) => {
         .filter((f) => f.endsWith('.jsonl'))
         .map((f) => {
             const meta = JSON.parse(readFileSync(join(dir, f.replace('.jsonl', '.meta.json')), 'utf8'));
+            // Helpers a session starts for itself (a page fetch, a search) are not agents of the team.
+            if (!hasCharter(meta.agentType)) return null;
             const s = read(join(dir, f), { subagent: true });
             return row(f.slice(6, 14), file.slice(0, 8), { ...s, agent: meta.agentType });
         });
@@ -73,9 +77,15 @@ const subagentRows = (file) => {
 
 const sessions = readdirSync(transcripts)
     .filter((f) => f.endsWith('.jsonl'))
-    .flatMap((file) => [row(file.slice(0, 8), null, read(join(transcripts, file))), ...subagentRows(file)])
+    .flatMap((file) => {
+        const s = read(join(transcripts, file));
+        // A session opened with Claude Code's own default agent is a general session.
+        return [row(file.slice(0, 8), null, { ...s, agent: hasCharter(s.agent) ? s.agent : null }), ...subagentRows(file)];
+    })
     .filter(Boolean)
-    .sort((a, b) => (a.start + a.id).localeCompare(b.start + b.id));
+    .sort((a, b) => (a.start + a.id).localeCompare(b.start + b.id))
+    // A session continued under a new id carries a copy of its runs; each run is counted once.
+    .filter((s, i, all) => all.findIndex((other) => other.id === s.id) === i);
 
 writeFileSync(out, JSON.stringify({ sessions, logEntries }, null, 1) + '\n');
 console.log(`${sessions.length} sessions, ${logEntries.length} log entries -> ${out}`);

@@ -17,7 +17,7 @@ const ANSWERS = [
     { key: 'oneChange', label: 'One change' },
 ];
 
-const MODEL: Record<string, string> = { sonnet: 'Claude Sonnet', haiku: 'Claude Haiku' };
+const MODEL: Record<string, string> = { sonnet: 'Claude Sonnet', haiku: 'Claude Haiku', opus: 'Claude Opus' };
 const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
@@ -133,10 +133,14 @@ export default function ReviewerPage() {
                     <h2>Which model, and what it costs</h2>
                     <ul>
                         <li>
-                            {everywhere.map((m) => MODEL[m] ?? m).join(' and ')} on every version so far
-                            {some
-                                .map((m) => `; ${MODEL[m] ?? m} tried on v${versionsOfModel(m).join(', v')}`)
-                                .join('')}
+                            {[
+                                ...(everywhere.length
+                                    ? [
+                                          `${everywhere.map((m) => MODEL[m] ?? m).join(' and ')} on every version so far`,
+                                      ]
+                                    : []),
+                                ...some.map((m) => `${MODEL[m] ?? m} on v${versionsOfModel(m).join(', v')}`),
+                            ].join('; ')}
                             .
                         </li>
                         <li>
