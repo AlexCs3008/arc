@@ -1,6 +1,6 @@
 {
     "about": "The shape of ARC as the architecture view draws it, written by hand for one ARC version. Every node and ritual names the section of that version it comes from and a quote that must appear there word for word; scripts/site-content.mjs fails otherwise. Captions are the site's own words.",
-    "version": "0.1",
+    "version": "0.3",
     "nodes": [
         {
             "id": "founder",
@@ -42,7 +42,6 @@
             "section": "HR agent (user level: `~/.claude/agents/hr.md`)",
             "quote": "Available in every project; only creates and maintains agents."
         },
-
         {
             "id": "check",
             "label": "check command",
@@ -75,7 +74,14 @@
             "section": "Steps",
             "quote": "`.claude/settings.json`: allow the check commands and the usual read-only git commands; put `git push` under `ask`."
         },
-
+        {
+            "id": "app-path",
+            "label": "app path",
+            "kind": "command",
+            "layer": 0,
+            "section": "The app path",
+            "quote": "The check command also drives the app itself, not only its libraries: its screens, controls and settings, through the app's own target, the way the founder uses them."
+        },
         {
             "id": "claude-md",
             "label": "CLAUDE.md",
@@ -100,7 +106,6 @@
             "section": "`CODE_STANDARDS.md`",
             "quote": "Short, numbered, each rule enforceable or checkable."
         },
-
         {
             "id": "spec",
             "label": "SPEC.md",
@@ -125,7 +130,6 @@
             "section": "Layer 2 · Product",
             "quote": "each area as a ladder of ~5 levels, each usable on its own"
         },
-
         {
             "id": "status",
             "label": "STATUS.md",
@@ -174,7 +178,6 @@
             "section": "Layer 3 · Memory",
             "quote": "Dated topic files with labelled, cited evidence."
         },
-
         {
             "id": "charter",
             "label": "charter",
@@ -214,46 +217,237 @@
             "layer": 4,
             "section": "Agent memory `docs/team/<name>/`",
             "quote": "`log/`: one entry per session, same template as layer 3."
+        },
+        {
+            "id": "runs-note",
+            "label": "RUNS.md",
+            "kind": "file",
+            "layer": 4,
+            "section": "Agent memory `docs/team/<name>/`",
+            "quote": "what every run needs to know about the place it works in, and nothing about any step."
         }
     ],
     "links": [
-        { "from": "founder", "to": "session", "kind": "prompts" },
-        { "from": "founder", "to": "agent", "kind": "prompts" },
-        { "from": "founder", "to": "manager", "kind": "discusses direction" },
-        { "from": "founder", "to": "hr", "kind": "asks for a hire" },
-        { "from": "founder", "to": "process", "kind": "approves" },
-        { "from": "founder", "to": "code-standards", "kind": "approves" },
-        { "from": "claude-md", "to": "session", "kind": "loads into" },
-        { "from": "status", "to": "session", "kind": "is read by" },
-        { "from": "log", "to": "session", "kind": "is read by" },
-        { "from": "session", "to": "log", "kind": "writes" },
-        { "from": "session", "to": "inbox", "kind": "hands off" },
-        { "from": "claude-md", "to": "agent", "kind": "loads into" },
-        { "from": "charter", "to": "agent", "kind": "loads into" },
-        { "from": "notes", "to": "agent", "kind": "is read by" },
-        { "from": "inbox", "to": "agent", "kind": "is read by" },
-        { "from": "agent", "to": "founder", "kind": "briefs" },
-        { "from": "agent", "to": "agent-log", "kind": "writes" },
-        { "from": "agent", "to": "code-guide", "kind": "writes" },
-        { "from": "agent", "to": "notes", "kind": "rewrites" },
-        { "from": "agent", "to": "status", "kind": "rewrites" },
-        { "from": "agent", "to": "decisions", "kind": "writes" },
-        { "from": "agent", "to": "roadmap", "kind": "ticks" },
-        { "from": "agent", "to": "inbox", "kind": "hands off" },
-        { "from": "agent", "to": "check", "kind": "runs" },
-        { "from": "hook", "to": "check", "kind": "runs" },
-        { "from": "ci", "to": "check", "kind": "runs" },
-        { "from": "notes", "to": "manager", "kind": "has its header read by" },
-        { "from": "manager", "to": "roadmap", "kind": "owns" },
-        { "from": "manager", "to": "spec", "kind": "owns" },
-        { "from": "manager", "to": "product-areas", "kind": "owns" },
-        { "from": "manager", "to": "inbox", "kind": "assigns" },
-        { "from": "roster", "to": "hr", "kind": "is read by" },
-        { "from": "hr", "to": "charter", "kind": "writes" },
-        { "from": "hr", "to": "notes", "kind": "creates" },
-        { "from": "hr", "to": "inbox", "kind": "creates" },
-        { "from": "hr", "to": "roster", "kind": "adds a row" },
-        { "from": "hr", "to": "claude-md", "kind": "adds the team pointer" }
+        {
+            "from": "founder",
+            "to": "session",
+            "kind": "prompts"
+        },
+        {
+            "from": "founder",
+            "to": "agent",
+            "kind": "prompts"
+        },
+        {
+            "from": "founder",
+            "to": "manager",
+            "kind": "discusses direction"
+        },
+        {
+            "from": "founder",
+            "to": "hr",
+            "kind": "asks for a hire"
+        },
+        {
+            "from": "founder",
+            "to": "process",
+            "kind": "approves"
+        },
+        {
+            "from": "founder",
+            "to": "code-standards",
+            "kind": "approves"
+        },
+        {
+            "from": "claude-md",
+            "to": "session",
+            "kind": "loads into"
+        },
+        {
+            "from": "status",
+            "to": "session",
+            "kind": "is read by"
+        },
+        {
+            "from": "log",
+            "to": "session",
+            "kind": "is read by"
+        },
+        {
+            "from": "session",
+            "to": "log",
+            "kind": "writes"
+        },
+        {
+            "from": "session",
+            "to": "inbox",
+            "kind": "hands off"
+        },
+        {
+            "from": "claude-md",
+            "to": "agent",
+            "kind": "loads into"
+        },
+        {
+            "from": "charter",
+            "to": "agent",
+            "kind": "loads into"
+        },
+        {
+            "from": "notes",
+            "to": "agent",
+            "kind": "is read by"
+        },
+        {
+            "from": "inbox",
+            "to": "agent",
+            "kind": "is read by"
+        },
+        {
+            "from": "agent",
+            "to": "founder",
+            "kind": "briefs"
+        },
+        {
+            "from": "agent",
+            "to": "agent-log",
+            "kind": "writes"
+        },
+        {
+            "from": "agent",
+            "to": "code-guide",
+            "kind": "writes"
+        },
+        {
+            "from": "agent",
+            "to": "notes",
+            "kind": "rewrites"
+        },
+        {
+            "from": "agent",
+            "to": "status",
+            "kind": "rewrites"
+        },
+        {
+            "from": "agent",
+            "to": "decisions",
+            "kind": "writes"
+        },
+        {
+            "from": "agent",
+            "to": "roadmap",
+            "kind": "ticks"
+        },
+        {
+            "from": "agent",
+            "to": "inbox",
+            "kind": "hands off"
+        },
+        {
+            "from": "agent",
+            "to": "check",
+            "kind": "runs"
+        },
+        {
+            "from": "hook",
+            "to": "check",
+            "kind": "runs"
+        },
+        {
+            "from": "ci",
+            "to": "check",
+            "kind": "runs"
+        },
+        {
+            "from": "notes",
+            "to": "manager",
+            "kind": "has its header read by"
+        },
+        {
+            "from": "manager",
+            "to": "roadmap",
+            "kind": "owns"
+        },
+        {
+            "from": "manager",
+            "to": "spec",
+            "kind": "owns"
+        },
+        {
+            "from": "manager",
+            "to": "product-areas",
+            "kind": "owns"
+        },
+        {
+            "from": "manager",
+            "to": "inbox",
+            "kind": "assigns"
+        },
+        {
+            "from": "roster",
+            "to": "hr",
+            "kind": "is read by"
+        },
+        {
+            "from": "hr",
+            "to": "charter",
+            "kind": "writes"
+        },
+        {
+            "from": "hr",
+            "to": "notes",
+            "kind": "creates"
+        },
+        {
+            "from": "hr",
+            "to": "inbox",
+            "kind": "creates"
+        },
+        {
+            "from": "hr",
+            "to": "roster",
+            "kind": "adds a row"
+        },
+        {
+            "from": "hr",
+            "to": "claude-md",
+            "kind": "adds the team pointer"
+        },
+        {
+            "from": "check",
+            "to": "app-path",
+            "kind": "drives"
+        },
+        {
+            "from": "manager",
+            "to": "agent",
+            "kind": "starts as a run"
+        },
+        {
+            "from": "manager",
+            "to": "runs-note",
+            "kind": "keeps"
+        },
+        {
+            "from": "runs-note",
+            "to": "agent",
+            "kind": "is read by"
+        },
+        {
+            "from": "agent",
+            "to": "manager",
+            "kind": "reports to"
+        },
+        {
+            "from": "manager",
+            "to": "check",
+            "kind": "runs"
+        },
+        {
+            "from": "manager",
+            "to": "founder",
+            "kind": "tells"
+        }
     ],
     "rituals": [
         {
@@ -274,8 +468,14 @@
                     "link": "charter>agent",
                     "caption": "So does the agent's charter: what it owns and what is off-limits."
                 },
-                { "link": "notes>agent", "caption": "It reads its notes, the snapshot of its area." },
-                { "link": "inbox>agent", "caption": "And its inbox: work other agents handed it." },
+                {
+                    "link": "notes>agent",
+                    "caption": "It reads its notes, the snapshot of its area."
+                },
+                {
+                    "link": "inbox>agent",
+                    "caption": "And its inbox: work other agents handed it."
+                },
                 {
                     "link": "agent>founder",
                     "caption": "Then a short briefing, and the task. A few files, never everything."
@@ -296,14 +496,26 @@
                     "link": "agent>code-guide",
                     "caption": "A code guide entry, if something was worth learning."
                 },
-                { "link": "agent>notes", "caption": "Its notes are rewritten, header first." },
+                {
+                    "link": "agent>notes",
+                    "caption": "Its notes are rewritten, header first."
+                },
                 {
                     "link": "agent>status",
                     "caption": "The status file, if the project-level picture changed."
                 },
-                { "link": "agent>decisions", "caption": "A decision file for every new decision." },
-                { "link": "agent>roadmap", "caption": "Its roadmap criteria are ticked." },
-                { "link": "agent>inbox", "caption": "Work for other owners goes into their inboxes." },
+                {
+                    "link": "agent>decisions",
+                    "caption": "A decision file for every new decision."
+                },
+                {
+                    "link": "agent>roadmap",
+                    "caption": "Its roadmap criteria are ticked."
+                },
+                {
+                    "link": "agent>inbox",
+                    "caption": "Work for other owners goes into their inboxes."
+                },
                 {
                     "link": "agent>check",
                     "caption": "The docs are committed with the work, through the checks."
@@ -334,7 +546,7 @@
             "id": "delegate",
             "name": "The manager hands out work",
             "section": "First hire: the manager",
-            "quote": "it assigns agreed tasks by appending to the owner's INBOX",
+            "quote": "It hands an agreed task to its owner in one of two ways",
             "steps": [
                 {
                     "link": "founder>manager",
@@ -344,12 +556,58 @@
                     "link": "notes>manager",
                     "caption": "Team view: it reads the 4-line header of every agent's notes, not their logs."
                 },
-                { "link": "manager>roadmap", "caption": "It plans in the roadmap, which it owns." },
+                {
+                    "link": "manager>roadmap",
+                    "caption": "It plans in the roadmap, which it owns."
+                },
                 {
                     "link": "manager>inbox",
-                    "caption": "It assigns each agreed task by appending to the owner's inbox. It writes no code."
+                    "caption": "It hands each agreed task to its owner. One way is a line in the owner's inbox. It writes no code."
                 },
-                { "link": "inbox>agent", "caption": "The owner picks the task up at its next start." }
+                {
+                    "link": "inbox>agent",
+                    "caption": "The owner picks the task up at its next start. The other way is a run, shown next."
+                }
+            ]
+        },
+        {
+            "id": "run",
+            "name": "The manager runs an agent",
+            "section": "Running agents",
+            "quote": "A run is a role agent started from the manager's session for one agreed task",
+            "steps": [
+                {
+                    "link": "founder>manager",
+                    "caption": "The founder says so: \"start the agents\"."
+                },
+                {
+                    "link": "manager>agent",
+                    "caption": "The manager starts the owner as a run, in the background, with a task: the step, what done means, what to read, a model and a budget in minutes."
+                },
+                {
+                    "link": "charter>agent",
+                    "caption": "The run does not see the manager's conversation. It knows its charter,"
+                },
+                {
+                    "link": "runs-note>agent",
+                    "caption": "the rules of the place it works in, from one short note the manager keeps,"
+                },
+                {
+                    "link": "agent>check",
+                    "caption": "and the task. It works in its own copy of the code and commits each checked piece."
+                },
+                {
+                    "link": "agent>manager",
+                    "caption": "It stops where the task says and hands a report back."
+                },
+                {
+                    "link": "manager>check",
+                    "caption": "The manager does not take the report's word: it runs the check command itself on the merged work,"
+                },
+                {
+                    "link": "manager>founder",
+                    "caption": "and tells the founder what it checked, what it only repeats from the report, and what nobody has checked."
+                }
             ]
         },
         {
@@ -358,16 +616,34 @@
             "section": "HR agent (user level: `~/.claude/agents/hr.md`)",
             "quote": "On approval, write: the charter, `docs/team/<name>/` (NOTES with the 4-line header and a short first picture of the area, empty INBOX, `log/`), the roster row, and the team pointer in `CLAUDE.md`.",
             "steps": [
-                { "link": "founder>hr", "caption": "The founder asks HR for a hire." },
+                {
+                    "link": "founder>hr",
+                    "caption": "The founder asks HR for a hire."
+                },
                 {
                     "link": "roster>hr",
                     "caption": "HR reads the roster and the existing charters, so that no two agents own the same path."
                 },
-                { "link": "hr>charter", "caption": "On approval it writes the charter." },
-                { "link": "hr>notes", "caption": "The agent's memory: notes with the 4-line header," },
-                { "link": "hr>inbox", "caption": "an empty inbox," },
-                { "link": "hr>roster", "caption": "the roster row," },
-                { "link": "hr>claude-md", "caption": "and the team pointer in CLAUDE.md." }
+                {
+                    "link": "hr>charter",
+                    "caption": "On approval it writes the charter."
+                },
+                {
+                    "link": "hr>notes",
+                    "caption": "The agent's memory: notes with the 4-line header,"
+                },
+                {
+                    "link": "hr>inbox",
+                    "caption": "an empty inbox,"
+                },
+                {
+                    "link": "hr>roster",
+                    "caption": "the roster row,"
+                },
+                {
+                    "link": "hr>claude-md",
+                    "caption": "and the team pointer in CLAUDE.md."
+                }
             ]
         },
         {
@@ -380,8 +656,18 @@
                     "link": "agent>check",
                     "caption": "An agent runs the check command before handing work over."
                 },
-                { "link": "hook>check", "caption": "The pre-commit hook runs it again on every commit." },
-                { "link": "ci>check", "caption": "And CI runs it on every push." }
+                {
+                    "link": "check>app-path",
+                    "caption": "The command drives the app itself, the way the founder uses it, not only its libraries."
+                },
+                {
+                    "link": "hook>check",
+                    "caption": "The pre-commit hook runs it again on every commit."
+                },
+                {
+                    "link": "ci>check",
+                    "caption": "And CI runs it on every push."
+                }
             ]
         }
     ]

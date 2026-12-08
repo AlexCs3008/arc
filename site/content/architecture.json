@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.3",
   "layers": [
     {
       "layer": 0,
@@ -107,6 +107,15 @@
       "section": "Steps",
       "quote": "`.claude/settings.json`: allow the check commands and the usual read-only git commands; put `git push` under `ask`.",
       "sectionSlug": "steps"
+    },
+    {
+      "id": "app-path",
+      "label": "app path",
+      "kind": "command",
+      "layer": 0,
+      "section": "The app path",
+      "quote": "The check command also drives the app itself, not only its libraries: its screens, controls and settings, through the app's own target, the way the founder uses them.",
+      "sectionSlug": "the-app-path"
     },
     {
       "id": "claude-md",
@@ -259,6 +268,15 @@
       "layer": 4,
       "section": "Agent memory `docs/team/<name>/`",
       "quote": "`log/`: one entry per session, same template as layer 3.",
+      "sectionSlug": "agent-memory-docsteamname"
+    },
+    {
+      "id": "runs-note",
+      "label": "RUNS.md",
+      "kind": "file",
+      "layer": 4,
+      "section": "Agent memory `docs/team/<name>/`",
+      "quote": "what every run needs to know about the place it works in, and nothing about any step.",
       "sectionSlug": "agent-memory-docsteamname"
     }
   ],
@@ -484,6 +502,48 @@
       "from": "hr",
       "to": "claude-md",
       "kind": "adds the team pointer"
+    },
+    {
+      "id": "check>app-path",
+      "from": "check",
+      "to": "app-path",
+      "kind": "drives"
+    },
+    {
+      "id": "manager>agent",
+      "from": "manager",
+      "to": "agent",
+      "kind": "starts as a run"
+    },
+    {
+      "id": "manager>runs-note",
+      "from": "manager",
+      "to": "runs-note",
+      "kind": "keeps"
+    },
+    {
+      "id": "runs-note>agent",
+      "from": "runs-note",
+      "to": "agent",
+      "kind": "is read by"
+    },
+    {
+      "id": "agent>manager",
+      "from": "agent",
+      "to": "manager",
+      "kind": "reports to"
+    },
+    {
+      "id": "manager>check",
+      "from": "manager",
+      "to": "check",
+      "kind": "runs"
+    },
+    {
+      "id": "manager>founder",
+      "from": "manager",
+      "to": "founder",
+      "kind": "tells"
     }
   ],
   "rituals": [
@@ -586,7 +646,7 @@
       "id": "delegate",
       "name": "The manager hands out work",
       "section": "First hire: the manager",
-      "quote": "it assigns agreed tasks by appending to the owner's INBOX",
+      "quote": "It hands an agreed task to its owner in one of two ways",
       "steps": [
         {
           "link": "founder>manager",
@@ -602,14 +662,55 @@
         },
         {
           "link": "manager>inbox",
-          "caption": "It assigns each agreed task by appending to the owner's inbox. It writes no code."
+          "caption": "It hands each agreed task to its owner. One way is a line in the owner's inbox. It writes no code."
         },
         {
           "link": "inbox>agent",
-          "caption": "The owner picks the task up at its next start."
+          "caption": "The owner picks the task up at its next start. The other way is a run, shown next."
         }
       ],
       "sectionSlug": "first-hire-the-manager"
+    },
+    {
+      "id": "run",
+      "name": "The manager runs an agent",
+      "section": "Running agents",
+      "quote": "A run is a role agent started from the manager's session for one agreed task",
+      "steps": [
+        {
+          "link": "founder>manager",
+          "caption": "The founder says so: \"start the agents\"."
+        },
+        {
+          "link": "manager>agent",
+          "caption": "The manager starts the owner as a run, in the background, with a task: the step, what done means, what to read, a model and a budget in minutes."
+        },
+        {
+          "link": "charter>agent",
+          "caption": "The run does not see the manager's conversation. It knows its charter,"
+        },
+        {
+          "link": "runs-note>agent",
+          "caption": "the rules of the place it works in, from one short note the manager keeps,"
+        },
+        {
+          "link": "agent>check",
+          "caption": "and the task. It works in its own copy of the code and commits each checked piece."
+        },
+        {
+          "link": "agent>manager",
+          "caption": "It stops where the task says and hands a report back."
+        },
+        {
+          "link": "manager>check",
+          "caption": "The manager does not take the report's word: it runs the check command itself on the merged work,"
+        },
+        {
+          "link": "manager>founder",
+          "caption": "and tells the founder what it checked, what it only repeats from the report, and what nobody has checked."
+        }
+      ],
+      "sectionSlug": "running-agents"
     },
     {
       "id": "hire",
@@ -657,6 +758,10 @@
         {
           "link": "agent>check",
           "caption": "An agent runs the check command before handing work over."
+        },
+        {
+          "link": "check>app-path",
+          "caption": "The command drives the app itself, the way the founder uses it, not only its libraries."
         },
         {
           "link": "hook>check",

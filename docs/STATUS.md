@@ -28,14 +28,14 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 an
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-08
-  with ARC v0.3, reviewer v0.4 and P-013 to P-020; the 3D architecture view still models v0.1.
+  with ARC v0.3, reviewer v0.4 and P-013 to P-020. Not deployed: the architecture view at v0.3.
 - A private GitHub repo as `origin`; pushed up to ARC v0.3 (2026-12-08). Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
 - Study: `node scripts/ringostar-study.mjs <ringo_star> <its transcripts folder> evals/ringostar/sessions.json`
-- What a session's runs are doing: `node scripts/run-status.mjs [session id]`, from the project's folder
+- What a session's runs are doing: `node scripts/run-status.mjs [session id]`; `--wait` ends at an overrun
 - Review a session: `node scripts/session-digest.mjs <transcript> ringostar`, then
   `node scripts/review-session.mjs <id> ringostar`
 - After a fresh clone: `lefthook install` and `npm --prefix site ci`

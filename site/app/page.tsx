@@ -233,9 +233,9 @@ export default function Home() {
                             conversations (some twice, to see whether it agrees with itself), for $
                             {t.reviewCostUsd.toFixed(2)} in all.{' '}
                             {toReviewer === proposals.length
-                                ? `All ${inWords(proposals.length)} changes made so far went to the reviewer, the measuring tool;`
-                                : `${cap(inWords(toReviewer))} of the ${inWords(proposals.length)} changes made so far went to the reviewer;`}{' '}
-                            ARC&apos;s own text is still v{arc.version}.
+                                ? `All ${inWords(proposals.length)} changes made so far went to the reviewer, the measuring tool; ARC's own text is still`
+                                : `${cap(inWords(toReviewer))} of the ${inWords(proposals.length)} changes made so far went to the reviewer, the measuring tool; the other ${inWords(proposals.length - toReviewer)} changed ARC's own text, now at`}{' '}
+                            v{arc.version}.
                         </li>
                     </ul>
                     <h3>Not known yet</h3>

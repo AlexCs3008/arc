@@ -65,6 +65,12 @@ export function runList(runs, parentEntries, isReviewed) {
     }));
 }
 
+// The runs still working that are past `factor` times their budget (P-020). A run with no
+// budget line, or one that has reported, is never among them.
+export function overBudget(runs, factor = 1.5) {
+    return runs.filter((r) => r.report === null && r.planned && r.summary.activeMinutes > r.planned * factor);
+}
+
 // One run by its id (any prefix of it) or by the agent's name, when that names exactly one.
 export function pickRun(runs, wanted) {
     const byId = runs.filter((r) => r.agentId.startsWith(wanted));

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, saveComparison, takeModel, markRecord, renderRecord, projectSet, reviewsDirFor } from '../lib/record.mjs';
 import { buildDigest } from '../lib/digest.mjs';
 import { SCORES } from '../lib/review.mjs';
-import { loadRuns, pickRun, runList, plannedMinutes } from '../lib/runs.mjs';
+import { loadRuns, pickRun, runList, plannedMinutes, overBudget } from '../lib/runs.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../../arc/reviewer/record.schema.json', import.meta.url), 'utf8'));
 const record = () => ({
@@ -226,4 +226,11 @@ test('the planned minutes of a run come from the budget line of its task', () =>
     const [line] = runList([run], [], () => false);
     assert.equal(line.planned, 30);
     assert.match(renderRecord({ ...record(), runs: [line] }), /aaaa1111 audio · claude-sonnet-5-5 · 41 of 30 planned minutes, peak 90k tokens/);
+});
+
+test('a run is past its budget only while it works, has a budget line, and is over the factor', () => {
+    const run = (id, planned, activeMinutes, report = null) => ({ id, planned, report, summary: { activeMinutes } });
+    const runs = [run('a', 30, 46), run('b', 30, 45), run('c', null, 300), run('d', 30, 90, 'done'), run('e', 60, 100)];
+    assert.deepEqual(overBudget(runs).map((r) => r.id), ['a', 'e']);
+    assert.deepEqual(overBudget(runs, 2).map((r) => r.id), []);
 });

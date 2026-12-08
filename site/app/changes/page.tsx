@@ -140,7 +140,7 @@ export default function Changes() {
                 <p className="lede">
                     {onlyReviewer
                         ? `Every proposal so far, all ${inWords(proposals.length)}, changed the session reviewer, the tool that scores sessions. ARC's own text has not changed yet: it is still v${arc[0].version}. The measuring tool came first, so that changes to ARC can later be judged by it.`
-                        : `${cap(inWords(proposals.length))} proposals so far: ${toReviewer} to the session reviewer, the rest to ARC's text.`}
+                        : `${cap(inWords(proposals.length))} proposals so far: ${inWords(toReviewer)} changed the session reviewer, the tool that scores sessions, and ${inWords(proposals.length - toReviewer)} changed ARC's own text. Each one starts from something seen in real sessions.`}
                 </p>
                 <p className="page-note">
                     Nothing changes without a proposal: what was noticed, the change, the effect expected, and
