@@ -115,7 +115,7 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
         noticed:
             'Only 14 of 59 agent runs left any numbers, the ones the founder chose to review, and no record said which model or tool version a session ran on.',
         changed:
-            "Proposed: each record says what the session ran on, and a manager's record lists every run it started with its numbers.",
+            "Approved: each record says what the session ran on, and a manager's record lists every run it started with its numbers.",
         result: 'Approved by the founder on 2026-12-08. Not built yet.',
     },
 };
