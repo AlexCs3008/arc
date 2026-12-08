@@ -120,7 +120,7 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
         noticed:
             'Agents working side by side slowed each other down: in 7 of 15 runs the biggest loss was waiting on a full check that several were running at once.',
         changed:
-            'Proposed: one full check at a time on a machine, and no more agents at once than the machine carries.',
+            'Proposed: no more agents at once than the machine carries, and where agents work side by side, one full check at a time.',
         result: 'Proposed on 2026-12-08. The founder has not decided.',
     },
     'P-019': {
@@ -133,7 +133,7 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
         noticed:
             'One run chased a fault it could not reproduce for over two hours against one planned, and the founder was the one who noticed.',
         changed:
-            'Proposed: every task carries a time budget, open-ended work says what happens when it is reached, and the manager looks at a run that goes well past it.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+            'Approved: every task carries a time budget, open-ended work says what happens when it is reached, and the manager looks at a run that goes well past it.',
+        result: 'Approved by the founder on 2026-12-08. Not yet in a published version.',
     },
 };

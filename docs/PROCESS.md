@@ -51,6 +51,7 @@ ARC's text (`arc/ARC.md`) is the product. It changes only this way (D-002):
    - **Status:** proposed | approved | rejected | applied in v0.2
    - **Observation:** <what was seen, with the evidence: files, numbers, review ids>
    - **Change:** <the exact edit to ARC: section, old text, new text>
+   - **Scope:** <every project, some projects (which, and why), or left to each project>
    - **Expected effect:** <what should get better>
    - **Measured by:** <the number or check that will show it, and when we look>
    ```

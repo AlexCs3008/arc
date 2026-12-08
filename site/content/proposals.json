@@ -779,7 +779,15 @@
         },
         {
           "label": "Change",
-          "text": "1. Layer 0, \"Steps\", step 2. Old:\n   ```\n   2. Stack setup and checks (recipes below). Each check is a dev dependency, and one command runs\n      them all: the **check command** (e.g. `npm run check`, `scripts/check.sh`).\n   ```\n   New:\n   ```\n   2. Stack setup and checks (recipes below). Each check is a dev dependency, and one command runs\n      them all: the **check command** (e.g. `npm run check`, `scripts/check.sh`). It takes a lock\n      for the machine, so two full checks never run at once: a second one waits its turn and\n      says who holds the lock (worktrees share the machine, layer 5).\n   ```\n2. Layer 4, \"Running agents\", at the end of \"How many at once\". Old:\n   ```\n   limit resets, and resumes them after the reset.\n   ```\n   New:\n   ```\n   limit resets, and resumes them after the reset.\n   Independent work still shares one machine. The manager starts no more runs at once than\n   the machine carries without checks failing or queueing longer than they run. A check that\n   fails while other runs are working is run again alone before the failure is called flaky\n   or anyone is sent to fix it.\n   ```"
+          "text": "Layer 4, \"Running agents\", at the end of \"How many at once\". Old:\n```\nlimit resets, and resumes them after the reset.\n```\nNew:\n```\nlimit resets, and resumes them after the reset.\nIndependent work still shares one machine. The manager starts no more runs at once than\nthe machine carries without checks failing or queueing longer than they run. A check that\nfails while other runs are working is run again alone before the failure is called flaky\nor anyone is sent to fix it. A project whose runs work side by side gives its check\ncommand a lock for the machine, so two full checks never run at once: a second one waits\nits turn and says who holds the lock.\n```"
+        },
+        {
+          "label": "Revised 2026-12-08",
+          "text": "the first text put the lock in layer 0, step 2, so every project\nbuilt it at setup. The founder asked whether it helps every project. It does not: a project\nwith one session at a time never uses it, a lock is script that can go wrong (one left\nbehind by a killed check blocks the next), and the evidence is one project over two days.\nThe lock now sits with the runs it serves and a project adds it when it first needs it."
+        },
+        {
+          "label": "Scope",
+          "text": "the two sentences for the manager, every project that starts runs. The lock, only\nprojects whose runs work side by side; today that is RingoStar. This repo starts no such runs\nand adds no lock."
         },
         {
           "label": "Expected effect",
@@ -791,7 +799,7 @@
         },
         {
           "label": "Reaches a project through",
-          "text": "its check command (the lock) and the manager's charter (the\ntwo sentences), at HR's next review. In RingoStar the check command and the hook belong to\nrelease. Whether that project's hook goes back to the fast checks of layer 0, step 3, is its\nown decision; with the lock alone, nine runs queue for one check each."
+          "text": "the manager's charter at HR's next review, and, where runs\nwork side by side, the project's check command (the lock). In RingoStar the check command\nand the hook belong to release. Whether that project's hook goes back to the fast checks of layer 0, step 3, is its\nown decision; with the lock alone, nine runs queue for one check each."
         },
         {
           "label": "Checked against the documentation (2026-12-08, code.claude.com/docs/en/hooks, by a Sonnet agent)",
@@ -832,6 +840,10 @@
           "text": "in the next 10 reviewed runs started after the note exists: (a) runs whose\nreview names a blocked command: at most 4 (12 of 15 now); (b) median tool error rate under\n0.02 (0.042 now); (c) one-change answers that ask for a fact about the working place: at most\n1 (7 of 15 now); (d) runs that run the full check by hand and again through the hook: 0 (2\nnow). This replaces P-007 (a), whose mark counted every answer that pointed at the task,\nwhatever it lacked; P-007 (b) stays."
         },
         {
+          "label": "Scope",
+          "text": "every project that starts runs. What is refused comes from Claude Code's own\nguards, not from one project; the evidence so far is one project. A project that starts no\nruns writes no note."
+        },
+        {
           "label": "Reaches a project through",
           "text": "the manager, who writes the note and names it in its tasks;\nHR's next review adds the sentence to the manager's charter."
         },
@@ -849,8 +861,8 @@
       "id": "P-020",
       "date": "2026-12-08",
       "title": "A run's task carries a budget, and work that may not end says what happens at it",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-08)",
       "appliedIn": null,
       "fields": [
         {
@@ -871,7 +883,11 @@
         },
         {
           "label": "Measured by",
-          "text": "in the next 5 sessions that start runs, read from the records' `runs`\n(reviewer v0.4), with a `planned` field added from the task's budget line: (a) tasks with a\nbudget line: all; (b) runs past twice their budget with no message from the manager to the\nfounder about it: 0 (1 now, the 127-minute run); (c) recorded, no pass mark: actual over\nplanned minutes for every run, reviewed or not, which also gives P-009 its missing\ncomparison (minutes and scores per model on steps of like size). This replaces the guard of\nP-009, which missed on two Opus runs and one Fable run and so says nothing about cheaper\nmodels."
+          "text": "in the next 5 sessions that start runs, read from the records' `runs`\n(reviewer v0.4), with a `planned` field added from the task's budget line: (a) tasks with a\nbudget line: all; (b) runs past twice their budget with no message from the manager to the\nfounder about it: 0 (1 now, the 127-minute run); (c) recorded, no pass mark: actual over\nplanned minutes for every run, reviewed or not, which also gives P-009 its missing\ncomparison (minutes and scores per model on steps of like size). P-009's rule, the manager chooses\nthe model, is not changed. Only its guard is no longer counted: it missed on two Opus runs\nand one Fable run and so says nothing about cheaper models."
+        },
+        {
+          "label": "Scope",
+          "text": "every project that starts runs; the evidence so far is one project. The run-status\nscript and the `planned` field are this repo's tools, not ARC's text."
         },
         {
           "label": "Reaches a project through",

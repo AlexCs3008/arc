@@ -42,6 +42,9 @@
   1 (7 of 15 now); (d) runs that run the full check by hand and again through the hook: 0 (2
   now). This replaces P-007 (a), whose mark counted every answer that pointed at the task,
   whatever it lacked; P-007 (b) stays.
+- **Scope:** every project that starts runs. What is refused comes from Claude Code's own
+  guards, not from one project; the evidence so far is one project. A project that starts no
+  runs writes no note.
 - **Reaches a project through:** the manager, who writes the note and names it in its tasks;
   HR's next review adds the sentence to the manager's charter.
 - **Checked against the documentation (2026-12-08, code.claude.com/docs/en: worktrees,

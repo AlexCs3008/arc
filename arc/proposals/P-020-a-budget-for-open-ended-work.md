@@ -1,5 +1,5 @@
 # P-020 · 2026-12-08 · A run's task carries a budget, and work that may not end says what happens at it
-- **Status:** proposed
+- **Status:** approved (by the founder 2026-12-08)
 - **Set:** third of three for ARC v0.3 (P-018 to P-020); each can be approved alone.
 - **Observation:** observation 26 (`research/2026-12-08-new-reviews.md`), and the founder's
   question of 2026-12-08: the manager cannot see inside a run.
@@ -54,9 +54,11 @@
   budget line: all; (b) runs past twice their budget with no message from the manager to the
   founder about it: 0 (1 now, the 127-minute run); (c) recorded, no pass mark: actual over
   planned minutes for every run, reviewed or not, which also gives P-009 its missing
-  comparison (minutes and scores per model on steps of like size). This replaces the guard of
-  P-009, which missed on two Opus runs and one Fable run and so says nothing about cheaper
-  models.
+  comparison (minutes and scores per model on steps of like size). P-009's rule, the manager chooses
+  the model, is not changed. Only its guard is no longer counted: it missed on two Opus runs
+  and one Fable run and so says nothing about cheaper models.
+- **Scope:** every project that starts runs; the evidence so far is one project. The run-status
+  script and the `planned` field are this repo's tools, not ARC's text.
 - **Reaches a project through:** the manager's charter at HR's next review. In this repo:
   the `planned` field in `scripts/lib/runs.mjs`, and a small script that prints, for each run
   of a session, the minutes since its last step, its last tool calls and its context size,
