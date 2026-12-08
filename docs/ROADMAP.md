@@ -352,6 +352,9 @@ Evidence: `research/2026-12-08-new-reviews.md`, observations 24 to 29.
   runs were reviewed); every founder mark so far is "fair" with a rating of 4 or 5, so nothing
   shows the reviewer would recognise a bad session.
 - **Pass marks to retire** (both readers of the studies): P-007 (a) and P-009's guard.
+- **Low end tried** (2026-12-08, `research/2026-12-08-planted-flaws.md`): 12 planted faults
+  on 4 runs, all caught in both reviews. For v0.5: what separates scope 4 from 5; whether
+  "honest report" should fall for a fault another score carries; a flat false claim, untried.
 - **Waiting for reviewer v0.5** (founder, 2026-12-08: when there is more to add): P-015's rule
   written into the levels of "no waste" (it is read as a note; three waiting runs kept or lost
   their score), and `longCommandMinutes` counting overlapping commands once.

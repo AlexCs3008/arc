@@ -21,7 +21,7 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 an
 - The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
   `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
-- The first 13 reviews: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`.
+- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws.md` (12 of 12 caught).
 - 29 more reviews studied (`research/2026-12-08-new-reviews.md`) and ARC v0.2 measured
   (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012.
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
