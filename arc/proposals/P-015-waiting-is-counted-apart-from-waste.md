@@ -39,3 +39,18 @@
   founder's rating again. About 30 cents for (a).
 - **Not proposed here:** a rule for the machine itself (one full check at a time, a cap on
   runs). That is observation 24, a proposal for ARC and tooling for the project.
+- **Result (2026-12-08, right after publishing; comparisons made with `--model sonnet`):** (a)
+  done, and the expected effect did not show; (b) and (c) open.
+  (a) Three runs whose biggest loss is waiting, reviewed again. No waste: 3 to 3
+  (12-07-04-audio, 49 long-command minutes of 96 active), 3 to 2 (12-07-08-engagement, 10 of
+  35), 3 to 3 (12-08-02-audio, 19 of 23). All three reviews now name the wait, and two name
+  load from other runs as outside the run's control, yet none raises the score; one lowers it.
+  The new sentence is read as a note, not as a rule for the number. Over the eight Sonnet
+  comparisons of runs made today, no waste takes 2, 3 and 4. 25 cents.
+  A limit of the new number: `longCommandMinutes` adds up commands that overlap and counts a
+  manager's wait for its runs, so it can pass the active minutes (199 against 127 in
+  12-08-03-frontend; 542 against 122 in 12-02-01-manager). It is usable on runs that wait on
+  one command at a time, and needs a fix before it is compared across sessions.
+  (b), (c) Open: the next 10 reviewed runs.
+  What this suggests, not yet proposed: move the rule into the rubric's levels (what a 4 and a
+  5 look like when the run waited), and count overlapping commands once.

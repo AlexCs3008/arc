@@ -51,3 +51,15 @@
   output of `/review`), not by `scripts/review-summary.mjs`, which reads the trial's reviews and
   not the records. `runs` and `ranOn` are filled by `/review`; the batch script of the trial is
   unchanged.
+- **Result (2026-12-08, right after publishing; no review needed, no cost):** (a) and (b) met,
+  (c) open.
+  (a) Met: the run lists of the five reviewed manager sessions after the cut-off have 10, 10, 2,
+  9 and 1 entries (f2e75a80, 4c2b2c3a, b7596d2b, 2536ec87, bcf613d3). For the 14 reviewed runs,
+  each entry's minutes, peak context and summaries equal the run's own record, 14 of 14. All 32
+  runs handed back a report.
+  (b) Met: the model in each entry holds the model named in the run's task, 32 of 32. The mix
+  read from the lists: Sonnet 16, Opus 13, Fable 2, Haiku 1, the count made by hand for P-009.
+  Also seen in the comparisons made today: `ranOn` is filled in 13 of 13 (Claude Code 2.1.332
+  to 2.1.339; the manager sessions ran on Fable or Opus), and an outfitter session's ten
+  web-fetch runs are listed like any other runs.
+  (c) Open: the next study of the records.

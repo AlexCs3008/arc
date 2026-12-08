@@ -46,3 +46,17 @@
   parts (the flag, the model reaching the reviewer, the comparison's name, the record left
   alone); the two commands are not run end to end in a test, since they write into
   `evals/local/`.
+- **Result (2026-12-08, right after publishing):** (a) met by parts, (b) open, (c) recorded.
+  (a) Tests: the flag is taken from the arguments in any place; the asked model reaches the
+  reviewer; a comparison is saved under `<id>-v0.4-<model>-<n>.json` and counts up; the record
+  and its marks are byte for byte the same after two comparisons. The commands themselves were
+  then used 13 times for the measurements of P-013 to P-016, each on something already
+  reviewed: 13 comparisons saved, 0 records changed.
+  (b) Open, **Founder:** one session reviewed with another model, read beside its record.
+  (c) Recorded, five marked records reviewed again with Opus 5.5 (11-29-01-manager,
+  11-29-04-frontend, 12-07-02-composer, 12-08-05-manager, 12-08-06-frontend). Scope: 4 in 5 of
+  5 records, 4 in 3 of 5 with Opus (two 5s). Honest report: 5 in 5 of 5, against 4 once and 5
+  four times. Sum of the five common scores: 23, 21, 21, 22, 20 in the records; 22, 23, 23, 24,
+  20 with Opus. Cost: 19 to 45 cents each (1.35 dollars for five), against 6 to 8 cents for the
+  Sonnet reviews of the same records. Not a clean comparison of models: the Opus reviews also
+  ran under v0.4 and its longer reports. All 13 comparisons of the day: 2.08 dollars.

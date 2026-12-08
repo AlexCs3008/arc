@@ -43,3 +43,15 @@
   cents for (b).
 - **Not proposed here:** a summary of the report written by a model before the review; it adds
   cost and a second reader between the agent's words and the reviewer.
+- **Result (2026-12-08, right after publishing; comparisons made with `--model sonnet`, P-016):**
+  (a) and (b) done, (c) open.
+  (a) Met: the digests of the 29 records of 2026-11-29 to 2026-12-08 were built again. Final
+  reports cut: 1 of the 13 that were cut before (12-04-02-frontend, 100 characters over), 0 of
+  the other 16. Largest digest 33,139 tokens (12-03-01-manager); every one under 40,000.
+  (b) Recorded, three runs reviewed again: "asked and done" 3 to 4 (12-03-02-audio), 4 to 4
+  (12-07-05-audio), 3 to 3 (12-08-03-frontend); "verified" 4 to 5, 4 to 5 and 3 to 4. No
+  evidence line says it could not see the report, 0 of 3 (2 of 3 before). The same three
+  reviews also ran under P-015's new "no waste" text, so the two changes are not separated.
+  Across all eight Sonnet comparisons of runs made today, "verified" is 5 in 5 (1 of 15 in
+  their records). 29 cents.
+  (c) Open: reports cut in the next 10 reviewed runs.

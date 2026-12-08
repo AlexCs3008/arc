@@ -21,4 +21,17 @@
 - **Judgment calls:** the commands are tested by their parts, not end to end (they write into
   `evals/local/`). A comparison's digest is saved under the reviewer's version so the first
   digest is kept.
-- **Next in this session:** the measurements, and the Result lines.
+- **Measured the same day** (Result lines in P-013 to P-017):
+  - No cost: the 29 digests rebuilt (1 final report still cut, 13 before; largest 33,139
+    tokens); the run lists of the five manager sessions (32 runs, 14 of 14 equal to their own
+    records, 32 of 32 models as named in the task).
+  - 13 comparisons through the commands with `--model`, from RingoStar's folder, all saved in
+    `evals/local/ringostar/reviews/`, no record changed: 8 with Sonnet (three cut runs, three
+    waiting runs, two outfitter sessions) and 5 with Opus. 2.08 dollars.
+  - P-013, P-014, P-017 met where they can be read now. P-015 did not show its effect: the
+    waiting runs kept or lost their "no waste" score. `longCommandMinutes` adds overlapping
+    commands and can pass the active minutes.
+  - Method: `measure.mjs` in the session's scratch folder (digests and run lists built with
+    the library, nothing written); scores read from the saved comparisons.
+- **Open:** the founder's read of one review by another model (P-016 b); the pass marks that
+  need new reviewed runs and outfitter sessions; a follow-up for P-015.

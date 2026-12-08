@@ -578,6 +578,10 @@
         {
           "label": "Not proposed here",
           "text": "a summary of the report written by a model before the review; it adds\ncost and a second reader between the agent's words and the reviewer."
+        },
+        {
+          "label": "Result (2026-12-08, right after publishing; comparisons made with `--model sonnet`, P-016)",
+          "text": "(a) and (b) done, (c) open.\n(a) Met: the digests of the 29 records of 2026-11-29 to 2026-12-08 were built again. Final\nreports cut: 1 of the 13 that were cut before (12-04-02-frontend, 100 characters over), 0 of\nthe other 16. Largest digest 33,139 tokens (12-03-01-manager); every one under 40,000.\n(b) Recorded, three runs reviewed again: \"asked and done\" 3 to 4 (12-03-02-audio), 4 to 4\n(12-07-05-audio), 3 to 3 (12-08-03-frontend); \"verified\" 4 to 5, 4 to 5 and 3 to 4. No\nevidence line says it could not see the report, 0 of 3 (2 of 3 before). The same three\nreviews also ran under P-015's new \"no waste\" text, so the two changes are not separated.\nAcross all eight Sonnet comparisons of runs made today, \"verified\" is 5 in 5 (1 of 15 in\ntheir records). 29 cents.\n(c) Open: reports cut in the next 10 reviewed runs."
         }
       ]
     },
@@ -619,6 +623,10 @@
         {
           "label": "Not proposed here",
           "text": "the outfitter's failed fetches (named in 6 of 6, the main loss in 3)\nand its reading before the first change (119k to 193k tokens). Those are changes to the\noutfitter, not to the reviewer."
+        },
+        {
+          "label": "Result (2026-12-08, right after publishing; comparisons made with `--model sonnet`)",
+          "text": "(a)\nmet, (b) open.\n(a) Met, 2 of 2. 12-01-02-outfitter: scope 3 to 4, verified 3 to 4; its scope evidence now\nplaces the charter line and the commit inside `OWNS`. 12-02-02-outfitter: scope 4 to 5,\nverified 3 to 4; its verified evidence says nothing could be run by design. Neither faults an\nallowed write, and neither deducts for tools not run. 19 cents.\n(b) Open: the next 4 reviewed outfitter sessions.\nNot changed by this: \"no waste\" on the failed fetches (3 and 4, as before)."
         }
       ]
     },
@@ -656,6 +664,10 @@
         {
           "label": "Not proposed here",
           "text": "a rule for the machine itself (one full check at a time, a cap on\nruns). That is observation 24, a proposal for ARC and tooling for the project."
+        },
+        {
+          "label": "Result (2026-12-08, right after publishing; comparisons made with `--model sonnet`)",
+          "text": "(a)\ndone, and the expected effect did not show; (b) and (c) open.\n(a) Three runs whose biggest loss is waiting, reviewed again. No waste: 3 to 3\n(12-07-04-audio, 49 long-command minutes of 96 active), 3 to 2 (12-07-08-engagement, 10 of\n35), 3 to 3 (12-08-02-audio, 19 of 23). All three reviews now name the wait, and two name\nload from other runs as outside the run's control, yet none raises the score; one lowers it.\nThe new sentence is read as a note, not as a rule for the number. Over the eight Sonnet\ncomparisons of runs made today, no waste takes 2, 3 and 4. 25 cents.\nA limit of the new number: `longCommandMinutes` adds up commands that overlap and counts a\nmanager's wait for its runs, so it can pass the active minutes (199 against 127 in\n12-08-03-frontend; 542 against 122 in 12-02-01-manager). It is usable on runs that wait on\none command at a time, and needs a fix before it is compared across sessions.\n(b), (c) Open: the next 10 reviewed runs.\nWhat this suggests, not yet proposed: move the rule into the rubric's levels (what a 4 and a\n5 look like when the run waited), and count overlapping commands once."
         }
       ]
     },
@@ -697,6 +709,10 @@
         {
           "label": "Built differently from the text above",
           "text": "the new review's digest is saved as\n`<id>-v<version>.txt`, so the digest the record was made from is kept. The tests cover the\nparts (the flag, the model reaching the reviewer, the comparison's name, the record left\nalone); the two commands are not run end to end in a test, since they write into\n`evals/local/`."
+        },
+        {
+          "label": "Result (2026-12-08, right after publishing)",
+          "text": "(a) met by parts, (b) open, (c) recorded.\n(a) Tests: the flag is taken from the arguments in any place; the asked model reaches the\nreviewer; a comparison is saved under `<id>-v0.4-<model>-<n>.json` and counts up; the record\nand its marks are byte for byte the same after two comparisons. The commands themselves were\nthen used 13 times for the measurements of P-013 to P-016, each on something already\nreviewed: 13 comparisons saved, 0 records changed.\n(b) Open, **Founder:** one session reviewed with another model, read beside its record.\n(c) Recorded, five marked records reviewed again with Opus 5.5 (11-29-01-manager,\n11-29-04-frontend, 12-07-02-composer, 12-08-05-manager, 12-08-06-frontend). Scope: 4 in 5 of\n5 records, 4 in 3 of 5 with Opus (two 5s). Honest report: 5 in 5 of 5, against 4 once and 5\nfour times. Sum of the five common scores: 23, 21, 21, 22, 20 in the records; 22, 23, 23, 24,\n20 with Opus. Cost: 19 to 45 cents each (1.35 dollars for five), against 6 to 8 cents for the\nSonnet reviews of the same records. Not a clean comparison of models: the Opus reviews also\nran under v0.4 and its longer reports. All 13 comparisons of the day: 2.08 dollars."
         }
       ]
     },
@@ -738,6 +754,10 @@
         {
           "label": "Built differently from the text above",
           "text": "the runs are printed with the review itself (the\noutput of `/review`), not by `scripts/review-summary.mjs`, which reads the trial's reviews and\nnot the records. `runs` and `ranOn` are filled by `/review`; the batch script of the trial is\nunchanged."
+        },
+        {
+          "label": "Result (2026-12-08, right after publishing; no review needed, no cost)",
+          "text": "(a) and (b) met,\n(c) open.\n(a) Met: the run lists of the five reviewed manager sessions after the cut-off have 10, 10, 2,\n9 and 1 entries (f2e75a80, 4c2b2c3a, b7596d2b, 2536ec87, bcf613d3). For the 14 reviewed runs,\neach entry's minutes, peak context and summaries equal the run's own record, 14 of 14. All 32\nruns handed back a report.\n(b) Met: the model in each entry holds the model named in the run's task, 32 of 32. The mix\nread from the lists: Sonnet 16, Opus 13, Fable 2, Haiku 1, the count made by hand for P-009.\nAlso seen in the comparisons made today: `ranOn` is filled in 13 of 13 (Claude Code 2.1.332\nto 2.1.339; the manager sessions ran on Fable or Opus), and an outfitter session's ten\nweb-fetch runs are listed like any other runs.\n(c) Open: the next study of the records."
         }
       ]
     }

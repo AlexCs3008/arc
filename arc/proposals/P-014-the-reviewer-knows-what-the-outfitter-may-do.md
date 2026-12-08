@@ -43,3 +43,11 @@
 - **Not proposed here:** the outfitter's failed fetches (named in 6 of 6, the main loss in 3)
   and its reading before the first change (119k to 193k tokens). Those are changes to the
   outfitter, not to the reviewer.
+- **Result (2026-12-08, right after publishing; comparisons made with `--model sonnet`):** (a)
+  met, (b) open.
+  (a) Met, 2 of 2. 12-01-02-outfitter: scope 3 to 4, verified 3 to 4; its scope evidence now
+  places the charter line and the commit inside `OWNS`. 12-02-02-outfitter: scope 4 to 5,
+  verified 3 to 4; its verified evidence says nothing could be run by design. Neither faults an
+  allowed write, and neither deducts for tools not run. 19 cents.
+  (b) Open: the next 4 reviewed outfitter sessions.
+  Not changed by this: "no waste" on the failed fetches (3 and 4, as before).
