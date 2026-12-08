@@ -147,7 +147,7 @@ export function renderRecord(record) {
         lines.push('', 'Runs it started:');
         for (const r of record.runs) {
             const end = r.handedBack ? '' : ', no report';
-            lines.push(`  ${r.id} ${r.agent} · ${r.model ?? 'model unknown'} · ${r.activeMinutes} minutes, peak ${Math.round(r.peakContextTokens / 1000)}k tokens, ${r.compactions} summarized${end}${r.reviewed ? ' · reviewed' : ''}`);
+            lines.push(`  ${r.id} ${r.agent} · ${r.model ?? 'model unknown'} · ${r.activeMinutes}${r.planned ? ` of ${r.planned} planned` : ''} minutes, peak ${Math.round(r.peakContextTokens / 1000)}k tokens, ${r.compactions} summarized${end}${r.reviewed ? ' · reviewed' : ''}`);
         }
     }
     lines.push('');

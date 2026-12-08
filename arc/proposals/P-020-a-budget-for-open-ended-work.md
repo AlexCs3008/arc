@@ -1,5 +1,5 @@
 # P-020 · 2026-12-08 · A run's task carries a budget, and work that may not end says what happens at it
-- **Status:** approved (by the founder 2026-12-08)
+- **Status:** applied in v0.3 (approved by the founder 2026-12-08)
 - **Set:** third of three for ARC v0.3 (P-018 to P-020); each can be approved alone.
 - **Observation:** observation 26 (`research/2026-12-08-new-reviews.md`), and the founder's
   question of 2026-12-08: the manager cannot see inside a run.
@@ -62,8 +62,8 @@
 - **Reaches a project through:** the manager's charter at HR's next review. In this repo:
   the `planned` field in `scripts/lib/runs.mjs`, and a small script that prints, for each run
   of a session, the minutes since its last step, its last tool calls and its context size,
-  with no model use, so "reads the last steps" costs the manager a few lines. Both are built
-  when this proposal is published.
+  with no model use, so "reads the last steps" costs the manager a few lines. Both were built
+  when v0.3 was published: `planned` in a record's `runs`, and `scripts/run-status.mjs`.
 - **Checked against the documentation (2026-12-08, code.claude.com/docs/en/sub-agents and
   tools-reference, by a Sonnet agent):** a session does not see a run's tool calls, only its
   final result; a run's transcript is saved at

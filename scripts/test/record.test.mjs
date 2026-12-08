@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, saveComparison, takeModel, markRecord, renderRecord, projectSet, reviewsDirFor } from '../lib/record.mjs';
 import { buildDigest } from '../lib/digest.mjs';
 import { SCORES } from '../lib/review.mjs';
-import { loadRuns, pickRun, runList } from '../lib/runs.mjs';
+import { loadRuns, pickRun, runList, plannedMinutes } from '../lib/runs.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../../arc/reviewer/record.schema.json', import.meta.url), 'utf8'));
 const record = () => ({
@@ -208,11 +208,22 @@ test('a session that started runs lists every one, reviewed or not', () => {
     ];
     const parent = [{ type: 'user', origin: { kind: 'peer', from: 'cccc2222dddd' }, message: { content: '' } }];
     const list = runList(runs, parent, (r) => r.agent === 'audio');
-    assert.deepEqual(list[0], { id: 'aaaa1111', agent: 'audio', model: 'claude-sonnet-5-5', activeMinutes: 12, toolCalls: 40, peakContextTokens: 150000, compactions: 0, toolErrorRate: 0.05, handedBack: true, reviewed: true });
+    assert.deepEqual(list[0], { id: 'aaaa1111', agent: 'audio', model: 'claude-sonnet-5-5', activeMinutes: 12, planned: null, toolCalls: 40, peakContextTokens: 150000, compactions: 0, toolErrorRate: 0.05, handedBack: true, reviewed: true });
     assert.deepEqual(list.map((r) => [r.handedBack, r.reviewed, r.toolErrorRate]), [[true, true, 0.05], [true, false, 0.05], [false, false, 0]]);
     const r = { ...v04(), runs: list };
     assert.deepEqual(matchesSchema(r, schema), []);
     const printed = renderRecord(r);
     assert.match(printed, /Runs it started:\n {2}aaaa1111 audio · claude-sonnet-5-5 · 12 minutes, peak 150k tokens, 0 summarized · reviewed\n {2}cccc2222 frontend · claude-opus-5-5 · 12 minutes, peak 150k tokens, 1 summarized\n {2}eeee3333 release .* no report\n/);
     assert.ok(!renderRecord(v04()).includes('Runs it started'));
+});
+
+test('the planned minutes of a run come from the budget line of its task', () => {
+    assert.equal(plannedMinutes('Step S3.\nBudget: 45 minutes\nRead first: docs/team/RUNS.md'), 45);
+    assert.equal(plannedMinutes('- **Budget:** 1 minute'), 1);
+    assert.equal(plannedMinutes('No budget here; the budget: unknown'), null);
+    assert.equal(plannedMinutes(undefined), null);
+    const run = { id: 'aaaa1111', agentId: 'aaaa1111bbbb', agent: 'audio', report: 'done', planned: 30, summary: { model: 'claude-sonnet-5-5', activeMinutes: 41, toolCalls: 10, toolErrors: 0, peakContextTokens: 90000, compactions: 0 } };
+    const [line] = runList([run], [], () => false);
+    assert.equal(line.planned, 30);
+    assert.match(renderRecord({ ...record(), runs: [line] }), /aaaa1111 audio · claude-sonnet-5-5 · 41 of 30 planned minutes, peak 90k tokens/);
 });

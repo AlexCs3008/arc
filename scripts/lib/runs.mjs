@@ -6,6 +6,18 @@ import { parseJsonl, summarizeTranscript } from './transcript.mjs';
 
 const isResult = (e) => Array.isArray(e.message?.content) && e.message.content.some((c) => c.type === 'tool_result');
 
+const textOf = (e) => {
+    const content = e?.message?.content;
+    if (typeof content === 'string') return content;
+    return (content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join('\n');
+};
+
+// The budget line the manager writes in a run's task (P-020): "Budget: <n> minutes".
+export function plannedMinutes(task) {
+    const found = /^[\s>*-]*\**Budget:\**\s*(\d+)\s*minutes?\b/im.exec(task ?? '');
+    return found ? Number(found[1]) : null;
+}
+
 export function loadRuns(transcriptPath) {
     const dir = join(transcriptPath.replace(/\.jsonl$/, ''), 'subagents');
     if (!existsSync(dir)) return [];
@@ -28,13 +40,14 @@ export function loadRuns(transcriptPath) {
                 summary: summarizeTranscript(entries, { subagent: true }),
                 // The first message is the task; anything typed after it came from the founder.
                 founderMessages: Math.max(0, typed.length - 1),
+                planned: plannedMinutes(textOf(typed[0])),
                 report: handbacks.at(-1)?.input?.message ?? null,
             };
         });
 }
 
 // One line of numbers per run, reviewed or not, for the record of the session that started
-// them (P-017). `arrived` holds the ids of runs whose report reached that session.
+// them (P-017), with the minutes the manager planned beside the minutes it took (P-020). `arrived` holds the ids of runs whose report reached that session.
 export function runList(runs, parentEntries, isReviewed) {
     const arrived = new Set(parentEntries.filter((e) => e.origin?.kind === 'peer').map((e) => e.origin.from));
     return runs.map((r) => ({
@@ -42,6 +55,7 @@ export function runList(runs, parentEntries, isReviewed) {
         agent: r.agent,
         model: r.summary.model,
         activeMinutes: r.summary.activeMinutes,
+        planned: r.planned ?? null,
         toolCalls: r.summary.toolCalls,
         peakContextTokens: r.summary.peakContextTokens,
         compactions: r.summary.compactions,

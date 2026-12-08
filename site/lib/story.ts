@@ -120,20 +120,20 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
         noticed:
             'Agents working side by side slowed each other down: in 7 of 15 runs the biggest loss was waiting on a full check that several were running at once.',
         changed:
-            'Proposed: no more agents at once than the machine carries, and where agents work side by side, one full check at a time.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+            'The manager starts no more agents at once than the machine carries, and where agents work side by side, only one full check runs at a time.',
+        result: 'In ARC v0.3. Not measured yet: it waits for the next ten runs from sessions with three or more agents at once.',
     },
     'P-019': {
         noticed:
             'Twelve of 15 runs had commands refused, because nobody had told them the rules of the place they work in.',
-        changed: 'Proposed: one short note about the working place, read by every run before it starts.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+        changed: 'One short note about the working place, read by every run before it starts.',
+        result: 'In ARC v0.3. Not measured yet: it waits for the next ten runs started after a project has the note.',
     },
     'P-020': {
         noticed:
             'One run chased a fault it could not reproduce for over two hours against one planned, and the founder was the one who noticed.',
         changed:
-            'Approved: every task carries a time budget, open-ended work says what happens when it is reached, and the manager looks at a run that goes well past it.',
-        result: 'Approved by the founder on 2026-12-08. Not yet in a published version.',
+            'Every task carries a time budget, open-ended work says what happens when it is reached, and the manager looks at a run that goes well past it.',
+        result: 'In ARC v0.3. Not measured yet: it waits for the next five sessions that start agents.',
     },
 };

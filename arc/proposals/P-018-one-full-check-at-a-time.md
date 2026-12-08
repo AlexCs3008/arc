@@ -1,5 +1,5 @@
 # P-018 · 2026-12-08 · Runs side by side share one machine: one full check at a time, and no more runs than it carries
-- **Status:** proposed
+- **Status:** applied in v0.3 (approved by the founder 2026-12-08)
 - **Set:** first of three for ARC v0.3 on what v0.2's runs met in use (P-018 to P-020); each can
   be approved alone.
 - **Observation:** observation 24 (`research/2026-12-08-new-reviews.md`): work can be

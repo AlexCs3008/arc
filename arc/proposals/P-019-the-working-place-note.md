@@ -1,5 +1,5 @@
 # P-019 · 2026-12-08 · Every run reads one short note about the place it works in
-- **Status:** proposed
+- **Status:** applied in v0.3 (approved by the founder 2026-12-08)
 - **Set:** second of three for ARC v0.3 (P-018 to P-020); each can be approved alone.
 - **Observation:** observation 25 (`research/2026-12-08-new-reviews.md`), and P-007's Result:
   what runs lack now is not about their step but about where they work.

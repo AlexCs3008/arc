@@ -1,9 +1,9 @@
 # Status
 
-Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 published; P-018, P-019 proposed; P-020 approved)
+Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 and ARC v0.3 published)
 
 ## What exists
-- ARC v0.2 (2026-11-29, P-006 to P-012) as `arc/ARC.md` and `arc/versions/v0.2.md`; v0.1 kept.
+- ARC v0.3 (2026-12-08, P-018 to P-020) as `arc/ARC.md` and `arc/versions/v0.3.md`; v0.1, v0.2 kept.
 - RingoStar and the HR agent read `arc/ARC.md` here through links (2026-11-21), so a new
   version's text reaches them at once. A rule reaches RingoStar's agents only once their charters,
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
@@ -35,6 +35,7 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 pu
 ## How to run
 - Check: `scripts/check.sh` (needs Node 24)
 - Study: `node scripts/ringostar-study.mjs <ringo_star> <its transcripts folder> evals/ringostar/sessions.json`
+- What a session's runs are doing: `node scripts/run-status.mjs [session id]`, from the project's folder
 - Review a session: `node scripts/session-digest.mjs <transcript> ringostar`, then
   `node scripts/review-session.mjs <id> ringostar`
 - After a fresh clone: `lefthook install` and `npm --prefix site ci`
@@ -43,8 +44,8 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 pu
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- v0.2 in RingoStar, yours: `claude --agent hr` there with the review message (given 2026-11-29;
-  the v0.2 changelog entry lists what changes), then ask its manager to plan the app path's stand-in.
+- v0.2 and v0.3 in RingoStar, yours: `claude --agent hr` there (the changelog entries list what
+  changes); with its manager, the app path's stand-in and the commit hook running the full check.
 - A1, your check: read ARC v0.2, "Running agents" and "The app path"; it should read as you want.
 - Observation 22 waits on your answer: was a547898f meant to run as the manager?
 - T1, your check: read `arc/outfitter/outfitter.md`; then T2 is yours to start: in RingoStar,
@@ -70,10 +71,9 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- P-020 is approved. "Approve P-018" (revised), "Approve P-019", then "Publish ARC v0.3".
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" - its header still says "draft 1" (observation 5).
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
 - "Work through the waiting items" - the older items above (D-008, the reviewer and E2.3 checks).
-- "Propose the onboarding guide for ARC" - proposals for ARC v0.3.
+- "Propose the onboarding guide for ARC" - proposals for ARC v0.4.
 - "Research how other teams structure agent work" - phase R1.

@@ -356,7 +356,9 @@ Evidence: `research/2026-12-08-new-reviews.md`, observations 24 to 29.
   written into the levels of "no waste" (it is read as a note; three waiting runs kept or lost
   their score), and `longCommandMinutes` counting overlapping commands once.
 - **Proposed from these notes:** P-018 (the machine), P-019 (the working place), P-020 (a
-  budget, and when the manager looks inside a run).
+  budget, and when the manager looks inside a run). Published 2026-12-08 as ARC v0.3; P-018
+  revised first, so the lock applies only where runs work side by side. To measure: the next
+  10 reviewed runs (P-018, P-019) and the next 5 sessions that start runs (P-020).
 
 ---
 

@@ -765,9 +765,12 @@
       "id": "P-018",
       "date": "2026-12-08",
       "title": "Runs side by side share one machine: one full check at a time, and no more runs than it carries",
-      "status": "proposed",
-      "statusText": "proposed",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.3 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.3"
+      },
       "fields": [
         {
           "label": "Set",
@@ -815,9 +818,12 @@
       "id": "P-019",
       "date": "2026-12-08",
       "title": "Every run reads one short note about the place it works in",
-      "status": "proposed",
-      "statusText": "proposed",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.3 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.3"
+      },
       "fields": [
         {
           "label": "Set",
@@ -861,9 +867,12 @@
       "id": "P-020",
       "date": "2026-12-08",
       "title": "A run's task carries a budget, and work that may not end says what happens at it",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-08)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.3 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.3"
+      },
       "fields": [
         {
           "label": "Set",
@@ -891,7 +900,7 @@
         },
         {
           "label": "Reaches a project through",
-          "text": "the manager's charter at HR's next review. In this repo:\nthe `planned` field in `scripts/lib/runs.mjs`, and a small script that prints, for each run\nof a session, the minutes since its last step, its last tool calls and its context size,\nwith no model use, so \"reads the last steps\" costs the manager a few lines. Both are built\nwhen this proposal is published."
+          "text": "the manager's charter at HR's next review. In this repo:\nthe `planned` field in `scripts/lib/runs.mjs`, and a small script that prints, for each run\nof a session, the minutes since its last step, its last tool calls and its context size,\nwith no model use, so \"reads the last steps\" costs the manager a few lines. Both were built\nwhen v0.3 was published: `planned` in a record's `runs`, and `scripts/run-status.mjs`."
         },
         {
           "label": "Checked against the documentation (2026-12-08, code.claude.com/docs/en/sub-agents and tools-reference, by a Sonnet agent)",

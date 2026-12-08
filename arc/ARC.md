@@ -339,14 +339,22 @@ conversation; it knows what its charter, its reading and the task tell it. It wo
 git worktree and branch, merged one at a time (layer 5, Parallel work), stops where the task
 says, and hands a report back to the manager. The founder can open a run and type into it. A
 run that stops before its report (a usage limit, an error) is resumed with a message to it
-that says where it stopped; it is not started again.
+that says where it stopped; it is not started again. The manager does not watch a run
+while it is inside its budget. When a run is well past it with no report, the manager
+reads the last steps of the run's transcript and tells the founder what it is doing and
+whether to let it go on.
 
 **The task.** A run's task carries what the run would otherwise have to find or guess, and
 leaves how to build it to the run:
 - the step and where to stop;
+- a budget, as one line `Budget: <n> minutes`: the manager's estimate of the run's working
+  time. For work that may not end (finding a fault, tuning toward a number) the task also
+  says what happens at the budget: commit what is checked, report what was tried and what
+  is known, and stop. A fault the run cannot make show is reported as that, not fixed
+  blind;
 - what done means, with numbers where the criterion is measured ("under 200 ms on the
   reference file", not "fast");
-- the files, docs and decisions to read first, by path;
+- the files, docs and decisions to read first, by path, starting with `docs/team/RUNS.md`;
 - what the step depends on. A step that needs work another agent has not merged yet (a test
   target, a spec) starts after that work is merged;
 - commit points: each checked piece is committed, so a run that stops leaves its work committed.
@@ -357,6 +365,12 @@ on the same plan limits as the session that starts them, and the 5-hour and week
 shared by every session on the founder's account and by claude.ai. When a usage limit stops
 runs, the manager tells the founder which runs stopped, what each left uncommitted and when the
 limit resets, and resumes them after the reset.
+Independent work still shares one machine. The manager starts no more runs at once than
+the machine carries without checks failing or queueing longer than they run. A check that
+fails while other runs are working is run again alone before the failure is called flaky
+or anyone is sent to fix it. A project whose runs work side by side gives its check
+command a lock for the machine, so two full checks never run at once: a second one waits
+its turn and says who holds the lock.
 
 **Which model.** A run started without a model runs on the manager's own. So the manager
 chooses a model for every run it starts, by how demanding the step is: for example `opus` for
@@ -425,6 +439,14 @@ Work outside this area goes as a dated item in the owner's `INBOX.md`, not as an
   `- <date> · from <agent> · <task> (why: <one line>; ref: <roadmap step or D-xxx>)`.
   The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them.
 - `log/`: one entry per session, same template as layer 3.
+- `docs/team/RUNS.md` (one for the team, kept by the manager, under 25 lines): what every
+  run needs to know about the place it works in, and nothing about any step. Where a run
+  may work and what is blocked (its worktree; commands in the main checkout are refused);
+  where shared data and scratch files are reached from a worktree; what the commit hook
+  runs, so nothing is run twice; how to wait for a long command (start it in the
+  background and go on when it reports; no sleep loops, no polling); tests known to fail
+  under load. When a run's report names a blocked command or a fact it lacked, the manager
+  adds the line.
 
 ### `ROSTER.md`
 ```markdown

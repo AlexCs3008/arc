@@ -3,6 +3,28 @@
 One entry per published version, newest first. Each entry links the proposals it applied.
 The website's history view is built from this file, `versions/` and `proposals/`.
 
+## v0.3 · 2026-12-08 · Runs share a machine, know their working place, and carry a budget
+
+From the 15 runs and 5 manager sessions reviewed in RingoStar after v0.2. Three additions to how
+the manager runs agents. Runs side by side share one machine: the manager starts no more than it
+carries, a check that fails under load is run again alone before it is called flaky, and a
+project whose runs work side by side gives its check command a lock. One short note,
+`docs/team/RUNS.md`, tells every run the rules of the place it works in, and every task names
+it first. Every task carries a budget in minutes; work that may not end says what happens at the
+budget; and the manager looks inside a run only when it is well past its budget, then tells the
+founder.
+
+- Proposals: [P-018](proposals/P-018-one-full-check-at-a-time.md),
+  [P-019](proposals/P-019-the-working-place-note.md),
+  [P-020](proposals/P-020-a-budget-for-open-ended-work.md).
+- P-018 was revised before approval: the lock applies only where runs work side by side, not to
+  every project at setup. From this version on every proposal carries a Scope line.
+- To use it in a project already running ARC: the manager writes `docs/team/RUNS.md` and its
+  charter gains the new rules (the machine, the note first in every task's reading list, the
+  budget line, when to look inside a run), since a manager does not read `ARC.md` by itself. HR
+  does the charter. Where runs work side by side, whoever owns the check command adds the lock.
+- Previous text: `versions/v0.2.md`.
+
 ## v0.2 · 2026-11-29 · The manager runs agents; the app is checked the way the founder uses it
 
 The first version made through the proposal process, from what 13 reviewed sessions and runs in

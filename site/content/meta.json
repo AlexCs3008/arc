@@ -37,7 +37,7 @@
   "sources": [
     {
       "path": "arc/CHANGELOG.md",
-      "sha256": "c929a5e392f7"
+      "sha256": "3f050cb1b602"
     },
     {
       "path": "arc/proposals/P-001-reviewer-knows-the-ritual-and-the-owner.md",
@@ -109,15 +109,15 @@
     },
     {
       "path": "arc/proposals/P-018-one-full-check-at-a-time.md",
-      "sha256": "7816cf219146"
+      "sha256": "a653665a68ba"
     },
     {
       "path": "arc/proposals/P-019-the-working-place-note.md",
-      "sha256": "ee8e5efe9dae"
+      "sha256": "2b9d6c8bea92"
     },
     {
       "path": "arc/proposals/P-020-a-budget-for-open-ended-work.md",
-      "sha256": "05bdb6147717"
+      "sha256": "a5bc2eff1dba"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",
@@ -146,6 +146,10 @@
     {
       "path": "arc/versions/v0.2.md",
       "sha256": "2aa0c4e8354e"
+    },
+    {
+      "path": "arc/versions/v0.3.md",
+      "sha256": "ea87c05e031a"
     },
     {
       "path": "evals/ringostar/reviews.json",
@@ -179,6 +183,18 @@
     },
     {
       "file": "arc/versions/v0.2.md",
+      "reason": "a path in a private repo"
+    },
+    {
+      "file": "arc/versions/v0.3.md",
+      "reason": "a path in a private folder"
+    },
+    {
+      "file": "arc/versions/v0.3.md",
+      "reason": "a path in a private repo"
+    },
+    {
+      "file": "arc/versions/v0.3.md",
       "reason": "a path in a private repo"
     }
   ]

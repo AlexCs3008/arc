@@ -70,7 +70,8 @@ step with `arc/outfitter/outfitter.md`.
 Agent runs (reviewer v0.3). Claude Code saves each agent a session starts under that session:
 `<session id>/subagents/agent-<id>.jsonl` with a `.meta.json` naming the agent and the tool
 call that started it (code.claude.com/docs/en/sub-agents, read 2026-11-16).
-`scripts/lib/runs.mjs` reads them. In the digest of the session that started them, each run is
+`scripts/lib/runs.mjs` reads them, with the minutes planned in the task's `Budget:` line
+(P-020); `scripts/run-status.mjs` prints what each run of a session is doing, with no model use. In the digest of the session that started them, each run is
 an `[R]` block: its numbers, the task, later messages, and the report it handed back. A run is
 reviewed by itself only when the founder asks: `/review-run` (`.claude/skills/review-run/`,
 `scripts/review-run.mjs`) builds the digest of the run's own transcript, where the manager's

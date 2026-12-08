@@ -68,7 +68,7 @@
         "P-011",
         "P-012"
       ],
-      "current": true,
+      "current": false,
       "layers": [
         {
           "layer": 0,
@@ -583,6 +583,286 @@
               {
                 "op": " ",
                 "text": "- [ ] Layer 3: `STATUS.md`, `ARCHITECTURE.md` (even if one paragraph), empty `decisions/`,"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "product": "arc",
+      "version": "0.3",
+      "date": "2026-12-08",
+      "title": "Runs share a machine, know their working place, and carry a budget",
+      "notes": "From the 15 runs and 5 manager sessions reviewed in RingoStar after v0.2. Three additions to how\nthe manager runs agents. Runs side by side share one machine: the manager starts no more than it\ncarries, a check that fails under load is run again alone before it is called flaky, and a\nproject whose runs work side by side gives its check command a lock. One short note,\n`docs/team/RUNS.md`, tells every run the rules of the place it works in, and every task names\nit first. Every task carries a budget in minutes; work that may not end says what happens at the\nbudget; and the manager looks inside a run only when it is well past its budget, then tells the\nfounder.\n\n- Proposals: [P-018](/proposals/P-018),\n  [P-019](/proposals/P-019),\n  [P-020](/proposals/P-020).\n- P-018 was revised before approval: the lock applies only where runs work side by side, not to\n  every project at setup. From this version on every proposal carries a Scope line.\n- To use it in a project already running ARC: the manager writes `docs/team/RUNS.md` and its\n  charter gains the new rules (the machine, the note first in every task's reading list, the\n  budget line, when to look inside a run), since a manager does not read `ARC.md` by itself. HR\n  does the charter. Where runs work side by side, whoever owns the check command adds the lock.\n- Previous text: `versions/v0.2.md`.",
+      "proposals": [
+        "P-018",
+        "P-019",
+        "P-020"
+      ],
+      "current": true,
+      "layers": [
+        {
+          "layer": 0,
+          "name": "Foundation",
+          "what": "git, private GitHub repo, checks, pre-commit hook, CI, Claude settings",
+          "when": "first session"
+        },
+        {
+          "layer": 1,
+          "name": "Constitution",
+          "what": "`CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md`",
+          "when": "first session"
+        },
+        {
+          "layer": 2,
+          "name": "Product",
+          "what": "`SPEC.md`, `ROADMAP.md`, optional `PRODUCT_AREAS.md`",
+          "when": "first session"
+        },
+        {
+          "layer": 3,
+          "name": "Memory",
+          "what": "`STATUS.md`, `ARCHITECTURE.md`, decisions, logs, code guide",
+          "when": "first session, then always"
+        },
+        {
+          "layer": 4,
+          "name": "Organization",
+          "what": "role agents hired by HR, roster, per-agent notes/inbox/log",
+          "when": "when areas are clear"
+        },
+        {
+          "layer": 5,
+          "name": "Rituals",
+          "what": "start, end, handoff, parallel work",
+          "when": "every session"
+        }
+      ],
+      "intro": [
+        "How every project is set up and run with Claude Code. Status: **draft 1** (2026-10-20).",
+        "The idea: each project runs like a small organization. You are the founder. The project has a constitution (how we work), a product (what we build), a memory (what happened and what's true now) and a team of specialist agents, each owning one area. You pick who you work with when you open a session, and that session starts briefed and narrow."
+      ],
+      "text": "# ARC\n\nHow every project is set up and run with Claude Code. Status: **draft 1** (2026-10-20).\n\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n\n---\n\n## Principles\n\n1. **Small, bounded context.** A session reads a short, fixed set of files, never \"everything\".\n2. **Snapshots are rewritten, history is appended.** Things that change are single short files,\n   rewritten in place. Things that accumulate are folders of small dated files, never read in full.\n3. **Verify, and say what wasn't verified.** Every piece of work has checks the agent runs itself;\n   every log entry says what was *not* verified.\n4. **One owner per area.** Agents change only what they own and hand off the rest.\n5. **The founder approves the rules.** Agents can propose changes to the constitution, never apply them alone.\n6. **The founder decides how far.** Agents build what the prompt names and stop there; no code in\n   discuss, research or plan sessions.\n7. **Never push without asking.** Repos are private.\n8. **No emojis** in docs, code or commits.\n\n## The layers\n\nSet up in order. Layers 0–3 happen in the first session; layer 4 once the project has enough\ncontext to scope areas; layer 5 is how every session runs.\n\n| # | Layer | What | When |\n|---|---|---|---|\n| 0 | Foundation | git, private GitHub repo, checks, pre-commit hook, CI, Claude settings | first session |\n| 1 | Constitution | `CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md` | first session |\n| 2 | Product | `SPEC.md`, `ROADMAP.md`, optional `PRODUCT_AREAS.md` | first session |\n| 3 | Memory | `STATUS.md`, `ARCHITECTURE.md`, decisions, logs, code guide | first session, then always |\n| 4 | Organization | role agents hired by HR, roster, per-agent notes/inbox/log | when areas are clear |\n| 5 | Rituals | start, end, handoff, parallel work | every session |\n\n## Project layout\n\n```\nCLAUDE.md                        hub: what the project is, where things live (stable, < 80 lines)\nlefthook.yml  .gitignore  .gitattributes  .github/workflows/check.yml\n.claude/\n  settings.json                  permissions (git push → ask)\n  agents/<name>.md               role agent charters\ndocs/\n  PROCESS.md                     working agreement\n  CODE_STANDARDS.md              code rules\n  SPEC.md                        what and why\n  ROADMAP.md                     phases with verifiable success criteria\n  PRODUCT_AREAS.md               optional: long-term ladders per area\n  STATUS.md                      snapshot: built, how to run, next      (rewritten, < 80 lines)\n  ARCHITECTURE.md                snapshot: design and boundaries        (rewritten)\n  decisions/D-001-<slug>.md      one file per decision\n  code-guide/<date>-<nn>-<agent>-<slug>.md   one entry per session (your learning diary)\n  log/<date>-<nn>-<slug>.md      sessions run without a role agent\n  team/\n    ROSTER.md                    who is hired, what they own, status\n    <agent>/\n      NOTES.md                   the area's snapshot: state, open threads, next (rewritten, < 60 lines)\n      INBOX.md                   handoffs from other agents; cleared when picked up\n      log/<date>-<nn>-<slug>.md  one entry per session\nresearch/<date>-<topic>.md       research and evidence (labelled, cited)\n```\n\nDates are `YYYY-MM-DD`; `<nn>` numbers the entries of one day (01, 02, ...) so the latest is\nalways last when sorted. Slugs are 2–5 lowercase words with dashes.\n\n---\n\n## Layer 0 · Foundation\n\nGoal: from the first commit, every change goes through the same checks.\n\n### Steps\n1. `git init`, `.gitignore`, `.gitattributes` (`* text=auto eol=lf`). Before the first commit,\n   check what would be published: no secrets, no screenshots of the whole screen, and no\n   third-party content (REA page captures, exported scripts stay local and ignored).\n2. Stack setup and checks (recipes below). Each check is a dev dependency, and one command runs\n   them all: the **check command** (e.g. `npm run check`, `scripts/check.sh`).\n3. Pre-commit hook with lefthook: format staged files, then run the fast checks (format, lint,\n   types, unit tests) for the part that changed. End-to-end tests run in `check`, not the hook.\n4. CI: `.github/workflows/check.yml` runs the check command on every push and pull request.\n5. `.claude/settings.json`: allow the check commands and the usual read-only git commands; put\n   `git push` under `ask`.\n6. First commit (through the hook), then `gh repo create <name> --private --source . --remote origin`.\n   No push until the founder says so.\n\n### Check matrix\n\n| Check | Python | TypeScript | Swift |\n|---|---|---|---|\n| Format | `ruff format` | Prettier | swift-format |\n| Lint | `ruff check` | ESLint | SwiftLint |\n| Types | pyright | `tsc` | the compiler |\n| Unit tests + coverage | pytest + pytest-cov | vitest | swift test (+ coverage) |\n| End to end (the app path, below) | Playwright | Playwright | a test target on the app itself |\n\n### The app path\nThe check command also drives the app itself, not only its libraries: its screens, controls\nand settings, through the app's own target, the way the founder uses them. The test target\nfor this is set up in layer 0, so no step waits for one. Where the real path needs something\nonly the founder has (a device permission, hardware, an account), the project keeps a\nstand-in an agent can run (a recorded input in place of a live device) and lists what the\nstand-in does not cover. Those items become `**Founder:**` criteria of the step that needs\nthem, written when the step is planned, and the report says they were not verified.\n\n### Recipes\n- **Python:** `uv init --bare --python 3.12`, `uv python pin <version>`, `uv add --dev ruff pytest pytest-cov`.\n  Run everything through `uv run`. Clone: `uv sync`.\n- **Node / TypeScript:** `npm init -y`, `npm pkg set type=module`, `npm pkg set private=true --json`,\n  `npm install -D typescript eslint prettier vitest lefthook`. `prepare` script runs `lefthook install`.\n  Pin exact versions with `-E` when tools depend on each other. Clone: `npm install`.\n- **Swift (SwiftPM, works with Command Line Tools only):** `swift package init`. Format and lint\n  with `swift format`, bundled with Swift 6; no SwiftLint. `.swift-format` from\n  `swift format dump-configuration`, set to the project's indentation and line length. Check\n  command `scripts/check.sh`: `swift format lint --strict -r Sources Tests Package.swift`,\n  `swift build`, tests. Without Xcode, `swift test` needs the Testing framework path\n  (`-F /Library/Developer/CommandLineTools/Library/Developer/Frameworks` plus rpaths; see\n  Ringo_star [removed: a path in a private repo]). Hook: `brew install lefthook`, `lefthook install` once per\n  clone; job 1 runs `swift format format -i {staged_files}` with `stage_fixed: true`, job 2 the\n  check command. CI: `macos-latest` running the check command on push to main, pull requests and\n  manual runs (macOS minutes count 10x on private repos; pushes are rare anyway).\n  Reference setup: Ringo_star.\n- Full walkthrough for Python + Node: [removed: a path in a private folder].\n\n### `.claude/settings.json` (starting point)\n```json\n{\n  \"permissions\": {\n    \"allow\": [\"Bash(<check command>)\", \"Bash(git status)\", \"Bash(git diff:*)\", \"Bash(git log:*)\",\n              \"Bash(git add:*)\", \"Bash(git commit:*)\"],\n    \"ask\": [\"Bash(git push:*)\"],\n    \"deny\": [\"Bash(git commit --no-verify:*)\", \"Bash(git commit -n:*)\"]\n  }\n}\n```\n\n---\n\n## Layer 1 · Constitution\n\n### `CLAUDE.md` (the hub, stable)\nLoaded in every session, so keep it short and rarely changed. Current state lives in `STATUS.md`.\n```markdown\n# <project>\n<2–3 sentences: what it is, who it's for, the long-term direction.>\n\n## Where things live\n<table: path · purpose — the layout above, trimmed to what exists>\n\n## Team\nRole agents: `claude --agent <name>`. Roster: `docs/team/ROSTER.md`.\n\n## Rules\n- Follow `docs/PROCESS.md` and `docs/CODE_STANDARDS.md`.\n- <2–5 project-specific hard rules, e.g. \"never enable voice processing (D-002)\">\n```\n\n### `PROCESS.md` (the working agreement)\nTemplate; adapt per project.\n```markdown\n# Process\n\n<How to install, run, and the check command, in 2–3 lines.>\n\n## Modes\nThe founder's prompt sets the mode. Only Build and Quick change write code.\n\n| Founder says | Mode | Output |\n|---|---|---|\n| \"Let's brainstorm X\" | Discuss | Ideas into the agent's NOTES or as dated notes in the roadmap |\n| \"Research X\" | Research | `research/<date>-<topic>.md`, labelled and cited |\n| \"Plan X\" | Plan | Roadmap phases with criteria and \"Decisions for your review\"; then stop |\n| \"Implement phase 2\", \"phases 2 to 4\", \"next step\" | Build | Phases built, checked, committed; stop where the prompt says |\n| \"Fix X\", \"change X\" | Quick change | A small change outside the plan, checked and committed |\n\n## Planning\nWrite the plan into `docs/ROADMAP.md`. If an agent owns the roadmap (usually the manager), plan in\nthat agent's session; other sessions only tick their own criteria and add a \"What changed\" list.\nSplit it into phases, each building on the last. Once there is a team, every step names one owner\nfrom the roster (`S1 · audio · strum detection`); a step that would need two owners is split in two,\nand dependencies are written as order (\"S2 after S1\"). Give each phase success criteria as checkboxes:\n- criteria the agent verifies itself: tests, commands and their output, API responses, screens\n  checked in the browser or rendered off-screen;\n- criteria only the founder can check, marked `**Founder:**` (real-device use, feel, look, taste).\nList the choices you made that the founder may want to change under \"Decisions for your review\".\n\n## Building\nThe founder decides how far the agent goes. Build exactly the phases or steps the prompt names; if\nit names none, build one and stop. For each phase: build it with tests, check every agent criterion\nand fix what fails, tick them, commit through the hook. Never continue past the stop point.\n\nAt the stop, give a review report:\n1. **Built:** what was built, in 2-4 lines.\n2. **Checks:** each agent criterion, passed or failed, with the evidence.\n3. **Your check:** exact steps for each `**Founder:**` criterion (what to run, where to click).\n4. **Judgment calls:** decisions made along the way that the founder may want to reverse.\n\nFounder feedback is worked in rounds (\"Feedback round 1, 2, ...\" in the log). A `**Founder:**`\ncriterion is ticked only when the founder accepts it.\n\nWhen blocked: if the only way forward breaks a rule (lower a threshold, change the scope, edit\nanother agent's area), stop and ask. If a reasonable choice exists, make it, record a decision, and\nlist it under \"Judgment calls\".\n\n## Rules\n- Add tests with every change. Tests never call paid services or models; use stubs.\n- Commit each checked change. Never `--no-verify`. Never push without asking.\n- Commit subjects start with the agent's name (`frontend: strum bubbles on every exercise`);\n  general sessions use no prefix.\n- Never lower a threshold, disable a rule or exclude a file to get a green run. Stop and ask.\n- Run the check command before handing work over.\n- Stay in your area (see your charter). Other areas get a handoff, not an edit.\n- General sessions (no agent) do cross-cutting work the founder asks for directly: setup, reviews,\n  rule changes, fixes spanning several areas. Once an area has an owner, its feature work goes to\n  that agent; a general session asked for it says which agent owns it.\n- End every session with the end ritual (ARC layer 5).\n\n## Changing the rules\nAgents propose changes to this file or `CODE_STANDARDS.md`; the founder approves. Each approved\nchange gets a decision file.\n```\n\n### `CODE_STANDARDS.md`\nShort, numbered, each rule enforceable or checkable. Starting set:\n```markdown\n1. Keep it simple; don't overcomplicate.\n2. Comments only when necessary.\n3. Be concise: short README, no emojis.\n4. Avoid overly defensive code; handle exceptions only when necessary.\n5. <tooling rule, e.g. always `uv run`, never `python3`>\n6. <type rule, e.g. TypeScript strict, never `any`>\n```\nAgent charters add area-specific standards on top; they never contradict these.\n\n---\n\n## Layer 2 · Product\n\n- **`SPEC.md`**: what we're building and why, from the user's or client's side: today's situation,\n  the goal, what people need to see, rules, and \"not for now\". Rarely changes.\n- **`ROADMAP.md`**: phases in order. Each phase: goal, steps, success criteria as checkboxes\n  (`[ ]` todo · `[~]` in progress · `[x]` done), with founder-only criteria marked `**Founder:**`\n  (see PROCESS, Planning). Founder ideas go in as dated notes under the phase they belong to. When\n  a phase is built differently from the plan, add a short \"What changed\" list. Once a manager is\n  hired, it owns this file, `SPEC.md` and `PRODUCT_AREAS.md` (layer 4).\n- **`PRODUCT_AREAS.md`** (optional, for products that grow for a long time): each area as a ladder\n  of ~5 levels, each usable on its own, with `◀ now` on the current level. A \"season\" moves every\n  area up one level. Areas are natural candidates for role agents.\n\n---\n\n## Layer 3 · Memory\n\n| File | Kind | Rule |\n|---|---|---|\n| `STATUS.md` | snapshot | What's built, how to run it, open issues, **Next** (as prompts). Rewritten; < 80 lines. |\n| `ARCHITECTURE.md` | snapshot | Current design, module boundaries, contracts. Updated when design changes. |\n| `decisions/` | history | One file per decision, never deleted. Listing the folder is the index. |\n| `code-guide/` | history | One entry per session. The founder's learning diary. |\n| `log/` | history | Session entries for sessions without a role agent. |\n| `team/<agent>/` | both | The agent's own memory (layer 4). |\n| `research/` | history | Dated topic files with labelled, cited evidence. |\n\n### Decision file `decisions/D-<nnn>-<slug>.md`\n```markdown\n# D-021 · 2026-10-19 · <decision in one line>\n- **Why:** <the problem and evidence>\n- **Decision:** <what we do>\n- **Consequences:** <what follows, what's ruled out>\n- **Supersedes / Superseded by:** <D-xxx, if any>\n```\n\n### Log entry `<date>-<nn>-<slug>.md`\n```markdown\n# <date> · <what this session was about>\n- **Founder:** <what you asked for or said, feedback>\n- **Done:** <what changed, with file names>\n- **Verified:** <checks run and results>\n- **Not verified:** <what still needs a human, a device, real data>\n- **Next:** <the next concrete step>\n```\n\n### Code guide entry `code-guide/<date>-<nn>-<agent>-<slug>.md`\nUse `general` when there's no agent. One or a few notes, each:\n```markdown\n## <topic>\n- **What:** <the technique or fact, in plain words>\n- **Why it matters:** <the bug it avoids, the trade-off>\n- **Dig deeper:** <docs, articles, search terms>\n```\n\n### Research files\nLabel every claim **[O]** observed · **[D]** derived · **[I]** inferred · **[U]** unknown, and\ncite the evidence (REA evidence IDs, files, URLs). Decisions link to the research they rest on.\n\n### Claude's saved memory\nClaude Code also keeps its own notes per project folder (`~/.claude/projects/<path>/memory/`).\nThey live outside the repo, so they hold only the founder's preferences (taste, level, how they like\nto work) and pointers to the docs, never project facts that the docs already record. When docs move\nor are renamed, update the pointers there too; stale pointers send every new session to files that\nno longer exist.\n\n---\n\n## Layer 4 · Organization\n\n### Role agents\nA role agent owns one area of the project: frontend and look, the LLM/AI work, engagement,\nfeature brainstorming, and so on. It's defined by a **charter** in `.claude/agents/<name>.md` and\nstarted with `claude --agent <name>`. The same file can also be used as a subagent from another\nsession.\n\nHire an agent when an area has enough context to scope it: real files it owns, docs it needs, a\nway to check its work. Until then, work in general sessions.\n\n### First hire: the manager\nA manager keeps the whole project in view and talks with the founder about direction. It owns\n`ROADMAP.md`, `PRODUCT_AREAS.md`, `SPEC.md` and direction decisions; it works only in Discuss,\nResearch and Plan modes and never builds. It hands an agreed task to its owner in one of two\nways: an item appended to the owner's INBOX, picked up when that agent next starts, or a run,\nwhen the founder says so (\"start the agents\", \"send S3 to audio\"; see Running agents).\nUnowned tasks go into the roadmap and its NOTES as \"Unassigned\". It suggests new hires when an\nunowned area keeps collecting work. Reference charter: Ringo_star [removed: a path in a private repo].\n\n**Team view, at constant cost.** For \"where are we\", the manager reads the header of every\nagent's NOTES.md (4 lines each) and `git log --oneline` since its last log entry (commit subjects\ncarry the agent's name). It opens a full log entry only when a header or commit raises a question.\nIts reading grows with how much happened, not with how many agents there are.\n\n### Running agents\nA run is a role agent started from the manager's session for one agreed task (a roadmap step,\nor a fix the founder asked for): the Agent tool with the agent's name. It runs in the\nbackground, so the founder keeps talking with the manager. It does not see the manager's\nconversation; it knows what its charter, its reading and the task tell it. It works in its own\ngit worktree and branch, merged one at a time (layer 5, Parallel work), stops where the task\nsays, and hands a report back to the manager. The founder can open a run and type into it. A\nrun that stops before its report (a usage limit, an error) is resumed with a message to it\nthat says where it stopped; it is not started again. The manager does not watch a run\nwhile it is inside its budget. When a run is well past it with no report, the manager\nreads the last steps of the run's transcript and tells the founder what it is doing and\nwhether to let it go on.\n\n**The task.** A run's task carries what the run would otherwise have to find or guess, and\nleaves how to build it to the run:\n- the step and where to stop;\n- a budget, as one line `Budget: <n> minutes`: the manager's estimate of the run's working\n  time. For work that may not end (finding a fault, tuning toward a number) the task also\n  says what happens at the budget: commit what is checked, report what was tried and what\n  is known, and stop. A fault the run cannot make show is reported as that, not fixed\n  blind;\n- what done means, with numbers where the criterion is measured (\"under 200 ms on the\n  reference file\", not \"fast\");\n- the files, docs and decisions to read first, by path, starting with `docs/team/RUNS.md`;\n- what the step depends on. A step that needs work another agent has not merged yet (a test\n  target, a spec) starts after that work is merged;\n- commit points: each checked piece is committed, so a run that stops leaves its work committed.\n\n**How many at once.** The manager may start as many runs at once as there is independent\nwork: steps that do not need each other's results and do not change the same files. Runs draw\non the same plan limits as the session that starts them, and the 5-hour and weekly limits are\nshared by every session on the founder's account and by claude.ai. When a usage limit stops\nruns, the manager tells the founder which runs stopped, what each left uncommitted and when the\nlimit resets, and resumes them after the reset.\nIndependent work still shares one machine. The manager starts no more runs at once than\nthe machine carries without checks failing or queueing longer than they run. A check that\nfails while other runs are working is run again alone before the failure is called flaky\nor anyone is sent to fix it. A project whose runs work side by side gives its check\ncommand a lock for the machine, so two full checks never run at once: a second one waits\nits turn and says who holds the lock.\n\n**Which model.** A run started without a model runs on the manager's own. So the manager\nchooses a model for every run it starts, by how demanding the step is: for example `opus` for\na complex step, `sonnet` for routine work, `haiku` for mechanical work. The choice and its\nreason go in one line of the task. (The `model` of the Agent call outranks the charter's\n`model` field, and a resumed run keeps it.)\n\n**Before passing it on.** When a run reports, the manager checks before telling the founder:\nthe run's commits are on the main branch, the check command passes there (run by the manager),\nand the change the founder will meet first is looked at the way the founder will meet it (a\nrender, the page, the app path). Its message to the founder says, for each run, what the\nmanager checked itself (the command, or what it looked at), what it repeats from the run's\nreport without checking, and what nobody has checked, with the steps for the founder.\n\n### Charter recipe\n```markdown\n---\nname: <name>\ndescription: <one line: what it owns; used to pick it and to delegate to it>\ntools: <optional: restrict tools if the role needs fewer>\nmodel: <optional>\n---\n# <Name>\n\n## Mission\n<One paragraph: the area and what \"good\" means for it.>\n\n## Owns\n<Paths and docs it may change.>\n\n## Reads at start\n`docs/STATUS.md`, `docs/team/<name>/NOTES.md`, `docs/team/<name>/INBOX.md`, the latest entry in\n`docs/team/<name>/log/`, plus <1–3 area docs, e.g. BRAND.md>.\n\n## Modes\n<Optional: restrict modes, e.g. \"Discuss, Research and Plan only; never Build\" for a manager.>\n\n## Off-limits\n<What it must not change, and who owns it instead.>\n\n## Standards\n<Area-specific rules on top of CODE_STANDARDS.md.>\n\n## Done means\n<How it verifies its work: tests, screenshots, commands, evals. Work the founder will meet in\nthe app is driven through the app path (layer 0) before it is reported done.>\n\n## Handoff\nWork outside this area goes as a dated item in the owner's `INBOX.md`, not as an edit.\n```\n\n### Agent memory `docs/team/<name>/`\n- `NOTES.md`: the area's snapshot, rewritten at the end of every session. It starts with a fixed\n  4-line header, which is all other agents (and the manager) read:\n  ```markdown\n  # <Agent> notes\n  Updated: <date>\n  Now:     <one line: the state of the area>\n  Next:    <one line: the next step, as a prompt>\n  Needs:   <one line: what it waits on (founder check, another agent), or \"nothing\">\n  ```\n  Below the header: open threads, backlog ideas, and the full **Next** list (prompts the founder can\n  type, e.g. \"Implement S5\"). Project-level items (what's waiting on the founder, the project's\n  next steps) stay in `STATUS.md`; NOTES points there instead of copying them.\n- `INBOX.md`: items from other agents, one line each:\n  `- <date> · from <agent> · <task> (why: <one line>; ref: <roadmap step or D-xxx>)`.\n  The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them.\n- `log/`: one entry per session, same template as layer 3.\n- `docs/team/RUNS.md` (one for the team, kept by the manager, under 25 lines): what every\n  run needs to know about the place it works in, and nothing about any step. Where a run\n  may work and what is blocked (its worktree; commands in the main checkout are refused);\n  where shared data and scratch files are reached from a worktree; what the commit hook\n  runs, so nothing is run twice; how to wait for a long command (start it in the\n  background and go on when it reports; no sleep loops, no polling); tests known to fail\n  under load. When a run's report names a blocked command or a fact it lacked, the manager\n  adds the line.\n\n### `ROSTER.md`\n```markdown\n| Agent | Owns | Hired | Status |\n|---|---|---|---|\n| frontend | app UI, theme, BRAND.md | 2026-10-20 | active |\n\nUnowned areas (everything else) are worked in general sessions.\n```\nOwnership in the roster must not overlap. When the whole codebase is owned, list what no agent owns\n(the founder's constitution files, HR's charters and roster) and what every session shares\n(`STATUS.md`, `log/`, `decisions/`, `code-guide/`), and say who owns new files: a new test file\nbelongs to the owner of the code it tests, and any other new file to the agent whose step created\nit. Write ownership as folders or name patterns where the code allows (`Sources/Core/Billing*`),\nso a new file falls under a row by itself. Where it does not, the agent adds its new file to its\nown row in the same commit; that is the one change to the roster an agent makes without HR.\n\nTools are not restricted by default: role agents are full working sessions, and tool limits can't\nscope an agent to paths. Ownership is enforced by the charter. The `model` field is left out\nunless there's a reason. Write `description` as a trigger (\"Use for anything about ...\"), so the\nagent is easy to pick and other sessions delegate to it correctly.\n\n### HR agent (user level: `~/.claude/agents/hr.md`)\nAvailable in every project; only creates and maintains agents. It doesn't set up projects, change\nthe constitution or touch product code. Start it with `claude --agent hr`.\n\n**Hire** (\"hire a frontend agent\"):\n1. Read first: ARC.md layer 4, `CLAUDE.md`, `STATUS.md`, `ROSTER.md`, existing charters, and the\n   area's code and docs. With no agents yet, suggest a manager as the first hire.\n2. Draft first: show the full charter, assumptions marked, then ask only about the gaps (at most 5):\n   mission, owns / off-limits, done means, standards and taste, name.\n3. Overlap check: if the area overlaps an existing agent's \"Owns\", propose narrowing one of them\n   before writing anything.\n4. On approval, write: the charter, `docs/team/<name>/` (NOTES with the 4-line header and a short\n   first picture of the area, empty INBOX, `log/`), the roster row, and the team pointer in `CLAUDE.md`.\n5. Hand over: \"Run `claude --agent <name>` and say `Onboard`.\"\n\n**Onboarding** (the new agent's first session): study the area in depth, write a full NOTES.md,\ndraft any missing area doc with the founder (e.g. `BRAND.md` for a frontend agent), first log entry.\n\n**Advise** (\"I want the app to be more engaging\"): propose roster changes (hire, split, merge,\nretire) with one line of reasoning each. Write nothing until the founder approves.\n\n**Hiring plan** (optional, `docs/team/HIRING_PLAN.md`): briefs for future hires (mission, owns,\nreads, off-limits, standards, done means, first work), in hiring order, cut along the code so every\npath has one owner. HR starts its draft from the brief and marks the role hired. Reference: Ringo_star.\n\n**Review** (on request): check for overlapping or overgrown charters and propose fixes.\nRetiring: charter moved to `docs/team/<name>/retired-charter.md`, roster status `retired`,\nmemory kept.\n\n---\n\n## Layer 5 · Rituals\n\n### Start of session\n- **As an agent** (`claude --agent <name>`): CLAUDE.md and the charter load by themselves; the\n  agent reads its \"Reads at start\" list before anything else.\n- **General session:** read `STATUS.md` and the latest entry in `docs/log/`.\n\nThen the briefing, set by the founder's first message:\n- a greeting or \"brief me\": the full briefing, then wait;\n- a task: a 2-line briefing (where we are, anything waiting on the founder), then the task in the\n  mode the prompt sets.\n\nFull briefing, at most 8 lines; lines with nothing to report are left out:\n```\n<Agent> · <project> · <date>\nWhere we are:   <from NOTES.md, or STATUS.md in a general session>\nLast session:   <date, topic; its \"Not verified\" items, from the latest log entry>\nChanged since:  <commits touching the agent's owned paths since its last log entry (git log)>\nInbox:          <items in INBOX.md>\nWaiting on you: <unticked **Founder:** criteria and open judgment calls>\nNext:           <prompts the founder can type, from the Next section of NOTES.md>\n```\n\n### End of session (or a milestone)\n1. Log entry (the agent's `log/`, or `docs/log/` for general sessions).\n2. Code guide entry, if anything worth learning came up.\n3. Rewrite the agent's `NOTES.md`, header first; rewrite `STATUS.md` if the project-level picture\n   changed.\n4. Decision file for every new decision; tick roadmap checkboxes.\n5. Handoffs into the owners' `INBOX.md`.\n6. Commit the docs with the work (subject prefixed with the agent's name).\n\n### Parallel work\nTwo agents at once each work in their own git worktree and branch. Merge one at a time; the\nsecond rebases and re-runs the check command.\n\n### Keeping it small\n- Snapshot over its limit → move detail into a log entry, decision or research file.\n- History files are never read in full; read the latest entry or `ls` the folder.\n- Across agents, read NOTES headers and commit subjects, not logs (the manager's team view).\n\n---\n\n## First session checklist\n\nUse this list when starting a new project with Claude:\n\n- [ ] Layer 0: git, ignores, stack setup, check command with the app path, lefthook, CI,\n      `.claude/settings.json`, first commit, private GitHub repo (no push without asking)\n- [ ] Layer 1: `CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md`\n- [ ] Layer 2: `SPEC.md` from the founder's brief; `ROADMAP.md` (plan only, no code)\n- [ ] Layer 3: `STATUS.md`, `ARCHITECTURE.md` (even if one paragraph), empty `decisions/`,\n      `code-guide/`, `log/`, `research/`; first log entry\n- [ ] Layer 4: later, through HR, once areas are clear\n\n## Adopting ARC in an existing project\n\n1. Layer 0 first: commit the project as it is, then git, checks, hook, CI, fixing whatever the new\n   checks find.\n2. Split existing docs to match layer 3: big append-only files become folders of entries;\n   current-state blocks move into `STATUS.md`. Update the pointers in Claude's saved memory.\n3. Layer 1: `PROCESS.md`, `CODE_STANDARDS.md`, `CLAUDE.md` as the hub.\n4. Layer 2: `SPEC.md` (write it with the founder if missing), `**Founder:**` criteria in the roadmap.\n5. Layer 4 through HR: the manager first.\n\n---\n\n## Open for refinement\n- Nothing open. Refine as projects use it.\n",
+      "diff": {
+        "added": 24,
+        "removed": 2,
+        "hunks": [
+          {
+            "fromLine": 339,
+            "toLine": 339,
+            "lines": [
+              {
+                "op": " ",
+                "text": "git worktree and branch, merged one at a time (layer 5, Parallel work), stops where the task"
+              },
+              {
+                "op": " ",
+                "text": "says, and hands a report back to the manager. The founder can open a run and type into it. A"
+              },
+              {
+                "op": " ",
+                "text": "run that stops before its report (a usage limit, an error) is resumed with a message to it"
+              },
+              {
+                "op": "-",
+                "text": "that says where it stopped; it is not started again."
+              },
+              {
+                "op": "+",
+                "text": "that says where it stopped; it is not started again. The manager does not watch a run"
+              },
+              {
+                "op": "+",
+                "text": "while it is inside its budget. When a run is well past it with no report, the manager"
+              },
+              {
+                "op": "+",
+                "text": "reads the last steps of the run's transcript and tells the founder what it is doing and"
+              },
+              {
+                "op": "+",
+                "text": "whether to let it go on."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "**The task.** A run's task carries what the run would otherwise have to find or guess, and"
+              },
+              {
+                "op": " ",
+                "text": "leaves how to build it to the run:"
+              },
+              {
+                "op": " ",
+                "text": "- the step and where to stop;"
+              },
+              {
+                "op": "+",
+                "text": "- a budget, as one line `Budget: <n> minutes`: the manager's estimate of the run's working"
+              },
+              {
+                "op": "+",
+                "text": "  time. For work that may not end (finding a fault, tuning toward a number) the task also"
+              },
+              {
+                "op": "+",
+                "text": "  says what happens at the budget: commit what is checked, report what was tried and what"
+              },
+              {
+                "op": "+",
+                "text": "  is known, and stop. A fault the run cannot make show is reported as that, not fixed"
+              },
+              {
+                "op": "+",
+                "text": "  blind;"
+              },
+              {
+                "op": " ",
+                "text": "- what done means, with numbers where the criterion is measured (\"under 200 ms on the"
+              },
+              {
+                "op": " ",
+                "text": "  reference file\", not \"fast\");"
+              },
+              {
+                "op": "-",
+                "text": "- the files, docs and decisions to read first, by path;"
+              },
+              {
+                "op": "+",
+                "text": "- the files, docs and decisions to read first, by path, starting with `docs/team/RUNS.md`;"
+              },
+              {
+                "op": " ",
+                "text": "- what the step depends on. A step that needs work another agent has not merged yet (a test"
+              },
+              {
+                "op": " ",
+                "text": "  target, a spec) starts after that work is merged;"
+              },
+              {
+                "op": " ",
+                "text": "- commit points: each checked piece is committed, so a run that stops leaves its work committed."
+              }
+            ]
+          },
+          {
+            "fromLine": 357,
+            "toLine": 365,
+            "lines": [
+              {
+                "op": " ",
+                "text": "shared by every session on the founder's account and by claude.ai. When a usage limit stops"
+              },
+              {
+                "op": " ",
+                "text": "runs, the manager tells the founder which runs stopped, what each left uncommitted and when the"
+              },
+              {
+                "op": " ",
+                "text": "limit resets, and resumes them after the reset."
+              },
+              {
+                "op": "+",
+                "text": "Independent work still shares one machine. The manager starts no more runs at once than"
+              },
+              {
+                "op": "+",
+                "text": "the machine carries without checks failing or queueing longer than they run. A check that"
+              },
+              {
+                "op": "+",
+                "text": "fails while other runs are working is run again alone before the failure is called flaky"
+              },
+              {
+                "op": "+",
+                "text": "or anyone is sent to fix it. A project whose runs work side by side gives its check"
+              },
+              {
+                "op": "+",
+                "text": "command a lock for the machine, so two full checks never run at once: a second one waits"
+              },
+              {
+                "op": "+",
+                "text": "its turn and says who holds the lock."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "**Which model.** A run started without a model runs on the manager's own. So the manager"
+              },
+              {
+                "op": " ",
+                "text": "chooses a model for every run it starts, by how demanding the step is: for example `opus` for"
+              }
+            ]
+          },
+          {
+            "fromLine": 425,
+            "toLine": 439,
+            "lines": [
+              {
+                "op": " ",
+                "text": "  `- <date> · from <agent> · <task> (why: <one line>; ref: <roadmap step or D-xxx>)`."
+              },
+              {
+                "op": " ",
+                "text": "  The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them."
+              },
+              {
+                "op": " ",
+                "text": "- `log/`: one entry per session, same template as layer 3."
+              },
+              {
+                "op": "+",
+                "text": "- `docs/team/RUNS.md` (one for the team, kept by the manager, under 25 lines): what every"
+              },
+              {
+                "op": "+",
+                "text": "  run needs to know about the place it works in, and nothing about any step. Where a run"
+              },
+              {
+                "op": "+",
+                "text": "  may work and what is blocked (its worktree; commands in the main checkout are refused);"
+              },
+              {
+                "op": "+",
+                "text": "  where shared data and scratch files are reached from a worktree; what the commit hook"
+              },
+              {
+                "op": "+",
+                "text": "  runs, so nothing is run twice; how to wait for a long command (start it in the"
+              },
+              {
+                "op": "+",
+                "text": "  background and go on when it reports; no sleep loops, no polling); tests known to fail"
+              },
+              {
+                "op": "+",
+                "text": "  under load. When a run's report names a blocked command or a fact it lacked, the manager"
+              },
+              {
+                "op": "+",
+                "text": "  adds the line."
+              },
+              {
+                "op": " ",
+                "text": ""
+              },
+              {
+                "op": " ",
+                "text": "### `ROSTER.md`"
+              },
+              {
+                "op": " ",
+                "text": "```markdown"
               }
             ]
           }
