@@ -62,3 +62,24 @@
 - **Not proposed here:** setting `model` in role agents' charters, which may also change the
   sessions the founder starts with `claude --agent` (not checked). The advisor (Claude Code's
   `advisorModel`), which could be tried later beside this rule.
+- **Result (2026-12-08; set and cut-off as in P-006's Result):** (a) and (b) met, (c) met on the
+  number but not attributable, the guard not met.
+  (a) Met: 32 of 32 runs were started with a model and carry a one-line reason in their task (0
+  of 13 before; the one run before the cut-off, 0fda4739, had none). The model in each run's own
+  transcript is the one asked for, 32 of 32. One reason is the founder's word.
+  (b) The mix: Sonnet 16, Opus 13, Fable 2, Haiku 1 (13 of 13 Opus before). Transcripts also show
+  that all 59 runs of the 11 sessions that started runs after the charter carried a model.
+  (c) Met on the number: stops in 1 of 5 sessions (2 of 3 before). Not attributable: the
+  founder's plan changed on 2026-12-03 and the one stop came before it, so this cannot be told
+  apart from the plan, or from P-008.
+  Guard, not met: asked and done and verified are both at least 4 in 5 of the first 8 reviewed
+  runs (12-03-04, 12-04-02, 12-07-04, 12-07-05, 12-07-06), against 7 needed. The three below the
+  line ran on Fable (12-03-02) and Opus (12-03-03, 12-07-03); the one Sonnet run among the 8
+  passed. Over all 14 reviewed runs: Sonnet 4 of 5 pass, Opus 4 of 7, Fable 1 of 2. The Sonnet
+  run below the line is 12-08-03, a test-flake step: 127 active minutes, the cause not confirmed
+  (3, 3 and no waste 2) after the manager sized it as a short run; the founder asked at three
+  hours whether it was within expectations. The second half of the guard, defects after a
+  reported pass: see P-011 (1 of 5 sessions, 1 of 3 before).
+  Limits: the 8 are chosen by the founder and are 4 from one session; the misses are not tied to
+  a cheaper model, so the guard fails for another cause, and the question P-009 asked (does a
+  cheaper model cost quality) has 5 reviewed Sonnet runs behind it.

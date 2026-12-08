@@ -77,3 +77,17 @@
   stand-in for the device permission does not, and would be a roadmap step for its owner.
 - **Not proposed here:** a tool that drives the running app (a job for the outfitter, Track T).
   The manager's own check before passing work on is P-010.
+- **Result (2026-12-08; set and cut-off as in P-006's Result):** (a) not met, (b) met.
+  (a) Not met: 1 of 5 sessions (bcf613d3) has a founder prompt that reports something wrong
+  after earlier work counted as done: one part of the app works poorly for the founder, and
+  a stronger signal asked for the session before is not there (its review says the ask was half
+  delivered). The mark was 0 (1 of 3 before). Not known [U]: whether the earlier session
+  reported that part as passing. In 4c2b2c3a the founder did not find a feature the manager sent
+  him to; that was a build older than the work, not a defect after a pass, and is not counted. No
+  case like the crash of 11-22. Read from the founder prompts of the five digests only.
+  (b) Met: the first 8 reviewed runs after the cut-off (as in P-007) all change the app; the
+  hand-back report of each says how the change was driven through the app's own test target or
+  names the founder's steps it leaves, 8 of 8 (read in the run transcripts, not in the reviews);
+  no review says the app was never run without either, 0 of 8 and 0 of 14 (6 of 11 before). Not
+  checked: whether a stand-in for the device permission exists.
+  Limits: 4 of the 8 runs come from one session; the founder chooses what is reviewed.

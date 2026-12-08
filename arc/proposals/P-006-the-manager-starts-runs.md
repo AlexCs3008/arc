@@ -77,3 +77,21 @@
 - **Not proposed here:** whether a session without the manager setting may start runs
   (observation 22, waiting on the founder's answer). Background sessions (`claude --bg`), which
   RingoStar has not used for runs.
+- **Result (2026-12-08, from the digests, the transcripts and RingoStar's git history, read only;
+  working in `research/2026-12-08-measuring-arc-v02.md`):** both marks met, on a thin base.
+  The set: RingoStar's manager charter and roster carried v0.2 from 2026-11-29 12:35 (HR's review
+  commit). The five reviewed sessions that started runs after that are f2e75a80, 4c2b2c3a,
+  b7596d2b, 2536ec87 and bcf613d3: 32 runs. 0fda4739 is out: its one run started at 11:32 the same
+  day, an hour before the charter.
+  (a) Met: HR reviewed the manager against v0.2 on 2026-11-29. The charter now describes a run
+  as this section does (background, own worktree and branch, no view of the conversation, a
+  stopped run resumed and not started again) and adds the rules of P-007 to P-010. It does not say
+  that the founder can open a run and type into it.
+  (b) Met: every run's task names one roster owner, 32 of 32 (13 of 13 before); the one run
+  stopped before its report (a usage limit, f2e75a80) was resumed with a message, 1 of 1 (4 of 4
+  before), and no run was started again; no run edited in the main checkout, 0 of 32 (1 in 13
+  before; counted from the edit calls of the 32 run transcripts, shell writes not counted).
+  Limits: these are the five reviewed sessions, not the next five by time. Six other sessions
+  started runs after the charter (3de6c3fd, b74254c9, 7afb1488, 4785a7f5, a69bac51, fe801d4c); all
+  six come before the last two of the five in time and three before the first; none is reviewed,
+  and the founder chooses what is reviewed. The resume rule was tested once.

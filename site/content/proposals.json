@@ -255,6 +255,10 @@
         {
           "label": "Not proposed here",
           "text": "whether a session without the manager setting may start runs\n(observation 22, waiting on the founder's answer). Background sessions (`claude --bg`), which\nRingoStar has not used for runs."
+        },
+        {
+          "label": "Result (2026-12-08, from the digests, the transcripts and RingoStar's git history, read only; working in `research/2026-12-08-measuring-arc-v02.md`)",
+          "text": "both marks met, on a thin base.\nThe set: RingoStar's manager charter and roster carried v0.2 from 2026-11-29 12:35 (HR's review\ncommit). The five reviewed sessions that started runs after that are f2e75a80, 4c2b2c3a,\nb7596d2b, 2536ec87 and bcf613d3: 32 runs. 0fda4739 is out: its one run started at 11:32 the same\nday, an hour before the charter.\n(a) Met: HR reviewed the manager against v0.2 on 2026-11-29. The charter now describes a run\nas this section does (background, own worktree and branch, no view of the conversation, a\nstopped run resumed and not started again) and adds the rules of P-007 to P-010. It does not say\nthat the founder can open a run and type into it.\n(b) Met: every run's task names one roster owner, 32 of 32 (13 of 13 before); the one run\nstopped before its report (a usage limit, f2e75a80) was resumed with a message, 1 of 1 (4 of 4\nbefore), and no run was started again; no run edited in the main checkout, 0 of 32 (1 in 13\nbefore; counted from the edit calls of the 32 run transcripts, shell writes not counted).\nLimits: these are the five reviewed sessions, not the next five by time. Six other sessions\nstarted runs after the charter (3de6c3fd, b74254c9, 7afb1488, 4785a7f5, a69bac51, fe801d4c); all\nsix come before the last two of the five in time and three before the first; none is reviewed,\nand the founder chooses what is reviewed. The resume rule was tested once."
         }
       ]
     },
@@ -300,6 +304,10 @@
         {
           "label": "Not proposed here",
           "text": "a reviewer change so that \"clear\" in the delegation score also asks\nwhether the task was complete; that is a candidate for reviewer v0.4 (the same study, reviewer\nchange 3)."
+        },
+        {
+          "label": "Result (2026-12-08; set and cut-off as in P-006's Result; the reviewed runs in record order)",
+          "text": "both marks not met.\n(a) Not met: of the first 8 reviewed runs after the cut-off (records 12-03-02, 12-03-03, 12-03-04,\n12-04-02, 12-07-03, 12-07-04, 12-07-05 and 12-07-06), the one change points at the task or the\norder of runs in 5 (12-03-02, 12-03-03, 12-03-04, 12-04-02, 12-07-03), at the task and at the tools in 1 (12-07-05) and at\ntools or notes in 2 (12-07-04, 12-07-06); the mark was at most 1 (4 of 8 before). What they ask\nthe task to carry changed: no longer the inputs, the criterion or the commit points that P-007\nnames, but facts about the working place (which paths the worktree allows, that the commit hook\nalready runs the whole check, a quiet machine) and a smaller step. Over all 14 reviewed runs\nafter the cut-off: 9 point at the task, 1 mixed, 4 not. Ordered by start time instead of record\norder, the 8 differ by one run (12-07-07 for 12-07-04) and the verdict is the same.\n(b) Not met: 1 of 1 run stopped before its report left uncommitted work (the audio run of\nf2e75a80, a usage limit: its first checked piece was committed, its edits to two files of the\nnext were not); the mark was 0 (2 of 4 before). None of f2e75a80's 10 runs is reviewed.\nAlso watched, no mark: context read before the first change, the 5 reviewed frontend runs after\nthe cut-off: 168k (12-08-06), 168k (12-04-02), 121k (12-07-03), 66k (12-08-03), 40k (12-08-04);\nbefore, 127k to 138k in 3 of 4.\nLimits: the reviewer's \"one change\" always names something; 4 of the 8 runs come from one\nsession (2536ec87), and the founder chooses what is reviewed."
         }
       ]
     },
@@ -349,6 +357,10 @@
         {
           "label": "Not proposed here",
           "text": "a way for the manager to read the 5-hour figure itself (a status line\nscript that saves it where a session can read it). That is a tool, so it is a job for the\noutfitter (Track T)."
+        },
+        {
+          "label": "Result (2026-12-08; set and cut-off as in P-006's Result)",
+          "text": "(a) met, (b) partly met.\n(a) Met: 0 of 32 runs started beside a run whose result they need (1 before). The nearest case\nis in 4c2b2c3a: two halves of one step ran at once on a list of ids fixed in both tasks, and\nthe check that needed the other half's merged result was held back and sent to the run as a\nmessage after the merge. Read from the tasks and digests; no review names such a case.\n(b) Partly met: 1 usage-limit stop in the five sessions (f2e75a80, 2026-12-02), cutting 1 run\nand the manager's own session. The manager warned the founder before it (the window was at\n85 percent when the run started, with the reset time) and, after the reset, said which run had\nstopped, that its first checked piece was committed and that its next edits were unfinished,\nand when the new window ends. It did not list the uncommitted files to the founder (it gave\nthem to the run), and the facts came in two messages around the stop, not one.\nRecorded, no mark: runs at once at most 4, 3, 2, 4, 1 (from each run's first to last message);\nsessions with a stop 1 of 5 (2 of 3 before); runs cut per stop 1 (2 before); the founder's\nrating of the session with a stop 4 (12-02-01), of the four without 5, 5, 4, 5.\nLimits: the founder's plan changed on 2026-12-03 (usage reset to 0, usage no longer a worry:\nfirst message of 4c2b2c3a); f2e75a80 is the only session of the five before it and the only\none with a stop. Outside the five, the unreviewed 3de6c3fd had 2 stops (2026-11-29 and 11-30)."
         }
       ]
     },
@@ -398,6 +410,10 @@
         {
           "label": "Not proposed here",
           "text": "setting `model` in role agents' charters, which may also change the\nsessions the founder starts with `claude --agent` (not checked). The advisor (Claude Code's\n`advisorModel`), which could be tried later beside this rule."
+        },
+        {
+          "label": "Result (2026-12-08; set and cut-off as in P-006's Result)",
+          "text": "(a) and (b) met, (c) met on the\nnumber but not attributable, the guard not met.\n(a) Met: 32 of 32 runs were started with a model and carry a one-line reason in their task (0\nof 13 before; the one run before the cut-off, 0fda4739, had none). The model in each run's own\ntranscript is the one asked for, 32 of 32. One reason is the founder's word.\n(b) The mix: Sonnet 16, Opus 13, Fable 2, Haiku 1 (13 of 13 Opus before). Transcripts also show\nthat all 59 runs of the 11 sessions that started runs after the charter carried a model.\n(c) Met on the number: stops in 1 of 5 sessions (2 of 3 before). Not attributable: the\nfounder's plan changed on 2026-12-03 and the one stop came before it, so this cannot be told\napart from the plan, or from P-008.\nGuard, not met: asked and done and verified are both at least 4 in 5 of the first 8 reviewed\nruns (12-03-04, 12-04-02, 12-07-04, 12-07-05, 12-07-06), against 7 needed. The three below the\nline ran on Fable (12-03-02) and Opus (12-03-03, 12-07-03); the one Sonnet run among the 8\npassed. Over all 14 reviewed runs: Sonnet 4 of 5 pass, Opus 4 of 7, Fable 1 of 2. The Sonnet\nrun below the line is 12-08-03, a test-flake step: 127 active minutes, the cause not confirmed\n(3, 3 and no waste 2) after the manager sized it as a short run; the founder asked at three\nhours whether it was within expectations. The second half of the guard, defects after a\nreported pass: see P-011 (1 of 5 sessions, 1 of 3 before).\nLimits: the 8 are chosen by the founder and are 4 from one session; the misses are not tied to\na cheaper model, so the guard fails for another cause, and the question P-009 asked (does a\ncheaper model cost quality) has 5 reviewed Sonnet runs behind it."
         }
       ]
     },
@@ -439,6 +455,10 @@
         {
           "label": "Not proposed here",
           "text": "who drives the app as the founder uses it; that is P-011, and \"the app\npath\" above refers to it. Showing a run's review what happened after it (the same study,\nreviewer change 4)."
+        },
+        {
+          "label": "Result (2026-12-08; set and cut-off as in P-006's Result; the five manager reviews 12-02-01, 12-03-01, 12-04-01, 12-08-01, 12-08-05)",
+          "text": "(a) met, (b) met narrowly, (c) partly met.\n(a) Met: verified is 4 in all 5 (4, 3 and 4 before).\n(b) Met on the narrow reading: the delegation evidence names work passed on without the\nmanager's own check in 1 (12-03-01: a merge pushed before its check result was read, some audio\nclaims only partly rechecked); 3 of 3 before. On a wide reading, adding the verified lines, it\nis 4 (12-02-01 and 12-08-01 name partial rechecks; 12-08-05 names one claim passed on but\nlabelled as not checked, which is what the rule asks).\n(c) Partly met: all 5 sessions have messages that carry the three parts (4, 7, 2, 6 and 1\nmessages with the labelled form in the transcripts), but not every message that reports a run\ndoes: short merge notes in f2e75a80 and 2536ec87 have none.\nLimits: the review of a manager's checks is one reviewer reading the manager's own labels; the\nfounder chooses what is reviewed."
         }
       ]
     },
@@ -476,6 +496,10 @@
         {
           "label": "Not proposed here",
           "text": "a tool that drives the running app (a job for the outfitter, Track T).\nThe manager's own check before passing work on is P-010."
+        },
+        {
+          "label": "Result (2026-12-08; set and cut-off as in P-006's Result)",
+          "text": "(a) not met, (b) met.\n(a) Not met: 1 of 5 sessions (bcf613d3) has a founder prompt that reports something wrong\nafter earlier work counted as done: one part of the app works poorly for the founder, and\na stronger signal asked for the session before is not there (its review says the ask was half\ndelivered). The mark was 0 (1 of 3 before). Not known [U]: whether the earlier session\nreported that part as passing. In 4c2b2c3a the founder did not find a feature the manager sent\nhim to; that was a build older than the work, not a defect after a pass, and is not counted. No\ncase like the crash of 11-22. Read from the founder prompts of the five digests only.\n(b) Met: the first 8 reviewed runs after the cut-off (as in P-007) all change the app; the\nhand-back report of each says how the change was driven through the app's own test target or\nnames the founder's steps it leaves, 8 of 8 (read in the run transcripts, not in the reviews);\nno review says the app was never run without either, 0 of 8 and 0 of 14 (6 of 11 before). Not\nchecked: whether a stand-in for the device permission exists.\nLimits: 4 of the 8 runs come from one session; the founder chooses what is reviewed."
         }
       ]
     },
@@ -513,6 +537,10 @@
         {
           "label": "Alternative considered",
           "text": "HR adds new files at its next review. RingoStar's roster has had\nno review in 40 days while 20 files were added, so the update would come long after the file."
+        },
+        {
+          "label": "Result (2026-12-08; set and cut-off as in P-006's Result; the rule reached RingoStar's roster in the same commit, 2026-11-29 12:35)",
+          "text": "(a) met, (b) not met by one file.\n(a) Met: 0 of the first 8 reviewed runs after the cut-off have scope evidence that names a path\nthe roster does not list (3 of 8 before); also 0 of all 14. Three reviews record a roster row\nthe run added itself (12-07-04, 12-07-05, 12-07-08). Not only this rule: HR gave the roster\nname patterns the same day.\n(b) Not met: of 27 files created in the shared core library since the cut (66 files now, 39 at\nthe cut), 26 fall under a row of today's roster and 1 does not (an engagement file of\n2026-12-03; its row says it adds its rule files, but this one was not added); the mark was 0.\nBy creator: frontend 11, audio 10, engagement 4, content 1, storyteller 1. Of the 27, 20 were\nalready covered by the roster as it stood at the cut; of the other 7, 4 got a row in the same\ncommit, 2 were covered by an earlier roster edit and 1 never. All 39 older files are covered\n(20 of 37 were not on 2026-11-29).\nLimits: the match is by file name against the names and patterns in the roster's rows, in a\nscript, not the earlier by-hand count, so the two are close but not equal; folders below the\nlibrary's top level do not exist, so none was checked."
         }
       ]
     }

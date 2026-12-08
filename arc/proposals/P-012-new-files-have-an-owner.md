@@ -41,3 +41,19 @@
   unlisted, in one HR review. Both are the founder's step.
 - **Alternative considered:** HR adds new files at its next review. RingoStar's roster has had
   no review in 40 days while 20 files were added, so the update would come long after the file.
+- **Result (2026-12-08; set and cut-off as in P-006's Result; the rule reached RingoStar's
+  roster in the same commit, 2026-11-29 12:35):** (a) met, (b) not met by one file.
+  (a) Met: 0 of the first 8 reviewed runs after the cut-off have scope evidence that names a path
+  the roster does not list (3 of 8 before); also 0 of all 14. Three reviews record a roster row
+  the run added itself (12-07-04, 12-07-05, 12-07-08). Not only this rule: HR gave the roster
+  name patterns the same day.
+  (b) Not met: of 27 files created in the shared core library since the cut (66 files now, 39 at
+  the cut), 26 fall under a row of today's roster and 1 does not (an engagement file of
+  2026-12-03; its row says it adds its rule files, but this one was not added); the mark was 0.
+  By creator: frontend 11, audio 10, engagement 4, content 1, storyteller 1. Of the 27, 20 were
+  already covered by the roster as it stood at the cut; of the other 7, 4 got a row in the same
+  commit, 2 were covered by an earlier roster edit and 1 never. All 39 older files are covered
+  (20 of 37 were not on 2026-11-29).
+  Limits: the match is by file name against the names and patterns in the roster's rows, in a
+  script, not the earlier by-hand count, so the two are close but not equal; folders below the
+  library's top level do not exist, so none was checked.

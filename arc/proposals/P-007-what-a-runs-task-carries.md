@@ -54,3 +54,22 @@
 - **Not proposed here:** a reviewer change so that "clear" in the delegation score also asks
   whether the task was complete; that is a candidate for reviewer v0.4 (the same study, reviewer
   change 3).
+- **Result (2026-12-08; set and cut-off as in P-006's Result; the reviewed runs in record order):**
+  both marks not met.
+  (a) Not met: of the first 8 reviewed runs after the cut-off (records 12-03-02, 12-03-03, 12-03-04,
+  12-04-02, 12-07-03, 12-07-04, 12-07-05 and 12-07-06), the one change points at the task or the
+  order of runs in 5 (12-03-02, 12-03-03, 12-03-04, 12-04-02, 12-07-03), at the task and at the tools in 1 (12-07-05) and at
+  tools or notes in 2 (12-07-04, 12-07-06); the mark was at most 1 (4 of 8 before). What they ask
+  the task to carry changed: no longer the inputs, the criterion or the commit points that P-007
+  names, but facts about the working place (which paths the worktree allows, that the commit hook
+  already runs the whole check, a quiet machine) and a smaller step. Over all 14 reviewed runs
+  after the cut-off: 9 point at the task, 1 mixed, 4 not. Ordered by start time instead of record
+  order, the 8 differ by one run (12-07-07 for 12-07-04) and the verdict is the same.
+  (b) Not met: 1 of 1 run stopped before its report left uncommitted work (the audio run of
+  f2e75a80, a usage limit: its first checked piece was committed, its edits to two files of the
+  next were not); the mark was 0 (2 of 4 before). None of f2e75a80's 10 runs is reviewed.
+  Also watched, no mark: context read before the first change, the 5 reviewed frontend runs after
+  the cut-off: 168k (12-08-06), 168k (12-04-02), 121k (12-07-03), 66k (12-08-03), 40k (12-08-04);
+  before, 127k to 138k in 3 of 4.
+  Limits: the reviewer's "one change" always names something; 4 of the 8 runs come from one
+  session (2536ec87), and the founder chooses what is reviewed.

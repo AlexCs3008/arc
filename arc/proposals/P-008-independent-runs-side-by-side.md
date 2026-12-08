@@ -69,3 +69,20 @@
 - **Not proposed here:** a way for the manager to read the 5-hour figure itself (a status line
   script that saves it where a session can read it). That is a tool, so it is a job for the
   outfitter (Track T).
+- **Result (2026-12-08; set and cut-off as in P-006's Result):** (a) met, (b) partly met.
+  (a) Met: 0 of 32 runs started beside a run whose result they need (1 before). The nearest case
+  is in 4c2b2c3a: two halves of one step ran at once on a list of ids fixed in both tasks, and
+  the check that needed the other half's merged result was held back and sent to the run as a
+  message after the merge. Read from the tasks and digests; no review names such a case.
+  (b) Partly met: 1 usage-limit stop in the five sessions (f2e75a80, 2026-12-02), cutting 1 run
+  and the manager's own session. The manager warned the founder before it (the window was at
+  85 percent when the run started, with the reset time) and, after the reset, said which run had
+  stopped, that its first checked piece was committed and that its next edits were unfinished,
+  and when the new window ends. It did not list the uncommitted files to the founder (it gave
+  them to the run), and the facts came in two messages around the stop, not one.
+  Recorded, no mark: runs at once at most 4, 3, 2, 4, 1 (from each run's first to last message);
+  sessions with a stop 1 of 5 (2 of 3 before); runs cut per stop 1 (2 before); the founder's
+  rating of the session with a stop 4 (12-02-01), of the four without 5, 5, 4, 5.
+  Limits: the founder's plan changed on 2026-12-03 (usage reset to 0, usage no longer a worry:
+  first message of 4c2b2c3a); f2e75a80 is the only session of the five before it and the only
+  one with a stop. Outside the five, the unreviewed 3de6c3fd had 2 stops (2026-11-29 and 11-30).

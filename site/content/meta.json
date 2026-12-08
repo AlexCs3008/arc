@@ -61,31 +61,31 @@
     },
     {
       "path": "arc/proposals/P-006-the-manager-starts-runs.md",
-      "sha256": "64412787cc39"
+      "sha256": "3827297914d7"
     },
     {
       "path": "arc/proposals/P-007-what-a-runs-task-carries.md",
-      "sha256": "0940a6b55fff"
+      "sha256": "d91f99404eaa"
     },
     {
       "path": "arc/proposals/P-008-independent-runs-side-by-side.md",
-      "sha256": "418251194b16"
+      "sha256": "65d8cd291db8"
     },
     {
       "path": "arc/proposals/P-009-the-manager-picks-each-runs-model.md",
-      "sha256": "855d63856328"
+      "sha256": "8bb8760b3f43"
     },
     {
       "path": "arc/proposals/P-010-the-manager-checks-before-passing-on.md",
-      "sha256": "3d31e7c6fe82"
+      "sha256": "d5b26ae3e61e"
     },
     {
       "path": "arc/proposals/P-011-agents-drive-the-app-path.md",
-      "sha256": "b896c106ac7d"
+      "sha256": "5d6fe20a6b2d"
     },
     {
       "path": "arc/proposals/P-012-new-files-have-an-owner.md",
-      "sha256": "fdbd20c8129a"
+      "sha256": "24e45af2420f"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",

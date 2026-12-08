@@ -43,3 +43,16 @@
 - **Not proposed here:** who drives the app as the founder uses it; that is P-011, and "the app
   path" above refers to it. Showing a run's review what happened after it (the same study,
   reviewer change 4).
+- **Result (2026-12-08; set and cut-off as in P-006's Result; the five manager reviews 12-02-01,
+  12-03-01, 12-04-01, 12-08-01, 12-08-05):** (a) met, (b) met narrowly, (c) partly met.
+  (a) Met: verified is 4 in all 5 (4, 3 and 4 before).
+  (b) Met on the narrow reading: the delegation evidence names work passed on without the
+  manager's own check in 1 (12-03-01: a merge pushed before its check result was read, some audio
+  claims only partly rechecked); 3 of 3 before. On a wide reading, adding the verified lines, it
+  is 4 (12-02-01 and 12-08-01 name partial rechecks; 12-08-05 names one claim passed on but
+  labelled as not checked, which is what the rule asks).
+  (c) Partly met: all 5 sessions have messages that carry the three parts (4, 7, 2, 6 and 1
+  messages with the labelled form in the transcripts), but not every message that reports a run
+  does: short merge notes in f2e75a80 and 2536ec87 have none.
+  Limits: the review of a manager's checks is one reviewer reading the manager's own labels; the
+  founder chooses what is reviewed.
