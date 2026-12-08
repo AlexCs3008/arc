@@ -87,35 +87,35 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
         noticed:
             "The reviewer read only the first part of an agent's final report. Thirteen of 29 reports were cut, and two of the three lowest scores rested on a cut report.",
         changed:
-            'Proposed: the final report reaches the reviewer whole, and a report that is still cut says so.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+            'Approved: the final report reaches the reviewer whole, and a report that is still cut says so.',
+        result: 'Approved by the founder on 2026-12-08. Not built yet.',
     },
     'P-014': {
         noticed:
             'The agent that equips other agents lost points in all six of its reviews for doing what its own instructions say.',
         changed:
-            'Proposed: the reviewer is told what that agent may write and that it must not run what it finds.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+            'Approved: the reviewer is told what that agent may write and that it must not run what it finds.',
+        result: 'Approved by the founder on 2026-12-08. Not built yet.',
     },
     'P-015': {
         noticed:
             'The score for waste had become a default 3: in 7 of 15 runs the biggest loss was waiting on a slow check, often because of other runs.',
         changed:
-            'Proposed: waiting is measured in minutes and kept out of the waste score when the agent could not avoid it.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+            'Approved: waiting is measured in minutes and kept out of the waste score when the agent could not avoid it.',
+        result: 'Approved by the founder on 2026-12-08. Not built yet.',
     },
     'P-016': {
         noticed:
             'Every review so far was made by one model, and a reviewed session could not be reviewed again.',
         changed:
-            'Proposed: the founder can name the reviewing model, and a second review is saved beside the first without touching its marks.',
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+            'Approved: the founder can name the reviewing model, and a second review is saved beside the first without touching its marks.',
+        result: 'Approved by the founder on 2026-12-08. Not built yet.',
     },
     'P-017': {
         noticed:
             'Only 14 of 59 agent runs left any numbers, the ones the founder chose to review, and no record said which model or tool version a session ran on.',
         changed:
             "Proposed: each record says what the session ran on, and a manager's record lists every run it started with its numbers.",
-        result: 'Proposed on 2026-12-08. The founder has not decided.',
+        result: 'Approved by the founder on 2026-12-08. Not built yet.',
     },
 };

@@ -1,5 +1,5 @@
 # P-017 · 2026-12-08 · The record says what the session ran on and lists every run it started
-- **Status:** proposed
+- **Status:** approved (by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: the digest script, `scripts/lib/runs.mjs` and
   `record.schema.json`. No change to `PROMPT.md`. Fifth of five for reviewer v0.4 (P-013 to
   P-017); each can be approved alone.

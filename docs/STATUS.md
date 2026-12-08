@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 proposed)
+Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 approved)
 
 ## What exists
 - ARC v0.2 (2026-11-29, P-006 to P-012) as `arc/ARC.md` and `arc/versions/v0.2.md`; v0.1 kept.
@@ -70,7 +70,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Approve P-013 to P-017" (reviewer v0.4, each alone); "Propose X for ARC" (observations 24 to 29).
+- "Publish reviewer v0.4" (P-013 to P-017, approved 2026-12-08); "Propose X for ARC" (obs. 24 to 29).
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" - its header still says "draft 1" (observation 5).
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.

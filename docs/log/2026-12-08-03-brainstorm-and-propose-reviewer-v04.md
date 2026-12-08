@@ -33,3 +33,5 @@
   - P-014 follows `outfitter.md` as it stands, though the founder's T1 check is open.
 - **Not done:** no proposal for ARC from observations 24 to 29; nothing built; no review run;
   nothing pushed or deployed.
+- **Later the same session:** the founder approved all five ("I approve those 5"); status set
+  in P-013 to P-017 and on the site's lines. Not built: that is "Publish reviewer v0.4".

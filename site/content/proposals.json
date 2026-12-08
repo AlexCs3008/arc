@@ -548,8 +548,8 @@
       "id": "P-013",
       "date": "2026-12-08",
       "title": "The reviewer sees the whole final report",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-08)",
       "appliedIn": null,
       "fields": [
         {
@@ -582,8 +582,8 @@
       "id": "P-014",
       "date": "2026-12-08",
       "title": "The reviewer is told what the outfitter may write and may not run",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-08)",
       "appliedIn": null,
       "fields": [
         {
@@ -620,8 +620,8 @@
       "id": "P-015",
       "date": "2026-12-08",
       "title": "Waiting is counted apart from waste",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-08)",
       "appliedIn": null,
       "fields": [
         {
@@ -654,8 +654,8 @@
       "id": "P-016",
       "date": "2026-12-08",
       "title": "The founder can choose the model that reviews, and review again beside a record",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-08)",
       "appliedIn": null,
       "fields": [
         {
@@ -688,8 +688,8 @@
       "id": "P-017",
       "date": "2026-12-08",
       "title": "The record says what the session ran on and lists every run it started",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-08)",
       "appliedIn": null,
       "fields": [
         {

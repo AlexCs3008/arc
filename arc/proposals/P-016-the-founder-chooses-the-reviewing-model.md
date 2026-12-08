@@ -1,5 +1,5 @@
 # P-016 · 2026-12-08 · The founder can choose the model that reviews, and review again beside a record
-- **Status:** proposed
+- **Status:** approved (by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: `scripts/review-here.mjs`, `scripts/review-run.mjs`
   and the `/review` and `/review-run` skills. No change to `PROMPT.md`. Fourth of five for
   reviewer v0.4 (P-013 to P-017); each can be approved alone.

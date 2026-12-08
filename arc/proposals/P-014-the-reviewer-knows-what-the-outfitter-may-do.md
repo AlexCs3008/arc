@@ -1,5 +1,5 @@
 # P-014 · 2026-12-08 · The reviewer is told what the outfitter may write and may not run
-- **Status:** proposed
+- **Status:** approved (by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: the digest script and `arc/reviewer/PROMPT.md`.
   Second of five for reviewer v0.4 (P-013 to P-017); each can be approved alone.
 - **Observation:** the outfitter (D-020) is judged against a roster that does not list it and a
