@@ -88,6 +88,26 @@
       "sha256": "24e45af2420f"
     },
     {
+      "path": "arc/proposals/P-013-the-final-report-is-kept-whole.md",
+      "sha256": "30c7ef003852"
+    },
+    {
+      "path": "arc/proposals/P-014-the-reviewer-knows-what-the-outfitter-may-do.md",
+      "sha256": "021074732536"
+    },
+    {
+      "path": "arc/proposals/P-015-waiting-is-counted-apart-from-waste.md",
+      "sha256": "144fbacb7533"
+    },
+    {
+      "path": "arc/proposals/P-016-the-founder-chooses-the-reviewing-model.md",
+      "sha256": "dfcdff3284cf"
+    },
+    {
+      "path": "arc/proposals/P-017-the-record-says-what-ran-and-lists-every-run.md",
+      "sha256": "bdf50981d85a"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "361f9933790c"
     },

@@ -39,48 +39,83 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'The manager was starting agents itself, two dozen runs across five sessions, while ARC still said it only leaves tasks in an inbox.',
         changed:
             'ARC says what a run is. One agent, one agreed task, in the background and in its own copy of the code; a run that stops is resumed, not started again.',
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: 'Measured on five reviewed sessions: all three checks passed. Every one of 32 runs had one owner, and the one stopped run was resumed.',
     },
     'P-007': {
         noticed:
             'Half of the reviewed runs said their task had left something out: the files to read, a pass mark, or work another agent had not finished yet.',
         changed:
             'Every task says where to stop, what done means in numbers, what to read first, what it waits for, and when to commit. How to build it is left to the agent.',
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: 'Measured on eight reviewed runs: not met. Five still asked for something their task did not give them, now mostly facts about where they work.',
     },
     'P-008': {
         noticed:
             'The five-hour usage limit stopped two sessions, each time cutting two runs at once. The limit is one budget for every session on the account, and only the founder can see how much is left.',
         changed:
             'The manager runs as many agents at once as there is independent work, and a stop is reported to the founder and resumed after the reset.',
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: 'Measured on five reviewed sessions: no run started beside one it needed. The one stop was reported, in two messages instead of one.',
     },
     'P-009': {
         noticed:
             "Every run inherited the manager's model, Opus, even a seven-minute fix. The runs did most of the work, so they used most of the budget.",
         changed:
             'The manager picks the model for each run by how demanding the step is, such as Opus for complex work and Sonnet for routine work, and says why.',
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: 'Measured on five reviewed sessions: all 32 runs named a model and a reason. Stops fell, but the usage plan changed too, so the cause is open.',
     },
     'P-010': {
         noticed:
             'In all three sessions that started runs, some work reached the founder without the manager checking it. Once, the founder found a crash that every check had missed.',
         changed:
             'Before passing work on, the manager reruns the checks itself and tells the founder what it checked, what it is only repeating, and what nobody has tried.',
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: "Measured on five reviewed sessions: the manager's checking scored 4 in all five, and unchecked work was passed on in one.",
     },
     'P-011': {
         noticed:
             'Agents seldom ran the app the way the founder uses it, so the founder was its only real tester. One crash reached the founder that a test of the app itself would have caught.',
         changed:
             "The agent that builds a change drives it through the app; the founder tries only what needs the founder's own device or account, listed in the plan.",
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: 'Measured on eight reviewed runs: every report says how the change was driven through the app. The founder still found one thing wrong after the fact.',
     },
     'P-012': {
         noticed:
             'New files in code several agents share belonged to no one, and agents lost points for touching them. The list of who owns what had not changed since its first day.',
         changed:
             'A new file belongs to the agent that created it, which adds it to its own line in the list.',
-        result: 'In ARC v0.2. Not measured yet: its checks run on the next reviewed sessions.',
+        result: 'Measured on eight reviewed runs: none lost points over an unlisted file. One of 27 new shared files still has no owner.',
+    },
+    'P-013': {
+        noticed:
+            "The reviewer read only the first part of an agent's final report. Thirteen of 29 reports were cut, and two of the three lowest scores rested on a cut report.",
+        changed:
+            'Proposed: the final report reaches the reviewer whole, and a report that is still cut says so.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
+    'P-014': {
+        noticed:
+            'The agent that equips other agents lost points in all six of its reviews for doing what its own instructions say.',
+        changed:
+            'Proposed: the reviewer is told what that agent may write and that it must not run what it finds.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
+    'P-015': {
+        noticed:
+            'The score for waste had become a default 3: in 7 of 15 runs the biggest loss was waiting on a slow check, often because of other runs.',
+        changed:
+            'Proposed: waiting is measured in minutes and kept out of the waste score when the agent could not avoid it.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
+    'P-016': {
+        noticed:
+            'Every review so far was made by one model, and a reviewed session could not be reviewed again.',
+        changed:
+            'Proposed: the founder can name the reviewing model, and a second review is saved beside the first without touching its marks.',
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
+    },
+    'P-017': {
+        noticed:
+            'Only 14 of 59 agent runs left any numbers, the ones the founder chose to review, and no record said which model or tool version a session ran on.',
+        changed:
+            "Proposed: each record says what the session ran on, and a manager's record lists every run it started with its numbers.",
+        result: 'Proposed on 2026-12-08. The founder has not decided.',
     },
 };

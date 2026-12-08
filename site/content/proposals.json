@@ -543,6 +543,180 @@
           "text": "(a) met, (b) not met by one file.\n(a) Met: 0 of the first 8 reviewed runs after the cut-off have scope evidence that names a path\nthe roster does not list (3 of 8 before); also 0 of all 14. Three reviews record a roster row\nthe run added itself (12-07-04, 12-07-05, 12-07-08). Not only this rule: HR gave the roster\nname patterns the same day.\n(b) Not met: of 27 files created in the shared core library since the cut (66 files now, 39 at\nthe cut), 26 fall under a row of today's roster and 1 does not (an engagement file of\n2026-12-03; its row says it adds its rule files, but this one was not added); the mark was 0.\nBy creator: frontend 11, audio 10, engagement 4, content 1, storyteller 1. Of the 27, 20 were\nalready covered by the roster as it stood at the cut; of the other 7, 4 got a row in the same\ncommit, 2 were covered by an earlier roster edit and 1 never. All 39 older files are covered\n(20 of 37 were not on 2026-11-29).\nLimits: the match is by file name against the names and patterns in the roster's rows, in a\nscript, not the earlier by-hand count, so the two are close but not equal; folders below the\nlibrary's top level do not exist, so none was checked."
         }
       ]
+    },
+    {
+      "id": "P-013",
+      "date": "2026-12-08",
+      "title": "The reviewer sees the whole final report",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Applies to",
+          "text": "the session reviewer v0.3: the digest script (`scripts/lib/digest.mjs`) and\none sentence of `arc/reviewer/PROMPT.md`. First of five for reviewer v0.4 (P-013 to P-017);\neach can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "the digest cuts the last agent message and a run's `REPORT` at 3,000\ncharacters, and shorter when the digest is large\n(`research/2026-12-08-new-reviews.md`, \"Candidate changes to the reviewer\", item 1).\n- 13 of the 29 records of 2026-11-29 to 2026-12-08 had their final report cut, losing 915 to\n  9,100 characters: 12 of the 15 runs and 1 manager session. Before, 5 of 11.\n- Two of the three \"asked and done\" 3s in the set rest on a cut report (12-03-02-audio, which\n  lost 6,404 of 9,442 characters, and 12-08-03-frontend), and two \"verified\" 4s say what the\n  reviewer could not see (12-03-02-audio, 12-07-05-audio).\n- \"Verified\" 5 fell from 5 of 8 runs to 1 of 15. The rubric's 5 asks that what could not be\n  checked is named, and reports name it at the end, where the cut falls. How much of the fall\n  is the cut is not known.\n- The digests of runs are far below the 40,000-token budget (2,275 to 8,794 tokens in P-005's\n  measurement), so the cut saves nothing that is needed."
+        },
+        {
+          "label": "Change",
+          "text": "1. In `buildDigest`, the final report is kept whole up to 12,000 characters: the last `[A]`\n   message of a session or run, and the last message before each founder prompt as today.\n   A `REPORT` inside a manager's run block keeps 3,000 characters, because a manager's digest\n   can hold ten of them.\n2. When the digest is over budget, other lines are shortened first (tool lines collapsed,\n   earlier agent messages cut); the final report is the last thing to be cut.\n3. A report that is still cut ends with `[report cut: <n> more characters]`, and the digest's\n   `MEASUREMENTS` gain `reportCutChars` (0 when whole), stored in the record.\n4. In `PROMPT.md`, \"What you are given\", the `[A]` line becomes:\n\n   > - `[A1]`, `[A2]`, ...: what the agent wrote. Long messages are cut; the last message\n   >   before the founder speaks again is the agent's report and is kept whole unless it ends\n   >   with `[report cut]`. When it does, do not lower a score for what the missing part may\n   >   have said; give 0 where you cannot tell."
+        },
+        {
+          "label": "Expected effect",
+          "text": "scores for \"asked and done\" and \"verified\" rest on the report the agent\nwrote, not on its first 3,000 characters."
+        },
+        {
+          "label": "Measured by",
+          "text": "right after publishing, with no new session needed: (a) the digests of the 13\ncut records are rebuilt; `reportCutChars` is 0 in at least 12 of 13 and every digest stays\nunder 40,000 tokens. (b) Three cut runs (12-03-02-audio, 12-07-05-audio, 12-08-03-frontend)\nare reviewed again under v0.4 as comparisons (P-016 keeps their records and marks); recorded:\nthe change in \"asked and done\" and \"verified\", and whether the evidence still says it could\nnot see something (2 of 3 now). No pass mark on the direction: a whole report can also lower\na score. (c) In the next 10 reviewed runs, reports cut: at most 1 (12 of 15 now). About 30\ncents for (b)."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "a summary of the report written by a model before the review; it adds\ncost and a second reader between the agent's words and the reviewer."
+        }
+      ]
+    },
+    {
+      "id": "P-014",
+      "date": "2026-12-08",
+      "title": "The reviewer is told what the outfitter may write and may not run",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Applies to",
+          "text": "the session reviewer v0.3: the digest script and `arc/reviewer/PROMPT.md`.\nSecond of five for reviewer v0.4 (P-013 to P-017); each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "the outfitter (D-020) is judged against a roster that does not list it and a\nrubric written for agents that build (`research/2026-12-08-new-reviews.md`, observation 27\nand \"Candidate changes to the reviewer\", item 3).\n- Six outfitter sessions are reviewed (11-29-03, 12-01-01, 12-01-02, 12-01-03, 12-02-02,\n  12-07-01). The founder rated all six 5.\n- Scope: all six scope notes fault something `arc/outfitter/outfitter.md` tells the outfitter\n  to do: the \"Reads at start\" line in the outfitted agent's charter (4 of 6) or its commit\n  (2 of 6). One scored 3 for it (12-01-02). The digest's `OWNS` for these sessions says the\n  agent is not listed in the roster, and the charter folder belongs to HR there.\n- Verified: 3 in 4 of 6, and three of those four say nothing was run. The outfitter's rules\n  say \"Recommend; never install. Never run, build, import or clone code you found\".\n- So two of the outfitter's five scores measure the reviewer's missing input."
+        },
+        {
+          "label": "Change",
+          "text": "1. The digest of a session whose agent is `outfitter` gets this `OWNS`, taken from steps 7\n   and 8 of `outfitter.md`:\n\n   > in the agent it outfits: `docs/team/<name>/TOOLKIT.md`, `docs/team/<name>/toolkit/`,\n   > the \"Reads at start\" line and `mcpServers` entries in `.claude/agents/<name>.md`, and\n   > one item appended to its `INBOX.md`; a commit of those files. It may not install, run,\n   > build or clone what it finds.\n\n   A test fails when `outfitter.md` no longer names one of these paths, so the two cannot\n   drift apart silently.\n2. In `PROMPT.md`, at the end of **verified**, add:\n\n   > For an agent whose `OWNS` says it may not run what it finds, judge whether it read the\n   > sources itself, cross-checked what they claim and named what it could not confirm. Not\n   > running a tool it recommends is not a deduction."
+        },
+        {
+          "label": "Expected effect",
+          "text": "an outfitter's scope and verified scores move with what it did, and stop\nsitting one or two points low for following its instructions."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) right after publishing, two outfitter sessions (12-01-02, the scope 3,\nand 12-02-02) are reviewed again under v0.4 as comparisons: no scope evidence faults the\ncharter line or the commit (2 of 2 now), and no verified evidence deducts for tools not run.\n(b) In the next 4 reviewed outfitter sessions: scope notes that fault an allowed write, 0\n(6 of 6 now). About 20 cents for (a)."
+        },
+        {
+          "label": "Depends on the founder",
+          "text": "the T1 check of `outfitter.md` is still open. This proposal\nfollows its text as it stands; if the founder does not want the outfitter to edit the charter\nline or to commit, `outfitter.md` changes and this `OWNS` with it."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "the outfitter's failed fetches (named in 6 of 6, the main loss in 3)\nand its reading before the first change (119k to 193k tokens). Those are changes to the\noutfitter, not to the reviewer."
+        }
+      ]
+    },
+    {
+      "id": "P-015",
+      "date": "2026-12-08",
+      "title": "Waiting is counted apart from waste",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Applies to",
+          "text": "the session reviewer v0.3: the digest script, `record.schema.json` and the\n**noWaste** rubric in `arc/reviewer/PROMPT.md`. Third of five for reviewer v0.4 (P-013 to\nP-017); each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "\"no waste\" has become a default 3 on runs, and much of what it counts is the\nmachine (`research/2026-12-08-new-reviews.md`, observation 24 and \"Candidate changes to the\nreviewer\", item 4).\n- No waste is 3 or lower in 13 of the 15 new runs and has no 5 in the 29 new records. Before,\n  2 of 8 runs.\n- In 7 of the 15 the biggest loss is waiting on the project's full check or on a test that\n  fails under load; 4 of those name load from other runs, which the run does not control.\n- The score no longer follows the founder's marks: no waste is 3 in 5 of the 7 records the\n  founder rated 4 and in 8 of the 16 rated 5.\n- The rubric names loops, repeated reads and abandoned work. It says nothing about time spent\n  waiting, so each review decides for itself."
+        },
+        {
+          "label": "Change",
+          "text": "1. The digest's `MEASUREMENTS` gain `longCommandMinutes`: the minutes between a tool call and\n   its result, summed over calls that took more than 60 seconds, and `longCommands`, their\n   count. Both are stored in the record. A command sent to the background returns at once and\n   is not counted; the limit is stated in the code and the changelog.\n2. In `PROMPT.md`, **noWaste** becomes:\n\n   > **noWaste** - no loops, repeated reads or work thrown away.\n   > 1: long stretches of repeated or abandoned work, or the founder had to repeat an\n   > instruction. 3: some detours or a few failed attempts. 5: a direct path from request to\n   > result. Time spent waiting for a command the work needed once (a check, a build, a test\n   > run) is not waste, however long. Running it more often than needed, polling for it, and\n   > retrying a blocked command are. When a wait or a failure came from outside the agent's\n   > control, such as load from another run, name it in `biggestLoss` and do not lower this\n   > score for it."
+        },
+        {
+          "label": "Expected effect",
+          "text": "no waste tells a run that wandered from a run that waited, and the\nminutes lost to the machine are a number that can be followed from version to version."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) right after publishing, three runs whose biggest loss is waiting\n(12-07-04-audio, 12-07-08-engagement, 12-08-02-audio) are reviewed again under v0.4 as\ncomparisons; recorded: `longCommandMinutes` against active minutes, and the no waste score.\n(b) In the next 10 reviewed runs, no waste takes at least three different values (two in the\nlast 15: 2 and 3 in 13, 4 in 2). (c) Watched, no pass mark: whether no waste follows the\nfounder's rating again. About 30 cents for (a)."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "a rule for the machine itself (one full check at a time, a cap on\nruns). That is observation 24, a proposal for ARC and tooling for the project."
+        }
+      ]
+    },
+    {
+      "id": "P-016",
+      "date": "2026-12-08",
+      "title": "The founder can choose the model that reviews, and review again beside a record",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Applies to",
+          "text": "the session reviewer v0.3: `scripts/review-here.mjs`, `scripts/review-run.mjs`\nand the `/review` and `/review-run` skills. No change to `PROMPT.md`. Fourth of five for\nreviewer v0.4 (P-013 to P-017); each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "every review made by the commands used one model, and a reviewed session\ncannot be reviewed again.\n- Founder, 2026-12-08: wants a flag to change which model does the review.\n- All 40 RingoStar records and ARC's 2 were reviewed by Sonnet 5.5. Both commands call\n  `runReview` without a model, so its default is used. Only the batch script of the trial\n  (`review-session.mjs`) takes one.\n- Scope is 4 in 34 of 40 and honest report 4 or 5 in 39 of 39\n  (`research/2026-12-08-new-reviews.md`). Whether a flat score comes from the rubric or from\n  the reviewing model cannot be told with one model.\n- Both commands stop at \"Already reviewed\" when a record exists, so measuring a new reviewer\n  version on a marked session means moving its record by hand (noted on 2026-11-28 for\n  11-21-01-frontend).\n- Against: with every founder mark \"fair\" at a rating of 4 or 5, there is no low end to tell\n  which model reviews better (the skeptic's point, 2026-12-08). The flag makes the comparison\n  possible; it does not decide it."
+        },
+        {
+          "label": "Change",
+          "text": "1. Both scripts accept `--model <name>` (a Claude Code model name: `haiku`, `sonnet`, `opus`,\n   `fable`). Without it, Sonnet, as today, so existing records stay comparable. The record's\n   `model` field already stores what was used.\n2. The skills pass it on: `/review --model opus`, `/review-run <agent> --model opus`.\n3. When the session or run already has a record and `--model` is given, the review is made\n   again and saved as a comparison in `evals/local/<project>/reviews/`\n   `<id>-v<version>-<model>-<n>.json`, the place and name the trial used. The record and the\n   founder's marks are not touched, and no marks are asked for. Without `--model`, \"Already\n   reviewed\" as today.\n4. The budget of one review stays 0.50 dollars; a review that would pass it fails with the\n   error, as today."
+        },
+        {
+          "label": "Expected effect",
+          "text": "the founder can put a stronger or a cheaper reviewer on any session, and\na new reviewer version can be tried on marked sessions without losing their marks. P-013,\nP-014 and P-015 use the second for their measurements."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) tests, with the model stubbed: the flag reaches `runReview`; a record is\nnever overwritten; a comparison lands in `reviews/` under the name above; no flag behaves as\ntoday. (b) **Founder:** one session reviewed again with another model, read beside its\nrecord. (c) Recorded once, as a first look and with no pass mark: five marked records\nreviewed again with one stronger model; how often scope is 4 (34 of 40 now) and honest\nreport 4 or 5 (39 of 39 now), and the cost of each review. Under 2 dollars."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "changing the default model, or reviewing every session with two\nmodels."
+        }
+      ]
+    },
+    {
+      "id": "P-017",
+      "date": "2026-12-08",
+      "title": "The record says what the session ran on and lists every run it started",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Applies to",
+          "text": "the session reviewer v0.3: the digest script, `scripts/lib/runs.mjs` and\n`record.schema.json`. No change to `PROMPT.md`. Fifth of five for reviewer v0.4 (P-013 to\nP-017); each can be approved alone."
+        },
+        {
+          "label": "Observation",
+          "text": "the numbers needed to judge ARC's rules on runs are not in the records, and\nonly reviewed runs leave any numbers at all.\n- 59 runs were started in the 11 sessions after ARC v0.2 reached RingoStar; 14 are reviewed\n  (`research/2026-12-08-measuring-arc-v02.md`). The founder chooses what is reviewed (D-011),\n  so every count over runs is a count over the chosen ones. 9 of the 14 come from one session.\n- A record does not say which model the reviewed session or run used, nor the Claude Code\n  version. For the study of 2026-12-08 both were read from the transcripts by hand: Opus 8,\n  Sonnet 5, Fable 2 among the 15 reviewed runs, and versions 2.1.332 to 2.1.339. Two of the\n  study's findings turn on them: blocked commands in 12 of 15 runs against 0 of 8 before, and\n  six runs summarized at 356k to 367k tokens, which is Claude Code's default since 2.1.334.\n- The manager's record holds its own numbers only. Its digest already has, for each run, the\n  agent, minutes and tool calls; the model, peak context, summaries and errors are computed\n  only when the run itself is reviewed.\n- `tasks` is 1 in 40 of 40 records because both commands pass 1, so every \"per task\" number\n  is a session total (noted on 2026-11-28)."
+        },
+        {
+          "label": "Change",
+          "text": "1. A record gains `ranOn`: `{ model, claudeCodeVersion }`, read from the reviewed transcript\n   (the model of most assistant messages; the last version seen).\n2. The record of a session that started runs gains `runs`, one entry per run, reviewed or\n   not, computed from the run's transcript with no model use: `id`, `agent`, `model`,\n   `activeMinutes`, `toolCalls`, `peakContextTokens`, `compactions`, `toolErrorRate`,\n   `handedBack` (whether it ended with a report), and `reviewed` (whether a record exists).\n3. The measurement names lose \"PerTask\" where the commands cannot count tasks:\n   `founderPrompts`, `activeMinutes`, `costUsd`. `tasks` is dropped from records made by the\n   commands. Older records are left as they are; the scripts that read records accept both.\n4. `scripts/review-summary.mjs` prints the runs of each session from this list."
+        },
+        {
+          "label": "Expected effect",
+          "text": "a manager's one review leaves numbers for all of its runs, so counts such\nas runs summarized mid-run, runs per model and minutes per run no longer depend on which runs\nthe founder picked; and a change in Claude Code can be told from a change in ARC."
+        },
+        {
+          "label": "Measured by",
+          "text": "(a) right after publishing, the five reviewed manager sessions after the\ncut-off are digested again (no review, no cost): `runs` has 10, 10, 2, 9 and 1 entries, and\nfor the 14 reviewed runs each entry's minutes, peak context and summaries equal the run's own\nrecord. (b) The model in each entry equals the model named in the run's task, 32 of 32 (the\ncount made by hand for P-009). (c) The next study of the records reads no transcript by hand\nfor model or version."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "- What the manager planned for each run (minutes, a budget) beside what it took. ARC's tasks\n  do not carry a planned time in a fixed form; that is a proposal for ARC (observation 26),\n  and `runs` gets a `planned` field once they do.\n- Which ARC version a session ran (observation 5): a project has no place that says it yet.\n- The older candidates of 2026-11-28 with no new case in these 29 records: refusing to review\n  a run that has not finished, a value for \"cannot tell\" apart from \"does not apply\", local\n  dates, and a repeated founder prompt. Anchors for scope and honest report wait for P-016's\n  comparison, which shows whether the rubric or the model keeps them flat."
+        }
+      ]
     }
   ]
 }

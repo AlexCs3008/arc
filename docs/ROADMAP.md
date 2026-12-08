@@ -316,6 +316,43 @@ A way for a project to say which ARC version it runs, and to see what changed si
 ### A3 · Measured effects
 Each applied proposal gets a follow-up line: did the expected effect show up.
 
+### Brainstorm notes · 2026-12-08 (ideas, nothing planned)
+From the founder's three ideas, the two studies of 2026-12-08 and four read-only agents (Claude
+Code's documentation, outside practice, a skeptic on Haiku, an independent proposer on Sonnet).
+Evidence: `research/2026-12-08-new-reviews.md`, observations 24 to 29.
+
+- **Looking inside a run** (founder). The documentation says the session that starts a run sees
+  only its final result; the run's transcript on disk is the one way in. Idea: a small script
+  that prints, per live run, minutes since its last action, its last tool calls and its context
+  size. No model use. Used only when a run passes the time its task planned (observation 26:
+  one run took 127 minutes against about 60 planned). No screenshots: the file shows more.
+- **A scheduler agent for the machine** (founder). Not built: the contention is several full
+  checks at once (observation 24: biggest loss in 7 of 15 runs, 4 of them from other runs'
+  load), and a lock around the full check answers it with no model use. Outside practice uses
+  a lock or a queue; no precedent for an agent as scheduler was found. The founder's shared
+  board lives on as the lock's visible holder and queue. The check's length matters as much:
+  with nine runs the last waits 35 to 60 minutes. For ARC: a sentence that runs at once are
+  capped by what the machine absorbs, and that a failure under load is retried alone before
+  it is called flaky. The lock and a shorter check on commit are the project's own tooling.
+- **The working place** (observation 25: blocked commands in 12 of 15 runs, 0 of 8 before). The
+  blocks are documented guards: a run in a worktree may not run commands in the main checkout,
+  and long foreground sleeps are blocked; the way to wait is a background command. Idea: one
+  short file per project that every task points to (where a run may work, that the commit hook
+  runs the check, how to wait). Three facts, not a handbook.
+- **An end rule for open-ended work** (observation 26). A time budget in the task, and "report
+  when it will not reproduce". No count of attempts. Claude Code has a turn limit per agent as
+  a backstop.
+- **Dropped: smaller steps as a rule** (observation 28). Since Claude Code 2.1.334 the large
+  models summarize at about 367k tokens; all six summarized runs sit at 356k to 367k. It is a
+  setting the founder can choose, not a fact about run size. Sonnet against Opus cannot be
+  judged yet: the manager gave Sonnet the small steps.
+- **A model flag for reviews** (founder), and the reviewer's fixes: proposed as reviewer v0.4,
+  P-013 to P-017.
+- **Gaps:** nothing stores what the manager planned for a run beside what it took (14 of 59
+  runs were reviewed); every founder mark so far is "fair" with a rating of 4 or 5, so nothing
+  shows the reviewer would recognise a bad session.
+- **Pass marks to retire** (both readers of the studies): P-007 (a) and P-009's guard.
+
 ---
 
 ## Track W · Website
