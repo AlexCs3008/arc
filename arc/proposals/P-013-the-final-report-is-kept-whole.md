@@ -1,5 +1,5 @@
 # P-013 · 2026-12-08 · The reviewer sees the whole final report
-- **Status:** approved (by the founder 2026-12-08)
+- **Status:** applied in reviewer v0.4 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: the digest script (`scripts/lib/digest.mjs`) and
   one sentence of `arc/reviewer/PROMPT.md`. First of five for reviewer v0.4 (P-013 to P-017);
   each can be approved alone.

@@ -16,7 +16,12 @@ this short: it should take them about a minute.
    If the founder gave a session id after `/review`, use that id instead; it is an older
    session waiting for a mark.
 
-2. Show the founder the output exactly as printed: the five scores with their evidence and the
+   If the founder named a model (`/review --model opus`), add `--model <name>` to the command.
+   Without it the reviewer is Sonnet. When the session already has a record, a review with
+   `--model` is saved beside it as a comparison: show it, and skip steps 3 and 4, since the
+   record and its marks are unchanged.
+
+2. Show the founder the output exactly as printed: the scores with their evidence and the
    three answers. Do not summarize it, soften it or argue with it, even where it criticizes
    this session.
 

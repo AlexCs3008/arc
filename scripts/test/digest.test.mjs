@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync, mkdtempSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildDigest, assertLocal, measurements, estimateTokens, ownsFromRoster, ownsWithStarted } from '../lib/digest.mjs';
+import { buildDigest, assertLocal, measurements, estimateTokens, ownsFromRoster, ownsWithStarted, OUTFITTER_OWNS } from '../lib/digest.mjs';
 import { summarizeTranscript } from '../lib/transcript.mjs';
 import { runReview, scoreRow, checkReview, reviewerArgs, summaryMarkdown, SCORES } from '../lib/review.mjs';
 
@@ -43,7 +43,7 @@ test('a digest labels founder, agent and tool lines and shows errors', () => {
 test('the measurements in a digest come from the same numbers as the data file', () => {
     const s = summarizeTranscript(transcript);
     const m = buildDigest(transcript, { id: 'abc', tasks: 2 }).measurements;
-    assert.deepEqual(m, measurements(s, 2));
+    assert.deepEqual(m, { ...measurements(s, 2), reportCutChars: 0 });
     assert.equal(m.toolErrorRate, 0.333);
     assert.equal(m.founderPromptsPerTask, 0.5);
     assert.equal(m.contextAddedBeforeFirstChange, 0);
@@ -184,4 +184,80 @@ test('the digest of a run labels the manager, the founder and the report', () =>
 test('started agents are added to OWNS', () => {
     const roster = '| Agent | Owns |\n|---|---|\n| audio | the engine |\n| frontend | views |\n';
     assert.equal(ownsWithStarted('nothing', roster, ['audio', 'audio', 'hr']), 'nothing\n  audio owns: the engine\n  hr owns: not listed in the roster table');
+});
+
+// Reviewer v0.4 (P-013 to P-017).
+const at = (entry, time) => ({ ...entry, timestamp: `2026-10-22T${time}Z` });
+const handback = (text) => ({ ...call('r9', 'x9', 'SubagentHandback', { message: text }), isSidechain: true });
+const task = { type: 'user', isSidechain: true, timestamp: '2026-10-22T10:00:00Z', message: { content: 'Build it.' } };
+
+test('the final report reaches the reviewer whole; a longer one is cut and says so', () => {
+    const whole = buildDigest([task, handback(`Built. ${'y'.repeat(9000)} END`)], { id: 'r', tasks: null, run: { agent: 'audio', parent: 'm' } });
+    assert.match(whole.text, /y END\n$/);
+    assert.equal(whole.measurements.reportCutChars, 0);
+    const cut = buildDigest([task, handback('z'.repeat(13000))], { id: 'r', tasks: null, run: { agent: 'audio', parent: 'm' } });
+    assert.match(cut.text, /z \[report cut: 1000 more characters\]\n$/);
+    assert.equal(cut.measurements.reportCutChars, 1000);
+    assert.match(cut.text, / {2}reportCutChars: 1000/);
+});
+
+test('in a session, earlier reports keep their old length and only the last is kept whole', () => {
+    const session = [founder('One'), say('a1', 'p'.repeat(5000)), founder('Two'), say('a2', 'q'.repeat(5000))];
+    const { text, measurements: m } = buildDigest(session, { id: 's', tasks: null });
+    assert.match(text, /p{3000} \[\.\.\.2000 more characters\]/);
+    assert.match(text, /q{5000}\n$/);
+    assert.equal(m.reportCutChars, 0);
+});
+
+test('over budget, everything else is shortened before the final report', () => {
+    const long = [founder('Go')];
+    for (let i = 0; i < 200; i++) long.push(say(`a${i}`, 'x'.repeat(2000)), call(`c${i}`, `t${i}`, 'Bash', { command: 'ls '.repeat(60) }), result(`t${i}`, false, ''));
+    long.push(say('last', 'w'.repeat(11000)));
+    const { text, tokens, measurements: m } = buildDigest(long, { id: 'big', budgetTokens: 20000 });
+    assert.ok(tokens <= 20000, `got ${tokens}`);
+    assert.match(text, /w{11000}\n$/);
+    assert.equal(m.reportCutChars, 0);
+});
+
+test('commands longer than a minute are counted, with their minutes', () => {
+    const entries = [
+        founder('Go'),
+        at(call('m1', 't1', 'Bash', { command: 'scripts/check.sh' }), '10:01:00'),
+        at(result('t1', false, 'ok'), '10:05:00'),
+        at(call('m2', 't2', 'Bash', { command: 'ls' }), '10:05:10'),
+        at(result('t2', false, ''), '10:05:40'),
+    ];
+    const s = summarizeTranscript(entries);
+    assert.equal(s.longCommands, 1);
+    assert.equal(s.longCommandMinutes, 4);
+    assert.equal(buildDigest(entries, { id: 'w', tasks: null }).measurements.longCommandMinutes, 4);
+});
+
+test('the review commands count no tasks, so their numbers carry no "PerTask"', () => {
+    const m = measurements(summarizeTranscript(transcript), null);
+    assert.deepEqual(Object.keys(m), ['compactions', 'contextAddedBeforeFirstChange', 'peakContextTokens', 'founderPrompts', 'costUsd', 'activeMinutes', 'toolErrorRate', 'longCommands', 'longCommandMinutes']);
+    assert.equal(m.founderPrompts, 1);
+    assert.ok('founderPromptsPerTask' in measurements(summarizeTranscript(transcript), 1), 'the batch keeps its names');
+});
+
+test('a transcript says which model and Claude Code version it ran on', () => {
+    const withModel = (e, model) => ({ ...e, version: '2.1.339', message: { ...e.message, model } });
+    const s = summarizeTranscript([withModel(say('m1', 'a'), 'claude-opus-5-5'), withModel(say('m2', 'b'), 'claude-opus-5-5'), withModel(say('m3', 'c'), 'claude-haiku-5-5'), withModel(say('m4', 'd'), '<synthetic>')]);
+    assert.equal(s.model, 'claude-opus-5-5');
+    assert.equal(s.claudeCodeVersion, '2.1.339');
+    assert.equal(summarizeTranscript(transcript).model, null);
+});
+
+test('an outfitter session is judged against what its own instructions let it write', () => {
+    assert.match(ownsFromRoster('| Agent | Owns |\n|---|---|\n| audio | the engine |\n', 'outfitter'), /^in the agent it outfits: `docs\/team\/<name>\/TOOLKIT\.md`.*It may not install, run, build or clone what it finds\./);
+    assert.match(ownsFromRoster('', 'outfitter'), /mcpServers/);
+    assert.ok(OUTFITTER_OWNS.includes('INBOX.md'));
+});
+
+test('the reviewing model is the one that was asked for', () => {
+    const bin = stub({ structured_output: goodReview, total_cost_usd: 0.1 });
+    assert.equal(runReview({ digest: 'd', reviewer, bin, model: 'opus' }).model, 'opus');
+    assert.equal(runReview({ digest: 'd', reviewer, bin }).model, 'sonnet');
+    const args = reviewerArgs({ prompt: 'p', schema: '{}', model: 'opus', budgetUsd: 0.5 });
+    assert.equal(args[args.indexOf('--model') + 1], 'opus');
 });

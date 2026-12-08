@@ -1,5 +1,5 @@
 # P-016 · 2026-12-08 · The founder can choose the model that reviews, and review again beside a record
-- **Status:** approved (by the founder 2026-12-08)
+- **Status:** applied in reviewer v0.4 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: `scripts/review-here.mjs`, `scripts/review-run.mjs`
   and the `/review` and `/review-run` skills. No change to `PROMPT.md`. Fourth of five for
   reviewer v0.4 (P-013 to P-017); each can be approved alone.
@@ -41,3 +41,8 @@
   report 4 or 5 (39 of 39 now), and the cost of each review. Under 2 dollars.
 - **Not proposed here:** changing the default model, or reviewing every session with two
   models.
+- **Built differently from the text above:** the new review's digest is saved as
+  `<id>-v<version>.txt`, so the digest the record was made from is kept. The tests cover the
+  parts (the flag, the model reaching the reviewer, the comparison's name, the record left
+  alone); the two commands are not run end to end in a test, since they write into
+  `evals/local/`.

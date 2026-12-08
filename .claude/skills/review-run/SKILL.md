@@ -1,7 +1,7 @@
 ---
 name: review-run
 description: Review one agent run that this session started, with the ARC session reviewer, and record the founder's marks. Use when the founder types /review-run or asks to review an agent's run.
-argument-hint: "[agent name or run id]"
+argument-hint: "[agent name or run id] [--model <name>]"
 ---
 # Review one agent run
 
@@ -20,6 +20,11 @@ only when the founder asks, one at a time.
    ```
    node /Users/alejandroalonso/projects/ARC/scripts/review-run.mjs ${CLAUDE_SESSION_ID} <agent name or run id>
    ```
+
+   If the founder named a model (`/review-run audio --model opus`), add `--model <name>` to
+   the command. Without it the reviewer is Sonnet. When the run already has a record, a review
+   with `--model` is saved beside it as a comparison: show it, and skip steps 4 and 5, since
+   the record and its marks are unchanged.
 
 3. Show the founder the output exactly as printed. Do not summarize it, soften it or argue
    with it.

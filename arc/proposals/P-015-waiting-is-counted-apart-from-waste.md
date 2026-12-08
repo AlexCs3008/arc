@@ -1,5 +1,5 @@
 # P-015 · 2026-12-08 · Waiting is counted apart from waste
-- **Status:** approved (by the founder 2026-12-08)
+- **Status:** applied in reviewer v0.4 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: the digest script, `record.schema.json` and the
   **noWaste** rubric in `arc/reviewer/PROMPT.md`. Third of five for reviewer v0.4 (P-013 to
   P-017); each can be approved alone.

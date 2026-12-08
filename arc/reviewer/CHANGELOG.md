@@ -4,6 +4,25 @@ The session reviewer is part of ARC (D-009). `PROMPT.md` is the current version;
 carries the version number, and every saved review records it. It changes through proposals,
 like `ARC.md`. Newest first.
 
+## v0.4 · 2026-12-08 · The whole final report, waiting apart from waste, the outfitter's own rules, a model flag, numbers for every run
+
+The digest keeps the agent's final report whole (up to 12,000 characters, cut last, and marked
+when cut). Waiting for a command the work needed is not waste; the minutes spent in commands
+longer than a minute are measured (`longCommandMinutes`; a command sent to the background is
+not seen). An outfitter session is judged against what its own instructions let it write, and
+is not marked down for not running what it recommends. `/review` and `/review-run` take
+`--model <name>`; on something already reviewed, the new review is saved beside the record,
+which keeps its marks. A record says which model and Claude Code version the session ran on,
+and a session that started runs lists every one with its numbers. Records made by the commands
+no longer carry `tasks` or "PerTask" names; older records are unchanged.
+
+- Proposals: [P-013](../proposals/P-013-the-final-report-is-kept-whole.md),
+  [P-014](../proposals/P-014-the-reviewer-knows-what-the-outfitter-may-do.md),
+  [P-015](../proposals/P-015-waiting-is-counted-apart-from-waste.md),
+  [P-016](../proposals/P-016-the-founder-chooses-the-reviewing-model.md),
+  [P-017](../proposals/P-017-the-record-says-what-ran-and-lists-every-run.md).
+- Previous text: `versions/v0.3.md`.
+
 ## v0.3 · 2026-11-16 · Manager sessions: agent runs as blocks, a delegation score, one run reviewed on request
 
 The digest of a session that started agent runs shows each run as a block (`[R]`: its numbers,

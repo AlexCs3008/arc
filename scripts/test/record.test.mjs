@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, markRecord, renderRecord, projectSet, reviewsDirFor } from '../lib/record.mjs';
+import { matchesSchema, findTranscript, cutAtReview, findRecord, saveNewRecord, saveComparison, takeModel, markRecord, renderRecord, projectSet, reviewsDirFor } from '../lib/record.mjs';
 import { buildDigest } from '../lib/digest.mjs';
 import { SCORES } from '../lib/review.mjs';
-import { loadRuns, pickRun } from '../lib/runs.mjs';
+import { loadRuns, pickRun, runList } from '../lib/runs.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../../arc/reviewer/record.schema.json', import.meta.url), 'utf8'));
 const record = () => ({
@@ -160,4 +160,59 @@ test("ARC's own records go to docs/reviews; another project's stay in ARC, out o
     assert.equal(reviewsDirFor('/home/me/ARC', arc), '/home/me/ARC/docs/reviews');
     assert.equal(reviewsDirFor('/home/me/REA projects/ringo_star', arc), '/home/me/ARC/evals/local/ringostar/records');
     assert.equal(projectSet('/home/me/REA projects/ringo_star/'), 'ringostar');
+});
+
+// Reviewer v0.4 (P-016, P-017).
+const v04 = () => ({
+    ...record(),
+    reviewerVersion: '0.4',
+    ranOn: { model: 'claude-opus-5-5', claudeCodeVersion: '2.1.339' },
+    measurements: { compactions: 0, contextAddedBeforeFirstChange: null, peakContextTokens: 9, founderPrompts: 2, costUsd: null, activeMinutes: 3, toolErrorRate: 0, longCommands: 1, longCommandMinutes: 4, reportCutChars: 0 },
+});
+
+test('a v0.4 record says what the session ran on; an old record still matches', () => {
+    assert.deepEqual(matchesSchema(v04(), schema), []);
+    assert.deepEqual(matchesSchema(record(), schema), []);
+    const bad = v04();
+    bad.ranOn = { model: 7 };
+    bad.measurements.tasksPerHour = 1;
+    assert.deepEqual(matchesSchema(bad, schema).sort(), ['record.measurements.tasksPerHour: not in the schema', 'record.ranOn.claudeCodeVersion: missing', 'record.ranOn.model: expected string or null, found integer']);
+});
+
+test('--model is taken out of the arguments, wherever it stands', () => {
+    assert.deepEqual(takeModel(['abc', 'audio']), { args: ['abc', 'audio'], model: null });
+    assert.deepEqual(takeModel(['abc', '--model', 'opus', 'audio']), { args: ['abc', 'audio'], model: 'opus' });
+    assert.deepEqual(takeModel(['--model', 'haiku']), { args: [], model: 'haiku' });
+    assert.throws(() => takeModel(['abc', '--model']), /needs a name/);
+});
+
+test('a second review is saved beside the record and never over it', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'arc-cmp-'));
+    const records = join(dir, 'records');
+    const path = saveNewRecord(records, { ...record(), founder: { rating: 5, fair: 'fair', note: '', markedAt: '2026-12-08' } });
+    const before = readFileSync(path, 'utf8');
+    const first = saveComparison(join(dir, 'reviews'), 'abc-123'.slice(0, 8), 'opus', v04());
+    const second = saveComparison(join(dir, 'reviews'), 'abc-123'.slice(0, 8), 'opus', v04());
+    assert.match(first, /reviews\/abc-123-v0\.4-opus-1\.json$/);
+    assert.match(second, /reviews\/abc-123-v0\.4-opus-2\.json$/);
+    assert.equal(readFileSync(path, 'utf8'), before);
+    assert.deepEqual(readdirSync(records).length, 1);
+});
+
+test('a session that started runs lists every one, reviewed or not', () => {
+    const summary = (over) => ({ model: 'claude-sonnet-5-5', activeMinutes: 12, toolCalls: 40, toolErrors: 2, peakContextTokens: 150000, compactions: 0, ...over });
+    const runs = [
+        { id: 'aaaa1111', agentId: 'aaaa1111bbbb', agent: 'audio', report: 'Built.', summary: summary({}) },
+        { id: 'cccc2222', agentId: 'cccc2222dddd', agent: 'frontend', report: null, summary: summary({ model: 'claude-opus-5-5', compactions: 1 }) },
+        { id: 'eeee3333', agentId: 'eeee3333ffff', agent: 'release', report: null, summary: summary({ toolCalls: 0, toolErrors: 0 }) },
+    ];
+    const parent = [{ type: 'user', origin: { kind: 'peer', from: 'cccc2222dddd' }, message: { content: '' } }];
+    const list = runList(runs, parent, (r) => r.agent === 'audio');
+    assert.deepEqual(list[0], { id: 'aaaa1111', agent: 'audio', model: 'claude-sonnet-5-5', activeMinutes: 12, toolCalls: 40, peakContextTokens: 150000, compactions: 0, toolErrorRate: 0.05, handedBack: true, reviewed: true });
+    assert.deepEqual(list.map((r) => [r.handedBack, r.reviewed, r.toolErrorRate]), [[true, true, 0.05], [true, false, 0.05], [false, false, 0]]);
+    const r = { ...v04(), runs: list };
+    assert.deepEqual(matchesSchema(r, schema), []);
+    const printed = renderRecord(r);
+    assert.match(printed, /Runs it started:\n {2}aaaa1111 audio · claude-sonnet-5-5 · 12 minutes, peak 150k tokens, 0 summarized · reviewed\n {2}cccc2222 frontend · claude-opus-5-5 · 12 minutes, peak 150k tokens, 1 summarized\n {2}eeee3333 release .* no report\n/);
+    assert.ok(!renderRecord(v04()).includes('Runs it started'));
 });

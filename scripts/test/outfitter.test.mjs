@@ -36,3 +36,13 @@ test('the user-level agent, where present, is a link to this file', () => {
     assert.ok(lstatSync(link).isSymbolicLink(), `${link} is a copy; it should be a link`);
     assert.equal(realpathSync(link), realpathSync(agentPath));
 });
+
+test('what the reviewer is told the outfitter may write is what its instructions say (P-014)', async () => {
+    const { OUTFITTER_OWNS } = await import('../lib/digest.mjs');
+    for (const named of ['TOOLKIT.md', 'docs/team/<name>/toolkit/', 'Reads at start', 'mcpServers', 'INBOX.md']) {
+        assert.ok(OUTFITTER_OWNS.includes(named), `the reviewer's line names ${named}`);
+        assert.ok(agent.includes(named), `outfitter.md still names ${named}`);
+    }
+    assert.match(agent, /Commit your files through the hook/);
+    assert.match(agent, /Recommend; never install\. Never run, build, import or clone/);
+});

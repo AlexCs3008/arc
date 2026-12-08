@@ -58,6 +58,15 @@ project in `evals/local/<project>/records/` here (D-019); `scripts/mark-review.m
 founder's rating, fairness mark and note (D-010). Transcripts are read through `loadTranscript`,
 which drops attempts the founder resubmitted.
 
+Reviewer v0.4 (P-013 to P-017). The digest keeps the final report whole up to 12,000 characters
+and shortens everything else first. `summarizeTranscript` also returns the model, the Claude Code
+version and the minutes spent in commands longer than a minute. A record carries `ranOn`, and
+the record of a session that started runs carries `runs`, one line of numbers per run
+(`runList`). `--model <name>` on either command chooses the reviewing model; on something that
+already has a record, the new review is saved in `evals/local/<project>/reviews/` and the record
+is left alone. An outfitter session's `OWNS` comes from `OUTFITTER_OWNS`, which a test keeps in
+step with `arc/outfitter/outfitter.md`.
+
 Agent runs (reviewer v0.3). Claude Code saves each agent a session starts under that session:
 `<session id>/subagents/agent-<id>.jsonl` with a `.meta.json` naming the agent and the tool
 call that started it (code.claude.com/docs/en/sub-agents, read 2026-11-16).

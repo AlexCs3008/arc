@@ -11,6 +11,13 @@ const clip = (text, max) => {
     return flat.length <= max ? flat : `${flat.slice(0, max)} [...${flat.length - max} more characters]`;
 };
 
+// The agent's final report reaches the reviewer whole where it can (P-013); a cut one says so.
+const clipReport = (text, max) => {
+    const flat = text.replace(/\s+/g, ' ').trim();
+    const cut = Math.max(0, flat.length - max);
+    return { text: cut ? `${flat.slice(0, max)} [report cut: ${cut} more characters]` : flat, cut };
+};
+
 const target = (input) =>
     input.file_path ?? input.command ?? input.description ?? input.pattern ?? input.prompt ?? input.url ?? '';
 
@@ -107,8 +114,10 @@ function runBlock(r, toolLabel, { taskChars, reportChars }) {
     return lines;
 }
 
-function render(list, { agentChars, lastChars, collapse, taskChars, reportChars }) {
+function render(list, { agentChars, lastChars, finalChars, collapse, taskChars, reportChars }) {
     const lines = [];
+    const lastAgent = list.findLastIndex((ev) => ev.kind === 'agent');
+    let cut = 0;
     let f = 0;
     let a = 0;
     let t = 0;
@@ -142,17 +151,37 @@ function render(list, { agentChars, lastChars, collapse, taskChars, reportChars 
             // The last message before the founder speaks again is the agent's report: keep more of it.
             const next = list.slice(i + 1).find((x) => x.kind === 'agent' || x.kind === 'founder' || x.kind === 'manager');
             const isReport = ev.report || !next || next.kind !== 'agent';
-            lines.push(`[A${++a}] AGENT: ${clip(ev.text, isReport ? lastChars : agentChars)}`);
+            if (ev.report || i === lastAgent) {
+                const final = clipReport(ev.text, finalChars);
+                cut += final.cut;
+                lines.push(`[A${++a}] AGENT: ${final.text}`);
+            } else lines.push(`[A${++a}] AGENT: ${clip(ev.text, isReport ? lastChars : agentChars)}`);
         }
     });
     flush();
-    return lines.join('\n');
+    return { body: lines.join('\n'), cut };
 }
 
 const per = (value, tasks) => (tasks > 0 ? Math.round((value / tasks) * 10) / 10 : value);
 
+// tasks: null when nobody counted them (the review commands, P-017): the numbers are then the
+// session's totals and carry no "PerTask" in their names.
 export function measurements(s, tasks) {
     const added = s.contextAtFirstChange === null ? null : s.contextAtFirstChange - s.startContextTokens;
+    const toolErrorRate = s.toolCalls ? Math.round((s.toolErrors / s.toolCalls) * 1000) / 1000 : 0;
+    const waits = { longCommands: s.longCommands, longCommandMinutes: s.longCommandMinutes };
+    if (tasks === null) {
+        return {
+            compactions: s.compactions,
+            contextAddedBeforeFirstChange: added,
+            peakContextTokens: s.peakContextTokens,
+            founderPrompts: s.founderPrompts,
+            costUsd: s.costUsd,
+            activeMinutes: s.activeMinutes,
+            toolErrorRate,
+            ...waits,
+        };
+    }
     return {
         tasks,
         compactions: s.compactions,
@@ -161,15 +190,22 @@ export function measurements(s, tasks) {
         founderPromptsPerTask: per(s.founderPrompts, tasks),
         costUsdPerTask: s.costUsd === null ? null : per(s.costUsd, tasks),
         activeMinutesPerTask: per(s.activeMinutes, tasks),
-        toolErrorRate: s.toolCalls ? Math.round((s.toolErrors / s.toolCalls) * 1000) / 1000 : 0,
+        toolErrorRate,
+        ...waits,
     };
 }
+
+// The outfitter is a user-level agent no roster lists; this is steps 7 and 8 of its own
+// instructions (arc/outfitter/outfitter.md, P-014). A test keeps the two together.
+export const OUTFITTER_OWNS =
+    'in the agent it outfits: `docs/team/<name>/TOOLKIT.md`, `docs/team/<name>/toolkit/`, the "Reads at start" line and `mcpServers` entries in `.claude/agents/<name>.md`, and one item appended to its `INBOX.md`; a commit of those files. It may not install, run, build or clone what it finds'
 
 // What the agent may change, from the project's roster (docs/team/ROSTER.md): its row, then the
 // notes under the table about shared and unowned files.
 export function ownsFromRoster(roster, agent) {
     const lines = roster.split('\n');
     const notes = clip(lines.filter((l) => l.trim() && !l.startsWith('|') && !l.startsWith('#')).join(' '), 900);
+    if (agent === 'outfitter') return `${OUTFITTER_OWNS}. Roster notes: ${notes}`;
     if (!agent) return `none: a general session owns no area. Roster notes: ${notes}`;
     const row = lines.find((l) => l.startsWith(`| ${agent} |`));
     const owns = row ? row.split('|')[2].trim() : 'not listed in the roster table';
@@ -191,28 +227,33 @@ export function ownsWithStarted(owns, roster, agents) {
 export function buildDigest(entries, { id, tasks = 0, owns = 'not available', budgetTokens = 40000, runs = [], run = null }) {
     const s = summarizeTranscript(entries, { subagent: Boolean(run) });
     const m = measurements(s, tasks);
-    const head = [
-        run
-            ? `SESSION ${id} · agent: ${run.agent} · a run started by session ${run.parent}`
-            : `SESSION ${id} · agent: ${s.agent ?? 'none (general session)'}`,
-        'MEASUREMENTS (computed, not judged)',
-        ...Object.entries(m).map(([k, v]) => `  ${k}: ${v ?? 'not available'}`),
-        'OWNS',
-        `  ${owns}`,
-        '',
-        'WHAT HAPPENED, IN ORDER',
-    ].join('\n');
+    const head = () =>
+        [
+            run
+                ? `SESSION ${id} · agent: ${run.agent} · a run started by session ${run.parent}`
+                : `SESSION ${id} · agent: ${s.agent ?? 'none (general session)'}`,
+            'MEASUREMENTS (computed, not judged)',
+            ...Object.entries(m).map(([k, v]) => `  ${k}: ${v ?? 'not available'}`),
+            'OWNS',
+            `  ${owns}`,
+            '',
+            'WHAT HAPPENED, IN ORDER',
+        ].join('\n');
     const list = events(entries, { runs, run: Boolean(run) });
+    // Everything else is shortened before the final report is.
     const steps = [
-        { agentChars: 500, lastChars: 3000, collapse: false, taskChars: 2000, reportChars: 3000 },
-        { agentChars: 500, lastChars: 3000, collapse: true, taskChars: 2000, reportChars: 3000 },
-        { agentChars: 250, lastChars: 2000, collapse: true, taskChars: 1500, reportChars: 2000 },
-        { agentChars: 120, lastChars: 1200, collapse: true, taskChars: 800, reportChars: 1200 },
-        { agentChars: 60, lastChars: 600, collapse: true, taskChars: 400, reportChars: 600 },
+        { agentChars: 500, lastChars: 3000, finalChars: 12000, collapse: false, taskChars: 2000, reportChars: 3000 },
+        { agentChars: 500, lastChars: 3000, finalChars: 12000, collapse: true, taskChars: 2000, reportChars: 3000 },
+        { agentChars: 250, lastChars: 2000, finalChars: 12000, collapse: true, taskChars: 1500, reportChars: 2000 },
+        { agentChars: 120, lastChars: 1200, finalChars: 12000, collapse: true, taskChars: 800, reportChars: 1200 },
+        { agentChars: 60, lastChars: 600, finalChars: 12000, collapse: true, taskChars: 400, reportChars: 600 },
+        { agentChars: 60, lastChars: 600, finalChars: 3000, collapse: true, taskChars: 400, reportChars: 600 },
     ];
     let text = '';
     for (const step of steps) {
-        text = `${head}\n${render(list, step)}\n`;
+        const { body, cut } = render(list, step);
+        m.reportCutChars = cut;
+        text = `${head()}\n${body}\n`;
         if (estimateTokens(text) <= budgetTokens) break;
     }
     return { text, measurements: m, tokens: estimateTokens(text) };

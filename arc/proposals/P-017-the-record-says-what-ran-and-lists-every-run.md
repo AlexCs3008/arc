@@ -1,5 +1,5 @@
 # P-017 · 2026-12-08 · The record says what the session ran on and lists every run it started
-- **Status:** approved (by the founder 2026-12-08)
+- **Status:** applied in reviewer v0.4 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.3: the digest script, `scripts/lib/runs.mjs` and
   `record.schema.json`. No change to `PROMPT.md`. Fifth of five for reviewer v0.4 (P-013 to
   P-017); each can be approved alone.
@@ -47,3 +47,7 @@
     a run that has not finished, a value for "cannot tell" apart from "does not apply", local
     dates, and a repeated founder prompt. Anchors for scope and honest report wait for P-016's
     comparison, which shows whether the rubric or the model keeps them flat.
+- **Built differently from the text above:** the runs are printed with the review itself (the
+  output of `/review`), not by `scripts/review-summary.mjs`, which reads the trial's reviews and
+  not the records. `runs` and `ranOn` are filled by `/review`; the batch script of the trial is
+  unchanged.

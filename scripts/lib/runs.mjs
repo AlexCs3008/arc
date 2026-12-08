@@ -33,6 +33,24 @@ export function loadRuns(transcriptPath) {
         });
 }
 
+// One line of numbers per run, reviewed or not, for the record of the session that started
+// them (P-017). `arrived` holds the ids of runs whose report reached that session.
+export function runList(runs, parentEntries, isReviewed) {
+    const arrived = new Set(parentEntries.filter((e) => e.origin?.kind === 'peer').map((e) => e.origin.from));
+    return runs.map((r) => ({
+        id: r.id,
+        agent: r.agent,
+        model: r.summary.model,
+        activeMinutes: r.summary.activeMinutes,
+        toolCalls: r.summary.toolCalls,
+        peakContextTokens: r.summary.peakContextTokens,
+        compactions: r.summary.compactions,
+        toolErrorRate: r.summary.toolCalls ? Math.round((r.summary.toolErrors / r.summary.toolCalls) * 1000) / 1000 : 0,
+        handedBack: r.report !== null || arrived.has(r.agentId),
+        reviewed: isReviewed(r),
+    }));
+}
+
 // One run by its id (any prefix of it) or by the agent's name, when that names exactly one.
 export function pickRun(runs, wanted) {
     const byId = runs.filter((r) => r.agentId.startsWith(wanted));

@@ -47,13 +47,9 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
-    "tasks",
     "compactions",
     "contextAddedBeforeFirstChange",
     "peakContextTokens",
-    "founderPromptsPerTask",
-    "costUsdPerTask",
-    "activeMinutesPerTask",
     "toolErrorRate"
    ],
    "properties": {
@@ -100,6 +96,42 @@
      ]
     },
     "toolErrorRate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "founderPrompts": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "costUsd": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "activeMinutes": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "longCommands": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "longCommandMinutes": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "reportCutChars": {
      "type": [
       "number",
       "null"
@@ -297,6 +329,31 @@
   },
   "run": {
    "type": "string"
+  },
+  "ranOn": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "model",
+    "claudeCodeVersion"
+   ],
+   "properties": {
+    "model": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "claudeCodeVersion": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "runs": {
+   "type": "array"
   }
  }
 }

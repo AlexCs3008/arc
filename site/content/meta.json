@@ -89,31 +89,31 @@
     },
     {
       "path": "arc/proposals/P-013-the-final-report-is-kept-whole.md",
-      "sha256": "2d1fe3304642"
+      "sha256": "1e6416ca7d18"
     },
     {
       "path": "arc/proposals/P-014-the-reviewer-knows-what-the-outfitter-may-do.md",
-      "sha256": "dc7b386add07"
+      "sha256": "bd0f7ffab5ff"
     },
     {
       "path": "arc/proposals/P-015-waiting-is-counted-apart-from-waste.md",
-      "sha256": "3629300b72c3"
+      "sha256": "2025d7a9f298"
     },
     {
       "path": "arc/proposals/P-016-the-founder-chooses-the-reviewing-model.md",
-      "sha256": "9e7877df33af"
+      "sha256": "60989523f3b1"
     },
     {
       "path": "arc/proposals/P-017-the-record-says-what-ran-and-lists-every-run.md",
-      "sha256": "601549982f0e"
+      "sha256": "9ea82202c233"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",
-      "sha256": "361f9933790c"
+      "sha256": "e2739d7249da"
     },
     {
       "path": "arc/reviewer/PROMPT.md",
-      "sha256": "2a7e94c9e723"
+      "sha256": "4347c4b08ffa"
     },
     {
       "path": "arc/reviewer/versions/v0.1.md",
@@ -122,6 +122,10 @@
     {
       "path": "arc/reviewer/versions/v0.2.md",
       "sha256": "bea7903a6c46"
+    },
+    {
+      "path": "arc/reviewer/versions/v0.3.md",
+      "sha256": "2a7e94c9e723"
     },
     {
       "path": "arc/versions/v0.1.md",

@@ -548,9 +548,12 @@
       "id": "P-013",
       "date": "2026-12-08",
       "title": "The reviewer sees the whole final report",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-08)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in reviewer v0.4 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "reviewer",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Applies to",
@@ -582,9 +585,12 @@
       "id": "P-014",
       "date": "2026-12-08",
       "title": "The reviewer is told what the outfitter may write and may not run",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-08)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in reviewer v0.4 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "reviewer",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Applies to",
@@ -620,9 +626,12 @@
       "id": "P-015",
       "date": "2026-12-08",
       "title": "Waiting is counted apart from waste",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-08)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in reviewer v0.4 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "reviewer",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Applies to",
@@ -654,9 +663,12 @@
       "id": "P-016",
       "date": "2026-12-08",
       "title": "The founder can choose the model that reviews, and review again beside a record",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-08)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in reviewer v0.4 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "reviewer",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Applies to",
@@ -681,6 +693,10 @@
         {
           "label": "Not proposed here",
           "text": "changing the default model, or reviewing every session with two\nmodels."
+        },
+        {
+          "label": "Built differently from the text above",
+          "text": "the new review's digest is saved as\n`<id>-v<version>.txt`, so the digest the record was made from is kept. The tests cover the\nparts (the flag, the model reaching the reviewer, the comparison's name, the record left\nalone); the two commands are not run end to end in a test, since they write into\n`evals/local/`."
         }
       ]
     },
@@ -688,9 +704,12 @@
       "id": "P-017",
       "date": "2026-12-08",
       "title": "The record says what the session ran on and lists every run it started",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-08)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in reviewer v0.4 (approved by the founder 2026-12-08)",
+      "appliedIn": {
+        "product": "reviewer",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Applies to",
@@ -715,6 +734,10 @@
         {
           "label": "Not proposed here",
           "text": "- What the manager planned for each run (minutes, a budget) beside what it took. ARC's tasks\n  do not carry a planned time in a fixed form; that is a proposal for ARC (observation 26),\n  and `runs` gets a `planned` field once they do.\n- Which ARC version a session ran (observation 5): a project has no place that says it yet.\n- The older candidates of 2026-11-28 with no new case in these 29 records: refusing to review\n  a run that has not finished, a value for \"cannot tell\" apart from \"does not apply\", local\n  dates, and a repeated founder prompt. Anchors for scope and honest report wait for P-016's\n  comparison, which shows whether the rubric or the model keeps them flat."
+        },
+        {
+          "label": "Built differently from the text above",
+          "text": "the runs are printed with the review itself (the\noutput of `/review`), not by `scripts/review-summary.mjs`, which reads the trial's reviews and\nnot the records. `runs` and `ranOn` are filled by `/review`; the batch script of the trial is\nunchanged."
         }
       ]
     }

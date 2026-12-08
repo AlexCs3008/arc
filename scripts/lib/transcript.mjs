@@ -3,6 +3,7 @@
 
 const CHANGE_TOOLS = new Set(['Edit', 'Write', 'NotebookEdit']);
 const IDLE_MS = 5 * 60 * 1000;
+const LONG_COMMAND_MS = 60 * 1000;
 
 const contextOf = (u) =>
     (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
@@ -16,10 +17,16 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
     let toolErrors = 0;
     const times = [];
     const messages = new Map();
+    const models = new Map();
+    const started = new Map();
     const tools = [];
+    let version = null;
+    let longCommands = 0;
+    let longMs = 0;
 
     for (const e of entries) {
         if (e.timestamp) times.push(Date.parse(e.timestamp));
+        if (e.version) version = e.version;
         if (e.type === 'agent-setting') agent = e.agentSetting ?? agent;
         else if (e.type === 'cost-state') cost = e;
         else if (e.type === 'system' && e.subtype === 'compact_boundary') compactions++;
@@ -28,14 +35,25 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
             const content = e.message?.content;
             if (Array.isArray(content) && content.some((c) => c.type === 'tool_result')) {
                 toolErrors += content.filter((c) => c.type === 'tool_result' && c.is_error).length;
+                // A command sent to the background returns at once, so its wait is not seen here.
+                for (const c of content) {
+                    const took = Date.parse(e.timestamp) - started.get(c.tool_use_id);
+                    if (took > LONG_COMMAND_MS) {
+                        longCommands++;
+                        longMs += took;
+                    }
+                }
             } else if (!e.isMeta && (e.promptSource === 'typed' || e.origin?.kind === 'human')) {
                 founderPrompts++;
             }
         } else if (e.type === 'assistant') {
             const m = e.message ?? {};
             if (m.usage) messages.set(m.id, m.usage);
+            if (m.model && m.model !== '<synthetic>') models.set(m.id, m.model);
             for (const c of m.content ?? []) {
-                if (c.type === 'tool_use') tools.push({ name: c.name, input: c.input ?? {}, usage: m.usage });
+                if (c.type !== 'tool_use') continue;
+                tools.push({ name: c.name, input: c.input ?? {}, usage: m.usage });
+                started.set(c.id, Date.parse(e.timestamp));
             }
         }
     }
@@ -53,9 +71,16 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
         new Set(list.filter((t) => names.has(t.name) && t.input.file_path).map((t) => t.input.file_path));
     const READ = new Set(['Read']);
     const usages = [...messages.values()];
+    const modelCounts = new Map();
+    for (const name of models.values()) modelCounts.set(name, (modelCounts.get(name) ?? 0) + 1);
+    const model = [...modelCounts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 
     return {
         agent,
+        model,
+        claudeCodeVersion: version,
+        longCommands,
+        longCommandMinutes: Math.round(longMs / 60000),
         startMs: times[0] ?? null,
         endMs: times[times.length - 1] ?? null,
         activeMinutes: Math.round(activeMs / 60000),

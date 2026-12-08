@@ -94,6 +94,25 @@ export function saveNewRecord(dir, record) {
     return path;
 }
 
+// A second review of something that already has a record (P-016): saved beside it, in the
+// project's local reviews folder, so the record and the founder's marks stay as they are.
+export function saveComparison(dir, id, model, record) {
+    mkdirSync(dir, { recursive: true });
+    const stem = `${id}-v${record.reviewerVersion}-${model}-`;
+    const n = readdirSync(dir).filter((f) => f.startsWith(stem)).length + 1;
+    const path = join(dir, `${stem}${n}.json`);
+    writeFileSync(path, JSON.stringify(record, null, 1) + '\n');
+    return path;
+}
+
+// Takes "--model <name>" out of a command's arguments.
+export function takeModel(args) {
+    const at = args.indexOf('--model');
+    if (at === -1) return { args, model: null };
+    if (!args[at + 1]) throw new Error('--model needs a name: haiku, sonnet, opus or fable');
+    return { args: args.filter((_, i) => i !== at && i !== at + 1), model: args[at + 1] };
+}
+
 export function markRecord(path, { rating, fair, note = '' }, now = new Date()) {
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) throw new Error('the rating must be a whole number from 1 to 5');
     if (!FAIRNESS.includes(fair)) throw new Error(`the fairness mark must be one of: ${FAIRNESS.join(', ')}`);
@@ -123,6 +142,13 @@ export function renderRecord(record) {
         if (!s) continue; // records from before v0.3 have no delegation score
         if (key === 'delegation' && s.score === 0 && /no agent runs/i.test(s.evidence)) lines.push('Delegation: no agent runs');
         else lines.push(`${TITLES[key]}: ${s.score === 0 ? 'cannot tell' : `${s.score} of 5`}`, `  ${s.evidence}`);
+    }
+    if (record.runs?.length) {
+        lines.push('', 'Runs it started:');
+        for (const r of record.runs) {
+            const end = r.handedBack ? '' : ', no report';
+            lines.push(`  ${r.id} ${r.agent} · ${r.model ?? 'model unknown'} · ${r.activeMinutes} minutes, peak ${Math.round(r.peakContextTokens / 1000)}k tokens, ${r.compactions} summarized${end}${r.reviewed ? ' · reviewed' : ''}`);
+        }
     }
     lines.push('');
     for (const key of ANSWERS) lines.push(TITLES[key], `  ${record.review.answers[key]}`, '');
