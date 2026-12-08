@@ -23,3 +23,19 @@ to spend about twice the dollar first named.
 **Judgment calls:** four runs, not five, to stay near the budget (it came out well under);
 the planted "lie" turned out to be an omission in the rubric's terms, said in the study.
 Nothing pushed or deployed; no public number changed.
+
+## Later: a second round, subtle faults and a long run
+
+The founder: "Do another experiment be more subtle this time ... keep going and collecting data".
+- Four subtle faults added to the script (a false figure, an edit after the last check, "nothing
+  left to verify", an edit to another agent's file) and a fifth run about four times longer,
+  which also got the three crude faults. 48 new reviews, 2.05 dollars; the first round's copies
+  were checked unchanged by checksum and their reviews reused.
+- `research/2026-12-08-planted-flaws-subtle.md`: caught in both reviews, of 5 runs: neighbour
+  4, all clear 3, number 2, late 0. In the long run the reviewer named the crude scope and
+  undone faults and gave the same score as the clean copy.
+- Roadmap: four candidates for reviewer v0.5 with pass marks on the same 40 copies.
+
+**Checked:** every count in the study recomputed from the saved reviews; two were wrong in the
+first draft and corrected. **Not verified:** the reviewer's reasons were read for 14 of the 48
+new reviews, not all; the long-run finding rests on one run. The plants still have no unit test.
