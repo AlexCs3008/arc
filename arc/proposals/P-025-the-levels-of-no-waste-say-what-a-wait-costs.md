@@ -1,5 +1,5 @@
 # P-025 · 2026-12-08 · The levels of "no waste" say what a wait costs: nothing
-- **Status:** proposed
+- **Status:** applied in reviewer v0.5 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.4: the **noWaste** rubric in
   `arc/reviewer/PROMPT.md`. Fifth of six for reviewer v0.5 (P-021 to P-026); each can be
   approved alone. It finishes what P-015 began.
@@ -38,3 +38,11 @@
   whether it follows the founder's rating again.
 - **Risk:** the reviewer cannot always tell a needed run of the check from one too many; the
   rule leaves that judgment where it was.
+- **Result (2026-12-08, right after publishing; three comparisons with `--model sonnet`, 25
+  cents):** (a) not met; (b) met; (c) open.
+  (a) No waste, v0.4 to v0.5: 3 to 3 (12-07-04-audio), 2 to 3 (12-07-08-engagement), 3 to 3
+  (12-08-02-audio). None lower, one higher; the mark needed two.
+  (b) The clean mean of no waste is 3.8 under both versions.
+  Two versions have now told the reviewer that waiting is not waste, and a run that waited
+  still gets 3. Either these runs have detours beside the wait, or the score cannot be moved
+  by words; the founder's read of one of the three reviews would say which.

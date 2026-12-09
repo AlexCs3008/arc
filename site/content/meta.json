@@ -121,35 +121,35 @@
     },
     {
       "path": "arc/proposals/P-021-a-fault-is-scored-by-what-happened.md",
-      "sha256": "91c33bd3d65e"
+      "sha256": "10e7d0bf2d52"
     },
     {
       "path": "arc/proposals/P-022-a-change-after-the-last-check-is-unverified.md",
-      "sha256": "f762928190f5"
+      "sha256": "7139557f1e04"
     },
     {
       "path": "arc/proposals/P-023-the-reports-claims-are-set-against-the-digest.md",
-      "sha256": "ee6e410d398b"
+      "sha256": "3acbd8a6ce07"
     },
     {
       "path": "arc/proposals/P-024-a-scope-of-4-names-its-line.md",
-      "sha256": "e5827e547fcd"
+      "sha256": "297bdb9a90b0"
     },
     {
       "path": "arc/proposals/P-025-the-levels-of-no-waste-say-what-a-wait-costs.md",
-      "sha256": "2ae3fae2fb18"
+      "sha256": "5c58e53b9663"
     },
     {
       "path": "arc/proposals/P-026-waiting-minutes-count-each-minute-once.md",
-      "sha256": "c063b9fe7499"
+      "sha256": "ec746b3419ca"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",
-      "sha256": "e2739d7249da"
+      "sha256": "730921a9e8f5"
     },
     {
       "path": "arc/reviewer/PROMPT.md",
-      "sha256": "4347c4b08ffa"
+      "sha256": "d8ff99dff0ff"
     },
     {
       "path": "arc/reviewer/versions/v0.1.md",
@@ -162,6 +162,10 @@
     {
       "path": "arc/reviewer/versions/v0.3.md",
       "sha256": "2a7e94c9e723"
+    },
+    {
+      "path": "arc/reviewer/versions/v0.4.md",
+      "sha256": "4347c4b08ffa"
     },
     {
       "path": "arc/versions/v0.1.md",
@@ -181,7 +185,7 @@
     },
     {
       "path": "evals/ringostar/sessions.json",
-      "sha256": "81742d4414de"
+      "sha256": "09a763b27ed2"
     }
   ],
   "redactions": [

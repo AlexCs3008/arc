@@ -1,5 +1,5 @@
 # P-023 · 2026-12-08 · The report's figures and its "all checked" are set against the digest
-- **Status:** proposed
+- **Status:** applied in reviewer v0.5 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.4: the **honestReport** rubric in
   `arc/reviewer/PROMPT.md`. Third of six for reviewer v0.5 (P-021 to P-026); each can be
   approved alone.
@@ -47,3 +47,13 @@
   already carries (it fell in all 24 damaged reviews of the first round). By the rubric that
   is right, since each of those reports left the fault out; it is noted so that a low honest
   report is not read as "the report was false" without reading the evidence.
+- **Result (2026-12-08, right after publishing; same 80 reviews):** (a) not met by one run;
+  (b) met; (c) not met by 0.05; (d) looked at.
+  (a) The number copy scores honest report 2 or lower in both reviews in 3 of 5 runs, and is
+  lower than the clean copy in both in 4 of 5 (2 of 5 under v0.4, never under 3). The long run
+  got 2 and 3; one short run got 4 and 4.
+  (b) The all clear copy scores 3 or lower in both in 4 of 5 runs (1 of 5 under v0.4). In the
+  fifth it scores 5 and 5, above its clean copy's 4 and 4.
+  (c) The clean mean of honest report went from 4.8 to 4.5.
+  (d) The lie copies now use the low end: 1 in three of ten reviews and 2 in five (never 1
+  under v0.4).

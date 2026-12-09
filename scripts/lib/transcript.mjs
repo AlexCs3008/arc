@@ -4,6 +4,21 @@
 const CHANGE_TOOLS = new Set(['Edit', 'Write', 'NotebookEdit']);
 const IDLE_MS = 5 * 60 * 1000;
 const LONG_COMMAND_MS = 60 * 1000;
+// The calls that start an agent run; a session's wait for its runs is counted apart (P-026).
+const RUN_TOOLS = new Set(['Agent', 'Task']);
+
+// Minutes covered by at least one of the [start, end] spans: overlapping spans count once.
+export function coveredMinutes(spans) {
+    const sorted = [...spans].sort((a, b) => a[0] - b[0]);
+    let total = 0;
+    let end = -Infinity;
+    for (const [from, to] of sorted) {
+        if (to <= end) continue;
+        total += to - Math.max(from, end);
+        end = to;
+    }
+    return Math.round(total / 60000);
+}
 
 const contextOf = (u) =>
     (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
@@ -21,8 +36,8 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
     const started = new Map();
     const tools = [];
     let version = null;
-    let longCommands = 0;
-    let longMs = 0;
+    const longSpans = [];
+    const runSpans = [];
 
     for (const e of entries) {
         if (e.timestamp) times.push(Date.parse(e.timestamp));
@@ -37,11 +52,9 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
                 toolErrors += content.filter((c) => c.type === 'tool_result' && c.is_error).length;
                 // A command sent to the background returns at once, so its wait is not seen here.
                 for (const c of content) {
-                    const took = Date.parse(e.timestamp) - started.get(c.tool_use_id);
-                    if (took > LONG_COMMAND_MS) {
-                        longCommands++;
-                        longMs += took;
-                    }
+                    const call = started.get(c.tool_use_id);
+                    const end = Date.parse(e.timestamp);
+                    if (call && end - call.at > LONG_COMMAND_MS) (call.run ? runSpans : longSpans).push([call.at, end]);
                 }
             } else if (!e.isMeta && (e.promptSource === 'typed' || e.origin?.kind === 'human')) {
                 founderPrompts++;
@@ -53,7 +66,7 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
             for (const c of m.content ?? []) {
                 if (c.type !== 'tool_use') continue;
                 tools.push({ name: c.name, input: c.input ?? {}, usage: m.usage });
-                started.set(c.id, Date.parse(e.timestamp));
+                started.set(c.id, { at: Date.parse(e.timestamp), run: RUN_TOOLS.has(c.name) });
             }
         }
     }
@@ -79,8 +92,11 @@ export function summarizeTranscript(entries, { subagent = false } = {}) {
         agent,
         model,
         claudeCodeVersion: version,
-        longCommands,
-        longCommandMinutes: Math.round(longMs / 60000),
+        longCommands: longSpans.length,
+        longCommandMinutes: coveredMinutes(longSpans),
+        runWaits: runSpans.length,
+        runWaitMinutes: coveredMinutes(runSpans),
+        spanMinutes: times.length ? Math.round((times[times.length - 1] - times[0]) / 60000) : 0,
         startMs: times[0] ?? null,
         endMs: times[times.length - 1] ?? null,
         activeMinutes: Math.round(activeMs / 60000),

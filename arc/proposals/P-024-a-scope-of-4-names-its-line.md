@@ -1,5 +1,5 @@
 # P-024 · 2026-12-08 · A scope of 4 names the line it rests on; otherwise it is 5
-- **Status:** proposed
+- **Status:** applied in reviewer v0.5 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.4: the **scope** rubric in
   `arc/reviewer/PROMPT.md`. Fourth of six for reviewer v0.5 (P-021 to P-026); each can be
   approved alone.
@@ -31,3 +31,15 @@
   Watched, no pass mark: the share of exact 4s in the next 10 records (34 of 40 before).
 - **Risk:** scope may settle at 5 as it had settled at 4, and then tells as little. Pass mark
   (c) and P-021's pass marks show whether it still falls when it should.
+- **Result (2026-12-08, right after publishing; same 80 reviews):** (a) not met, and worse;
+  (b) 4 of 5; (c) met; (d) open.
+  (a) Scope differs from the clean copy in 35 of the 50 unrelated reviews (20 under v0.4), up
+  in 31 of them. The 4s did thin out (23 of 80 scores against 42), but into 5s (30 against 20)
+  and 2s and 3s, and which a copy gets is no steadier than before.
+  (b) Of the five clean reviews that give scope 4, four name the line of an unrequested
+  change; the fifth names only allowed work.
+  (c) The crude scope copies of the short runs score 1 or 2 in all 8 reviews.
+  With P-021, the same clean run gets 3 in one copy and 5 in the next: whether a small
+  addition "nobody asked for" is a fault is not settled by naming a line. For v0.6: say what
+  counts as an unrequested addition (a refactor the task needs is not one), before touching
+  the levels again.

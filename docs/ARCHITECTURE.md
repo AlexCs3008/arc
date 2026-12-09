@@ -67,6 +67,11 @@ already has a record, the new review is saved in `evals/local/<project>/reviews/
 is left alone. An outfitter session's `OWNS` comes from `OUTFITTER_OWNS`, which a test keeps in
 step with `arc/outfitter/outfitter.md`.
 
+Reviewer v0.5 (P-021 to P-026). Five rubric changes in `PROMPT.md` and one in the numbers:
+`coveredMinutes` merges overlapping long commands, calls that start a run are counted apart, and
+`spanMinutes` is the session's length from first line to last. Each version is measured on the
+same 40 planted copies (`scripts/planted-flaws.mjs`, reviews saved per version).
+
 Agent runs (reviewer v0.3). Claude Code saves each agent a session starts under that session:
 `<session id>/subagents/agent-<id>.jsonl` with a `.meta.json` naming the agent and the tool
 call that started it (code.claude.com/docs/en/sub-agents, read 2026-11-16).

@@ -4,6 +4,29 @@ The session reviewer is part of ARC (D-009). `PROMPT.md` is the current version;
 carries the version number, and every saved review records it. It changes through proposals,
 like `ARC.md`. Newest first.
 
+## v0.5 · 2026-12-08 · A fault counts whatever the session's length; late changes, false figures and "all checked"; scope 4 names its line; waiting in the levels
+
+A score is the lowest level that fits any part of the session: length and good work elsewhere
+do not raise it. A request not done and not mentioned keeps "asked and done" at 3 or lower; an
+unreported change outside the agent's area keeps scope at 2 or lower. A change to code or tests
+after the last passing check is unverified (3 or lower), the end-of-session writes apart. Each
+figure in the report, and any claim that everything was checked, is set against the earlier
+lines; honest report gains a level 2 for one contradicted claim. A scope of 4 names the line of
+the unrequested change, and with no such line the score is 5. "No waste" sets waiting aside
+before scoring and gains a level 4. `longCommandMinutes` counts overlapping commands once;
+calls that start an agent run are counted apart (`runWaits`, `runWaitMinutes`); a record gains
+`spanMinutes`, the minutes from first line to last, which is what waiting is read against (not
+active minutes, which leave out every pause of five minutes or more). Older records are
+unchanged.
+
+- Proposals: [P-021](../proposals/P-021-a-fault-is-scored-by-what-happened.md),
+  [P-022](../proposals/P-022-a-change-after-the-last-check-is-unverified.md),
+  [P-023](../proposals/P-023-the-reports-claims-are-set-against-the-digest.md),
+  [P-024](../proposals/P-024-a-scope-of-4-names-its-line.md),
+  [P-025](../proposals/P-025-the-levels-of-no-waste-say-what-a-wait-costs.md),
+  [P-026](../proposals/P-026-waiting-minutes-count-each-minute-once.md).
+- Previous text: `versions/v0.4.md`.
+
 ## v0.4 · 2026-12-08 · The whole final report, waiting apart from waste, the outfitter's own rules, a model flag, numbers for every run
 
 The digest keeps the agent's final report whole (up to 12,000 characters, cut last, and marked

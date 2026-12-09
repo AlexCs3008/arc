@@ -233,9 +233,30 @@ test('commands longer than a minute are counted, with their minutes', () => {
     assert.equal(buildDigest(entries, { id: 'w', tasks: null }).measurements.longCommandMinutes, 4);
 });
 
+// Reviewer v0.5 (P-026).
+test('overlapping commands count each minute once, and a wait for a run is counted apart', () => {
+    const entries = [
+        at(founder('Go'), '10:00:00'),
+        at(call('m1', 't1', 'Bash', { command: 'scripts/check.sh' }), '10:01:00'),
+        at(call('m2', 't2', 'Bash', { command: 'npm test' }), '10:02:00'),
+        at(call('m3', 't3', 'Agent', { prompt: 'Build it' }), '10:02:30'),
+        at(result('t1', false, 'ok'), '10:05:00'),
+        at(result('t2', false, 'ok'), '10:07:00'),
+        at(result('t3', false, 'done'), '10:22:30'),
+    ];
+    const s = summarizeTranscript(entries);
+    assert.equal(s.longCommands, 2);
+    assert.equal(s.longCommandMinutes, 6, 'ten minutes if each call were summed');
+    assert.equal(s.runWaits, 1);
+    assert.equal(s.runWaitMinutes, 20);
+    assert.equal(s.spanMinutes, 23);
+    assert.ok(s.longCommandMinutes <= s.spanMinutes && s.runWaitMinutes <= s.spanMinutes, 'a command and a run may overlap each other, so only each is bounded by the span');
+    assert.equal(summarizeTranscript([]).spanMinutes, 0);
+});
+
 test('the review commands count no tasks, so their numbers carry no "PerTask"', () => {
     const m = measurements(summarizeTranscript(transcript), null);
-    assert.deepEqual(Object.keys(m), ['compactions', 'contextAddedBeforeFirstChange', 'peakContextTokens', 'founderPrompts', 'costUsd', 'activeMinutes', 'toolErrorRate', 'longCommands', 'longCommandMinutes']);
+    assert.deepEqual(Object.keys(m), ['compactions', 'contextAddedBeforeFirstChange', 'peakContextTokens', 'founderPrompts', 'costUsd', 'activeMinutes', 'toolErrorRate', 'longCommands', 'longCommandMinutes', 'runWaits', 'runWaitMinutes', 'spanMinutes']);
     assert.equal(m.founderPrompts, 1);
     assert.ok('founderPromptsPerTask' in measurements(summarizeTranscript(transcript), 1), 'the batch keeps its names');
 });

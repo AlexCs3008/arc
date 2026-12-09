@@ -131,6 +131,24 @@
       "null"
      ]
     },
+    "runWaits": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "runWaitMinutes": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "spanMinutes": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
     "reportCutChars": {
      "type": [
       "number",

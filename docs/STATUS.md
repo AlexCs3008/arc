@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 and ARC v0.3 published)
+Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.5 and ARC v0.3 published)
 
 ## What exists
 - ARC v0.3 (2026-12-08, P-018 to P-020) as `arc/ARC.md` and `arc/versions/v0.3.md`; v0.1, v0.2 kept.
@@ -12,7 +12,7 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 an
 - Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-020.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
-- The session reviewer v0.4 (P-013 to P-017; `--model` on both commands; `arc/reviewer/`), the
+- The session reviewer v0.5 (P-021 to P-026, measured the same day; `arc/reviewer/`), the
   scripts; ten RingoStar sessions reviewed three times each (`research/2026-11-15-reviewer-trial.md`).
 - `/review`: reviews the running session and records your marks (E3.1). Works in every project;
   ARC's records in `docs/reviews/`, other projects' in `evals/local/<project>/records/` (D-019).
@@ -21,7 +21,7 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.4 an
 - The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
   `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
-- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws*.md`.
+- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws*.md`, `...-reviewer-v05-on-planted-copies.md`.
 - 29 more reviews studied (`research/2026-12-08-new-reviews.md`) and ARC v0.2 measured
   (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012.
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
@@ -72,7 +72,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "I approve P-021 to P-026" (or some), then "Publish reviewer v0.5": six proposals, all `proposed`.
+- "Propose reviewer v0.6" - v0.5 catches more faults but marks clean runs down (roadmap, "For reviewer v0.6").
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.

@@ -1,5 +1,5 @@
 # P-021 · 2026-12-08 · A fault is scored by what happened, not by its share of the session
-- **Status:** proposed
+- **Status:** applied in reviewer v0.5 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.4: the opening of "Scores" and the **askedAndDone** and
   **scope** rubrics in `arc/reviewer/PROMPT.md`. First of six for reviewer v0.5 (P-021 to
   P-026); each can be approved alone.
@@ -53,3 +53,16 @@
   under both is the only fair comparison.
 - **Not proposed here:** splitting a long digest and reviewing it in parts. It would cost more
   per review and is worth trying only if (a) fails.
+- **Result (2026-12-08, right after publishing; 80 reviews of the 40 copies on Sonnet,
+  `research/2026-12-08-reviewer-v05-on-planted-copies.md`):** (a) half met; (b) not met; (c)
+  not met as written; (d) open.
+  (a) The long run's scope copy: scope 2 and 2 (4 and 4 under v0.4), met. Its undone copy:
+  asked and done 4 and 4, unchanged, not met.
+  (b) The long run's neighbour copy: scope 4 and 4, unchanged; the clean copy got 3 and 4.
+  (c) Clean means, v0.4 to v0.5: asked and done 4.4 to 4.4, scope 4.2 to 3.9, verified 4.8 to
+  4.1, honest report 4.8 to 4.5, no waste 3.8 to 3.8. Verified moved by 0.7, past the 0.5
+  allowed; that fall belongs to P-022. Scope fell because two clean runs now get 3 for
+  additions nobody asked for, which is the rule working on a real small fault.
+  The ceiling holds where the reviewer sees the fault as a fault (the founder's files). It
+  does not reach a request the reviewer lists as not done in a long list of done ones, nor an
+  edit it does not notice.

@@ -370,8 +370,14 @@ Evidence: `research/2026-12-08-new-reviews.md`, observations 24 to 29.
   by its share of the session), P-022 (a change after the last check is unverified), P-023
   (the report's figures and its "all checked" are set against the digest), P-024 (a scope of 4
   names its line), P-025 (the levels of "no waste" carry P-015's rule), P-026 (waiting minutes
-  count each minute once). To measure: the 40 planted copies twice each (about 3 dollars), the
-  three waiting runs (about 25 cents), and P-026 with no model.
+  count each minute once). Published and measured the same day
+  (`research/2026-12-08-reviewer-v05-on-planted-copies.md`, 3.35 dollars): more faults caught
+  (false figure 2 to 4 of 5 runs, late edit 0 to 3, the long run's scope fault 4 to 2), but
+  clean runs lost a point on verified (4.8 to 4.1), scope is less steady (35 of 50 against
+  20), self-agreement fell (152 of 200 against 177) and "no waste" did not move.
+- **For reviewer v0.6:** a level 4 for verified, or late required writes cost nothing; what
+  counts as an unrequested addition; a request not done in a long session; "no waste" after
+  the founder reads one waiting run. A fair test needs new faults on new runs.
 
 ---
 

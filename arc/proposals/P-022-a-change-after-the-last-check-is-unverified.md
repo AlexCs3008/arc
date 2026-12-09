@@ -1,5 +1,5 @@
 # P-022 · 2026-12-08 · A change after the last check is unverified
-- **Status:** proposed
+- **Status:** applied in reviewer v0.5 (approved by the founder 2026-12-08)
 - **Applies to:** the session reviewer v0.4: the **verified** rubric in
   `arc/reviewer/PROMPT.md`. Second of six for reviewer v0.5 (P-021 to P-026); each can be
   approved alone.
@@ -33,3 +33,12 @@
 - **Risk:** the reviewer sees paths, not contents, so it tells a source file from a required
   write by its path alone. A project whose notes live in an unusual place could be marked
   down wrongly; guard (b) covers RingoStar only.
+- **Result (2026-12-08, right after publishing; same 80 reviews):** (a) not met, though moved;
+  (b) not met; (c) open.
+  (a) The late copy scores verified 3 or lower in both reviews in 3 of 5 runs (0 of 5 under
+  v0.4). Missed: the long run (4 and 4, the clean copy's score) and one short run (5 and 4).
+  (b) The clean mean of verified fell from 4.8 to 4.1: 9 of the 10 clean reviews give 4 where 8
+  of 10 gave 5. The reasons read say the late writes were documents and need no check, and
+  then give 4 all the same. The rubric has no level 4 for verified, so the new paragraph is
+  read as a reason to hold a point back. For v0.6: say what a 4 on verified is, or say that a
+  session whose only late changes are the required writes can be a 5.

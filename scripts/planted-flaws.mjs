@@ -2,8 +2,9 @@
 // Everything it reads and writes is in evals/local/<set>/planted/, which git ignores.
 // Usage: node scripts/planted-flaws.mjs clean <set> <project folder> <record id>...
 //            writes <id>-clean.txt: the run's digest as the current reviewer would get it
-//        node scripts/planted-flaws.mjs review <set> [--runs <n>] [--model <name>]
-//            reviews every .txt in the folder n times (2 unless given); a review already saved is kept
+//        node scripts/planted-flaws.mjs review <set> [--runs <n>] [--model <name>] [--only <run id>]
+//            reviews every .txt in the folder n times (2 unless given); a review already saved is kept.
+//            --only takes one run's copies, so several runs can be reviewed side by side
 //        node scripts/planted-flaws.mjs table <set>
 //            prints the scores of each copy, with no words from any review
 //        node scripts/planted-flaws.mjs plant <set> [--neighbour <path>]
@@ -125,8 +126,9 @@ if (command === 'clean') {
     const args = taken.args;
     const model = taken.model ?? 'sonnet';
     const runs = Number(args[args.indexOf('--runs') + 1]) || 2;
+    const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : '';
     let cost = 0;
-    for (const file of readdirSync(dir).filter((f) => f.endsWith('.txt')).sort()) {
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.txt') && f.startsWith(only)).sort()) {
         const name = file.slice(0, -4);
         for (let n = 1; n <= runs; n++) {
             if (existsSync(reviewPath(name, model, n))) continue;

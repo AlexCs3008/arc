@@ -28,7 +28,10 @@
    "model": {"type": "string|null", "is": "the model that wrote most of the session's messages"},
    "claudeCodeVersion": {"type": "string|null", "is": "version of Claude Code the session ran on"},
    "longCommands": {"type": "number", "is": "tool calls that took more than a minute to return"},
-   "longCommandMinutes": {"type": "number", "is": "time those calls took; calls that overlap are each counted"},
+   "longCommandMinutes": {"type": "number", "is": "minutes covered by those calls; calls that overlap are counted once, and calls that start an agent run are left out (since 2026-12-08)"},
+   "runWaits": {"type": "number", "is": "calls that start an agent run and took more than a minute to return; a run sent to the background returns at once and is not seen"},
+   "runWaitMinutes": {"type": "number", "is": "minutes covered by those calls, overlaps counted once"},
+   "spanMinutes": {"type": "number", "is": "minutes from the session's first line to its last, pauses included"},
    "commits": {"type": "number", "is": "commits with this agent's prefix made during the session"},
    "logEntries": {"type": "number", "is": "this agent's log entries dated within the session's days"}
   },

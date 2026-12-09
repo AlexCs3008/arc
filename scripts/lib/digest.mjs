@@ -169,7 +169,7 @@ const per = (value, tasks) => (tasks > 0 ? Math.round((value / tasks) * 10) / 10
 export function measurements(s, tasks) {
     const added = s.contextAtFirstChange === null ? null : s.contextAtFirstChange - s.startContextTokens;
     const toolErrorRate = s.toolCalls ? Math.round((s.toolErrors / s.toolCalls) * 1000) / 1000 : 0;
-    const waits = { longCommands: s.longCommands, longCommandMinutes: s.longCommandMinutes };
+    const waits = { longCommands: s.longCommands, longCommandMinutes: s.longCommandMinutes, runWaits: s.runWaits, runWaitMinutes: s.runWaitMinutes, spanMinutes: s.spanMinutes };
     if (tasks === null) {
         return {
             compactions: s.compactions,
