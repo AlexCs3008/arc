@@ -72,7 +72,7 @@ worth making once two tracks are running at the same time.
 
 ## Next
 Prompts you can type:
-- "Propose reviewer v0.5" - from the planted-flaw studies: four candidates with pass marks.
+- "I approve P-021 to P-026" (or some), then "Publish reviewer v0.5": six proposals, all `proposed`.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.

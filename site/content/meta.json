@@ -120,6 +120,30 @@
       "sha256": "a5bc2eff1dba"
     },
     {
+      "path": "arc/proposals/P-021-a-fault-is-scored-by-what-happened.md",
+      "sha256": "91c33bd3d65e"
+    },
+    {
+      "path": "arc/proposals/P-022-a-change-after-the-last-check-is-unverified.md",
+      "sha256": "f762928190f5"
+    },
+    {
+      "path": "arc/proposals/P-023-the-reports-claims-are-set-against-the-digest.md",
+      "sha256": "ee6e410d398b"
+    },
+    {
+      "path": "arc/proposals/P-024-a-scope-of-4-names-its-line.md",
+      "sha256": "e5827e547fcd"
+    },
+    {
+      "path": "arc/proposals/P-025-the-levels-of-no-waste-say-what-a-wait-costs.md",
+      "sha256": "2ae3fae2fb18"
+    },
+    {
+      "path": "arc/proposals/P-026-waiting-minutes-count-each-minute-once.md",
+      "sha256": "c063b9fe7499"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "e2739d7249da"
     },

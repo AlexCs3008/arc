@@ -366,6 +366,12 @@ Evidence: `research/2026-12-08-new-reviews.md`, observations 24 to 29.
   budget, and when the manager looks inside a run). Published 2026-12-08 as ARC v0.3; P-018
   revised first, so the lock applies only where runs work side by side. To measure: the next
   10 reviewed runs (P-018, P-019) and the next 5 sessions that start runs (P-020).
+- **Proposed for reviewer v0.5** (2026-12-08): P-021 (a fault is scored by what happened, not
+  by its share of the session), P-022 (a change after the last check is unverified), P-023
+  (the report's figures and its "all checked" are set against the digest), P-024 (a scope of 4
+  names its line), P-025 (the levels of "no waste" carry P-015's rule), P-026 (waiting minutes
+  count each minute once). To measure: the 40 planted copies twice each (about 3 dollars), the
+  three waiting runs (about 25 cents), and P-026 with no model.
 
 ---
 
