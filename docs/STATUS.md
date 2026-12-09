@@ -27,9 +27,9 @@ Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.5 an
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
-  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-08
-  with ARC v0.3, the architecture view at v0.3, and numbers to 2026-12-08 (151 conversations).
-- A private GitHub repo as `origin`; pushed up to ARC v0.3 (2026-12-08). Vercel
+  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-09
+  with reviewer v0.5 (P-021 to P-026 and their results) and the recomputed waiting minutes.
+- A private GitHub repo as `origin`; pushed up to reviewer v0.5 (2026-12-09). Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
