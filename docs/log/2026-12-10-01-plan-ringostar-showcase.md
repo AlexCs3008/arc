@@ -23,3 +23,31 @@
   or on a real phone. The outfitter's claims about image sharpness inside Next's image
   component and inside a view transition are its guesses, marked so in its report.
 - **Next:** the founder looks at the sketch and answers the W7 decisions; then "Implement W7.1".
+
+## Later the same day: a first build, then planned again
+- **Founder:** "Slide 3 about how ARC is being used to build the game yes ... go with your rec.
+  implement"; then, after opening the sketch: "let's do paper not dark", look properly at how
+  ARC is worked with in RingoStar for slide two, "then plan the ringostar page again".
+- **Done:**
+  - A first build of the dark page: `/ringostar`, a deck component on the browser's sideways
+    scroll, Archivo, four captures in `site/public/ringostar/`, two new tests each shown
+    failing once (a file in `site/public/` off the allowlist; the page's numbers against the
+    evidence file). The site check passed (32 tests). Not committed; stopped when the founder
+    changed the look.
+  - RingoStar read again for how ARC is used there: roster, charters, inboxes, the runs note,
+    the roadmap's steps for stop 1 and the scene run. Counts taken: 117 inbox lines (43 between
+    agents), 140 decisions, 80 founder's boxes, 148 agent log entries.
+  - A second sketch in paper, outside the repo, with a middle slide on one screen and the seven
+    agents it passed through. W7 rewritten in the roadmap; D-021 written (uncommitted, with the
+    first build).
+- **Judgment calls:**
+  - "implement" was read as a yes to the sketch's captures for a local build only; D-021 says
+    they are not yet agreed one by one.
+  - The first build is left in the working tree instead of thrown away: the deck, the tests and
+    the font are reused in W7.2.
+- **Not verified:** the dark build's keys, wheel and address were never driven in a browser (one
+  headless screenshot of a slide opened by its address showed its words hidden; not looked
+  into). Sketches were seen as stills only. The phone layout of the paper sketch's middle
+  slide overflows; the plan folds the relay into two columns.
+- **Next:** the founder looks at the paper sketch and answers W7.1 and the W7 decisions; then
+  "Implement W7".
