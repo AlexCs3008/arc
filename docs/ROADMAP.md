@@ -818,9 +818,10 @@ each report and sending the next batch. "This is where we can show a bit of the 
       also a list for screen readers.
 - [x] Checked in the browser at three sizes (65 checks): it plays on by itself, Pause holds
       it, it fits the screen. Lighthouse on the page stays 100.
-- [ ] **Founder:** this is how a session with the manager goes.
-- [ ] **Founder:** the session's story and your three short lines ("Start.", "Proceed.", "Fix
+- [x] **Founder:** this is how a session with the manager goes. "I liike it" (2026-12-10).
+- [x] **Founder:** the session's story and your three short lines ("Start.", "Proceed.", "Fix
       the test first.") may be public.
+      "Looks good deploy to prod" (2026-12-10); live the same day.
 
 What changed (W7):
 - The count-in plays each time the page opens at its first slide, not once per visit: it is
