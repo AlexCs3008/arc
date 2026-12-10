@@ -6,7 +6,6 @@ import type { Project } from '@/lib/evidence';
 export const CAPTURES = {
     town: { src: '/ringostar/town.png', width: 960, height: 680 },
     trail: { src: '/ringostar/trail.png', width: 960, height: 652 },
-    results: { src: '/ringostar/results.png', width: 960, height: 680 },
 } as const;
 
 // One screen of the game, and who did what for it, in the order the work passed. Written for
@@ -33,3 +32,48 @@ export function showcaseNumbers(project: Project) {
         founderChecks: project.team?.founderChecks ?? 0,
     };
 }
+
+// The last slide: who talks to whom. The founder talks to the manager; the manager and the
+// agents write to each other's inboxes. Each message is a real one from RingoStar, shortened
+// (the founder's are his own words); published with his yes (D-021).
+export const LOOP_NODES = [
+    { id: 'founder', x: 9, y: 36, tint: '#0e0e0f' },
+    { id: 'manager', x: 36, y: 36, tint: '#f2c14e' },
+    { id: 'storyteller', x: 76, y: 8, tint: '#d94c8a' },
+    { id: 'composer', x: 76, y: 19.5, tint: '#7a5be0' },
+    { id: 'content', x: 76, y: 31, tint: '#2e9e6b' },
+    { id: 'audio', x: 76, y: 42.5, tint: '#2f6fdb' },
+    { id: 'engagement', x: 76, y: 54, tint: '#1f9fb0' },
+    { id: 'frontend', x: 76, y: 65.5, tint: '#e8742a' },
+    { id: 'release', x: 76, y: 77, tint: '#d83a34' },
+] as const;
+
+export type LoopNodeId = (typeof LOOP_NODES)[number]['id'];
+
+export const LOOP_MESSAGES: { from: LoopNodeId; to: LoopNodeId; text: string }[] = [
+    { from: 'founder', to: 'manager', text: 'Give me a status summary.' },
+    { from: 'founder', to: 'manager', text: 'Send the agents.' },
+    {
+        from: 'manager',
+        to: 'storyteller',
+        text: 'The scene for the first scene run. Argue for another run if the story is better.',
+    },
+    { from: 'manager', to: 'audio', text: 'What can the screen know about each chord while a run plays?' },
+    {
+        from: 'audio',
+        to: 'frontend',
+        text: 'A chord is caught the first moment it is heard, missed at the step\u2019s end.',
+    },
+    {
+        from: 'content',
+        to: 'frontend',
+        text: 'Sort the wall by series number, or the bar shows it out of order.',
+    },
+    {
+        from: 'frontend',
+        to: 'storyteller',
+        text: 'Built your page, with three readings you may want to set right.',
+    },
+    { from: 'founder', to: 'manager', text: 'Slice two in the bar played. It works.' },
+    { from: 'manager', to: 'frontend', text: 'His verdict is in. Tick the Founder box with his words.' },
+];

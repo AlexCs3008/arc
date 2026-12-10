@@ -75,3 +75,20 @@
   whether that is new was not looked into.
 - **Next:** the founder opens `/ringostar` locally and answers the open boxes; then a protected
   preview on his word.
+
+## Last: the third slide becomes the loop (W7.5)
+- **Founder:** on the third slide, instead of a screenshot, a moving loop of how the manager's
+  sessions talk with the workers and with him, bubbles going from one agent to another, with
+  examples from some of the sessions.
+- **Done:** `site/components/Loop.tsx`, nine messages and nine blocks in `site/lib/showcase.ts`,
+  the results capture removed, the slide renamed "The loop". The browser check grew to 65
+  checks; D-021 and the roadmap (W7.5) updated.
+- **Judgment calls:**
+  - The nine messages were picked and shortened by me from RingoStar's inboxes and logs. Three
+    quote the founder. He asked for examples; which ones, and their wording, wait for his read.
+  - Messages from the manager back to the founder are not shown: those happen in conversation
+    and no file holds them, so none could be quoted.
+  - On a phone the bubble does not travel; there is no room.
+  - Release is one of the nine blocks here (the whole team), though slide 2 names seven.
+- **Not verified:** the travelling bubble was seen in stills only, at rest; its movement was
+  never watched. Not opened in Safari, Firefox or on a real phone.

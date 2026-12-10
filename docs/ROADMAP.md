@@ -747,8 +747,8 @@ The design:
   behind each capture. With reduced motion all four are off and the relay shows every line.
 
 #### W7.1 · What may be shown (built 2026-12-10)
-- [ ] **Founder:** yes to each capture, by name: the town by day, the scene run by day, the
-      results screen by day. The results screen shows your own scores. (2026-12-10, to the plan
+- [ ] **Founder:** yes to each capture, by name: the town by day, the scene run by day (the
+      results screen left the page in W7.5). (2026-12-10, to the plan
       as a whole: "yea thats good implement"; confirm each when you look at the page.)
 - [ ] **Founder:** the captures exist 1920 wide (today's are 960 and look soft on a large
       screen). Making them is RingoStar's work, so it is yours to ask for there.
@@ -801,6 +801,25 @@ The design:
 - [x] The sitemap and the share card cover the page (the existing build tests); `scripts/check.sh` passes.
 - [ ] A protected preview on Vercel only on the founder's word (it uploads the captures); then
       **Founder:** the preview is what you want public. Production only on your word.
+
+#### W7.5 · The last slide becomes the loop (built 2026-12-10)
+The founder, after the build: instead of a screenshot on the third slide, a moving loop of how
+the manager's sessions talk with the workers and with him, as bubbles going from one agent to
+another, with examples from real sessions; an abstract view of how he uses ARC to build RingoStar.
+- [x] The results capture is gone from the slide and from `site/public/`. In its place: the
+      founder, the manager and the seven other agents as blocks on faint lines; one message at a
+      time leaves its sender as a bubble and rests by its receiver, the line between them lit.
+      Nine messages, 3.8 s each, then again. The five number cards stay.
+- [x] NEXT moves it by hand; the pointer over it holds it. With reduced motion it waits and
+      only NEXT moves it. Every message is also in a list for screen readers.
+- [x] On an upright phone the bubble has a fixed place under the blocks and the workers show
+      their letters only.
+- [x] Checked in the browser at three sizes: it moves on by itself, the bubble stays inside the
+      stage, the slide fits the screen (65 checks in all). A build test holds every sender and
+      receiver to the agents in the data. Lighthouse on the page stays 100.
+- [ ] **Founder:** read the nine messages (`site/lib/showcase.ts`, `LOOP_MESSAGES`): each may be
+      public, and the three that are yours are quoted as you want.
+- [ ] **Founder:** the loop shows how you work with the manager and the agents.
 
 What changed (W7):
 - The count-in plays each time the page opens at its first slide, not once per visit: it is

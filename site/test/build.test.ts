@@ -213,5 +213,10 @@ test("the RingoStar page is three slides, and its numbers and agents are the con
     for (const name of names.slice(0, -1)) assert.ok(agents.has(name), `${name} is not an agent in the data`);
     for (const [, src] of html.matchAll(/<img[^>]* src="([^"]+)"/g))
         assert.ok(readFileSync(join(site, 'public', src)).length > 0, src);
+    const loop = [...html.matchAll(/<li data-from="([^"]+)" data-to="([^"]+)">/g)];
+    assert.ok(loop.length >= 6);
+    for (const [, from, to] of loop)
+        for (const name of [from, to])
+            assert.ok(name === 'founder' || agents.has(name), `${name} in the loop`);
     assert.ok(html.includes('href="/evidence"'));
 });

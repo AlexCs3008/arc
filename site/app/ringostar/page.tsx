@@ -3,10 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import localFont from 'next/font/local';
 import Deck from '@/components/Deck';
+import Loop from '@/components/Loop';
 import Relay from '@/components/Relay';
 import { evidence } from '@/lib/content';
 import { inWords } from '@/lib/evidence';
-import { CAPTURES, FOUNDER_DID, RELAY, showcaseNumbers } from '@/lib/showcase';
+import { CAPTURES, FOUNDER_DID, LOOP_MESSAGES, LOOP_NODES, RELAY, showcaseNumbers } from '@/lib/showcase';
 import './ringostar.css';
 
 // The game's own face cannot be served on the web; Archivo at its narrowest is the closest (D-021).
@@ -107,9 +108,9 @@ export default function RingoStarPage() {
             ),
         },
         {
-            id: 'record',
-            name: 'The record',
-            sub: 'Everything written down',
+            id: 'loop',
+            name: 'The loop',
+            sub: 'Who talks to whom',
             tint: '#2e9e6b',
             type: '#26915f',
             ink: '#236c4b',
@@ -117,24 +118,19 @@ export default function RingoStarPage() {
                 <>
                     <div className="rs-words">
                         {ordinal(3)}
-                        <p className="rs-kicker caps">With ARC so far, in numbers</p>
+                        <p className="rs-kicker caps">Real messages, shortened</p>
                         <h2 className="display">
                             Nothing <em>gets lost</em>
                         </h2>
                         <p className="rs-line">
-                            Every task, handoff and decision is a line in a file the next session reads.
+                            I talk to the manager. The agents write to each other. Every message is kept.
                         </p>
                         <Link className="rs-cta display" href="/evidence">
                             See the evidence &rarr;
                         </Link>
                     </div>
-                    <div className="rs-shot">
-                        <Image
-                            {...CAPTURES.results}
-                            unoptimized
-                            loading="lazy"
-                            alt="The game's results after a song: a gig poster with the score on a record, and the chords played, bar by bar."
-                        />
+                    <div className="rs-shot loop-shot">
+                        <Loop nodes={[...LOOP_NODES]} messages={LOOP_MESSAGES} />
                         <dl className="rs-tiles">
                             {tiles.map((t) => (
                                 <div key={t.key}>

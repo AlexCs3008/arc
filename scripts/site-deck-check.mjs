@@ -20,7 +20,7 @@ const SIZES = [
     { name: 'large', width: 1920, height: 1080 },
     { name: 'phone', width: 390, height: 844, isMobile: true, hasTouch: true },
 ];
-const SLIDES = ['game', 'team', 'record'];
+const SLIDES = ['game', 'team', 'loop'];
 
 let failed = false;
 const check = (ok, what) => {
@@ -35,15 +35,18 @@ const state = (page) =>
         const current = [...document.querySelectorAll('.deck-chips button')].findIndex((b) => b.hasAttribute('aria-current'));
         const slide = document.querySelector('.deck-slide.on');
         const track = document.querySelector('.deck-track').getBoundingClientRect();
-        const inside = [...slide.querySelectorAll('.rs-words > :not(.rs-num), .rs-shot, .rs-tiles div, .relay li')].every((el) => {
+        const out = [...slide.querySelectorAll('.rs-words > :not(.rs-num), .rs-shot, .rs-tiles div, .relay li, .loop-node b')].filter((el) => {
+            if (getComputedStyle(el).display === 'none') return false;
             const r = el.getBoundingClientRect();
-            return r.top >= track.top - 1 && r.bottom <= track.bottom + 1 && r.left >= -1 && r.right <= innerWidth + 1;
+            return !(r.top >= track.top - 1 && r.bottom <= track.bottom + 1 && r.left >= -1 && r.right <= innerWidth + 1);
         });
+        const inside = out.length === 0;
         return {
             current,
             id: slide.id,
             hash: location.hash,
             inside,
+            out: out.map((el) => el.className || el.tagName).join(', '),
             menuRows: new Set([...document.querySelectorAll('.menu li')].map((li) => Math.round(li.getBoundingClientRect().top))).size,
             scrolls: document.documentElement.scrollHeight > innerHeight || scrollY > 0,
             wordsShown: [...slide.querySelectorAll('.rs-words > :not(.rs-num)')].every((el) => getComputedStyle(el).opacity === '1'),
@@ -73,8 +76,22 @@ try {
             await settle(2400);
             const s = await state(page);
             check(s.id === id && s.current === i, `${size.name}: the address of slide ${i + 1} opens on it`);
-            check(!s.scrolls && s.inside, `${size.name}: slide ${i + 1} fits the screen and nothing scrolls down`);
+            check(!s.scrolls && s.inside, `${size.name}: slide ${i + 1} fits the screen and nothing scrolls down${s.out ? ` (out: ${s.out})` : ''}`);
             check(s.wordsShown, `${size.name}: slide ${i + 1} shows its words`);
+            if (id === 'loop') {
+                const bubble = () =>
+                    page.evaluate(() => {
+                        const b = document.querySelector('.loop-bubble').getBoundingClientRect();
+                        const stage = document.querySelector('.loop-stage').getBoundingClientRect();
+                        const text = document.querySelector('.loop-bubble p').textContent;
+                        return { text, inside: b.left >= stage.left - 1 && b.right <= stage.right + 1 && b.top >= stage.top - 1 && b.bottom <= stage.bottom + 1 };
+                    });
+                const first = await bubble();
+                await settle(4000);
+                const second = await bubble();
+                check(first.text !== second.text, `${size.name}: the loop moves on to another message by itself`);
+                check(first.inside && second.inside, `${size.name}: the bubble rests inside the stage`);
+            }
             check(s.menuRows === 1, `${size.name}: the menu is one row`);
             await page.screenshot({ path: join(out, `${size.name}-${id}.png`) });
         }
@@ -122,6 +139,18 @@ try {
     await settle(2200);
     const after = await calm.evaluate(() => document.querySelector('.relay li.lit .relay-name').textContent);
     check(before === after, 'reduced motion: the relay stays still');
+    await calm.goto(`${url}#loop`);
+    await settle(600);
+    const text = () => calm.evaluate(() => document.querySelector('.loop-bubble p').textContent);
+    const one = await text();
+    await settle(4200);
+    const two = await text();
+    await calm.click('.loop-next');
+    const three = await text();
+    check(one === two && two !== three, 'reduced motion: the loop waits, and NEXT moves it');
+    await calm.screenshot({ path: join(out, 'laptop-loop-reduced.png') });
+    await calm.goto(`${url}#team`);
+    await settle(600);
     const s = await state(calm);
     check(!s.scrolls && s.inside, 'reduced motion: the relay with every line still fits the screen');
     await calm.screenshot({ path: join(out, 'laptop-team-reduced.png') });
