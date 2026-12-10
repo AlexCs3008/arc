@@ -700,6 +700,102 @@ Only on the founder's word.
 A custom domain is not part of W6. It can be added later without a rebuild; `SITE_URL` changes
 with it and needs one new deploy.
 
+### W7 · A showcase page for RingoStar (planned 2026-12-10)
+The founder, 2026-12-10: a RingoStar page as a tab in the menu; one window, no scrolling down,
+two or three slides at most; as little text as possible; the whole page in RingoStar's retro
+style, with screenshots of the game; "almost seamless, cinematic", and still professional.
+
+A sketch of the direction exists outside the repo (a single HTML file with five captures, shown
+to the founder in the planning session; not committed, because the captures are not yet agreed
+for this repo). The research behind the build choices is a mock run of the outfitter for a
+site-designer agent that does not exist (13 queries, 13 candidates; kept outside the repo too).
+Read first: D-003, D-012, D-015, D-016, and RingoStar's `docs/BRAND.md` (read only).
+
+The design:
+- **One viewport.** The page is exactly as tall as the window. Three slides sit side by side
+  and move sideways: arrow keys, 1 to 3, a swipe, the trackpad, the mouse wheel, and three
+  numbered buttons. Each slide has its own address, so a link can open slide 2.
+- **The page is a room of the game.** Ink ground, paper type, one tint per slide, a heavy
+  compressed display face: RingoStar's own look, not the site's light one. The site's header
+  stays and turns to ink on this page. The foot of the page is the game's own bottom bar (a
+  tinted number block, the slide's name, "← → CHOOSE · 1–3") used as the slide control.
+- **Three slides, at most twelve words each** besides the kicker:
+  1. *The town.* The town square at night. "RINGO STAR", a guitar game for the Mac.
+  2. *The stage.* A run on the neck. The curtain stage melts into the poster stage and back, on
+     a clock, from the far end of the road: the game's central idea shown, not told.
+  3. *The record.* The gig posters with their scores. "8 agents built it", with the number of
+     sessions and commits, and one link to the evidence page. This is what ties the page to
+     the study.
+- **Cinema, from four things only:** a four-beat count-in the first time the page opens; words
+  that arrive in order after each move; the capture's own colours as a soft glow behind it;
+  the melt on slide 2. Nothing loops except the melt. With reduced motion, all four are off.
+- **The captures stay solid** (BRAND: "the label stays solid"): no scanlines, grain or tilt over
+  a screenshot; the treatment lives on the ground around it.
+
+#### W7.1 · What may be shown
+- [ ] **Founder:** the captures, named one by one, may be published (a new decision, D-021,
+      which widens D-003 for these files only). The sketch uses five: the town square at night,
+      the stage cool, the stage hot, the gig posters, the results screen (spare).
+- [ ] **Founder:** the captures exist 1920 wide. Today's are 960 wide and look soft on a large
+      screen. Making them is RingoStar's work, so it is the founder's to ask for there.
+- [ ] The agreed captures are copied into this repo in one folder, the allowlist names that
+      folder under D-021, and the generator copies them into the site. No capture carries the
+      story's text or a third party's words (song titles in the public domain are fine).
+- [ ] The three numbers on slide 3 are read from `content/evidence.json`, never typed: role
+      agents (the agents in the data, without HR and the outfitter), sessions, commits. A test
+      compares the page with the data and is shown failing once.
+- [ ] `site/.vercelignore` lets the copied captures up and nothing else new; a dry run lists them.
+
+#### W7.2 · The page, still
+- [ ] `/ringostar` exists and is the sixth menu entry. The page never scrolls down at 1440 by
+      820, 1920 by 1080 and 390 by 844; on a portrait phone the words sit above the capture.
+- [ ] The three slides, their words and captures as designed; the header in ink on this page
+      only; every other page looks as it did (the existing build and number tests pass).
+- [ ] The display face is served from the site itself, like Newsreader (D-016).
+- [ ] The deck is the browser's own sideways scroll with snapping, not a script that takes over
+      scrolling. Keys, the three buttons, a swipe and the wheel each move exactly one slide. The
+      address follows the slide; opening an address lands on its slide.
+- [ ] A screen reader meets a labelled region with three named groups; slides off screen cannot
+      take focus; every control is a real button with a visible focus ring.
+- [ ] **Founder:** the three slides say the right thing in the fewest words, and the captures
+      are the ones you want.
+
+#### W7.3 · The page, moving
+- [ ] The count-in, the ordered arrival of the words, the glow and the melt, as designed. The
+      count-in plays once per visit and never when a link opens slide 2 or 3.
+- [ ] A move between slides takes under one second and can be interrupted by the next key.
+- [ ] With reduced motion: no count-in, no melt (slide 2 shows the hot stage), instant moves.
+- [ ] No animation runs from a script loop; everything is CSS, so a frozen page can be compared.
+- [ ] **Founder:** it feels seamless and cinematic, and still professional, on your laptop and
+      your phone.
+
+#### W7.4 · Checked and shown
+- [ ] Browser tests for this page: one screenshot per slide at three sizes with reduced motion,
+      and the keys, the address and "never scrolls down" as assertions; shown failing once.
+- [ ] Lighthouse, mobile, on `/ringostar`: 100 in all four categories, as the other menu pages.
+- [ ] The sitemap and the share card cover the new page; `scripts/check.sh` passes.
+- [ ] A protected preview on Vercel, checked with `vercel curl`; the address goes to the founder.
+- [ ] **Founder:** the preview is what you want public. Production only on your word.
+
+Decisions for your review (W7):
+- **The page leaves the site's light look** (D-015) on purpose, for this one page. The other
+  way is RingoStar's light appearance (paper ground, ink type), which sits closer to the rest
+  of the site and is less of a cinema.
+- **Slide 3 is about ARC, not the game.** Without it the page is a game advert on a study's
+  site. If you would rather keep the page pure, slide 3 becomes the results screen and the
+  numbers move to one line under it.
+- **The display face.** The game uses SF Pro Black Compressed, which cannot be served on the
+  web. The sketch uses Archivo at its narrowest and heaviest (open licence), the closest match
+  found; the outfitter's pick is Big Shoulders Display. One new dependency either way.
+- **Stills, not video.** The melt is two stills and a mask. A short recorded run would show
+  more of the game and costs weight, a recording from you, and care that no third party's
+  recording is in it.
+- **A new test tool.** The site has no browser tests today; this page is the first that needs
+  them (Playwright, a development dependency). Without it, the look is checked by hand only.
+- **Not taken from the research:** animation libraries and sliders (the browser does this job
+  now), scanlines over the captures, a pixel font for labels.
+- **The menu grows to six entries**; on a phone it already uses short labels. "RingoStar" last.
+
 Decisions for your review (W6):
 - **Deploy from the CLI, out of `site/` only, with no Git connection** (D-018). Vercel never sees
   the private repo; nothing deploys on a push. The price: every deploy is a command someone runs.

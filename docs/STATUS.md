@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-08 (ARC v0.2 measured; 29 new reviews studied; reviewer v0.5 and ARC v0.3 published)
+Updated: 2026-12-10 (W7, the RingoStar showcase page, planned)
 
 ## What exists
 - ARC v0.3 (2026-12-08, P-018 to P-020) as `arc/ARC.md` and `arc/versions/v0.3.md`; v0.1, v0.2 kept.
@@ -70,8 +70,8 @@ No agents yet. Ready for an owner once its first phase starts: `evals/` with `re
 `site/` (W1). Not yet: `arc/` (little work until proposals flow). A manager is the first hire,
 worth making once two tracks are running at the same time.
 
-## Next
-Prompts you can type:
+## Next: prompts you can type
+- "Implement W7.1" - the RingoStar page; first answer "Decisions for your review (W7)" in the roadmap.
 - "Propose reviewer v0.6" - v0.5 catches more faults but marks clean runs down (roadmap, "For reviewer v0.6").
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
