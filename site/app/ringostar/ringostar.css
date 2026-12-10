@@ -674,7 +674,8 @@ body:has(.rs) main {
     }
 
     .deck-countin span {
-        animation: rs-beat 0.3s steps(1) both;
+        /* Forwards only: a beat still waiting for its turn must stay hidden. */
+        animation: rs-beat 0.3s steps(1) forwards;
     }
     .deck-countin span:nth-child(2) {
         animation-delay: 0.3s;
@@ -684,7 +685,7 @@ body:has(.rs) main {
     }
     .deck-countin span:nth-child(4) {
         animation-delay: 0.9s;
-        animation-fill-mode: forwards;
+        animation-duration: 0.8s;
     }
 
     .deck:has(.deck-slide:target) .deck-countin {

@@ -126,6 +126,24 @@ try {
     }, 2);
     await page.close();
 
+    // The count-in: at every moment exactly one beat shows, never two on top of each other.
+    const intro = await browser.newPage();
+    await intro.setViewport(SIZES[0]);
+    await intro.goto(url);
+    const beats = await intro.evaluate(() => {
+        const spans = [...document.querySelectorAll('.deck-countin span')];
+        const anims = spans.map((el) => el.getAnimations()[0]);
+        return [100, 400, 700, 1000].map((ms) => {
+            for (const a of anims) {
+                a.pause();
+                a.currentTime = ms;
+            }
+            return spans.filter((el) => getComputedStyle(el).opacity === '1').map((el) => el.textContent).join('+');
+        });
+    });
+    check(beats.join(' ') === '1 2 3 4', `the count-in shows one beat at a time (${beats.join(' ')})`);
+    await intro.close();
+
     const calm = await browser.newPage();
     await calm.setViewport(SIZES[0]);
     await calm.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
