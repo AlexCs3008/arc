@@ -3,11 +3,24 @@ import Image from 'next/image';
 import Link from 'next/link';
 import localFont from 'next/font/local';
 import Deck from '@/components/Deck';
-import Loop from '@/components/Loop';
+import Flow from '@/components/Flow';
 import Relay from '@/components/Relay';
 import { evidence } from '@/lib/content';
 import { inWords } from '@/lib/evidence';
-import { CAPTURES, FOUNDER_DID, LOOP_MESSAGES, LOOP_NODES, RELAY, showcaseNumbers } from '@/lib/showcase';
+import {
+    AGENT_TINT,
+    CAPTURES,
+    FLOW_CAPTIONS,
+    FLOW_END,
+    FLOW_FAIL,
+    FLOW_LENGTH,
+    FLOW_RUNS,
+    FLOW_SAYS,
+    FOUNDER_DID,
+    RELAY,
+    flowNumbers,
+    showcaseNumbers,
+} from '@/lib/showcase';
 import './ringostar.css';
 
 // The game's own face cannot be served on the web; Archivo at its narrowest is the closest (D-021).
@@ -34,6 +47,36 @@ const ordinal = (i: number) => (
 
 export default function RingoStarPage() {
     const n = showcaseNumbers(evidence());
+    const flow = flowNumbers(evidence());
+    const closing = (
+        <>
+            <span data-number="runs" className="flow-first">
+                {inWords(flow.runs)}
+            </span>{' '}
+            runs, <span data-number="runAgents">{inWords(flow.agents)}</span> agents,{' '}
+            <span data-number="runCommits">{flow.commits}</span> commits, one conversation. Then the founder
+            plays it.
+        </>
+    );
+    const flowSteps = (
+        <>
+            <p>One real session, step by step.</p>
+            <ol>
+                {FLOW_CAPTIONS.map((c) => (
+                    <li key={c.t0}>{c.text}</li>
+                ))}
+                <li>{closing}</li>
+            </ol>
+            <p>The runs, in the order they started:</p>
+            <ol>
+                {FLOW_RUNS.map((r) => (
+                    <li key={r.agent + r.does} data-run={r.agent}>
+                        {r.agent}: {r.does}
+                    </li>
+                ))}
+            </ol>
+        </>
+    );
     const steps = [
         ...RELAY.map((r, i) => ({
             mark: i === 0 ? r.agent[0] : String(i),
@@ -108,9 +151,9 @@ export default function RingoStarPage() {
             ),
         },
         {
-            id: 'loop',
-            name: 'The loop',
-            sub: 'Who talks to whom',
+            id: 'session',
+            name: 'One session',
+            sub: 'Agents side by side',
             tint: '#2e9e6b',
             type: '#26915f',
             ink: '#236c4b',
@@ -118,19 +161,30 @@ export default function RingoStarPage() {
                 <>
                     <div className="rs-words">
                         {ordinal(3)}
-                        <p className="rs-kicker caps">Real messages, shortened</p>
+                        <p className="rs-kicker caps">One real session, replayed</p>
                         <h2 className="display">
-                            Nothing <em>gets lost</em>
+                            One prompt <em>{inWords(flow.runs)} runs</em>
                         </h2>
                         <p className="rs-line">
-                            I talk to the manager. The agents write to each other. Every message is kept.
+                            The manager splits the work, starts agents side by side, checks each report and
+                            merges it.
                         </p>
                         <Link className="rs-cta display" href="/evidence">
                             See the evidence &rarr;
                         </Link>
                     </div>
-                    <div className="rs-shot loop-shot">
-                        <Loop nodes={[...LOOP_NODES]} messages={LOOP_MESSAGES} />
+                    <div className="rs-shot flow-shot">
+                        <Flow
+                            length={FLOW_LENGTH}
+                            runs={FLOW_RUNS}
+                            tints={AGENT_TINT}
+                            says={FLOW_SAYS}
+                            captions={FLOW_CAPTIONS}
+                            fail={FLOW_FAIL}
+                            end={FLOW_END}
+                            closing={closing}
+                            steps={flowSteps}
+                        />
                         <dl className="rs-tiles">
                             {tiles.map((t) => (
                                 <div key={t.key}>

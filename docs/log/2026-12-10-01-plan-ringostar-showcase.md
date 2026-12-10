@@ -76,19 +76,20 @@
 - **Next:** the founder opens `/ringostar` locally and answers the open boxes; then a protected
   preview on his word.
 
-## Last: the third slide becomes the loop (W7.5)
-- **Founder:** on the third slide, instead of a screenshot, a moving loop of how the manager's
-  sessions talk with the workers and with him, bubbles going from one agent to another, with
-  examples from some of the sessions.
-- **Done:** `site/components/Loop.tsx`, nine messages and nine blocks in `site/lib/showcase.ts`,
-  the results capture removed, the slide renamed "The loop". The browser check grew to 65
-  checks; D-021 and the roadmap (W7.5) updated.
+## Last: the third slide replays one session (W7.5)
+- **Founder:** no screenshot on the third slide; a moving view of how the manager's sessions
+  talk with the workers and with him. Then, on my first try (nine single messages as bubbles):
+  not representative. It is one prompt with a complex task, several agents such as frontend and
+  sound, the manager starts them, checks their work, and sends the next batch when a report
+  comes back; they work in parallel trees; "you can do a way better job than that".
+- **Done:** the first try removed. `site/components/Flow.tsx` draws the manager's conversation
+  of 2026-12-07 as branches from main; data in `site/lib/showcase.ts`; counts from the sessions
+  file. Browser check 65 of 65; D-021 and the roadmap (W7.5) rewritten.
 - **Judgment calls:**
-  - The nine messages were picked and shortened by me from RingoStar's inboxes and logs. Three
-    quote the founder. He asked for examples; which ones, and their wording, wait for his read.
-  - Messages from the manager back to the founder are not shown: those happen in conversation
-    and no file holds them, so none could be quoted.
-  - On a phone the bubble does not travel; there is no room.
-  - Release is one of the nine blocks here (the whole team), though slide 2 names seven.
-- **Not verified:** the travelling bubble was seen in stills only, at rest; its movement was
-  never watched. Not opened in Safari, Firefox or on a real phone.
+  - Which session: 2026-12-07, the one with the most runs from one conversation in the data.
+  - Where each branch starts and ends is drawn by hand from the manager's log, not from
+    timestamps; the order of merges is simplified. The counts are measured.
+  - The lines under the drawing are my retelling of that log; three short quotes are his.
+  - The first try was committed (88be761) before he saw it; this commit replaces it.
+- **Not verified:** the movement was seen in stills only (mid-way and finished), never watched.
+  Not opened in Safari, Firefox or on a real phone.

@@ -802,24 +802,25 @@ The design:
 - [ ] A protected preview on Vercel only on the founder's word (it uploads the captures); then
       **Founder:** the preview is what you want public. Production only on your word.
 
-#### W7.5 · The last slide becomes the loop (built 2026-12-10)
-The founder, after the build: instead of a screenshot on the third slide, a moving loop of how
-the manager's sessions talk with the workers and with him, as bubbles going from one agent to
-another, with examples from real sessions; an abstract view of how he uses ARC to build RingoStar.
-- [x] The results capture is gone from the slide and from `site/public/`. In its place: the
-      founder, the manager and the seven other agents as blocks on faint lines; one message at a
-      time leaves its sender as a bubble and rests by its receiver, the line between them lit.
-      Nine messages, 3.8 s each, then again. The five number cards stay.
-- [x] NEXT moves it by hand; the pointer over it holds it. With reduced motion it waits and
-      only NEXT moves it. Every message is also in a list for screen readers.
-- [x] On an upright phone the bubble has a fixed place under the blocks and the workers show
-      their letters only.
-- [x] Checked in the browser at three sizes: it moves on by itself, the bubble stays inside the
-      stage, the slide fits the screen (65 checks in all). A build test holds every sender and
-      receiver to the agents in the data. Lighthouse on the page stays 100.
-- [ ] **Founder:** read the nine messages (`site/lib/showcase.ts`, `LOOP_MESSAGES`): each may be
-      public, and the three that are yours are quoted as you want.
-- [ ] **Founder:** the loop shows how you work with the manager and the agents.
+#### W7.5 · The last slide replays one session (built 2026-12-10)
+The founder, after the build: no screenshot on the third slide; show how he works with the
+manager and the agents. A first try (single messages as bubbles) he rejected: the usual case is
+one prompt with a complex task, the manager starting several agents in parallel trees, checking
+each report and sending the next batch. "This is where we can show a bit of the magic."
+- [x] The slide draws the manager's conversation of 2026-12-07 in RingoStar (play helpers): the
+      founder's words on top, main in the middle, each of the nine runs a branch in its agent's
+      tint that forks, grows commit by commit and merges back. Three runs side by side, then the
+      next batches, a failed check, a fix beside the last steps. One line under the drawing
+      says what is happening. About half a minute, then again. The five number cards stay.
+- [x] The title's count and the closing line (runs, agents, commits) are computed from
+      `evals/ringostar/sessions.json`; a build test holds the runs drawn to the runs in the data.
+- [x] Pause holds it. With reduced motion the finished drawing stands still. The steps are
+      also a list for screen readers.
+- [x] Checked in the browser at three sizes (65 checks): it plays on by itself, Pause holds
+      it, it fits the screen. Lighthouse on the page stays 100.
+- [ ] **Founder:** this is how a session with the manager goes.
+- [ ] **Founder:** the session's story and your three short lines ("Start.", "Proceed.", "Fix
+      the test first.") may be public.
 
 What changed (W7):
 - The count-in plays each time the page opens at its first slide, not once per visit: it is

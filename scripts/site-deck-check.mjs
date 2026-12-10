@@ -20,7 +20,7 @@ const SIZES = [
     { name: 'large', width: 1920, height: 1080 },
     { name: 'phone', width: 390, height: 844, isMobile: true, hasTouch: true },
 ];
-const SLIDES = ['game', 'team', 'loop'];
+const SLIDES = ['game', 'team', 'session'];
 
 let failed = false;
 const check = (ok, what) => {
@@ -35,7 +35,7 @@ const state = (page) =>
         const current = [...document.querySelectorAll('.deck-chips button')].findIndex((b) => b.hasAttribute('aria-current'));
         const slide = document.querySelector('.deck-slide.on');
         const track = document.querySelector('.deck-track').getBoundingClientRect();
-        const out = [...slide.querySelectorAll('.rs-words > :not(.rs-num), .rs-shot, .rs-tiles div, .relay li, .loop-node b')].filter((el) => {
+        const out = [...slide.querySelectorAll('.rs-words > :not(.rs-num), .rs-shot, .rs-tiles div, .relay li, .flow-say, .flow-name, .flow-captions')].filter((el) => {
             if (getComputedStyle(el).display === 'none') return false;
             const r = el.getBoundingClientRect();
             return !(r.top >= track.top - 1 && r.bottom <= track.bottom + 1 && r.left >= -1 && r.right <= innerWidth + 1);
@@ -78,19 +78,22 @@ try {
             check(s.id === id && s.current === i, `${size.name}: the address of slide ${i + 1} opens on it`);
             check(!s.scrolls && s.inside, `${size.name}: slide ${i + 1} fits the screen and nothing scrolls down${s.out ? ` (out: ${s.out})` : ''}`);
             check(s.wordsShown, `${size.name}: slide ${i + 1} shows its words`);
-            if (id === 'loop') {
-                const bubble = () =>
-                    page.evaluate(() => {
-                        const b = document.querySelector('.loop-bubble').getBoundingClientRect();
-                        const stage = document.querySelector('.loop-stage').getBoundingClientRect();
-                        const text = document.querySelector('.loop-bubble p').textContent;
-                        return { text, inside: b.left >= stage.left - 1 && b.right <= stage.right + 1 && b.top >= stage.top - 1 && b.bottom <= stage.bottom + 1 };
-                    });
-                const first = await bubble();
+            if (id === 'session') {
+                // Opacity alone tells what is on show: a drawn line keeps its place from the start.
+                const shown = () =>
+                    page.evaluate(() => ({
+                        caption: [...document.querySelectorAll('.flow-caption')].findIndex((c) => Number(getComputedStyle(c).opacity) > 0.5),
+                        names: [...document.querySelectorAll('.flow-name')].filter((n) => Number(getComputedStyle(n).opacity) > 0.5).length,
+                    }));
+                const early = await shown();
+                await settle(9000);
+                const later = await shown();
+                check(later.caption > early.caption && later.names > early.names, `${size.name}: the session plays on by itself (caption ${early.caption} to ${later.caption}, runs ${early.names} to ${later.names})`);
+                await page.click('.flow-hold');
+                const held = await shown();
                 await settle(4000);
-                const second = await bubble();
-                check(first.text !== second.text, `${size.name}: the loop moves on to another message by itself`);
-                check(first.inside && second.inside, `${size.name}: the bubble rests inside the stage`);
+                const still = await shown();
+                check(held.caption === still.caption && held.names === still.names, `${size.name}: Pause holds it`);
             }
             check(s.menuRows === 1, `${size.name}: the menu is one row`);
             await page.screenshot({ path: join(out, `${size.name}-${id}.png`) });
@@ -139,16 +142,15 @@ try {
     await settle(2200);
     const after = await calm.evaluate(() => document.querySelector('.relay li.lit .relay-name').textContent);
     check(before === after, 'reduced motion: the relay stays still');
-    await calm.goto(`${url}#loop`);
+    await calm.goto(`${url}#session`);
     await settle(600);
-    const text = () => calm.evaluate(() => document.querySelector('.loop-bubble p').textContent);
-    const one = await text();
-    await settle(4200);
-    const two = await text();
-    await calm.click('.loop-next');
-    const three = await text();
-    check(one === two && two !== three, 'reduced motion: the loop waits, and NEXT moves it');
-    await calm.screenshot({ path: join(out, 'laptop-loop-reduced.png') });
+    const whole = await calm.evaluate(() => ({
+        names: [...document.querySelectorAll('.flow-name')].every((n) => getComputedStyle(n).opacity === '1'),
+        last: getComputedStyle(document.querySelector('.flow-caption.last')).opacity,
+        running: document.getAnimations().filter((a) => a.playState === 'running').length,
+    }));
+    check(whole.names && whole.last === '1' && whole.running === 0, 'reduced motion: the finished drawing stands still with its closing line');
+    await calm.screenshot({ path: join(out, 'laptop-session-reduced.png') });
     await calm.goto(`${url}#team`);
     await settle(600);
     const s = await state(calm);
