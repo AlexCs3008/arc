@@ -51,3 +51,27 @@
   slide overflows; the plan folds the relay into two columns.
 - **Next:** the founder looks at the paper sketch and answers W7.1 and the W7 decisions; then
   "Implement W7".
+
+## Later again: W7 built in paper
+- **Founder:** "yea thats good implement" (to the second plan and the paper sketch).
+- **Done:** W7.1 to W7.4 except the founder's boxes and the preview; evidence is in the roadmap.
+  - The page in paper with three day captures; a relay component for the middle slide.
+  - `scripts/ringostar-team.mjs` and `evals/ringostar/team.json`; four counts in the site's
+    evidence file.
+  - `scripts/site-deck-check.mjs`: the page driven in the installed Chrome. Lighthouse 100 on
+    the page.
+  - D-021 written; `site/README.md` and the status updated.
+- **Judgment calls:**
+  - The one "implement" was read as all of W7, and as a yes to the three captures and the seven
+    lines for a local build; their boxes stay open for the founder's look.
+  - No preview deploy: it uploads the captures to Vercel, so it waits for the founder's word.
+  - The browser check uses puppeteer-core, which is installed only because Lighthouse needs
+    it; it is not named in `site/package.json`.
+  - The phone menu's type was made smaller on every page so six entries fit one row.
+  - The footer (author, source note) is hidden on this page to keep it one screen.
+- **Not verified:** the page was never opened in Safari, Firefox or on a real phone; a touch
+  swipe was not driven; the motion was judged from still screenshots and the check's states,
+  never watched. The home page's local Lighthouse performance read 92 to 94 in this session;
+  whether that is new was not looked into.
+- **Next:** the founder opens `/ringostar` locally and answers the open boxes; then a protected
+  preview on his word.

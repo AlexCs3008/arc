@@ -34,6 +34,12 @@ export interface Project {
     project: string;
     sessions: Session[];
     logEntries: number;
+    team: {
+        handoffs: number;
+        handoffsBetweenAgents: number;
+        decisions: number;
+        founderChecks: number;
+    } | null;
     reviews: Review[];
     totals: {
         conversations: number;

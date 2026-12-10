@@ -746,52 +746,69 @@ The design:
   words arriving in order after each move; the relay's light; the tint block sliding out from
   behind each capture. With reduced motion all four are off and the relay shows every line.
 
-#### W7.1 · What may be shown
+#### W7.1 · What may be shown (built 2026-12-10)
 - [ ] **Founder:** yes to each capture, by name: the town by day, the scene run by day, the
-      results screen by day. The results screen shows your own scores.
+      results screen by day. The results screen shows your own scores. (2026-12-10, to the plan
+      as a whole: "yea thats good implement"; confirm each when you look at the page.)
 - [ ] **Founder:** the captures exist 1920 wide (today's are 960 and look soft on a large
       screen). Making them is RingoStar's work, so it is yours to ask for there.
 - [ ] **Founder:** yes to the seven lines of slide 2 (who did what for the scene run). They are
-      written for the site from RingoStar's roadmap and roster, in the site's words.
-- [ ] The three captures replace the four dark ones in `site/public/ringostar/`; the allowlist
-      names the folder under D-021 and a test fails for any other file in `site/public/` (the
-      test exists and was shown failing once).
-- [ ] The study script counts three more things in RingoStar, as numbers only: inbox lines (all,
-      and those between agents), decision files, founder's boxes. They go into the public
-      numbers file with its schema; the site reads them from there. A test, shown failing once.
-- [ ] Every number on the page is computed from the content files; none is typed (the site's
-      existing test for typed numbers covers the page).
-- [ ] D-021 is rewritten to what was finally shown, before the commit.
+      written for the site from RingoStar's roadmap and roster, in the site's words
+      (`site/lib/showcase.ts`).
+- [x] Three captures in `site/public/ringostar/` (`town.png`, `trail.png`, `results.png`); the
+      allowlist names the folder under D-021 and a test fails for any other file in
+      `site/public/` (shown failing once with a stray file).
+- [x] `scripts/ringostar-team.mjs` counts inbox lines per agent (from the manager, from other
+      agents, from others), decision files and founder's boxes: `evals/ringostar/team.json` with
+      its schema, numbers and agent names only (116 lines, 33 between agents, 139 decisions, 80
+      boxes). The generator turns it into four counts in `content/evidence.json`. Two tests,
+      each shown failing once.
+- [x] Every number on the page is computed from the content files; the typed-number test covers
+      the page, and a build test compares the five numbers and the relay's agent names with the
+      data (shown failing once with one number changed).
+- [x] D-021 says what was shown.
 
-#### W7.2 · The page, still
-- [ ] `/ringostar` is the sixth menu entry. It never scrolls down at 1440 by 820, 1920 by 1080
-      and 390 by 844; on an upright phone the words sit above the capture and the relay folds
-      into two columns.
-- [ ] The three slides in paper as designed; the header and every other page unchanged.
-- [ ] The display face (Archivo at its narrowest and heaviest) is served from the site.
-- [ ] The deck is the browser's own sideways scroll with snapping. Keys, buttons, a swipe and
-      the wheel each move one slide; the address follows the slide and opens on it.
-- [ ] A screen reader meets a labelled region with three named groups; slides off screen cannot
-      take focus; the relay is a list whose every line can be read; visible focus rings.
-- [ ] Text on paper and on tint blocks meets 4.5 to 1 (RingoStar's light values for tint as type).
+#### W7.2 · The page, still (built 2026-12-10)
+- [x] `/ringostar` is the sixth menu entry. It never scrolls down at 1440 by 820, 1920 by 1080
+      and 390 by 844, and nothing of a slide sticks out of the screen (`site-deck-check.mjs`);
+      on an upright phone the words sit above the capture and the relay folds into two columns.
+      The phone menu is one row of six (its type went from 14 to 12.5 px on every page).
+- [x] The three slides in paper as designed; the header unchanged; the footer is not shown on
+      this page, which is exactly one screen.
+- [x] Archivo is served from the site, loaded on this page only.
+- [x] The deck is the browser's own sideways scroll with snapping. Keys (arrows, Home, End, 1 to
+      3), buttons and the wheel each move one slide, six quick wheel turns move one; the address
+      follows the slide and opens on it. A swipe is the browser's own scroll; not driven by the check.
+- [x] A labelled region with three named groups; slides off screen are inert; the relay is a
+      list holding every line; focus rings. Lighthouse accessibility 100.
+- [x] Text contrast: Lighthouse's audit passes; the tints used as type are deepened (orange
+      `#c9580f`, green `#26915f`), small type uses RingoStar's light values.
 - [ ] **Founder:** the words are right and few, and slide 2 is how you work with ARC there.
 
-#### W7.3 · The page, moving
-- [ ] The count-in, the words, the relay's light and the tint block, as designed; all CSS, no
-      script loop except the relay's timer, which stops under reduced motion and while the
-      pointer or focus is on the relay.
-- [ ] A move between slides takes under one second.
+#### W7.3 · The page, moving (built 2026-12-10)
+- [x] The count-in, the words, the relay's light and the tint block, as designed. All CSS but
+      the relay's timer, which stops under reduced motion and while the pointer or focus is on
+      the relay. With reduced motion: no count-in, nothing animating, every relay line shown
+      and still fitting the screen (checked in the browser).
+- [x] A move between slides takes under one second (the check waits 1.3 s per move and passes).
 - [ ] **Founder:** it feels seamless and cinematic, and still professional, on your laptop and
       your phone.
 
 #### W7.4 · Checked and shown
-- [ ] A browser check run by hand like the Lighthouse one (it drives the installed Chrome
-      through a tool the site already has): the keys, the wheel, the address, "never scrolls
-      down" at three sizes, and reduced motion; shown failing once.
-- [ ] Lighthouse, mobile, on `/ringostar`: 100 in all four categories.
-- [ ] The sitemap and the share card cover the page; `scripts/check.sh` passes.
+- [x] `node scripts/site-deck-check.mjs`, run by hand after a build: 58 checks at three sizes,
+      screenshots in `evals/local/deck/`. Seen failing: the phone menu on two rows, fixed.
+- [x] Lighthouse, mobile, on `/ringostar`, local build: 100 in all four categories.
+- [x] The sitemap and the share card cover the page (the existing build tests); `scripts/check.sh` passes.
 - [ ] A protected preview on Vercel only on the founder's word (it uploads the captures); then
       **Founder:** the preview is what you want public. Production only on your word.
+
+What changed (W7):
+- The count-in plays each time the page opens at its first slide, not once per visit: it is
+  CSS only, so nothing remembers a visit.
+- The plan's "decisions" count is the D-numbered files (139), not the folder's 140 files.
+- Lighthouse on the home page, same local run: performance 92 to 94 (largest paint 3.4 s, a
+  text paragraph), under the 100 measured live in November. The home page loads none of this
+  page's font or styles; not looked into further.
 
 Decisions for your review (W7):
 - **Slide 2 tells one screen's story, not the whole method.** One real example with seven

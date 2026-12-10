@@ -5,6 +5,7 @@
       "project": {"type": "string"},
       "sessions": {"type": "object", "is": "one row per saved conversation; the fields are those of evals/<project>/sessions.schema.json named in the generator"},
       "logEntries": {"type": "number"},
+      "team": {"type": "object|null", "is": "handoffs (inbox lines), handoffsBetweenAgents, decisions, founderChecks, from evals/<project>/team.json; null when the project has no such file"},
       "reviews": {"type": "object", "is": "rows of evals/<project>/reviews.json"},
       "totals": {"type": "object", "is": "conversations, beforeArc, afterArc, agentRuns, reviews, reviewCostUsd"}
     }

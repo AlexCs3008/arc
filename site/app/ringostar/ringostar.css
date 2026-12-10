@@ -1,0 +1,633 @@
+/* The RingoStar page (W7, D-021): one screen in RingoStar's light look: paper, ink and the
+   series tints as blocks. A capture is a print: an ink edge, a tint block behind, no blur. */
+html:has(.rs) {
+    overflow: hidden;
+}
+
+body:has(.rs) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body:has(.rs) .site-header {
+    position: static;
+}
+
+body:has(.rs) .site-footer {
+    display: none;
+}
+
+body:has(.rs) main {
+    flex: 1;
+    min-height: 0;
+}
+
+.rs {
+    --ink: #0e0e0f;
+    --paper: #f2eee3;
+    --card: #fdfbf5;
+    --rs-dim: #645f54;
+    --rs-body: #3a3833;
+    --ease: cubic-bezier(0.77, 0, 0.18, 1);
+    --foot: 72px;
+    height: 100%;
+    color: var(--ink);
+    background:
+        radial-gradient(rgb(14 14 15 / 0.07) 1px, transparent 1.4px) 0 0 / 9px 9px,
+        var(--paper);
+}
+
+.rs .display {
+    font-family: var(--font-display), 'Arial Narrow', Impact, sans-serif;
+    font-weight: 900;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    line-height: 0.86;
+}
+
+.rs .caps {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.deck {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.deck-track {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.deck-track::-webkit-scrollbar {
+    display: none;
+}
+
+.deck-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: grid;
+    grid-template-columns: minmax(260px, 34fr) 66fr;
+    align-items: center;
+    gap: 4vw;
+    min-width: 0;
+    padding: 3vh 5vw;
+    isolation: isolate;
+}
+
+.rs-words {
+    position: relative;
+    container-type: inline-size;
+}
+
+.rs-num {
+    position: absolute;
+    left: -2.2vw;
+    top: 50%;
+    z-index: -1;
+    translate: 0 -58%;
+    font-size: min(62vh, 44vw);
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(14 14 15 / 0.08);
+    user-select: none;
+}
+
+.rs-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--tint-ink);
+}
+
+.rs-kicker::before {
+    content: '';
+    flex: none;
+    width: 26px;
+    height: 3px;
+    background: var(--tint);
+}
+
+.rs h1,
+.rs h2 {
+    margin: 0;
+    font-size: clamp(44px, min(23cqi, 17.5vh), 200px);
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+.rs h2.small {
+    font-size: clamp(34px, min(15.5cqi, 9.5vh), 120px);
+    white-space: nowrap;
+}
+
+.rs h1 em,
+.rs h2 em {
+    display: block;
+    font-style: normal;
+    color: var(--tint-type);
+}
+
+.rs-line {
+    margin: 22px 0 0;
+    max-width: 26ch;
+    font-size: clamp(16px, 1.35vw, 21px);
+    line-height: 1.4;
+    color: var(--rs-body);
+}
+
+.rs-cta {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 18px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 6px 6px 0 var(--tint);
+    transition:
+        translate 0.2s,
+        box-shadow 0.2s;
+}
+
+.rs-cta:hover {
+    translate: -2px -2px;
+    box-shadow: 9px 9px 0 var(--tint);
+}
+
+.rs-cta:focus-visible,
+.relay li:focus-visible,
+.deck-chips button:focus-visible {
+    outline: 3px solid var(--tint-ink);
+    outline-offset: 3px;
+}
+
+.rs-shot {
+    position: relative;
+    justify-self: center;
+    width: min(100% - 16px, calc((100dvh - var(--header) - var(--foot) - 13vh) * 960 / 680));
+    aspect-ratio: 960 / 680;
+    background: var(--card);
+    outline: 2px solid var(--ink);
+    box-shadow: 16px 16px 0 var(--tint);
+}
+
+.rs-shot.trail {
+    aspect-ratio: 960 / 652;
+}
+
+.rs-shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Slide 2: the relay. Every line is in the list; the lit one is the one that shows. */
+.relay {
+    display: grid;
+    gap: 5px;
+    max-width: 340px;
+    margin: 2.4vh 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.relay li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: center;
+    gap: 10px;
+    min-height: 30px;
+    cursor: default;
+}
+
+.relay b {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    background: var(--c);
+    color: var(--ink);
+    font-size: 20px;
+}
+
+/* The founder's mark is a star, drawn, not typed. */
+.relay b.star::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background: var(--paper);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.relay-name {
+    display: block;
+    font-size: 21px;
+    line-height: 1;
+    color: var(--rs-dim);
+}
+
+.relay-did {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.25;
+    color: var(--rs-body);
+    opacity: 0;
+    transition:
+        max-height 0.4s var(--ease),
+        opacity 0.4s;
+}
+
+.relay li.lit b {
+    outline: 2px solid var(--ink);
+}
+
+.relay li.lit .relay-name {
+    color: var(--ink);
+}
+
+.relay li.lit .relay-did {
+    max-height: 34px;
+    margin-top: 4px;
+    opacity: 1;
+}
+
+.relay-now {
+    display: none;
+}
+
+/* Slide 3: paper cards with the numbers, pinned over the foot of the capture. */
+.rs-tiles {
+    position: absolute;
+    left: -28px;
+    right: -28px;
+    bottom: -34px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 0;
+}
+
+.rs-tiles div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 10px 10px 8px;
+    background: var(--card);
+    outline: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.rs-tiles dd {
+    margin: 0;
+    font-size: clamp(28px, 3.4vw, 52px);
+}
+
+.rs .rs-tiles dt {
+    margin-top: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+    color: var(--rs-dim);
+}
+
+/* What moves: the words arrive in order and the tint block slides out, each time a slide
+   becomes the current one. */
+.deck[data-live] .rs-words > *,
+.deck[data-live] .rs-shot {
+    transition:
+        opacity 0.5s ease,
+        transform 0.7s var(--ease),
+        box-shadow 0.7s var(--ease) 0.25s;
+}
+
+.deck[data-live] .deck-slide:not(.on) .rs-words > * {
+    opacity: 0;
+    transform: translateX(-34px);
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+}
+
+.deck[data-live] .deck-slide:not(.on) .rs-shot {
+    box-shadow: 0 0 0 var(--tint);
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+}
+
+.deck-slide.on .rs-words > :nth-child(2) {
+    transition-delay: 0.3s;
+}
+.deck-slide.on .rs-words > :nth-child(3) {
+    transition-delay: 0.42s;
+}
+.deck-slide.on .rs-words > :nth-child(4) {
+    transition-delay: 0.54s;
+}
+.deck-slide.on .rs-words > :nth-child(5) {
+    transition-delay: 0.66s;
+}
+
+/* The foot: the game's own bottom bar, used as the slide control. */
+.deck-progress {
+    height: 4px;
+    background: var(--tint);
+    transition:
+        width 0.9s var(--ease),
+        background 0.6s;
+}
+
+.deck-foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--foot);
+    padding-inline: max(var(--gutter), 28px);
+    background: var(--paper);
+    border-top: 2px solid var(--ink);
+}
+
+.deck-now {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.deck-block {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: var(--tint);
+    color: var(--ink);
+    font-size: 34px;
+    transition: background 0.6s;
+}
+
+.deck-name,
+.deck-sub {
+    display: block;
+}
+
+.deck-name {
+    font-size: 30px;
+}
+
+.deck-sub {
+    margin-top: 5px;
+    color: var(--rs-dim);
+}
+
+.deck-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.deck-chips button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-size: 24px;
+    cursor: pointer;
+    transition:
+        translate 0.2s,
+        background 0.3s,
+        color 0.3s;
+}
+
+.deck-chips button:hover {
+    translate: 0 -3px;
+}
+
+.deck-chips button[aria-current] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.deck-hint {
+    margin-left: 14px;
+    color: var(--rs-dim);
+}
+
+/* The count-in: four beats over the page when it opens at its first slide. */
+.deck-countin {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    place-items: center;
+    background: var(--paper);
+    font-size: 64vh;
+    pointer-events: none;
+}
+
+.deck-countin span {
+    grid-area: 1 / 1;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .deck-countin {
+        display: grid;
+        animation: rs-countin-out 0.45s ease 1.2s both;
+    }
+
+    .deck-countin span {
+        animation: rs-beat 0.3s steps(1) both;
+    }
+    .deck-countin span:nth-child(2) {
+        animation-delay: 0.3s;
+    }
+    .deck-countin span:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+    .deck-countin span:nth-child(4) {
+        animation-delay: 0.9s;
+        animation-fill-mode: forwards;
+    }
+
+    .deck:has(.deck-slide:target) .deck-countin {
+        display: none;
+    }
+}
+
+@keyframes rs-beat {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes rs-countin-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rs *,
+    .rs *::before,
+    .rs *::after {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+        animation: none !important;
+    }
+
+    .relay li .relay-did {
+        max-height: 34px;
+        margin-top: 2px;
+        opacity: 1;
+    }
+}
+
+/* Upright screens: the words above the capture, still one screen. */
+@media (max-aspect-ratio: 1/1) {
+    .deck-slide {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        gap: 4vh;
+        padding: 2vh 6vw;
+    }
+
+    .rs-shot {
+        width: calc(100% - 16px);
+        justify-self: start;
+    }
+
+    .rs-num,
+    .deck-hint {
+        display: none;
+    }
+
+    .rs h1,
+    .rs h2 {
+        font-size: clamp(40px, min(23cqi, 11vh), 120px);
+    }
+
+    .rs h2.small {
+        font-size: clamp(30px, min(13.5cqi, 7vh), 80px);
+    }
+
+    .rs-kicker {
+        margin-bottom: 12px;
+    }
+
+    .rs-line {
+        margin-top: 14px;
+    }
+
+    .rs-cta {
+        margin-top: 16px;
+        font-size: 20px;
+    }
+
+    .relay {
+        grid-template-columns: 1fr 1fr;
+        max-width: none;
+        margin-top: 14px;
+    }
+
+    .relay-name {
+        font-size: 18px;
+    }
+
+    .relay li .relay-did {
+        display: none;
+    }
+
+    .relay-now {
+        display: block;
+        min-height: 2.5em;
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.25;
+        color: var(--rs-body);
+    }
+
+    .rs-tiles {
+        position: static;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        margin-top: 16px;
+        padding-right: 4px;
+    }
+
+    .rs-tiles div {
+        grid-column: span 2;
+    }
+
+    .rs-tiles div:nth-child(n + 4) {
+        grid-column: span 3;
+    }
+
+    .deck-slide:has(.rs-tiles) {
+        gap: 2.2vh;
+    }
+
+    .deck-slide:has(.rs-tiles) h2 {
+        font-size: clamp(36px, min(21cqi, 8.5vh), 120px);
+    }
+
+    .deck-slide:has(.rs-tiles) .rs-kicker {
+        margin-bottom: 8px;
+    }
+
+    .rs-shot:has(.rs-tiles) {
+        aspect-ratio: auto;
+        outline: none;
+        box-shadow: none;
+        background: none;
+    }
+
+    .rs-shot:has(.rs-tiles) img {
+        position: static;
+        height: auto;
+        outline: 2px solid var(--ink);
+        box-shadow: 10px 10px 0 var(--tint);
+    }
+
+    .rs-tiles div {
+        padding: 6px 8px 5px;
+        box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .rs-tiles dd {
+        font-size: 24px;
+    }
+
+    .rs .rs-tiles dt {
+        margin-top: 3px;
+        font-size: 8px;
+        letter-spacing: 0.14em;
+    }
+
+    .deck-name {
+        font-size: 22px;
+    }
+}

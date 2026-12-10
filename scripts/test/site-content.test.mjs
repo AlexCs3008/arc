@@ -93,6 +93,16 @@ test('only the named session fields are copied', () => {
     assert.equal(row.secretField, undefined);
     assert.equal(row.agent, 'manager');
     assert.equal(files['evidence.json'].projects[0].totals.afterArc, 1);
+    assert.equal(files['evidence.json'].projects[0].team, null);
+});
+
+test('a project\'s team file becomes four counts', () => {
+    const team = { inboxes: [{ agent: 'a', lines: 3, fromManager: 1, fromAgents: 2, fromOthers: 0 }, { agent: 'b', lines: 1, fromManager: 1, fromAgents: 0, fromOthers: 0 }], counts: [{ decisions: 5, founderBoxes: 7 }] };
+    const root = fixture({ 'evals/demo/team.json': JSON.stringify(team) });
+    const allowlist = JSON.parse(readFileSync(join(root, 'site/allowlist.json'), 'utf8'));
+    allowlist.paths.push({ pattern: 'evals/demo/team.json', decision: 'D-012' });
+    writeFileSync(join(root, 'site/allowlist.json'), JSON.stringify(allowlist));
+    assert.deepEqual(generate(root).files['evidence.json'].projects[0].team, { handoffs: 4, handoffsBetweenAgents: 2, decisions: 5, founderChecks: 7 });
 });
 
 test('a proposal is read field by field', () => {
@@ -136,6 +146,16 @@ test('every allowlist entry of the real site names a decision file that exists',
         assert.ok(decisions.some((d) => d.startsWith(`${decision}-`)), `${pattern}: ${decision} has no file`);
     }
     assert.ok(existsSync(join(root, 'site/content')));
+});
+
+test('every file in site/public is named by the allowlist', () => {
+    const root = new URL('../../', import.meta.url).pathname;
+    const { paths } = JSON.parse(readFileSync(join(root, 'site/allowlist.json'), 'utf8'));
+    const files = readdirSync(join(root, 'site/public'), { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile() && e.name !== '.DS_Store')
+        .map((e) => join('site/public', e.parentPath.slice(join(root, 'site/public').length), e.name));
+    assert.ok(files.length > 0);
+    for (const f of files) assert.ok(paths.some(({ pattern }) => matches(pattern, f)), `${f} is not on the allowlist`);
 });
 
 test('the intro is the paragraphs before the first section', () => {

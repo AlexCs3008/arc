@@ -4,6 +4,7 @@
 !components
 !lib
 !content
+!public
 !next.config.ts
 !package.json
 !package-lock.json

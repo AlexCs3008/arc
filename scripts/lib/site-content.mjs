@@ -306,10 +306,20 @@ export function generate(root) {
         const reviewsPath = `evals/${project}/reviews.json`;
         const reviews = allowed.has(reviewsPath) ? JSON.parse(read(reviewsPath)).reviews : [];
         const sessions = data.sessions.map((s) => Object.fromEntries(SESSION_FIELDS.map((f) => [f, s[f] ?? null])));
+        const teamPath = `evals/${project}/team.json`;
+        const teamData = allowed.has(teamPath) ? JSON.parse(read(teamPath)) : null;
+        const sumOf = (rows, field) => rows.reduce((n, r) => n + r[field], 0);
+        const team = teamData && {
+            handoffs: sumOf(teamData.inboxes, 'lines'),
+            handoffsBetweenAgents: sumOf(teamData.inboxes, 'fromAgents'),
+            decisions: teamData.counts[0].decisions,
+            founderChecks: teamData.counts[0].founderBoxes,
+        };
         evidence.projects.push({
             project,
             sessions,
             logEntries: data.logEntries.length,
+            team,
             reviews,
             totals: {
                 conversations: sessions.length,

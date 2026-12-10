@@ -193,3 +193,25 @@ test('the sitemap names every page that was built, and nothing else', () => {
     assert.deepEqual(listed, built);
     assert.match(page('robots.txt.body'), /^Sitemap: \S+\/sitemap\.xml$/m);
 });
+
+test("the RingoStar page is three slides, and its numbers and agents are the content files'", () => {
+    const e = JSON.parse(readFileSync(join(site, 'content/evidence.json'), 'utf8')).projects[0];
+    const withArc = (e.sessions as { arc: boolean; agent: string | null; commits: number }[]).filter(
+        (s) => s.arc,
+    );
+    const html = page('ringostar.html').replace(/<!-- -->/g, '');
+    const shown = (key: string) => html.match(new RegExp(`data-number="${key}"[^>]*>(\\d+)`))?.[1];
+    assert.equal(shown('conversations'), String(withArc.length));
+    assert.equal(shown('commits'), String(withArc.reduce((n, s) => n + s.commits, 0)));
+    assert.equal(shown('handoffs'), String(e.team.handoffs));
+    assert.equal(shown('decisions'), String(e.team.decisions));
+    assert.equal(shown('founderChecks'), String(e.team.founderChecks));
+    assert.equal((html.match(/aria-roledescription="slide"/g) ?? []).length, 3);
+    const names = [...html.matchAll(/class="relay-name display">([^<]+)</g)].map((m) => m[1]);
+    const agents = new Set(withArc.map((s) => s.agent));
+    assert.equal(names.length, 8);
+    for (const name of names.slice(0, -1)) assert.ok(agents.has(name), `${name} is not an agent in the data`);
+    for (const [, src] of html.matchAll(/<img[^>]* src="([^"]+)"/g))
+        assert.ok(readFileSync(join(site, 'public', src)).length > 0, src);
+    assert.ok(html.includes('href="/evidence"'));
+});

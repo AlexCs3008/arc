@@ -24,6 +24,12 @@ deploys nothing. Only what `.vercelignore` allows is uploaded.
 other address needs a Vercel login. Lighthouse on the live site:
 `LIGHTHOUSE_URL=https://arc-study-self.vercel.app node scripts/site-lighthouse.mjs`.
 
+The RingoStar page (`app/ringostar/`, D-021) is one screen of three slides: `components/Deck.tsx`
+is the sideways deck, `components/Relay.tsx` the list on its middle slide, `lib/showcase.ts` its
+words and numbers, `public/ringostar/` its captures. Check it in a real browser after a build:
+`node scripts/site-deck-check.mjs` (screenshots in `evals/local/deck/`).
+Its numbers: `node scripts/ringostar-team.mjs <ringo_star> evals/ringostar/team.json`, then regenerate.
+
 Where things are: `app/` the pages, with `app/@modal/` opening long texts in a window;
 `components/` the tour, the drawn figures, the window and the 3D scene; `lib/content.ts` the only
 reader of `content/`; `lib/site.ts` and `lib/story.ts` the text written for the site (author,

@@ -32,6 +32,14 @@
     {
       "pattern": "evals/ringostar/reviews.json",
       "decision": "D-012"
+    },
+    {
+      "pattern": "evals/ringostar/team.json",
+      "decision": "D-021"
+    },
+    {
+      "pattern": "site/public/ringostar/*.png",
+      "decision": "D-021"
     }
   ],
   "sources": [
@@ -186,6 +194,10 @@
     {
       "path": "evals/ringostar/sessions.json",
       "sha256": "09a763b27ed2"
+    },
+    {
+      "path": "evals/ringostar/team.json",
+      "sha256": "fec1a83b946b"
     }
   ],
   "redactions": [

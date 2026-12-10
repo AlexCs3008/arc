@@ -2421,6 +2421,12 @@
         }
       ],
       "logEntries": 179,
+      "team": {
+        "handoffs": 116,
+        "handoffsBetweenAgents": 33,
+        "decisions": 139,
+        "founderChecks": 80
+      },
       "reviews": [
         {
           "id": "e0be175e",

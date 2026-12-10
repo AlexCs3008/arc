@@ -11,6 +11,7 @@ export const MENU = [
     { href: '/reviewer', label: 'The reviewer', short: 'Reviewer' },
     { href: '/evidence', label: 'Evidence', short: 'Evidence' },
     { href: '/changes', label: 'Changes', short: 'Changes' },
+    { href: '/ringostar', label: 'RingoStar', short: 'RingoStar' },
 ] as const;
 
 // Each ARC layer owns one colour, used wherever the layer appears (D-015). The values live in

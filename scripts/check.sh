@@ -36,9 +36,10 @@ if ! cmp -s arc/ARC.md "$latest"; then
     fail=1
 fi
 
-# No emojis.
+# No emojis. Binary files (the site's images) are skipped; perl stops at the first one otherwise
+# and the files after it go unread.
 if git ls-files -co --exclude-standard -z | xargs -0 perl -CSD -ne \
-    'if (/[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]/) { print "$ARGV:$.: $_"; $bad = 1 } close ARGV if eof; END { exit($bad ? 1 : 0) }'; then
+    'BEGIN { @ARGV = grep { -T $_ } @ARGV } if (/[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]/) { print "$ARGV:$.: $_"; $bad = 1 } close ARGV if eof; END { exit($bad ? 1 : 0) }'; then
     :
 else
     echo "FAIL emojis found (lines above)"

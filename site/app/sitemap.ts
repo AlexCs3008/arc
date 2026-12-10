@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/reviewer',
         '/evidence',
         '/changes',
+        '/ringostar',
         ...versionsOf('arc').map(versionPath),
         ...versionsOf('reviewer').map(versionPath),
         ...allProposals().map((p) => `/proposals/${p.id}`),

@@ -1,0 +1,16 @@
+{
+ "about": "How RingoStar's team works, as counts and agent names only. Written by scripts/ringostar-team.mjs.",
+ "tables": {
+  "inboxes": {
+   "agent": {"type": "string", "is": "the role agent whose inbox it is"},
+   "lines": {"type": "number", "is": "dated lines in the agent's inbox: tasks and notes handed to it"},
+   "fromManager": {"type": "number", "is": "lines sent by the manager"},
+   "fromAgents": {"type": "number", "is": "lines sent by another role agent of the team"},
+   "fromOthers": {"type": "number", "is": "lines sent by HR, the outfitter or the founder"}
+  },
+  "counts": {
+   "decisions": {"type": "number", "is": "decision files in the project"},
+   "founderBoxes": {"type": "number", "is": "criteria in the roadmap, done and open, that only the founder can tick"}
+  }
+ }
+}

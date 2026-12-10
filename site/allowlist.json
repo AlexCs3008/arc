@@ -8,7 +8,9 @@
         { "pattern": "arc/reviewer/versions/v*.md", "decision": "D-012" },
         { "pattern": "arc/reviewer/CHANGELOG.md", "decision": "D-012" },
         { "pattern": "evals/ringostar/sessions.json", "decision": "D-012" },
-        { "pattern": "evals/ringostar/reviews.json", "decision": "D-012" }
+        { "pattern": "evals/ringostar/reviews.json", "decision": "D-012" },
+        { "pattern": "evals/ringostar/team.json", "decision": "D-021" },
+        { "pattern": "site/public/ringostar/*.png", "decision": "D-021" }
     ],
     "redactions": [
         {

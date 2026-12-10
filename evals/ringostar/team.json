@@ -1,0 +1,66 @@
+{
+ "inboxes": [
+  {
+   "agent": "audio",
+   "lines": 18,
+   "fromManager": 16,
+   "fromAgents": 2,
+   "fromOthers": 0
+  },
+  {
+   "agent": "composer",
+   "lines": 6,
+   "fromManager": 2,
+   "fromAgents": 1,
+   "fromOthers": 3
+  },
+  {
+   "agent": "content",
+   "lines": 11,
+   "fromManager": 6,
+   "fromAgents": 3,
+   "fromOthers": 2
+  },
+  {
+   "agent": "engagement",
+   "lines": 9,
+   "fromManager": 6,
+   "fromAgents": 3,
+   "fromOthers": 0
+  },
+  {
+   "agent": "frontend",
+   "lines": 40,
+   "fromManager": 30,
+   "fromAgents": 10,
+   "fromOthers": 0
+  },
+  {
+   "agent": "manager",
+   "lines": 12,
+   "fromManager": 0,
+   "fromAgents": 9,
+   "fromOthers": 3
+  },
+  {
+   "agent": "release",
+   "lines": 7,
+   "fromManager": 4,
+   "fromAgents": 3,
+   "fromOthers": 0
+  },
+  {
+   "agent": "storyteller",
+   "lines": 13,
+   "fromManager": 9,
+   "fromAgents": 2,
+   "fromOthers": 2
+  }
+ ],
+ "counts": [
+  {
+   "decisions": 139,
+   "founderBoxes": 80
+  }
+ ]
+}
