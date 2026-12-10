@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-10 (W7, the RingoStar showcase page, built; not deployed)
+Updated: 2026-12-10 (W7, the RingoStar showcase page, built; pushed; a protected preview only)
 
 ## What exists
 - ARC v0.3 (2026-12-08, P-018 to P-020) as `arc/ARC.md` and `arc/versions/v0.3.md`; v0.1, v0.2 kept.
@@ -60,7 +60,7 @@ Updated: 2026-12-10 (W7, the RingoStar showcase page, built; not deployed)
 - E3.1, your check: `/review` takes about two minutes or less, and its three questions are right.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
-- W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Not deployed.
+- W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Preview only, not live.
 
 ## Observations waiting for a proposal
 29 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;
