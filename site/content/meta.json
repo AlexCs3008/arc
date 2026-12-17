@@ -156,6 +156,10 @@
       "sha256": "f01f9f8689f3"
     },
     {
+      "path": "arc/proposals/P-028-size-limits-are-checked-and-the-inbox-has-one.md",
+      "sha256": "9cad6a9499d2"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "730921a9e8f5"
     },

@@ -1239,6 +1239,52 @@
           "text": "- Whether ARC should have a place for skills. Open; this text no longer says either way.\n- \"Any size\" is the aim. ARC has run on two projects, both the founder's; the passage says\n  \"meant for\", not \"shown on\".\n- The site's first page saying what ARC is not: planned as W8, sketched before it is built."
         }
       ]
+    },
+    {
+      "id": "P-028",
+      "date": "2026-12-17",
+      "title": "Size limits are in the check command, and the inbox has one",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "trial 7 of `research/2026-12-17-horsemen-trials.md`, and observation 1 of\n`research/2026-11-15-observations-for-arc.md`, which never became a proposal. The numbers\nbelow were counted again by the session on 2026-12-17 (line and byte counts only).\n- ARC gives its snapshot files limits in lines and no project is told to check them. This\n  repository's check command does; RingoStar's hook and check do not.\n- In RingoStar, 4 of 8 `NOTES.md` files are over the limit of 60 lines: 95, 159, 195 and 330.\n  On 2026-11-15 it was 6 of 6.\n- `INBOX.md` has no limit. ARC says its items are \"one line each\" and that the owner \"clears\n  them\". The 8 inboxes hold 136 items, 6 to 43 each; 123 of the 136 are longer than 300\n  characters. 6 of 8 inboxes are larger than 6,000 characters, the size of a full NOTES file;\n  the largest is 29,816 characters in 44 lines, larger than its owner's NOTES.\n- Both files are read at the start of every session of their agent. A limit in lines does not\n  see a file of few, long lines."
+        },
+        {
+          "label": "Change",
+          "text": "three places in `arc/ARC.md`.\n1. Layer 4, the inbox. Old:\n   ```\n     The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them.\n   ```\n   New:\n   ```\n     The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them.\n     Under 6,000 characters: an item that needs more points to a file.\n   ```\n2. \"Keeping it small\". Old:\n   ```\n   - Snapshot over its limit → move detail into a log entry, decision or research file.\n   ```\n   New:\n   ```\n   - The check command fails on a snapshot or an inbox over its limit.\n   - Snapshot over its limit → move detail into a log entry, decision or research file.\n   - Inbox over its limit → clear what was picked up; the item's detail goes to a file.\n   ```\n3. First session checklist, Layer 0. Old:\n   ```\n   - [ ] Layer 0: git, ignores, stack setup, check command with the app path, lefthook, CI,\n   ```\n   New:\n   ```\n   - [ ] Layer 0: git, ignores, stack setup, check command with the app path and the size\n         limits, lefthook, CI,\n   ```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project. The inbox limit matters only to a project with role agents; the\nevidence is one project."
+        },
+        {
+          "label": "Expected effect",
+          "text": "the files a session reads first stay small because a commit fails when\nthey are not, and an inbox is emptied instead of growing."
+        },
+        {
+          "label": "Measured by",
+          "text": "two weeks after RingoStar's check command carries the limits: `NOTES.md`\nover 60 lines in 0 of 8 (4 of 8 now); `INBOX.md` over 6,000 characters in at most 1 of 8\n(6 of 8 now). Counted with `wc`, numbers only."
+        },
+        {
+          "label": "Exposure",
+          "text": "RingoStar's check command contains the limits (yes or no, read from the file).\nUntil it does, the marks are not shown."
+        },
+        {
+          "label": "If not met",
+          "text": "revise once (the number, or what is counted), then remove."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "its check command, the founder's step or a session there. In\nthis repository: `scripts/check.sh` gains the inbox line; it has no team folder yet."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "- A token count in the check command. Trial 7 measured ARC's own text at about 2% of a\n  session's first context; a gate on tokens was dropped.\n- Bytes for the other limits. `STATUS.md` and `NOTES.md` keep their limits in lines.\n- The first pass to bring RingoStar's files under the limits. The check will fail there until\n  someone does it; that is a session in that project."
+        }
+      ]
     }
   ]
 }

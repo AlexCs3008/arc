@@ -184,4 +184,11 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'The opening says what ARC is, a harness for building with agents in checked steps and keeping the record, and that only what a check tests is certain to hold.',
         result: 'Approved, and waiting for the next version of ARC.',
     },
+    'P-028': {
+        noticed:
+            'ARC gives its memory files size limits, but no project was told to check them, and the inbox between agents had no limit at all. In the first project half of the notes files were over theirs.',
+        changed:
+            'The size limits go into the check command of every project, and the inbox gets a limit of its own.',
+        result: 'Proposed, waiting for the founder.',
+    },
 };
