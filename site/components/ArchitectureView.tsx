@@ -134,7 +134,7 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
                     {ritual ? (
                         <div className="ritual">
                             <p className="eyebrow">
-                                {ritual.name} · step {step + 1} of {ritual.steps.length}
+                                {ritual.name} · step&nbsp;{step + 1}&nbsp;of&nbsp;{ritual.steps.length}
                             </p>
                             <p className="caption">{ritual.steps[step].caption}</p>
                             <div className="ritual-buttons">

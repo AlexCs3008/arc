@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "layers": [
     {
       "layer": 0,
@@ -332,6 +332,24 @@
     {
       "id": "log>session",
       "from": "log",
+      "to": "session",
+      "kind": "is read by"
+    },
+    {
+      "id": "architecture>session",
+      "from": "architecture",
+      "to": "session",
+      "kind": "is read by"
+    },
+    {
+      "id": "spec>session",
+      "from": "spec",
+      "to": "session",
+      "kind": "is read by"
+    },
+    {
+      "id": "decisions>session",
+      "from": "decisions",
       "to": "session",
       "kind": "is read by"
     },
@@ -773,6 +791,39 @@
         }
       ],
       "sectionSlug": "layer-0--foundation"
+    },
+    {
+      "id": "milestone",
+      "name": "At a milestone",
+      "section": "At a milestone: read the memory for faults",
+      "quote": "Before a version, a release, or a phase the founder accepts, one session reads `CLAUDE.md`, `STATUS.md`, `ARCHITECTURE.md` and `SPEC.md` against the code, the decisions and each other, and fixes or lists what it finds",
+      "steps": [
+        {
+          "link": "founder>session",
+          "caption": "Before a version, a release, or a phase the founder accepts, one session reads the memory for faults."
+        },
+        {
+          "link": "claude-md>session",
+          "caption": "It reads CLAUDE.md,"
+        },
+        {
+          "link": "status>session",
+          "caption": "STATUS.md,"
+        },
+        {
+          "link": "architecture>session",
+          "caption": "ARCHITECTURE.md"
+        },
+        {
+          "link": "spec>session",
+          "caption": "and SPEC.md, against the code and against each other."
+        },
+        {
+          "link": "decisions>session",
+          "caption": "And against the decisions. It fixes or lists what it finds: a claim something newer has overtaken, two files that disagree, a path or number that leads nowhere."
+        }
+      ],
+      "sectionSlug": "at-a-milestone-read-the-memory-for-faults"
     }
   ]
 }

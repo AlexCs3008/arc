@@ -279,6 +279,72 @@ project's own tools, with the record coming out and the founder reading it.
 - [x] **Founder:** reviewed on the local site and accepted 2026-12-17 ("I love it"); live on
       his word the same day.
 
+### W9 · A second pass on the website (planned 2026-12-17)
+Five reviewers on Opus each read the site through one lens (a first visit, with screenshots of
+the live site at three sizes; visual craft; motion; outside references; what the data holds
+that the pages do not show) and changed nothing. What they agreed on: /ringostar is the
+best-looking page and its surfaces should spread; figures should draw themselves once and open
+what they show; the reader should say why each added line exists; too many faint boxes. Their
+reports stayed in the session; this plan is what was kept. Five steps, each one to look at.
+
+#### W9.1 · Corrections, no change of look (built 2026-12-17; founder's check open)
+- [x] `versions.json` lists under v0.4 only the proposals that made it: the generator reads the
+      changelog entry's "Proposals:" item, not every proposal the entry names (P-007 was named
+      as kept). The test failed on the old code, passes on the new.
+- [x] The architecture model describes v0.4, every quote found in its text, with the milestone
+      ritual of P-029 as an eighth ritual; /architecture says "ARC v0.4".
+- [x] The tour: every screen's heading starts at the same height (measured at 1280 by 720: 164
+      px on all eight, before 131 to 246) and the dots stay put (before, they moved with the
+      length of the screen's name);
+      the bar says "6 / 8" and no longer repeats the screen's name; after a swipe from further
+      down the page the next screen opens at its heading.
+- [x] /architecture: the heading lines up with the header; the rituals wrap on a wide screen
+      and the canvas ends inside a 900 px window; "step 1 of 6" no longer breaks.
+- [x] On a phone: /changes shows its overview with the dates down the page and the two lanes
+      side by side; the tables on /evidence show two columns of numbers beside the labels.
+- [x] The faintest text is 4.7 to 1 or more on every ground (before, 4.3 on the sunk ground and
+      on a marked table row); the fade at a table's edge inside a window takes the window's ground.
+- [x] `scripts/check.sh` passes.
+- [ ] **Founder:** `npm --prefix site run dev`; the tour with the arrow keys, /architecture,
+      and /changes and /evidence at a phone's width. Live only on your word.
+
+Not done in W9.1: the header's "an open study" is an italic the browser fakes (no italic file
+is loaded); that is a choice of type and waits for W9.2. Lighthouse was not run again.
+
+#### W9.2 · The look: a lab notebook
+Warm ink greys, ink rules in place of most boxes, one scale of type, long texts in the serif,
+figures drawn with one pen and a caption, windows as square sheets. A sketch of one page first.
+- [ ] **Founder:** the sketch, before anything is restyled.
+
+#### W9.3 · Movement and the tour
+Figures draw once, in CSS; the tour keeps its screen in the address and ends on two ways out
+(see it built, try it); one gesture, the stack opening, in the header mark, the tour and the
+3D view; what loops for ever (the relay, the flow, the count-in) plays once.
+
+#### W9.4 · The 3D view
+A drawn poster first and three.js on the first touch; a layer can be picked and a step linked
+to; the page scrolls under the wheel; the keyboard turns it.
+
+#### W9.5 · The material
+A ledger of predictions on /changes (a mark per pass mark, failures shown); in the reader, a
+margin that names the proposal behind each added paragraph; one figure as the index of
+conversations; dots in place of the medians table; the scorecard filled with one real review.
+
+Left for later: a layer as a hub, previews on hover and a glossary, notes in the margin, a
+scrolled /architecture, an image per proposal for sharing.
+
+Decisions for your review (W9):
+- **The direction.** "Lab notebook" is my recommendation; the bolder one is "riso print",
+  RingoStar's look on every page.
+- **How far.** W9.1 to W9.3 as this pass, W9.4 and W9.5 after.
+- **No grain on the page.** One reviewer asked for a noise texture, another against it; graph
+  lines inside figure panels only.
+- **One "Measuring" page** from Reviewer and Evidence: asked for by one reviewer; it changes the menu.
+- **The ledger needs a verdict per pass mark**, written by hand; the words are yours to approve.
+- **The larger Newsreader file** (about 74 KB more) for display sizes, if the home page's score holds.
+- **In W9.1:** the milestone ritual's six captions are the site's own words; the faint grey
+  went from `#6a6b72` to `#64656c`; the tour's screens are no longer centred top to bottom.
+
 ### E5 · The exposure script (planned 2026-12-17)
 D-022 asks a Result to give the exposure first: in how many of the sessions looked at the rule
 was followed. `research/2026-12-08-measuring-arc-v02.md` counted this by hand. The script does

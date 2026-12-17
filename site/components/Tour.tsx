@@ -16,8 +16,6 @@ export default function Tour({ titles, children }: { titles: string[]; children:
             if (!el) return;
             const to = Math.max(0, Math.min(titles.length - 1, i));
             el.scrollTo({ left: to * el.clientWidth });
-            const top = el.getBoundingClientRect().top;
-            if (top < 0) window.scrollBy({ top: top - 8 });
         },
         [titles.length],
     );
@@ -59,6 +57,9 @@ export default function Tour({ titles, children }: { titles: string[]; children:
             if (el) el.style.height = '';
             return;
         }
+        // A swipe, a key or a button from further down the page lands on the next screen's heading.
+        const top = el.getBoundingClientRect().top;
+        if (top < 0) window.scrollBy({ top: top - 8 });
         const fit = () => (el.style.height = `${screen.offsetHeight}px`);
         const observer = new ResizeObserver(fit);
         observer.observe(screen);
@@ -95,7 +96,8 @@ export default function Tour({ titles, children }: { titles: string[]; children:
                                 />
                             ))}
                             <span className="tour-where" aria-live="polite">
-                                {index + 1} / {titles.length} &middot; {titles[index]}
+                                {index + 1} / {titles.length}
+                                <span className="visually-hidden">: {titles[index]}</span>
                             </span>
                         </div>
                         <button

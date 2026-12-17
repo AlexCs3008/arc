@@ -114,8 +114,11 @@ test('a proposal is read field by field', () => {
 });
 
 test('changelog entries list the proposals they name', () => {
-    const [e] = parseChangelog('# x\n\n## v1.0 · 2027-01-01 · T\n\nP-002 and P-003, P-002.\n');
+    const [e, none] = parseChangelog(
+        '# x\n\n## v1.1 · 2027-01-01 · T\n\nFrom P-009.\n\n- Proposals: [P-002](p/P-002-a.md),\n  [P-003](p/P-003-b.md), P-002.\n- P-007 was kept, without a change of text.\n\n## v1.0 · 2026-12-01 · S\n\n- Proposals: none.\n',
+    );
     assert.deepEqual(e.proposals, ['P-002', 'P-003']);
+    assert.deepEqual(none.proposals, []);
 });
 
 test('diff hunks keep three lines of context', () => {

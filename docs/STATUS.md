@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live since 2026-12-10)
+Updated: 2026-12-17 (W9, a second pass on the website: planned, W9.1 built; R3; W7 live since 2026-12-10)
 
 ## What exists
 - ARC v0.4 (2026-12-17, P-027 to P-029) as `arc/ARC.md` and `arc/versions/v0.4.md`; v0.1 to v0.3 kept.
@@ -27,8 +27,8 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
-  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-17
-  with ARC v0.4 and the tour's new fifth screen, what ARC is and is not (W8); the RingoStar page, /ringostar, since 2026-12-10 (W7, D-021).
+  https://arc-study-self.vercel.app; Lighthouse on 2026-12-10: home 97, /architecture 92, the rest 100. Redeployed 2026-12-17
+  with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). W9.1, corrections, is built and not deployed.
 - A private GitHub repo as `origin`; pushed up to 2026-12-10; the work of 2026-12-17 is not pushed. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
@@ -60,7 +60,7 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 - E3.1, your check: `/review` takes about two minutes or less, and its three questions are right.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
-- W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
+- W9.1, your check: `npm --prefix site run dev`; the tour, /architecture, and /changes and /evidence at a phone's width. Then the decisions under W9, and "Implement W9.2" (a sketch first) or "Deploy W9.1". W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
 
 ## Observations waiting for a proposal
 29 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;

@@ -6,7 +6,7 @@
     --sunk: #ece8de;
     --fg: #25262b;
     --muted: #55565e;
-    --faint: #6a6b72;
+    --faint: #64656c;
     --line: #dcd6c9;
     --line-strong: #bdb5a5;
 
@@ -439,13 +439,19 @@ h3 {
         scroll-snap-stop: always;
         min-height: calc(100dvh - var(--header) - 72px);
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         border-bottom: 0;
-        padding: 32px 0;
+        padding: clamp(32px, 9vh, 96px) 0 32px;
     }
 
+    /* Every screen's heading starts at the same height; the figure sits in the middle of its side. */
     .tour.on .screen-inner {
         width: 100%;
+        align-items: start;
+    }
+
+    .tour.on .screen-figure {
+        align-self: center;
     }
 
     .tour.on .tour-only {
@@ -464,11 +470,19 @@ h3 {
 }
 
 .tour-bar-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
     min-height: 64px;
+}
+
+.tour-bar-row > :first-child {
+    justify-self: start;
+}
+
+.tour-bar-row > :last-child {
+    justify-self: end;
 }
 
 .tour-bar .button:disabled {
@@ -506,10 +520,13 @@ h3 {
     border-color: var(--fg);
 }
 
+/* The same width on every screen, so the dots stay where they are. */
 .tour-where {
     margin-left: 10px;
+    min-width: 5ch;
     font-family: var(--mono);
     font-size: 13px;
+    font-variant-numeric: tabular-nums;
     color: var(--muted);
 }
 
@@ -834,10 +851,11 @@ details.diff summary {
 
 /* Sideways: a strip wider than the screen says so, and scrolls */
 .sideways-track {
+    --ground: var(--bg);
     overflow-x: auto;
     background:
-        linear-gradient(to right, var(--bg) 40%, transparent) left / 32px 100% no-repeat local,
-        linear-gradient(to left, var(--bg) 40%, transparent) right / 32px 100% no-repeat local,
+        linear-gradient(to right, var(--ground) 40%, transparent) left / 32px 100% no-repeat local,
+        linear-gradient(to left, var(--ground) 40%, transparent) right / 32px 100% no-repeat local,
         radial-gradient(farthest-side at 0 50%, rgba(37, 38, 43, 0.16), transparent) left / 12px 100%
             no-repeat scroll,
         radial-gradient(farthest-side at 100% 50%, rgba(37, 38, 43, 0.16), transparent) right / 12px 100%
@@ -851,6 +869,7 @@ details.diff summary {
 }
 
 .window .sideways-track {
+    --ground: var(--surface);
     background-color: var(--surface);
 }
 
@@ -1089,6 +1108,21 @@ dialog.window::backdrop {
 
 .arch-controls .eyebrow {
     margin-right: 6px;
+}
+
+/* On a wide screen the rituals wrap; on a narrow one they stay one strip that scrolls. */
+@media (min-width: 861px) {
+    .arch-controls {
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    /* Two rows of rituals above it: the canvas still ends inside the window. */
+    .arch .arch-canvas,
+    .arch .arch-panel {
+        height: clamp(380px, calc(100dvh - var(--header) - 330px), 760px);
+        max-height: none;
+    }
 }
 
 .chip {
@@ -1432,8 +1466,8 @@ details.fold[open] > summary {
 
 .overview-grid {
     display: grid;
+    grid-template-columns: 9rem repeat(var(--dates), minmax(7.5rem, 1fr));
     gap: 1px;
-    min-width: 560px;
     background: var(--line);
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -1445,6 +1479,60 @@ details.fold[open] > summary {
 .overview-name {
     background: var(--surface);
     padding: 14px 16px;
+}
+
+/* Each cell knows its date (--d) and its lane (--l), both counted from 0: dates run across. */
+.overview-date {
+    grid-area: 1 / calc(var(--d) + 2);
+}
+
+.overview-name {
+    grid-area: calc(var(--l) + 2) / 1;
+}
+
+.overview-cell {
+    grid-area: calc(var(--l) + 2) / calc(var(--d) + 2);
+}
+
+/* On a phone the dates run down the page and the lanes sit side by side. */
+@media (max-width: 720px) {
+    .overview-grid {
+        grid-template-columns: 6.5rem repeat(2, minmax(0, 1fr));
+    }
+
+    .overview-date {
+        grid-area: calc(var(--d) + 2) / 1;
+    }
+
+    .overview-name {
+        grid-area: 1 / calc(var(--l) + 2);
+    }
+
+    .overview-cell {
+        grid-area: calc(var(--d) + 2) / calc(var(--l) + 2);
+    }
+
+    .overview-grid > span,
+    .overview-cell,
+    .overview-name {
+        padding: 10px;
+    }
+
+    .overview-gap {
+        display: block;
+    }
+
+    /* A table's first column wraps, so that the numbers beside it are in view. */
+    table.data th,
+    table.data td {
+        padding: 10px 8px;
+    }
+
+    table.data th:first-child {
+        white-space: normal;
+        min-width: 7.5em;
+        max-width: 10.5em;
+    }
 }
 
 .overview-date {

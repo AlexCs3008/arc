@@ -93,7 +93,10 @@ export function parseChangelog(text) {
         const m = head.match(/^v(\d+\.\d+) · (\d{4}-\d{2}-\d{2}) · (.+)$/);
         if (!m) throw new Error(`changelog heading not understood: ${head}`);
         const notes = body.join('\n').trim();
-        entries.push({ version: m[1], date: m[2], title: m[3], notes, proposals: [...new Set(notes.match(/P-\d{3}/g) ?? [])] });
+        // Only the "- Proposals:" item says what made the version; other lines may name a
+        // proposal for another reason (v0.4 says P-007 was kept, without a change of text).
+        const made = notes.match(/^- Proposals:[^\n]*(?:\n(?!- |\n)[^\n]*)*/m)?.[0] ?? '';
+        entries.push({ version: m[1], date: m[2], title: m[3], notes, proposals: [...new Set(made.match(/P-\d{3}/g) ?? [])] });
     }
     return entries;
 }

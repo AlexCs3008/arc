@@ -29,7 +29,7 @@ export default function ArchitecturePage() {
 
     return (
         <>
-            <div className="wrap wide">
+            <div className="wrap">
                 <header className="arch-head">
                     <p className="eyebrow">How it works · ARC v{arch.version}</p>
                     <h1>The files, the agents, and what moves between them.</h1>
@@ -39,6 +39,8 @@ export default function ArchitecturePage() {
                         step; drag to turn the layers.
                     </p>
                 </header>
+            </div>
+            <div className="wrap wide">
                 <ArchitectureView arch={arch} />
             </div>
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Sideways from '@/components/Sideways';
@@ -35,27 +36,28 @@ function Overview({ stops }: { stops: Stop[] }) {
     return (
         <nav className="overview" aria-label="Timeline overview">
             <Sideways label="Timeline overview">
-                <div
-                    className="overview-grid"
-                    style={{ gridTemplateColumns: `9rem repeat(${dates.length}, 1fr)` }}
-                >
+                <div className="overview-grid" style={{ '--dates': dates.length } as CSSProperties}>
                     <span />
                     {dates.map((d, i) => (
-                        <span key={d} className="overview-date">
+                        <span key={d} className="overview-date" style={{ '--d': i } as CSSProperties}>
                             {d}
                             {i > 0 && days(dates[i - 1], d) > 1 && (
                                 <span className="overview-gap"> · {days(dates[i - 1], d)} days later</span>
                             )}
                         </span>
                     ))}
-                    {LANES.map(({ product, about }) => (
+                    {LANES.map(({ product, about }, lane) => (
                         <div key={product} className="overview-lane" style={{ display: 'contents' }}>
-                            <span className="overview-name">
+                            <span className="overview-name" style={{ '--l': lane } as CSSProperties}>
                                 {productName[product]}
                                 <span>{about}</span>
                             </span>
-                            {dates.map((d) => (
-                                <span key={d} className="overview-cell">
+                            {dates.map((d, i) => (
+                                <span
+                                    key={d}
+                                    className="overview-cell"
+                                    style={{ '--d': i, '--l': lane } as CSSProperties}
+                                >
                                     {stops
                                         .filter((s) => s.date === d && laneOf(s) === product)
                                         .map((s) =>
