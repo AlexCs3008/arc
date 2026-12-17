@@ -1,4 +1,4 @@
-# P-027 · 2026-12-17 · ARC says what it is and what it is not
+# P-027 · 2026-12-17 · ARC says what it is and that it is not enforcement
 - **Status:** proposed
 - **Observation:** observation 19 of `research/2026-12-17-horsemen-observations-for-arc.md`.
   - Matt Pocock's skills open with a criticism of frameworks that own the process: they "take
@@ -27,44 +27,32 @@
   ```
   ARC is an engineered harness for agentic work: a fixed way to build a project with agents in
   checked steps and to keep a record of what was built, what was decided and what is true now.
-  It is meant for a project of any size.
+  It is meant for a project of any size. ARC is text that agents read, not enforcement: only
+  what a project's check command tests is certain to hold.
 
   The idea: each project runs like a small organization. You are the founder. The project has a
   constitution (how we work), a product (what we build), a memory (what happened and what's true now)
   and a team of specialist agents, each owning one area. You pick who you work with when you open a
   session, and that session starts briefed and narrow.
-
-  What ARC is not:
-  - **Not a toolkit of techniques.** ARC says how the work is organized and recorded, not how to
-    debug, test, design or review code. Skills and tools for that are used inside it; ARC does
-    not supply them.
-  - **Not for vibe coding.** ARC assumes a founder who sets where the work stops, approves the
-    rules and reads what was recorded. Used without that, it is paperwork.
-  - **Not taken in parts.** Layers 0 to 3 and the rituals come as a set: the record is only
-    worth keeping if every session keeps it. Layer 4, the team, is added when an area has
-    enough work for an owner; a small project runs without it.
-  - **Not enforcement.** ARC is text that agents read. Only what a project's check command
-    tests is certain to hold; everything else is followed as well as the agent follows it.
-  - **Not free.** Every session reads ARC's files before it works and writes its record after.
-    A project too small to need a record does not need ARC.
   ```
+- **Revised 2026-12-17 (the founder, before approval):** cut from about 20 added lines to 4. The
+  first draft also listed that ARC is not a toolkit of techniques, not for vibe coding, not taken
+  in parts and not free. Those lines are for a person deciding whether to use ARC, not for an
+  agent working under it, and ARC's text is read by agents in every session. They go to the
+  website's first page instead (roadmap, W8). "Not enforcement" stays because it is a limit a
+  project owner acts on: a rule that matters is put into the check command.
 - **Scope:** every project. It is ARC's description of itself.
-- **Expected effect:** someone who reads the first screen of ARC, or the site's first page built
-  from it, can tell what kind of thing it is, what it leaves to other tools, and what adopting
-  it commits them to.
-- **Measured by:** three questions put to a reader who has seen only the new opening (a fresh
-  agent on Haiku, twice): does ARC include techniques such as test-first or code review; can a
-  project adopt only its memory layer; what makes sure an agent follows ARC. 6 of 6 answers
-  right. Now: not measured; the old opening answers none of the three.
+- **Expected effect:** someone who reads the first lines of ARC can tell what kind of thing it
+  is, and that its rules hold only as far as a check tests them.
+- **Measured by:** two questions put to a reader who has seen only the new opening (a fresh
+  agent on Haiku, twice): what is ARC for; what makes sure an agent follows ARC. 4 of 4 answers
+  right. Now: not measured; the old opening does not answer the second. This shows the text is
+  clear, not that it is useful; no behaviour is expected to change.
 - **Exposure:** does not apply. The passage describes ARC; it is not a rule an agent follows.
 - **If not met:** revise the wording once and ask again. If still not met, the passage stays (it
   is true) and the Result says the opening does not carry it.
 - **Not proposed here:**
-  - A place for skills in ARC. The founder: only if it is beneficial. In gstack's own tests the
-    model ignored skills that were merely installed
-    (`research/2026-12-17-horsemen-gstack-evals.md`, section 3.1). Open until the trials of the
-    same study say more.
+  - Whether ARC should have a place for skills. Open; this text no longer says either way.
   - "Any size" is the aim. ARC has run on two projects, both the founder's; the passage says
     "meant for", not "shown on".
-  - The site's wording. It follows from ARC's text through the content generator once a
-    version is published.
+  - The site's first page saying what ARC is not: planned as W8, sketched before it is built.

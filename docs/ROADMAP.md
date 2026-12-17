@@ -266,6 +266,15 @@ Decisions for your review (E3):
 ### E4 · Reviews become proposals
 A regular pass over the reviews that drafts proposals for the founder. Then other projects.
 
+### W8 · The first page says what ARC is not (planned 2026-12-17)
+From P-027's first draft, moved to the site by the founder: the lines for a person deciding
+whether to use ARC. Not a toolkit of techniques (it organizes and records the work; skills are
+used inside it). Not for vibe coding (it assumes a founder who sets where work stops and reads
+the record). Not taken in parts (layers 0 to 3 and the rituals are a set). Not free (every
+session reads its files first and writes its record after).
+- [ ] A sketch of where it sits in the tour's seven screens, on paper ground, before any build.
+- [ ] **Founder:** the sketch, then the built page locally. Live only on your word.
+
 ### E5 · The exposure script (planned 2026-12-17)
 D-022 asks a Result to give the exposure first: in how many of the sessions looked at the rule
 was followed. `research/2026-12-08-measuring-arc-v02.md` counted this by hand. The script does

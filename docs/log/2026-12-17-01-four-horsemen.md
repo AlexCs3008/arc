@@ -75,3 +75,6 @@
 - **Later, the founder decided P-007:** revise, not remove. Recorded in the proposal: a new
   mark (a) over the next 8 reviewed runs, mark (b) not shown, removal if not met again. The first
   case of D-022. P-027 is still open; the founder doubts its benefit.
+- **Later, P-027 cut down:** the founder agreed it should be one sentence on what ARC is plus
+  the "not enforcement" line; the other "not" lines go to the site's first page (W8, planned,
+  sketch first). P-027 stays `proposed` until the founder approves the short text.

@@ -179,9 +179,9 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
     },
     'P-027': {
         noticed:
-            'ARC was studied beside four popular packs of agent skills, and its opening did not say that it is a different kind of thing, what it leaves out, or what it costs.',
+            'ARC was studied beside four popular packs of agent skills, and its opening did not say what kind of thing it is, or that its text cannot make an agent follow it.',
         changed:
-            'The opening says what ARC is, a harness for building with agents in checked steps and keeping the record, and what it is not: a toolkit of techniques, something taken in parts, enforcement, or free.',
+            'The opening says what ARC is, a harness for building with agents in checked steps and keeping the record, and that only what a check tests is certain to hold.',
         result: 'Proposed, waiting for the founder.',
     },
 };

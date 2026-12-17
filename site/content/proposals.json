@@ -1197,7 +1197,7 @@
     {
       "id": "P-027",
       "date": "2026-12-17",
-      "title": "ARC says what it is and what it is not",
+      "title": "ARC says what it is and that it is not enforcement",
       "status": "proposed",
       "statusText": "proposed",
       "appliedIn": null,
@@ -1208,7 +1208,11 @@
         },
         {
           "label": "Change",
-          "text": "in `arc/ARC.md`, the opening. Old:\n```\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n```\nNew:\n```\nARC is an engineered harness for agentic work: a fixed way to build a project with agents in\nchecked steps and to keep a record of what was built, what was decided and what is true now.\nIt is meant for a project of any size.\n\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n\nWhat ARC is not:\n- **Not a toolkit of techniques.** ARC says how the work is organized and recorded, not how to\n  debug, test, design or review code. Skills and tools for that are used inside it; ARC does\n  not supply them.\n- **Not for vibe coding.** ARC assumes a founder who sets where the work stops, approves the\n  rules and reads what was recorded. Used without that, it is paperwork.\n- **Not taken in parts.** Layers 0 to 3 and the rituals come as a set: the record is only\n  worth keeping if every session keeps it. Layer 4, the team, is added when an area has\n  enough work for an owner; a small project runs without it.\n- **Not enforcement.** ARC is text that agents read. Only what a project's check command\n  tests is certain to hold; everything else is followed as well as the agent follows it.\n- **Not free.** Every session reads ARC's files before it works and writes its record after.\n  A project too small to need a record does not need ARC.\n```"
+          "text": "in `arc/ARC.md`, the opening. Old:\n```\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n```\nNew:\n```\nARC is an engineered harness for agentic work: a fixed way to build a project with agents in\nchecked steps and to keep a record of what was built, what was decided and what is true now.\nIt is meant for a project of any size. ARC is text that agents read, not enforcement: only\nwhat a project's check command tests is certain to hold.\n\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n```"
+        },
+        {
+          "label": "Revised 2026-12-17 (the founder, before approval)",
+          "text": "cut from about 20 added lines to 4. The\nfirst draft also listed that ARC is not a toolkit of techniques, not for vibe coding, not taken\nin parts and not free. Those lines are for a person deciding whether to use ARC, not for an\nagent working under it, and ARC's text is read by agents in every session. They go to the\nwebsite's first page instead (roadmap, W8). \"Not enforcement\" stays because it is a limit a\nproject owner acts on: a rule that matters is put into the check command."
         },
         {
           "label": "Scope",
@@ -1216,11 +1220,11 @@
         },
         {
           "label": "Expected effect",
-          "text": "someone who reads the first screen of ARC, or the site's first page built\nfrom it, can tell what kind of thing it is, what it leaves to other tools, and what adopting\nit commits them to."
+          "text": "someone who reads the first lines of ARC can tell what kind of thing it\nis, and that its rules hold only as far as a check tests them."
         },
         {
           "label": "Measured by",
-          "text": "three questions put to a reader who has seen only the new opening (a fresh\nagent on Haiku, twice): does ARC include techniques such as test-first or code review; can a\nproject adopt only its memory layer; what makes sure an agent follows ARC. 6 of 6 answers\nright. Now: not measured; the old opening answers none of the three."
+          "text": "two questions put to a reader who has seen only the new opening (a fresh\nagent on Haiku, twice): what is ARC for; what makes sure an agent follows ARC. 4 of 4 answers\nright. Now: not measured; the old opening does not answer the second. This shows the text is\nclear, not that it is useful; no behaviour is expected to change."
         },
         {
           "label": "Exposure",
@@ -1232,7 +1236,7 @@
         },
         {
           "label": "Not proposed here",
-          "text": "- A place for skills in ARC. The founder: only if it is beneficial. In gstack's own tests the\n  model ignored skills that were merely installed\n  (`research/2026-12-17-horsemen-gstack-evals.md`, section 3.1). Open until the trials of the\n  same study say more.\n- \"Any size\" is the aim. ARC has run on two projects, both the founder's; the passage says\n  \"meant for\", not \"shown on\".\n- The site's wording. It follows from ARC's text through the content generator once a\n  version is published."
+          "text": "- Whether ARC should have a place for skills. Open; this text no longer says either way.\n- \"Any size\" is the aim. ARC has run on two projects, both the founder's; the passage says\n  \"meant for\", not \"shown on\".\n- The site's first page saying what ARC is not: planned as W8, sketched before it is built."
         }
       ]
     }
