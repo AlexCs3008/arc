@@ -5,7 +5,7 @@
    "topic": {"type": "string", "is": "the report the run worked on"},
    "role": {"type": "string", "is": "research, review, review-planted (a review of a copy with planted errors) or resolve"},
    "model": {"type": "string", "is": "the model the run used"},
-   "minutes": {"type": "number", "is": "working minutes, from the run's transcript"},
+   "minutes": {"type": "number", "is": "minutes the run took, as the harness reports them at its end; a resumed run counts only the resumed part"},
    "tokens": {"type": "number", "is": "tokens the run used, as the harness reports them at its end"},
    "claims": {"type": "number|null", "is": "[O] claims in the file the run wrote; null when it wrote none"},
    "quotesFailed": {"type": "number|null", "is": "quote failures the run says it fixed before reporting"},

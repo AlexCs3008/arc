@@ -359,14 +359,36 @@ Built 2026-12-17. What the pilot says about the briefs, for R3.2:
 
 Stop. The briefs change here if the pilot says so.
 
-#### R3.2 · The other four
-- [ ] Four researchers at once, then four reviewers, then the resolve step. Each task carries its
-      budget (45 minutes research, 20 review), its model and the reason, and where it stops.
-- [ ] The quote check passes on every report after the resolve step.
-- [ ] Each report moves to `research/2026-12-<dd>-horsemen-<topic>.md` with its "Disputed"
-      section and a line saying which model wrote and which reviewed. Committed by me; the
-      agents write nothing outside `research/local/horsemen/`.
-- [ ] `runs.json` has all rows. If a usage limit stops runs, they are resumed, not restarted.
+#### R3.2 · The other four (built 2026-12-17)
+- [x] Four researchers at once, then four reviewers, then the resolve step. Each task carried
+      its budget, its model and the reason, and where it stops. `opus` wrote `gstack-evals` and
+      `sonnet` reviewed it; the other three the other way round.
+- [x] The quote check passes on every report after the resolve step (my own runs): 80, 104, 86
+      and 107 claims, 0 failures. It also passes on all four blind notes and findings files.
+- [x] Each report is in `research/2026-12-17-horsemen-<topic>.md`, with a line saying which
+      model wrote and which reviewed. None has a "Disputed" section: the researchers accepted all
+      36 findings (8, 11, 11 and 6). The agents wrote nothing outside `research/local/horsemen/`.
+- [x] `evals/horsemen/runs.json` has all 16 rows. No usage limit stopped a run.
+- [x] All four reviewers wrote their blind notes before they opened the report (read from their
+      transcripts).
+- [x] Checked by me against the files: six accepted findings, one or two per topic (ARC's
+      lessons line and HR's five questions for `pocock`; the judge that never judges for
+      `pstack`; `/freeze` leaving shell commands alone for `gstack-pack`; the `/investigate`
+      results post and P-007's status for `gstack-evals`). The reviewer was right in all six.
+      The other 30 are the researcher's word.
+
+What this round says about the mechanism, for R3.3:
+- In three topics of four the review's main catch was a claim that ARC lacks something its text
+  has, even with the whole of `arc/ARC.md` on the reading list. In the fourth (`gstack-pack`)
+  it was the reverse: claims about gstack taken from its docs that its code does not carry.
+- In `gstack-evals` the review changed the report's main conclusions, not its details.
+- No finding was rejected in this round. Either the reviewers were right 36 times or the
+  researchers defer; six checks by me are not enough to tell.
+- Reading a file inside a snapshot made the harness put that folder's `CLAUDE.md` into the
+  agent's context (reported by three agents). All say they followed none of it. A snapshot of
+  agent instructions should have those files renamed before anyone reads it.
+- `BRIEF.md` named the old folder in four lines during the research step. Every researcher
+  worked around it.
 
 #### R3.3 · Observations for ARC
 Written by me in this session, from the five reports.
