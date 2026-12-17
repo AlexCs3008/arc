@@ -127,3 +127,12 @@
   deployed). The two questions P-027 is measured by have not been asked. RingoStar reads v0.4
   through its link, and its check command does not carry the limits yet.
 - **Next:** deploy the site on the founder's word; the size limits in RingoStar; E5.1; W8.
+
+## v0.4 deployed; a handoff to RingoStar
+- **Founder:** "Add one line to the manager of ringostar inbox to trim the files"; "Deploy V0.4".
+- **Done:** one line appended to RingoStar's `docs/team/manager/INBOX.md` (the founder named
+  the file), not committed there. The site deployed to production with v0.4 after a preview.
+- **Not verified:** the live site in a browser: checked with `curl` only (the home page,
+  /changes, /arc/0.4, /proposals/P-027 and P-029, /ringostar all answer 200 and the new pages
+  name v0.4). Lighthouse not run again.
+- **Next:** "Implement E5.1" or "Sketch W8".
