@@ -194,3 +194,13 @@
   took were not looked at by the session. Lighthouse not run again.
 - **Next:** "Propose reviewer v0.6" (with Opus in its test, trial 11); the plan interview once,
   at the next plan (trial 10); the size limits in RingoStar (a line waits in its manager's inbox).
+
+## Close
+- **Founder:** push to GitHub; what remains open goes to the next session.
+- **Done:** STATUS's "Next" and "Waiting on the founder" carry the open items; pushed to
+  `origin/main`.
+- **Not verified:** CI on the pushed commits. It runs the check without the study's local
+  source copies, so the quote check is skipped there.
+- **Next:** "Propose reviewer v0.6"; "Try the plan interview" at the next plan; the size limits
+  in RingoStar; whether v0.3 has reached RingoStar's charters (the counts say its task rules
+  are followed); `docs/SPEC.md`'s stale "Not for now" lines.

@@ -45,8 +45,8 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
-- v0.2 and v0.3 in RingoStar, yours: `claude --agent hr` there (the changelog entries list what
-  changes); with its manager, the app path's stand-in and the commit hook running the full check.
+- v0.2 to v0.4 in RingoStar, yours: `claude --agent hr` there (the changelog entries list what
+  changes). P-019 and P-020 are already followed there (15 of 15); a line in its manager's inbox asks for the size limits.
 - A1, your check: read ARC v0.2, "Running agents" and "The app path"; it should read as you want.
 - Observation 22 waits on your answer: was a547898f meant to run as the manager?
 - T1, your check: read `arc/outfitter/outfitter.md`; then T2 is yours to start: in RingoStar,
@@ -72,8 +72,8 @@ No agents yet. Ready for an owner, their first phases being done: `evals/` with 
 worth making once two tracks are running at the same time.
 
 ## Next: prompts you can type
-- "Propose reviewer v0.6" - v0.5 catches more faults but marks clean runs down (roadmap, "For reviewer v0.6").
+- "Propose reviewer v0.6" - v0.5 marks clean runs down; test it on Opus too, about 8 dollars (trials file, 11).
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5 built (exposure by script, D-025): P-019 and P-020 are followed in RingoStar, 15 of 15. W8 is live.
+- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale.
