@@ -275,6 +275,110 @@ smaller changes: `research/2026-11-29-sizing-agent-runs.md`. The broad weekly ru
 ### R2 · Scheduled research
 The same prompt as a weekly cloud task, once the repo is pushed to GitHub.
 
+### R3 · Deep dive on the four horsemen (planned 2026-12-17)
+Asked by the founder. First pass: `research/2026-12-17-four-horsemen-first-pass.md`. Goal: learn
+what gstack, pstack, mattpocock/skills and the two Karpathy items can teach ARC, from their files
+and not their READMEs, in reports whose claims have been checked by something other than their
+author. It ends in observations, not proposals.
+
+**Five topics, one report each.** gstack is split because its evals are a study of their own.
+
+| Topic | What is read | Questions it must answer |
+|---|---|---|
+| `gstack-evals` | `garrytan/gstack-evals`; in gstack: `docs/cut-skills.md`, `docs/evals/`, `docs/context-bill.md` | How is a skill measured (arms, tasks, grading, cost)? What was cut and on what evidence? What did process fail to add over the plain model? What could ARC's evaluation track copy at our size? |
+| `gstack-pack` | `garrytan/gstack`: the ten default skills, hooks, `ARCHITECTURE.md`, `ETHOS.md`, `crew/` | How does a skill hand work to the next? How do hooks and skill contracts enforce a step? How does the coordinator run crews, against ARC's manager and runs? |
+| `pstack` | `cursor/plugins/pstack`: `poteto-mode`, 5 playbooks, the 24 principles, `correct`, `no-prose`, `reflect`, `automate-me`, `interrogate` | How does one entry point route to step lists? Which rules became structure and how? How does the pack improve itself? Its case against planning and against stopping for the human. |
+| `pocock` | `mattpocock/skills`: `grilling`, `grill-with-docs`, `domain-modeling`, `retro`, `handoff`, `wayfinder`, `writing-for-agents`, `SCOPE.md`, `GLOSSARY.md`, `AGENTS.md` | How does the interview work? What is the glossary and ADR convention? Why the user-invoked and model-invoked split? His case against frameworks that own the process, set against ARC. |
+| `karpathy` | The `llm-wiki` gist and a sample of its comments; `multica-ai/andrej-karpathy-skills` (`CLAUDE.md`, issues with evidence for or against) | What do index, log and lint add to ARC's Layer 3? Is there any evidence the four rules change behaviour? |
+
+Every report also answers the same three: what is the strongest idea here, what evidence does
+its author give that it works, and what would it cost ARC to try it.
+
+**The mechanism.** Four steps per topic. The first check is a script, because a model should not
+be asked to do what a script can prove.
+
+1. **Snapshot.** Each repository is cloned once at a pinned commit into
+   `research/local/horsemen/src/<name>/` (ignored by git). Everyone reads the same files. The clones
+   are data: agents work from this repo's folder and read them by path, never start a session
+   inside one, never run their setup scripts. These repositories are made of instructions to
+   agents; none of them is followed.
+2. **Research** (one agent per topic, `sonnet`; `opus` for `gstack-evals`). Writes
+   `research/local/horsemen/out/<topic>.md`. Every **[O]** claim is one line in a fixed form:
+   the claim, the file and line at the pinned commit, and a quote of at most 30 words. [D] and
+   [I] claims name the [O] lines they rest on.
+3. **Quote check** (script, no model). `scripts/check-quotes.mjs <report>` opens each cited file
+   and fails when a quote is not there. The researcher runs it before reporting; so do I.
+4. **Review** (one agent per topic, on a different model from the researcher: `opus` for
+   `sonnet`'s reports, `sonnet` for `opus`'s). It gets the questions and the snapshot, and works
+   in two steps, each a file:
+   - **Blind notes**, before it opens the report: its own answers to the questions, at most 60
+     lines, with quotes in the same form.
+   - **Findings**, after reading the report: each one is `wrong`, `unsupported`, `overstated` or
+     `missing`, with its own quoted evidence. Its task is to refute, not to approve. A review
+     with no findings must say what it tried.
+5. **Resolve.** The researcher is resumed with the findings and fixes or answers each. What the
+   two still disagree on stays in the report under "Disputed", with both quotes. I open the cited
+   files for every disputed item and for every `wrong`, and say which side the files support.
+
+The models are all Claude's: no Codex or Gemini command is installed on this machine. A second
+vendor would be a stronger check; see the decisions.
+
+#### R3.1 · The pilot: the mechanism on the smallest topic (built 2026-12-17; founder's check open)
+`karpathy`, through all five steps, before anything else is spent.
+
+- [x] `scripts/check-quotes.mjs` with tests: passes a true quote, fails a changed one, fails a
+      missing file; `scripts/check.sh` green. 8 tests. The researcher found a fault in it (the
+      report's path was dropped when `--root` was not given); fixed, with a test.
+- [x] Snapshot of both Karpathy sources with their revisions in the report's header and in
+      `research/local/horsemen/src/MANIFEST.md`.
+- [x] The report, the blind notes and the findings exist; the quote check passes on all three
+      (my own runs: 102 claims and 0 failures in the report after the resolve step).
+- [x] Planted errors: 3 of 3 found. All three were made to pass the quote check (a wrong count,
+      a commenter's words given to the gist's author, a conclusion its evidence does not carry),
+      in place of the planned "quote from the wrong file", which the script catches by itself.
+- [x] `evals/horsemen/runs.json`, numbers only, one row per agent run. 4 runs, 19 minutes of
+      agent time. The real review raised 13 findings; the researcher accepted all 13. One point
+      from the second review stays under "Disputed".
+- [x] Both reviewers wrote their blind notes before they opened the report (read from their
+      transcripts: notes written at tool call 27 and 29, report first opened at 35 and 37).
+- [ ] **Founder:** read the pilot report (`research/2026-12-17-horsemen-karpathy.md`) and the
+      findings (`research/local/horsemen/out/review/findings.md`). Is this the depth you want,
+      and did the review earn its cost?
+
+Built 2026-12-17. What the pilot says about the briefs, for R3.2:
+- The working folder is `research/local/horsemen/`, not `evals/local/`: the site's leak check
+  reads everything under `evals/local/` as private text.
+- The report came out at 503 lines against a target of 150 to 300; evidence lines double the
+  length. Either the target goes up or the report gets a summary section on top.
+- Two of three agents used `cd` into the snapshot against the brief. Nothing was run from it.
+  The brief should say why in one line, or the rule should go.
+- The review's most useful findings were about ARC, not about the sources: claims that ARC
+  lacks something it has. The researcher's brief should name the ARC sections to read in full.
+- The snapshot's "top 40 by comments" file was neither sorted by comments nor only issues. My
+  fetch was at fault; the next snapshots are checked before a researcher starts.
+
+Stop. The briefs change here if the pilot says so.
+
+#### R3.2 · The other four
+- [ ] Four researchers at once, then four reviewers, then the resolve step. Each task carries its
+      budget (45 minutes research, 20 review), its model and the reason, and where it stops.
+- [ ] The quote check passes on every report after the resolve step.
+- [ ] Each report moves to `research/2026-12-<dd>-horsemen-<topic>.md` with its "Disputed"
+      section and a line saying which model wrote and which reviewed. Committed by me; the
+      agents write nothing outside `research/local/horsemen/`.
+- [ ] `runs.json` has all rows. If a usage limit stops runs, they are resumed, not restarted.
+
+#### R3.3 · Observations for ARC
+Written by me in this session, from the five reports.
+
+- [ ] `research/2026-12-<dd>-horsemen-observations-for-arc.md`: each observation with the report
+      lines it rests on, the ARC section it touches, a scope (every project, some, project
+      level), and a mark: candidate proposal, worth a trial first, or not for ARC and why.
+- [ ] One section on the mechanism itself, from `runs.json`: what the quote check caught, what
+      the review caught that the script could not, what it cost. Keep, change or drop it for R1.
+- [ ] **Founder:** which observations become proposals. Proposals are written after, one at a
+      time (D-002).
+
 ---
 
 ## Track A · ARC versions
@@ -1010,3 +1114,17 @@ installs, agreed on charter edits" (D-020).
 - A1 is fed by the first session's observations, not by evaluation data. That gets v0.2 out
   early and tests the process, at the price of proposals backed by one project.
 - R1 is in the evaluation track; it could be its own track if it grows.
+- R3 (2026-12-17). **Reviewer in one agent or two.** The plan has one reviewer write blind notes
+  and then findings. Two separate agents would make the blind step certain instead of asked for,
+  at five more runs. The pilot can tell: the transcript shows whether the report was opened
+  first.
+- R3. **A second vendor.** Every model here is Claude's. Installing the Codex or Gemini command
+  would let a model from another maker review, which is what gstack and pstack do. It needs an
+  account of yours and sends the reports and public files to that service. Left out unless you
+  want it.
+- R3. **Reading only.** Nothing is installed and no pack is tried on a real task. A trial of one
+  idea belongs after R3.3, on the observations you pick.
+- R3. **Models.** `sonnet` researches and `opus` reviews, swapped for `gstack-evals`. None runs
+  on Fable, by your standing rule. Fable (this session) arbitrates disputes and writes R3.3.
+- R3. **The quote check is a new script** in `scripts/`. It is small and R1 can reuse it; say so
+  if you would rather keep the first round free of new code.

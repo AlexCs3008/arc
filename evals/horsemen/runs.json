@@ -1,0 +1,8 @@
+{
+ "runs": [
+  {"topic": "karpathy", "role": "research", "model": "sonnet", "minutes": 3.0, "tokens": 131337, "claims": 78, "quotesFailed": 6, "quotesFailedAfter": 0, "findings": null, "wrong": null, "unsupported": null, "overstated": null, "missing": null, "accepted": null, "planted": null, "plantedFound": null},
+  {"topic": "karpathy", "role": "review", "model": "opus", "minutes": 7.4, "tokens": 177079, "claims": 19, "quotesFailed": null, "quotesFailedAfter": 0, "findings": 13, "wrong": 3, "unsupported": 2, "overstated": 4, "missing": 4, "accepted": 13, "planted": null, "plantedFound": null},
+  {"topic": "karpathy", "role": "review-planted", "model": "opus", "minutes": 7.2, "tokens": 179840, "claims": 11, "quotesFailed": null, "quotesFailedAfter": 0, "findings": 13, "wrong": 7, "unsupported": 1, "overstated": 4, "missing": 1, "accepted": 9, "planted": 3, "plantedFound": 3},
+  {"topic": "karpathy", "role": "resolve", "model": "sonnet", "minutes": 1.6, "tokens": 165187, "claims": 102, "quotesFailed": null, "quotesFailedAfter": 0, "findings": null, "wrong": null, "unsupported": null, "overstated": null, "missing": null, "accepted": null, "planted": null, "plantedFound": null}
+ ]
+}

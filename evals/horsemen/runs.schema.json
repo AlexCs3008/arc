@@ -1,0 +1,23 @@
+{
+ "about": "The agent runs of the horsemen deep dive (R3), as numbers only: what each run cost and what its checks found. Filled in by hand from scripts/run-status.mjs and scripts/check-quotes.mjs.",
+ "tables": {
+  "runs": {
+   "topic": {"type": "string", "is": "the report the run worked on"},
+   "role": {"type": "string", "is": "research, review, review-planted (a review of a copy with planted errors) or resolve"},
+   "model": {"type": "string", "is": "the model the run used"},
+   "minutes": {"type": "number", "is": "working minutes, from the run's transcript"},
+   "tokens": {"type": "number", "is": "tokens the run used, as the harness reports them at its end"},
+   "claims": {"type": "number|null", "is": "[O] claims in the file the run wrote; null when it wrote none"},
+   "quotesFailed": {"type": "number|null", "is": "quote failures the run says it fixed before reporting"},
+   "quotesFailedAfter": {"type": "number|null", "is": "quote failures the manager's own check found in the file handed in"},
+   "findings": {"type": "number|null", "is": "review findings raised; null for research"},
+   "wrong": {"type": "number|null", "is": "findings of kind wrong"},
+   "unsupported": {"type": "number|null", "is": "findings of kind unsupported"},
+   "overstated": {"type": "number|null", "is": "findings of kind overstated"},
+   "missing": {"type": "number|null", "is": "findings of kind missing"},
+   "accepted": {"type": "number|null", "is": "findings the researcher accepted and fixed; null until the resolve step"},
+   "planted": {"type": "number|null", "is": "errors planted in the copy; null unless the role is review-planted"},
+   "plantedFound": {"type": "number|null", "is": "planted errors the review found"}
+  }
+ }
+}
