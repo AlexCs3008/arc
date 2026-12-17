@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import InkBird from '@/components/birds/InkBird';
 import { ReviewerFigure } from '@/components/Figures';
 import { allProposals, currentVersion, evidence, versionPath, versionsOf } from '@/lib/content';
 import { inWords, repeatability, SCORES } from '@/lib/evidence';
@@ -54,6 +55,7 @@ export default function ReviewerPage() {
                     went. The scores are stored, so sessions can be compared over months, and so a change to
                     ARC can be judged by them.
                 </p>
+                <InkBird bird="owl" place="reviewer" line />
             </header>
 
             <section className="split">

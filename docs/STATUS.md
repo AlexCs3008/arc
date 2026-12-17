@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-17 (W9, a second pass on the website: planned, W9.1 built; R3; W7 live since 2026-12-10)
+Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W7 live since 2026-12-10)
 
 ## What exists
 - ARC v0.4 (2026-12-17, P-027 to P-029) as `arc/ARC.md` and `arc/versions/v0.4.md`; v0.1 to v0.3 kept.
@@ -9,7 +9,7 @@ Updated: 2026-12-17 (W9, a second pass on the website: planned, W9.1 built; R3; 
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
 - The proposal and version process (`docs/PROCESS.md`): used for ARC v0.2 to v0.4 and the reviewer v0.2 to v0.5 (P-001 to P-029).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-025.
+- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-026.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.5 (P-021 to P-026, measured the same day; `arc/reviewer/`), the
@@ -28,7 +28,7 @@ Updated: 2026-12-17 (W9, a second pass on the website: planned, W9.1 built; R3; 
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app; Lighthouse on 2026-12-10: home 97, /architecture 92, the rest 100. Redeployed 2026-12-17
-  with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). W9.1, corrections, is accepted and not deployed.
+  with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). Since 2026-12-17 it looks like a lab notebook, with ink birds for the agents (W9.1, W9.2; D-026); Lighthouse 100 on six pages, local build.
 - A private GitHub repo as `origin`; pushed up to 2026-12-10; the work of 2026-12-17 is not pushed. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
@@ -60,7 +60,7 @@ Updated: 2026-12-17 (W9, a second pass on the website: planned, W9.1 built; R3; 
 - E3.1, your check: `/review` takes about two minutes or less, and its three questions are right.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
-- W9.1 accepted on the local site (2026-12-17), not deployed: "Deploy W9.1" is yours to say. The decisions under W9, then "Implement W9.2" (a sketch first). W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
+- W9, yours: look at the live site on a phone and in Safari or Firefox (only Chrome was used); the decisions under W9. Then "Clear out the old look" (merge `notebook-*.css` into `globals.css`, remove the glass drawing) or "Implement W9.5". W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
 
 ## Observations waiting for a proposal
 29 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;

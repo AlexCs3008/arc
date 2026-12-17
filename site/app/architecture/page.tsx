@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArchitectureView from '@/components/ArchitectureView';
+import InkBird from '@/components/birds/InkBird';
 import { inline } from '@/lib/inline';
 import { inWords } from '@/lib/evidence';
 import { architecture } from '@/lib/content';
@@ -51,6 +52,7 @@ export default function ArchitecturePage() {
                     <div className="ritual-cards">
                         {arch.rituals.map((r) => (
                             <div key={r.id} data-ritual={r.id} className="ritual-card">
+                                {r.id === 'hire' && <InkBird bird="stork" place="architecture" />}
                                 <h4>{r.name}</h4>
                                 <ol>
                                     {r.steps.map((s) => (

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import InkBird from '@/components/birds/InkBird';
 import Sideways from '@/components/Sideways';
 import {
     allProposals,
@@ -148,6 +149,7 @@ export default function Changes() {
                     Nothing changes without a proposal: what was noticed, the change, the effect expected, and
                     later the effect measured. Published versions are never edited.
                 </p>
+                <InkBird bird="quetzal" place="changes" line />
             </header>
 
             <Overview stops={stops} />

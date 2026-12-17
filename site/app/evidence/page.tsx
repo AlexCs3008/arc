@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import InkBird from '@/components/birds/InkBird';
 import Sideways from '@/components/Sideways';
 import { evidence } from '@/lib/content';
 import { byAgent, groups, inWords, repeatability, reviewerRows, SCORES, type Group } from '@/lib/evidence';
@@ -89,6 +90,7 @@ export default function EvidencePage() {
 
             <section className="tiles" aria-label="Totals">
                 <div className="tile">
+                    <InkBird bird="kingfisher" place="evidence" />
                     <span className="tile-value">{t.conversations}</span>
                     <span className="tile-label">saved conversations</span>
                     <span className="tile-note">

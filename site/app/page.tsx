@@ -43,6 +43,17 @@ const TITLES = [
     'What comes next',
 ];
 
+// Ink birds on the tour: a perch on a screen's figure, and the flock that flies between them.
+async function Perched({ screen, children }: { screen: number; children: React.ReactNode }) {
+    const birds = await import('@/components/birds/Birds');
+    return <birds.Perch screen={screen}>{children}</birds.Perch>;
+}
+
+async function Flock() {
+    const birds = await import('@/components/birds/Birds');
+    return <birds.Flock />;
+}
+
 function Screen({ n, children, figure }: { n: number; children: React.ReactNode; figure: React.ReactNode }) {
     return (
         <section className="screen" id={`screen-${n + 1}`} aria-labelledby={`screen-${n + 1}-title`}>
@@ -53,7 +64,9 @@ function Screen({ n, children, figure }: { n: number; children: React.ReactNode;
                     </p>
                     {children}
                 </div>
-                <div className="screen-figure">{figure}</div>
+                <div className="screen-figure" data-title={TITLES[n]}>
+                    {figure}
+                </div>
             </div>
         </section>
     );
@@ -94,7 +107,14 @@ export default function Home() {
         <>
             <h1 className="visually-hidden">ARC, an open study of AI coding agents at work</h1>
             <Tour titles={TITLES}>
-                <Screen n={0} figure={<LoopFigure version={arc.version} />}>
+                <Screen
+                    n={0}
+                    figure={
+                        <Perched screen={1}>
+                            <LoopFigure version={arc.version} />
+                        </Perched>
+                    }
+                >
                     <h2 id="screen-1-title" className="screen-lead">
                         Can a standard way of working make AI coding agents do better work?
                     </h2>
@@ -123,11 +143,13 @@ export default function Home() {
                 <Screen
                     n={1}
                     figure={
-                        <ProblemFigure
-                            agents={['frontend', 'audio', 'content'].filter((a) =>
-                                agents.some((x) => x.agent === a),
-                            )}
-                        />
+                        <Perched screen={2}>
+                            <ProblemFigure
+                                agents={['frontend', 'audio', 'content'].filter((a) =>
+                                    agents.some((x) => x.agent === a),
+                                )}
+                            />
+                        </Perched>
                     }
                 >
                     <h2 id="screen-2-title">One conversation cannot hold every job.</h2>
@@ -148,7 +170,9 @@ export default function Home() {
                     n={2}
                     figure={
                         <>
-                            <StackFigure layers={arc.layers} />
+                            <Perched screen={3}>
+                                <StackFigure layers={arc.layers} />
+                            </Perched>
                             <ol className="layer-cards">
                                 {[...arc.layers].reverse().map((l) => (
                                     <li key={l.layer} style={layerStyle(l.layer)}>
@@ -181,7 +205,14 @@ export default function Home() {
                     </p>
                 </Screen>
 
-                <Screen n={3} figure={<RitualFigure arch={arch} ritualId="start" />}>
+                <Screen
+                    n={3}
+                    figure={
+                        <Perched screen={4}>
+                            <RitualFigure arch={arch} ritualId="start" />
+                        </Perched>
+                    }
+                >
                     <h2 id="screen-4-title">Every session starts and ends the same way.</h2>
                     <p>
                         These fixed steps are ARC&apos;s rituals. At the start an agent reads a few short
@@ -221,7 +252,14 @@ export default function Home() {
                     </p>
                 </Screen>
 
-                <Screen n={5} figure={<ReviewerFigure />}>
+                <Screen
+                    n={5}
+                    figure={
+                        <Perched screen={6}>
+                            <ReviewerFigure />
+                        </Perched>
+                    }
+                >
                     <h2 id="screen-6-title">A second model reviews each session.</h2>
                     <p>
                         After a session, the reviewer (another Claude model, given a fixed set of
@@ -271,7 +309,14 @@ export default function Home() {
                     </p>
                 </Screen>
 
-                <Screen n={7} figure={<NextFigure marks={marks} />}>
+                <Screen
+                    n={7}
+                    figure={
+                        <Perched screen={8}>
+                            <NextFigure marks={marks} />
+                        </Perched>
+                    }
+                >
                     <h2 id="screen-8-title">The study goes on, in the open.</h2>
                     <p>
                         The author keeps working on projects with ARC and reviewing the sessions. From time to
@@ -298,6 +343,7 @@ export default function Home() {
                     )}
                 </Screen>
             </Tour>
+            <Flock />
         </>
     );
 }

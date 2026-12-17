@@ -1,0 +1,462 @@
+/* Lab notebook preview: ink birds (components/birds), on the home tour and as one or two residents on
+   other pages. This stylesheet comes with the birds, only when the preview is on. Without scripts, or
+   with reduced motion, the birds are still drawings in their places: the quetzal on the first figure,
+   the others where they live. They never take clicks, never cover text and never move the layout. */
+
+/* The birds' layer covers the figure's panel exactly, in the same grid cell; birds stand on the
+   panel's edges or on lines drawn out from it, and may reach past it into the page's margin. */
+html.notebook .birds-stage {
+    display: grid;
+}
+
+html.notebook .birds-stage > * {
+    grid-area: 1 / 1;
+}
+
+html.notebook .birds-layer {
+    position: relative;
+    pointer-events: none;
+}
+
+html.notebook .bird-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* A bird is placed by the point under its feet. Its drawing hangs around that point at --q pixels
+   per drawing unit, from its box (--w by --h) and its feet (--fx, --fy) in drawing units. */
+html.notebook :is(.q-perch, .rb, .resident) {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+html.notebook :is(.q-perch, .rb, .resident) > .bird {
+    position: absolute;
+    overflow: visible;
+    left: calc(var(--fx) * var(--q) * -1px);
+    top: calc(var(--fy) * var(--q) * -1px);
+    width: calc(var(--w) * var(--q) * 1px);
+    height: calc(var(--h) * var(--q) * 1px);
+    transform-origin: calc(var(--fx) * var(--q) * 1px) calc(var(--fy) * var(--q) * 1px);
+}
+
+html.notebook [data-flip] > .bird {
+    scale: -1 1;
+}
+
+/* The quetzal, about 195 pixels tall with its tail, 215 on a wide screen. */
+html.notebook .q-perch {
+    --q: 0.5;
+}
+
+@media (min-width: 1360px) {
+    html.notebook .q-perch {
+        --q: 0.56;
+    }
+}
+
+/* Screens 1 and 8: on the panel's top edge by its right corner, facing the text, the tail down the
+   outside; the tour ends where it began. */
+html.notebook .q-perch:is([data-screen='1'], [data-screen='8']) {
+    left: calc(100% - 18px);
+    top: 0;
+}
+
+/* Screen 2: on the top edge by the left corner, above the one session, facing the agents. */
+html.notebook .q-perch[data-screen='2'] {
+    left: 30px;
+    top: 0;
+}
+
+/* Screen 3: on the left tip of the top layer (measured by TourBirds.tsx), facing the layers. */
+html.notebook .q-perch[data-screen='3'] {
+    left: var(--tip-x, 23%);
+    top: var(--tip-y, 17%);
+}
+
+/* As a page read top to bottom the quetzal sits on the first figure only; as a tour it sits wherever
+   it last landed (TourBirds.tsx moves data-here). */
+html.notebook .tour:not(.on) .q-perch.later {
+    visibility: hidden;
+}
+
+@media (min-width: 861px) {
+    html.notebook .tour.on .q-perch:not([data-here]) {
+        visibility: hidden;
+    }
+}
+
+/* On a phone the figure sits under the text: a small quetzal on every screen, on the panel's top
+   edge by its right corner, in the room between the text and the figure. */
+@media (max-width: 860px) {
+    html.notebook .q-perch[data-screen] {
+        --q: 0.22;
+        left: calc(100% - 8px);
+        top: 0;
+    }
+
+    html.notebook .q-perch[data-flip] > .bird {
+        scale: 1;
+    }
+}
+
+/* Screen 2's role birds, each on a short pencil line drawn out from the right side of its agent box
+   (--bx, --by: that box's right edge and bottom, measured by TourBirds.tsx), into the margin. Only
+   where the margin has room for them. */
+html.notebook .rb {
+    --q: 0.85;
+    left: calc(var(--bx, 94.1%) + var(--gap));
+    top: calc(var(--by, var(--by0)) - 3px);
+}
+
+html.notebook .rb-line {
+    position: absolute;
+    left: calc(3px - var(--gap));
+    top: -4px;
+    width: calc(var(--gap) + 22px);
+    height: 8px;
+    overflow: visible;
+}
+
+/* The quetzal's line runs under its feet, longer on the side it faces. It stays on the page while
+   the bird is away, waiting for it. */
+html.notebook .q-line {
+    position: absolute;
+    left: -52px;
+    top: -4px;
+    width: 86px;
+    height: 8px;
+    overflow: visible;
+}
+
+html.notebook .q-perch[data-flip] > .q-line {
+    left: -34px;
+}
+
+@media (min-width: 861px) {
+    html.notebook .tour.on .q-perch > .q-line {
+        visibility: visible;
+    }
+
+    html.notebook .q-perch[data-screen='3'] > .q-line {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    html.notebook .q-perch[data-screen] > .q-line {
+        left: -24px;
+        width: 34px;
+    }
+}
+
+html.notebook :is(.rb-line, .q-line, .res-line) path {
+    fill: none;
+    stroke: #8a8579;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1 1;
+}
+
+html.notebook .paint-path {
+    stroke-dasharray: 1 1;
+}
+
+@media (max-width: 1099px) {
+    html.notebook .roles {
+        display: none;
+    }
+}
+
+/* Residents: one or two birds that live on a page. A resident is placed by the point under its feet,
+   inside the element it stands on or beside (made a containing block here), so nothing moves. */
+html.notebook :is(.page-head, .tile, .ritual-card):has(> .resident) {
+    position: relative;
+}
+
+html.notebook .res-line {
+    position: absolute;
+    left: calc(var(--ll, 40px) * -1);
+    top: -4px;
+    width: calc(var(--ll, 40px) + var(--lr, 40px));
+    height: 8px;
+    overflow: visible;
+}
+
+/* The tour's own birds, on the top edge of their box (--x, --y measured by TourBirds.tsx; --x0, --y0
+   measured once, for a page without script): the heron
+   (the manager) by the inbox it fills on screen 4, the owl (the reviewer) on the reviewer itself on
+   screen 6. */
+html.notebook .birds-layer > .resident {
+    left: var(--x, var(--x0));
+    top: var(--y, var(--y0));
+}
+
+html.notebook .resident[data-place='tour-heron'] {
+    --q: 0.62;
+    --x0: 16.2%;
+    --y0: 34.5%;
+}
+
+html.notebook .resident[data-place='tour-owl'] {
+    --q: 0.55;
+    --x0: 81.7%;
+    --y0: 7.6%;
+}
+
+/* The reading pages' heads leave paper to the right of the text (the head is --read wide, the page
+   wider): a bird stands there on a pencil line, in the middle of that paper. */
+html.notebook .resident:is([data-place='reviewer'], [data-place='changes']) {
+    left: calc(100% + (min(var(--max), 100vw) - 2 * var(--gutter) - 100%) / 2);
+}
+
+/* /reviewer: the owl, the reviewer itself, by the page's head. */
+html.notebook .resident[data-place='reviewer'] {
+    --q: 0.78;
+    --ll: 54px;
+    --lr: 46px;
+    top: calc(100% - 40px);
+}
+
+/* /changes: the quetzal, the guide, by the head of ARC's own history, its tail hanging. */
+html.notebook .resident[data-place='changes'] {
+    --q: 0.5;
+    --ll: 52px;
+    --lr: 34px;
+    top: 150px;
+}
+
+/* /evidence: the kingfisher on the rule above the first number. */
+html.notebook .resident[data-place='evidence'] {
+    --q: 0.8;
+    left: 80%;
+    top: -1px;
+}
+
+/* /architecture: the stork (HR) on the rule of the ritual it belongs to, hiring an agent. */
+html.notebook .resident[data-place='architecture'] {
+    --q: 0.55;
+    left: 84%;
+    top: -1px;
+}
+
+/* Where the head has no paper beside it, the owl and the quetzal stand smaller at the end of the
+   eyebrow's line, in the room above the heading. */
+@media (max-width: 959px) {
+    html.notebook .resident:is([data-place='reviewer'], [data-place='changes']) {
+        --ll: 26px;
+        --lr: 18px;
+        left: calc(100% - 28px);
+        top: 82px;
+    }
+
+    html.notebook .resident[data-place='reviewer'] {
+        --q: 0.36;
+    }
+
+    html.notebook .resident[data-place='changes'] {
+        --q: 0.22;
+    }
+}
+
+@media (max-width: 860px) {
+    html.notebook .resident[data-place='evidence'] {
+        --q: 0.6;
+    }
+
+    html.notebook .resident:is([data-place='tour-heron'], [data-place='tour-owl']) {
+        --q: 0.34;
+    }
+}
+
+@media (max-width: 940px) {
+    html.notebook .resident[data-place='architecture'] {
+        display: none;
+    }
+}
+
+html.notebook .q-flyer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform;
+}
+
+html.notebook .q-flyer svg {
+    display: block;
+    overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Landing: the bird gives under its own weight and comes back, and the tail swings past
+       hanging straight and settles. */
+    html.notebook .q-perch.q-land > .bird {
+        animation: bird-dip 460ms cubic-bezier(0.25, 0.6, 0.35, 1);
+    }
+
+    html.notebook .q-perch.q-land .q-sway {
+        animation: bird-sway 560ms cubic-bezier(0.3, 0.5, 0.4, 1);
+    }
+
+    /* Screen 2: the role birds wait until it comes up, then each one's pencil line is drawn and the
+       bird is painted on it stroke by stroke, one after another (--line-at, --paint-at). */
+    html.notebook .tour.on .roles[data-arrive='wait'] .rb {
+        visibility: hidden;
+    }
+
+    html.notebook .rb {
+        --line-at: calc(var(--b) + 600ms);
+        --paint-at: calc(var(--b) + 850ms);
+    }
+
+    /* A resident waits unseen until Watch.tsx has seen it in view, then is painted the same way. If
+       the script never runs it shows anyway, still, after a moment. */
+    html.notebook .resident {
+        --line-at: 0ms;
+        --paint-at: 250ms;
+    }
+
+    html.notebook .resident[data-paint='wait'] > :is(.bird, .res-line) {
+        visibility: hidden;
+    }
+
+    @media (scripting: enabled) {
+        html.notebook .resident:not([data-paint]) > :is(.bird, .res-line) {
+            visibility: hidden;
+            animation: bird-show 0s 3s forwards;
+        }
+    }
+
+    html.notebook :is(.tour.on .roles[data-arrive='go'] .rb, .resident[data-paint='go']) .paint-line path {
+        animation: bird-paint 300ms ease-out var(--line-at) both;
+    }
+
+    html.notebook :is(.tour.on .roles[data-arrive='go'] .rb, .resident[data-paint='go']) .paint-stroke {
+        mask: var(--m);
+    }
+
+    html.notebook :is(.tour.on .roles[data-arrive='go'] .rb, .resident[data-paint='go']) .paint-path {
+        animation: bird-paint var(--t) cubic-bezier(0.45, 0.1, 0.55, 1) calc(var(--paint-at) + var(--d)) both;
+    }
+
+    html.notebook :is(.tour.on .roles[data-arrive='go'] .rb, .resident[data-paint='go']) .paint-dot {
+        animation: bird-dot 1ms calc(var(--paint-at) + var(--d)) both;
+    }
+
+    /* Once painted it shakes itself and flicks its tail (or its plume), and is still. */
+    html.notebook :is(.tour.on .roles[data-arrive='go'] .rb, .resident[data-paint='go']) > .bird {
+        animation: bird-shake 420ms ease-out calc(var(--paint-at) + var(--end)) both;
+    }
+
+    html.notebook :is(.tour.on .roles[data-arrive='go'] .rb, .resident[data-paint='go']) .paint-tail {
+        animation: bird-flick 560ms ease-out calc(var(--paint-at) + var(--end)) both;
+    }
+
+    /* A long tail swings rather than flicks. */
+    html.notebook .resident[data-bird='quetzal'][data-paint='go'] .paint-tail {
+        animation-name: bird-sway;
+    }
+}
+
+@keyframes bird-paint {
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    1% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes bird-show {
+    to {
+        visibility: visible;
+    }
+}
+
+@keyframes bird-dot {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes bird-dip {
+    0% {
+        translate: 0 0;
+    }
+    30% {
+        translate: 0 7px;
+    }
+    68% {
+        translate: 0 -1px;
+    }
+    100% {
+        translate: 0 0;
+    }
+}
+
+@keyframes bird-sway {
+    0% {
+        rotate: 0deg;
+    }
+    30% {
+        rotate: 9deg;
+    }
+    62% {
+        rotate: -4deg;
+    }
+    84% {
+        rotate: 1.5deg;
+    }
+    100% {
+        rotate: 0deg;
+    }
+}
+
+@keyframes bird-shake {
+    0% {
+        translate: 0 0;
+    }
+    20% {
+        translate: 0 3px;
+    }
+    40% {
+        translate: -1.5px 0;
+    }
+    60% {
+        translate: 1.5px 0;
+    }
+    80% {
+        translate: -0.5px 0;
+    }
+    100% {
+        translate: 0 0;
+    }
+}
+
+@keyframes bird-flick {
+    0% {
+        rotate: 0deg;
+    }
+    25% {
+        rotate: -22deg;
+    }
+    60% {
+        rotate: 7deg;
+    }
+    100% {
+        rotate: 0deg;
+    }
+}

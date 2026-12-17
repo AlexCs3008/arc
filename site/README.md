@@ -35,3 +35,8 @@ Where things are: `app/` the pages, with `app/@modal/` opening long texts in a w
 reader of `content/`; `lib/site.ts` and `lib/story.ts` the text written for the site (author,
 menu, layer colours and purposes, the proposals' plain lines). How it fits together:
 `docs/ARCHITECTURE.md`, "The website".
+
+The look is the lab notebook (W9, D-026): `app/notebook-preview.css` (the look), `notebook-paper.css`
+(windows as sheets, the tour as pages), `notebook-3d.css` (/architecture in ink), `notebook-birds.css`
+(the ink birds), all under the class `notebook` that the layout always sets, over `globals.css`.
+The birds are generated: change them in `scripts/site-birds/`, then `node scripts/site-birds/build.mjs`.

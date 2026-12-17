@@ -5,9 +5,13 @@ import type { Session } from '@/lib/evidence';
 import { SCORES } from '@/lib/evidence';
 import { LAYER_HEX, WHAT_ARC_IS } from '@/lib/site';
 
-const INK = '#25262b';
-const LINE = '#bdb5a5';
-const tint = (colour: string, percent: number) => `color-mix(in srgb, ${colour} ${percent}%, #fbf9f4)`;
+// The colours are the page's tokens (globals.css), so a figure follows the page's look.
+const INK = 'var(--fg)';
+const LINE = 'var(--line-strong)';
+const PAPER = 'var(--surface)';
+const MUTED = 'var(--muted)';
+const DASH = 'var(--fig-dash, #6a6b72)';
+const tint = (colour: string, percent: number) => `color-mix(in srgb, ${colour} ${percent}%, ${PAPER})`;
 const box = (x: number, y: number, w: number, h: number) => [x, y, w, h].join(' ');
 
 function Arrow({ id }: { id: string }) {
@@ -108,7 +112,7 @@ export function LoopFigure({ version }: { version: string }) {
                             width="132"
                             height="60"
                             rx="10"
-                            fill="#fbf9f4"
+                            fill={PAPER}
                             stroke={INK}
                             strokeWidth="1.5"
                         />
@@ -145,7 +149,7 @@ export function ProblemFigure({ agents }: { agents: string[] }) {
             aria-label={`Before: one session holds three jobs. After: three agents, ${agents.join(', ')}, each with its own files, notes and history.`}
         >
             <Arrow id="pa" />
-            <circle cx="58" cy="128" r="46" fill={tint('#5d5e66', 12)} stroke={INK} strokeWidth="1.5" />
+            <circle cx="58" cy="128" r="46" fill={tint('var(--actor)', 12)} stroke={INK} strokeWidth="1.5" />
             <Lines x={58} y={128} lines={['one', 'session']} size={14} />
             {ys.map((y, i) => (
                 <g key={y}>
@@ -189,7 +193,7 @@ export function ProblemFigure({ agents }: { agents: string[] }) {
                         size={12}
                         weight={400}
                         anchor="start"
-                        fill="#55565e"
+                        fill={MUTED}
                     />
                 </g>
             ))}
@@ -279,7 +283,9 @@ export function RitualFigure({ arch, ritualId }: { arch: Architecture; ritualId:
     const twoWay = (from: string, to: string) => ends.some(([f, t]) => f === to && t === from);
     const colour = (id: string) => {
         const layer = node(id)?.layer;
-        return layer === null || layer === undefined ? { mid: '#5d5e66', ink: '#3f4047' } : LAYER_HEX[layer];
+        return layer === null || layer === undefined
+            ? { mid: 'var(--actor)', ink: 'var(--actor-ink)' }
+            : LAYER_HEX[layer];
     };
     return (
         <svg
@@ -319,7 +325,7 @@ export function RitualFigure({ arch, ritualId }: { arch: Architecture; ritualId:
                             dominantBaseline="central"
                             fontSize="12"
                             fontWeight="600"
-                            fill="#fbf9f4"
+                            fill={PAPER}
                         >
                             {i + 1}
                         </text>
@@ -376,9 +382,9 @@ export function HarnessFigure({ version }: { version: string }) {
         >
             <Arrow id="ha" />
             <rect x="175" y="14" width="150" height="40" rx="20" fill={INK} />
-            <Lines x={250} y={34} lines={[w.founder]} size={15} fill="#fbf9f4" />
+            <Lines x={250} y={34} lines={[w.founder]} size={15} fill={PAPER} />
             <line x1="250" y1="58" x2="250" y2="94" stroke={INK} strokeWidth="1.5" markerEnd="url(#ha)" />
-            <Lines x={240} y={76} lines={[w.sets]} size={14} weight={400} anchor="end" fill="#55565e" />
+            <Lines x={240} y={76} lines={[w.sets]} size={14} weight={400} anchor="end" fill={MUTED} />
             <path
                 d="M354 409 H486 V34 H331"
                 fill="none"
@@ -386,9 +392,9 @@ export function HarnessFigure({ version }: { version: string }) {
                 strokeWidth="1.4"
                 markerEnd="url(#ha)"
             />
-            <Lines x={408} y={20} lines={[w.reads]} size={14} weight={400} fill="#55565e" />
+            <Lines x={408} y={20} lines={[w.reads]} size={14} weight={400} fill={MUTED} />
 
-            <rect x={frame.x} y={frame.y} width={frame.w} height={frame.h} rx="16" fill="#fbf9f4" />
+            <rect x={frame.x} y={frame.y} width={frame.w} height={frame.h} rx="16" fill={PAPER} />
             {[0, 1, 2, 3, 4, 5].map((layer) => {
                 const inset = layer * stripe + 1.3;
                 return (
@@ -405,7 +411,7 @@ export function HarnessFigure({ version }: { version: string }) {
                     />
                 );
             })}
-            <rect x="46" y="87" width="92" height="24" rx="6" fill="#fbf9f4" stroke={INK} strokeWidth="1.3" />
+            <rect x="46" y="87" width="92" height="24" rx="6" fill={PAPER} stroke={INK} strokeWidth="1.3" />
             <Lines x={92} y={99} lines={[`ARC v${version}`]} size={13} weight={600} />
 
             <line x1={steps[0]} y1={row} x2={steps[2]} y2={row} stroke={INK} strokeWidth="1.4" />
@@ -417,7 +423,7 @@ export function HarnessFigure({ version }: { version: string }) {
                         width="88"
                         height="42"
                         rx="8"
-                        fill="#fbf9f4"
+                        fill={PAPER}
                         stroke={INK}
                         strokeWidth="1.5"
                     />
@@ -432,7 +438,7 @@ export function HarnessFigure({ version }: { version: string }) {
                         <path
                             d="M-5 0 L-1.5 4 L5 -4"
                             fill="none"
-                            stroke="#fbf9f4"
+                            stroke={PAPER}
                             strokeWidth="2.2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -440,7 +446,7 @@ export function HarnessFigure({ version }: { version: string }) {
                     </g>
                 );
             })}
-            <Lines x={250} y={202} lines={[w.checked]} size={14} weight={400} fill="#55565e" />
+            <Lines x={250} y={202} lines={[w.checked]} size={14} weight={400} fill={MUTED} />
 
             {tools.map((x, i) => (
                 <g key={x}>
@@ -451,14 +457,14 @@ export function HarnessFigure({ version }: { version: string }) {
                         height="34"
                         rx="17"
                         fill="none"
-                        stroke="#6a6b72"
+                        stroke={DASH}
                         strokeWidth="1.5"
                         strokeDasharray="4 3"
                     />
                     <Lines x={x} y={246} lines={[w.tools[i]]} size={14} weight={400} />
                 </g>
             ))}
-            <Lines x={250} y={286} lines={[w.yours]} size={14} weight={400} fill="#55565e" />
+            <Lines x={250} y={286} lines={[w.yours]} size={14} weight={400} fill={MUTED} />
 
             <line x1="250" y1="330" x2="250" y2="358" stroke={INK} strokeWidth="1.5" markerEnd="url(#ha)" />
             {[6, 3].map((d) => (
@@ -513,11 +519,11 @@ export function ReviewerFigure() {
                         width="124"
                         height="62"
                         rx={i === 2 ? 31 : 8}
-                        fill={i === 2 ? INK : '#fbf9f4'}
+                        fill={i === 2 ? INK : PAPER}
                         stroke={INK}
                         strokeWidth="1.5"
                     />
-                    <Lines x={f.x} y={49} lines={f.lines} size={15} fill={i === 2 ? '#fbf9f4' : INK} />
+                    <Lines x={f.x} y={49} lines={f.lines} size={15} fill={i === 2 ? PAPER : INK} />
                     {i < 2 && (
                         <line
                             x1={f.x + 66}
@@ -538,7 +544,7 @@ export function ReviewerFigure() {
                 width="400"
                 height={SCORES.length * 36 + 22}
                 rx="10"
-                fill="#fbf9f4"
+                fill={PAPER}
                 stroke={INK}
                 strokeWidth="1.5"
             />
@@ -574,8 +580,8 @@ export function ConversationsFigure({ sessions }: { sessions: Session[] }) {
     const coral = LAYER_HEX[4];
     const kind = (s: Session) => (!s.arc ? 'before' : s.parent ? 'run' : 'with');
     const style = {
-        before: { fill: 'none', stroke: '#6a6b72', dash: '3 3' },
-        with: { fill: '#55565e', stroke: '#55565e', dash: undefined },
+        before: { fill: 'none', stroke: DASH, dash: '3 3' },
+        with: { fill: MUTED, stroke: MUTED, dash: undefined },
         run: { fill: coral.mid, stroke: coral.mid, dash: undefined },
     };
     const legend = [
@@ -681,22 +687,14 @@ export function NextFigure({ marks }: { marks: { date: string; label: string }[]
                             textAnchor={i === 0 ? 'start' : 'middle'}
                             fontSize="13"
                             fontFamily="var(--mono)"
-                            fill="#55565e"
+                            fill={MUTED}
                         >
                             {m.date}
                         </text>
                     </g>
                 );
             })}
-            <circle
-                cx={endX}
-                cy={y}
-                r="8"
-                fill="#fbf9f4"
-                stroke={INK}
-                strokeWidth="2"
-                strokeDasharray="3 3"
-            />
+            <circle cx={endX} cy={y} r="8" fill={PAPER} stroke={INK} strokeWidth="2" strokeDasharray="3 3" />
             <text x={endX} y={y + 40} textAnchor="end" fontSize="14" fontWeight="600" fill={INK}>
                 next
             </text>

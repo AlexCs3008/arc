@@ -312,19 +312,39 @@ reports stayed in the session; this plan is what was kept. Five steps, each one 
 Not done in W9.1: the header's "an open study" is an italic the browser fakes (no italic file
 is loaded); that is a choice of type and waits for W9.2. Lighthouse was not run again.
 
-#### W9.2 · The look: a lab notebook
-Warm ink greys, ink rules in place of most boxes, one scale of type, long texts in the serif,
-figures drawn with one pen and a caption, windows as square sheets. A sketch of one page first.
-- [ ] **Founder:** the sketch, before anything is restyled.
+#### W9.2 · The look, the paper, the ink drawing and the birds (built 2026-12-17; live on the founder's word)
+Planned as three steps (the look, movement, the 3D view) and built as one, in a preview behind
+a switch that the founder watched grow in a local browser, by agents on Opus, one per part. On
+his word the switch was removed: this is the site now (D-026).
+- [x] The look, "lab notebook", on every page but /ringostar: warm ink on paper, ruled lines in
+      place of most boxes, long texts in the serif, sheets with an ink edge for what opens,
+      figures on graph paper with a caption, hatching in place of the mustard tint for limits.
+      Every new pair of text and ground computed at 4.5 to 1 or more.
+- [x] Paper: a long text opens as a sheet on a stack and leaves the same way; going from one
+      text to another changes only the text; the tour's screens turn like pages (CSS, by scroll).
+- [x] /architecture drawn in ink: flat plates with ink edges, an isometric camera, hidden lines
+      dashed; names and lines shown when they matter, with "Show every name" and "Show every
+      line"; the rituals as a numbered index; the whole drawing above the fold at 1440 by 900
+      and 1280 by 720; turning limited, with "Reset view".
+- [x] Ink birds, one ink each from the six layer inks: the quetzal guides the tour and flies
+      from screen to screen; kingfisher, wren and swallow are the role agents; the heron the
+      manager, the owl the reviewer, the stork HR. One or two live on /reviewer, /changes,
+      /evidence and /architecture, painted on stroke by stroke once. Still drawings with
+      reduced motion or without scripts; hidden from screen readers. Drawn by
+      `scripts/site-birds/`, with a test that the generated strokes match it.
+- [x] A fault that was there before: a contents list in a window scrolled the page behind it
+      when both held the same heading; fixed, with a test that failed first.
+- [x] `scripts/check.sh` passes. On the local production build, no console errors on eight
+      pages at 1440 and 390 wide, and Lighthouse 100 in all four categories on the five menu
+      pages and /ringostar.
+- [x] **Founder:** seen step by step on the local site ("I love it, really nice job"); the
+      switch dropped and production deploy asked for the same day, without a protected preview.
 
-#### W9.3 · Movement and the tour
-Figures draw once, in CSS; the tour keeps its screen in the address and ends on two ways out
-(see it built, try it); one gesture, the stack opening, in the header mark, the tour and the
-3D view; what loops for ever (the relay, the flow, the count-in) plays once.
-
-#### W9.4 · The 3D view
-A drawn poster first and three.js on the first touch; a layer can be picked and a step linked
-to; the page scrolls under the wheel; the keyboard turns it.
+Not done, and known: the glass drawing and the old window path are still in the code, unused;
+the notebook rules sit in four `notebook-*.css` files over `globals.css` and are not yet merged
+into it; emphasis in long texts is a slant the browser fakes; only Chrome was used to look;
+below 1100 px the role birds are hidden and a phone shows no flights; "Show every name" leaves
+out one name of 28 at 1280 by 720; the not-found page has no bird.
 
 #### W9.5 · The material
 A ledger of predictions on /changes (a mark per pass mark, failures shown); in the reader, a
@@ -335,9 +355,11 @@ Left for later: a layer as a hub, previews on hover and a glossary, notes in the
 scrolled /architecture, an image per proposal for sharing.
 
 Decisions for your review (W9):
-- **The direction.** "Lab notebook" is my recommendation; the bolder one is "riso print",
-  RingoStar's look on every page.
-- **How far.** W9.1 to W9.3 as this pass, W9.4 and W9.5 after.
+- **The direction.** Decided 2026-12-17: "lab notebook" (D-026).
+- **"An open study" in the header** is now small mono capitals, where it was an italic the
+  browser faked; the true italic needs a font file of about 60 kB.
+- **The birds' inks are the layer inks.** A plum owl is not a claim about the plum layer.
+- **How far.** Decided 2026-12-17: the look, the paper, the ink drawing and the birds as one step (W9.2); W9.5 after.
 - **No grain on the page.** One reviewer asked for a noise texture, another against it; graph
   lines inside figure panels only.
 - **One "Measuring" page** from Reviewer and Evidence: asked for by one reviewer; it changes the menu.

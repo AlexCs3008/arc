@@ -8,6 +8,9 @@ import LayerMark from '@/components/LayerMark';
 import { AUTHOR } from '@/lib/site';
 import { siteUrl } from '@/lib/site-url';
 import './globals.css';
+import './notebook-preview.css';
+import './notebook-3d.css';
+import './notebook-paper.css';
 
 const serif = localFont({
     src: '../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
@@ -32,8 +35,10 @@ export default function RootLayout({
     children: React.ReactNode;
     modal: React.ReactNode;
 }) {
+    // The site's look is the "lab notebook" (W9): the notebook-*.css files are written under this class.
+    const look = ' notebook';
     return (
-        <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+        <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}${look}`}>
             <body>
                 <header className="site-header">
                     <nav className="wrap nav-row" aria-label="Main">
