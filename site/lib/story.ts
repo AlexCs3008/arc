@@ -46,7 +46,7 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'Half of the reviewed runs said their task had left something out: the files to read, a pass mark, or work another agent had not finished yet.',
         changed:
             'Every task says where to stop, what done means in numbers, what to read first, what it waits for, and when to commit. How to build it is left to the agent.',
-        result: 'Measured on eight reviewed runs: not met. Five still asked for something their task did not give them, now mostly facts about where they work.',
+        result: 'Measured on eight reviewed runs: not met. Five still asked for something their task did not give them, now mostly facts about where they work. Kept and measured again with a mark that counts only what the rule names.',
     },
     'P-008': {
         noticed:

@@ -72,3 +72,6 @@
   session checked. `CLAUDE.md` still says the site is local only; it is the founder's to change.
 - **Next:** the founder decides P-007 (revise or remove) and P-027, then picks from the list at
   the end of the trials file.
+- **Later, the founder decided P-007:** revise, not remove. Recorded in the proposal: a new
+  mark (a) over the next 8 reviewed runs, mark (b) not shown, removal if not met again. The first
+  case of D-022. P-027 is still open; the founder doubts its benefit.

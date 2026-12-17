@@ -73,3 +73,19 @@
   before, 127k to 138k in 3 of 4.
   Limits: the reviewer's "one change" always names something; 4 of the 8 runs come from one
   session (2536ec87), and the founder chooses what is reviewed.
+- **After the result (2026-12-17, the founder, under D-022): revised once, not removed.** The
+  text in ARC stays as it is. What changes is how it is measured, because mark (a) could hardly
+  be met: the reviewer's "one change" always names something and often lands on the task.
+  - **Mark (a), new:** in the next 8 reviewed runs (the founder picks them), the one change names
+    as missing one of the five items this paragraph lists (the step and where to stop, what done
+    means, the files to read first, what the step depends on, commit points) in at most 1. Not
+    counted this way on the 8 runs of 2026-12-08; the Result above says their asks had moved to
+    other things.
+  - **Mark (b):** not shown, neither met nor not met: it rests on one stopped run. It is read
+    again when at least 4 runs have stopped before their report.
+  - **Exposure:** counted by hand, since a script cannot judge it (roadmap, E5): of the tasks of
+    those 8 runs, how many carry each of the five items.
+  - **If not met:** a proposal to remove the paragraph (D-022: revised once and not met again).
+  - **Not proposed here:** what the runs of 2026-12-08 did ask for, facts about the working place
+    (which paths a worktree allows, what the commit hook runs) and a smaller step. That is a
+    candidate for a proposal of its own.
