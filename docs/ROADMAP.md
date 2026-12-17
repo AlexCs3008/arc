@@ -390,16 +390,18 @@ What this round says about the mechanism, for R3.3:
 - `BRIEF.md` named the old folder in four lines during the research step. Every researcher
   worked around it.
 
-#### R3.3 · Observations for ARC
+#### R3.3 · Observations for ARC (built 2026-12-17; founder's check open)
 Written by me in this session, from the five reports.
 
-- [ ] `research/2026-12-<dd>-horsemen-observations-for-arc.md`: each observation with the report
-      lines it rests on, the ARC section it touches, a scope (every project, some, project
-      level), and a mark: candidate proposal, worth a trial first, or not for ARC and why.
-- [ ] One section on the mechanism itself, from `runs.json`: what the quote check caught, what
-      the review caught that the script could not, what it cost. Keep, change or drop it for R1.
+- [x] `research/2026-12-17-horsemen-observations-for-arc.md`: 20 observations, each with the
+      report sections it rests on, what it touches, a scope, and a mark: 4 candidates, 7 trials,
+      7 not for ARC and why, 2 questions.
+- [x] One section on the mechanism itself, from `runs.json`: what the quote check caught, what
+      the review caught that the script could not, what it cost, what is not shown. Its verdict:
+      keep both for research that feeds proposals.
 - [ ] **Founder:** which observations become proposals. Proposals are written after, one at a
-      time (D-002).
+      time (D-002). Candidates 1 to 4 change `docs/PROCESS.md`, this project's own process, so
+      they would be decision files and not ARC proposals.
 
 ---
 

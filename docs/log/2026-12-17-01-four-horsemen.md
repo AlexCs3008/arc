@@ -1,0 +1,45 @@
+# 2026-12-17 · Research: the four horsemen of vibe coding (R3)
+
+- **Founder:** study gstack, pstack, "astack" (Karpathy) and mattpocock/skills for what they can
+  teach ARC: the main idea first, a quick pass, then a planned deep dive done "in an engineer
+  smart way", with an agent per report and another model reviewing it. Both Karpathy items.
+  Then "Implement R3.1", "Agreed, implement R3.2", "Implement R3.3".
+- **Done:**
+  - A first pass from READMEs: `research/2026-12-17-four-horsemen-first-pass.md`. There is no
+    "astack": the fourth is Karpathy's LLM Wiki gist, and the starred "Karpathy" repository is
+    another author's.
+  - R3 planned in `docs/ROADMAP.md`: five topics; snapshot, research, a quote check by script, a
+    blind review on another model, a resolve step.
+  - `scripts/check-quotes.mjs` with 8 tests; `evals/horsemen/runs.json` with a schema.
+  - R3.1, the pilot on the Karpathy topic, with a second review on a copy holding three planted
+    errors: 3 of 3 found.
+  - R3.2: four more reports. 16 agent runs in all, about 91 minutes, 49 findings, all accepted.
+  - R3.3: `research/2026-12-17-horsemen-observations-for-arc.md`: 20 observations (4 candidates,
+    7 trials, 7 not for ARC, 2 questions) and a section on the mechanism.
+  - Three commits: 9690fd9, 306cacb and this one.
+- **Judgment calls:**
+  - gstack was split into two topics (its evals, the pack) without asking.
+  - The planted errors were all made to pass the quote check, in place of the planned "quote
+    from the wrong file".
+  - The working folder moved from `evals/local/` to `research/local/` (new line in
+    `.gitignore`), because the site's leak check reads `evals/local/` as private text.
+  - The 500-line cap on reports was lifted to 540 to 560 for the resolve step, so that evidence
+    was not cut to make room.
+  - Agents ran on Sonnet and Opus, never Fable; the report on gstack's evals was written by
+    Opus and reviewed by Sonnet, the others the other way round.
+  - The synthesis marks four observations "candidate"; that is my ranking, not an approval.
+- **Verified:** the check command after each phase; the quote check on every report, blind-notes
+  and findings file (0 failures, my own runs); from the reviewers' transcripts, that all six
+  wrote blind notes before opening the report; 8 accepted findings against the files.
+- **Not verified:**
+  - 41 of the 49 accepted findings rest on the researcher's acceptance.
+  - The synthesis had no second reader.
+  - No number of gstack's was recomputed; no pack was installed or run.
+  - Three agents said the harness loaded a snapshot folder's `CLAUDE.md` into their context
+    when they read a file there. Not checked against Claude Code's documentation.
+  - The resolve runs' token counts in `runs.json` are what the harness reported at the end of a
+    resumed run and may count context twice.
+- **Next:** the founder reads the observations file and says which candidates to draft: 1 to 3
+  are one change to this project's proposal template (a decision file), 4 is the research rule.
+  The snapshots under `research/local/horsemen/src/` (about 350 MB) can be deleted once the
+  reports are accepted; their revisions are in each report's header.
