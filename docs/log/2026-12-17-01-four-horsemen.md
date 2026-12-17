@@ -181,3 +181,16 @@
   counts say its two task rules are followed there since 2026-12-09. Which is right was not
   checked (it would mean reading that project's charter). W8 is not reviewed or committed.
 - **Next:** the founder looks at W8 on the local site.
+
+## W8: the tour's fifth screen, live
+- **Founder:** "I love it, update it the docs, and deply the website with the 5th new slide."
+- **Done:** W8 committed as the agent built it (a new fifth screen, "What it is and is not";
+  the tour is eight screens), `docs/ARCHITECTURE.md` and the roadmap updated, the site deployed
+  to production after a preview.
+- **Judgment calls:** the agent's wording kept as the founder saw it: "engineered" dropped from
+  the opening sentence, "vibe coding" not explained, "rituals" for the start and end of session.
+  D-015 ("about seven screens") and the ticked roadmap line of F2 are history and stay.
+- **Not verified:** the live screen in a browser and on a phone; the phone screenshots the agent
+  took were not looked at by the session. Lighthouse not run again.
+- **Next:** "Propose reviewer v0.6" (with Opus in its test, trial 11); the plan interview once,
+  at the next plan (trial 10); the size limits in RingoStar (a line waits in its manager's inbox).

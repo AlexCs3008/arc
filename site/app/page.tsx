@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Tour from '@/components/Tour';
 import {
     ConversationsFigure,
+    HarnessFigure,
     LoopFigure,
     NextFigure,
     ProblemFigure,
@@ -20,7 +21,7 @@ import {
     versionsOf,
 } from '@/lib/content';
 import { byAgent, inWords, SCORES } from '@/lib/evidence';
-import { AUTHOR, LAYER_PURPOSE, layerStyle, RINGOSTAR } from '@/lib/site';
+import { AUTHOR, LAYER_PURPOSE, layerStyle, RINGOSTAR, WHAT_ARC_IS } from '@/lib/site';
 
 export const metadata: Metadata = {
     title: { absolute: 'ARC: an open study of AI coding agents at work' },
@@ -36,6 +37,7 @@ const TITLES = [
     'The problem',
     'The idea',
     'A day with ARC',
+    WHAT_ARC_IS.title,
     'How it is checked',
     'What is known so far',
     'What comes next',
@@ -201,8 +203,26 @@ export default function Home() {
                     </p>
                 </Screen>
 
-                <Screen n={4} figure={<ReviewerFigure />}>
-                    <h2 id="screen-5-title">A second model reviews each session.</h2>
+                <Screen n={4} figure={<HarnessFigure version={arc.version} />}>
+                    <h2 id="screen-5-title">{WHAT_ARC_IS.heading}</h2>
+                    <p>{WHAT_ARC_IS.is}</p>
+                    <h3>{WHAT_ARC_IS.notTitle}</h3>
+                    <ul className="nots">
+                        {WHAT_ARC_IS.not.map((n) => (
+                            <li key={n.lead}>
+                                <strong>{n.lead}</strong> {n.rest}
+                            </li>
+                        ))}
+                    </ul>
+                    <p>
+                        <Link href={versionPath(arc)} scroll={false}>
+                            {WHAT_ARC_IS.readOpening} v{arc.version}
+                        </Link>
+                    </p>
+                </Screen>
+
+                <Screen n={5} figure={<ReviewerFigure />}>
+                    <h2 id="screen-6-title">A second model reviews each session.</h2>
                     <p>
                         After a session, the reviewer (another Claude model, given a fixed set of
                         instructions) reads a short summary of it: what was asked, what the agent did, which
@@ -219,8 +239,8 @@ export default function Home() {
                     </p>
                 </Screen>
 
-                <Screen n={5} figure={<ConversationsFigure sessions={project.sessions} />}>
-                    <h2 id="screen-6-title">Early numbers, and no verdict yet.</h2>
+                <Screen n={6} figure={<ConversationsFigure sessions={project.sessions} />}>
+                    <h2 id="screen-7-title">Early numbers, and no verdict yet.</h2>
                     <h3>Known</h3>
                     <ul>
                         <li>
@@ -251,8 +271,8 @@ export default function Home() {
                     </p>
                 </Screen>
 
-                <Screen n={6} figure={<NextFigure marks={marks} />}>
-                    <h2 id="screen-7-title">The study goes on, in the open.</h2>
+                <Screen n={7} figure={<NextFigure marks={marks} />}>
+                    <h2 id="screen-8-title">The study goes on, in the open.</h2>
                     <p>
                         The author keeps working on projects with ARC and reviewing the sessions. From time to
                         time the reviews are read, changes to ARC are proposed with the evidence behind them,

@@ -54,3 +54,46 @@ export const LAYER_PURPOSE: Record<number, string> = {
 
 export const RINGOSTAR =
     'a Mac app the author is building to practise guitar: it listens through the microphone, recognises the chords played, and scores them for accuracy and timing, like a game';
+
+// The tour's screen for a reader deciding whether to use ARC (W8): what it is, in the words of its
+// own opening made plainer, and what it is not. The figure's labels are here too.
+export const WHAT_ARC_IS = {
+    title: 'What it is and is not',
+    heading: 'A harness around the work, not a toolkit.',
+    is: 'ARC is a harness for work with AI agents: a fixed way to build a project in checked steps, and to keep a record of what was built, what was decided and what is true now.',
+    notTitle: 'What it is not',
+    not: [
+        {
+            lead: 'A toolkit.',
+            rest: 'It organizes and records the work; skills and tools for debugging, testing or reviewing are your own, used inside it.',
+        },
+        {
+            lead: 'For vibe coding.',
+            rest: 'It assumes a founder who sets where work stops, approves the rules and reads the record.',
+        },
+        {
+            lead: 'Taken in parts.',
+            rest: 'The checks, rules, plan, memory and rituals come as a set; the team of agents joins once there is enough work for it.',
+        },
+        {
+            lead: 'Enforcement.',
+            rest: "It is text that agents read; only what the project's own checks test is certain to hold.",
+        },
+        {
+            lead: 'Free.',
+            rest: 'Every session reads its files first and writes its record after. A project too small to need a record does not need ARC.',
+        },
+    ],
+    readOpening: 'Read the opening of ARC',
+    figure: {
+        founder: 'the founder',
+        sets: 'sets where work stops',
+        reads: 'reads the record',
+        step: 'a step',
+        checked: 'each step checked before the next',
+        tools: ['debugging', 'testing', 'reviewing'],
+        yours: 'your own skills and tools, used inside',
+        record: 'the record',
+        holds: ['what was built', 'what was decided', 'what is true now'],
+    },
+};

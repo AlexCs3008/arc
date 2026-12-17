@@ -155,10 +155,10 @@ test('the footer names the author and links the GitHub profile', () => {
     assert.ok(html.includes('href="https://github.com/AlexCS3008"'));
 });
 
-test('the home page is a tour of seven screens, each with a heading and a drawn figure', () => {
+test('the home page is a tour of eight screens, each with a heading and a drawn figure', () => {
     const html = page('index.html');
     const screens = html.split('<section class="screen"').slice(1);
-    assert.equal(screens.length, 7);
+    assert.equal(screens.length, 8);
     for (const s of screens) {
         assert.match(s, /<h2[^>]*>/);
         assert.match(s, /<svg[^>]*class="figure"[^>]*role="img"[^>]*aria-label="[^"]+"/);

@@ -351,6 +351,20 @@ h3 {
     color: var(--fg);
 }
 
+.screen-says .nots {
+    margin: 0 0 14px;
+}
+
+.screen-says .nots li {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.nots strong {
+    color: var(--fg);
+    font-weight: 600;
+}
+
 .figure {
     display: block;
     width: 100%;

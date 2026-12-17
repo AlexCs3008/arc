@@ -3,7 +3,7 @@
 import type { Architecture } from '@/lib/architecture';
 import type { Session } from '@/lib/evidence';
 import { SCORES } from '@/lib/evidence';
-import { LAYER_HEX } from '@/lib/site';
+import { LAYER_HEX, WHAT_ARC_IS } from '@/lib/site';
 
 const INK = '#25262b';
 const LINE = '#bdb5a5';
@@ -353,6 +353,139 @@ export function RitualFigure({ arch, ritualId }: { arch: Architecture; ritualId:
                     </g>
                 );
             })}
+        </svg>
+    );
+}
+
+// ARC as a frame of its six layers around the work: checked steps inside, the tools the reader brings
+// dashed, the record coming out, and the founder who sets where work stops and reads the record.
+export function HarnessFigure({ version }: { version: string }) {
+    const w = WHAT_ARC_IS.figure;
+    const frame = { x: 24, y: 98, w: 452, h: 230 };
+    const stripe = 3.5;
+    const steps = [108, 250, 392];
+    const row = 160;
+    const tools = [120, 250, 380];
+    const memory = LAYER_HEX[3];
+    return (
+        <svg
+            className="figure"
+            viewBox="0 0 500 470"
+            role="img"
+            aria-label={`ARC as a frame around the work. ${w.founder} ${w.sets}. Inside, ${w.checked}, with ${w.tools.join(', ')}: ${w.yours}. Out comes ${w.record}: ${w.holds.join(', ')}. Then ${w.founder} ${w.reads}.`}
+        >
+            <Arrow id="ha" />
+            <rect x="175" y="14" width="150" height="40" rx="20" fill={INK} />
+            <Lines x={250} y={34} lines={[w.founder]} size={15} fill="#fbf9f4" />
+            <line x1="250" y1="58" x2="250" y2="94" stroke={INK} strokeWidth="1.5" markerEnd="url(#ha)" />
+            <Lines x={240} y={76} lines={[w.sets]} size={14} weight={400} anchor="end" fill="#55565e" />
+            <path
+                d="M354 409 H486 V34 H331"
+                fill="none"
+                stroke={INK}
+                strokeWidth="1.4"
+                markerEnd="url(#ha)"
+            />
+            <Lines x={408} y={20} lines={[w.reads]} size={14} weight={400} fill="#55565e" />
+
+            <rect x={frame.x} y={frame.y} width={frame.w} height={frame.h} rx="16" fill="#fbf9f4" />
+            {[0, 1, 2, 3, 4, 5].map((layer) => {
+                const inset = layer * stripe + 1.3;
+                return (
+                    <rect
+                        key={layer}
+                        x={frame.x + inset}
+                        y={frame.y + inset}
+                        width={frame.w - inset * 2}
+                        height={frame.h - inset * 2}
+                        rx={16 - layer * 1.5}
+                        fill="none"
+                        stroke={LAYER_HEX[layer].mid}
+                        strokeWidth="2.6"
+                    />
+                );
+            })}
+            <rect x="46" y="87" width="92" height="24" rx="6" fill="#fbf9f4" stroke={INK} strokeWidth="1.3" />
+            <Lines x={92} y={99} lines={[`ARC v${version}`]} size={13} weight={600} />
+
+            <line x1={steps[0]} y1={row} x2={steps[2]} y2={row} stroke={INK} strokeWidth="1.4" />
+            {steps.map((x) => (
+                <g key={x}>
+                    <rect
+                        x={x - 44}
+                        y={row - 21}
+                        width="88"
+                        height="42"
+                        rx="8"
+                        fill="#fbf9f4"
+                        stroke={INK}
+                        strokeWidth="1.5"
+                    />
+                    <Lines x={x} y={row} lines={[w.step]} size={14} />
+                </g>
+            ))}
+            {[0, 1].map((i) => {
+                const x = (steps[i] + steps[i + 1]) / 2;
+                return (
+                    <g key={i} transform={`translate(${x} ${row})`}>
+                        <circle r="11" fill={LAYER_HEX[0].mid} stroke={INK} strokeWidth="1.2" />
+                        <path
+                            d="M-5 0 L-1.5 4 L5 -4"
+                            fill="none"
+                            stroke="#fbf9f4"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </g>
+                );
+            })}
+            <Lines x={250} y={202} lines={[w.checked]} size={14} weight={400} fill="#55565e" />
+
+            {tools.map((x, i) => (
+                <g key={x}>
+                    <rect
+                        x={x - 56}
+                        y="229"
+                        width="112"
+                        height="34"
+                        rx="17"
+                        fill="none"
+                        stroke="#6a6b72"
+                        strokeWidth="1.5"
+                        strokeDasharray="4 3"
+                    />
+                    <Lines x={x} y={246} lines={[w.tools[i]]} size={14} weight={400} />
+                </g>
+            ))}
+            <Lines x={250} y={286} lines={[w.yours]} size={14} weight={400} fill="#55565e" />
+
+            <line x1="250" y1="330" x2="250" y2="358" stroke={INK} strokeWidth="1.5" markerEnd="url(#ha)" />
+            {[6, 3].map((d) => (
+                <rect
+                    key={d}
+                    x={150 + d}
+                    y={366 - d}
+                    width="200"
+                    height="86"
+                    rx="6"
+                    fill={tint(memory.mid, 12)}
+                    stroke={memory.mid}
+                    strokeWidth="1.2"
+                />
+            ))}
+            <rect
+                x="150"
+                y="366"
+                width="200"
+                height="86"
+                rx="6"
+                fill={tint(memory.mid, 22)}
+                stroke={memory.mid}
+                strokeWidth="1.5"
+            />
+            <Lines x={250} y={386} lines={[w.record]} size={15} weight={600} fill={memory.ink} />
+            <Lines x={250} y={422} lines={w.holds} size={14} weight={400} />
         </svg>
     );
 }

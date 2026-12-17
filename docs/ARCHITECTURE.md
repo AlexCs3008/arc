@@ -203,9 +203,11 @@ history), and returns focus to the link that opened it. A link from one window t
 replaces it. Versions show a contents list, and the note on where the text comes from below it.
 
 ### The home page as a tour (F2)
-Seven screens, each one idea, a few sentences and one drawn SVG figure built from the content
-files (`components/Figures.tsx`): the question and the state of the study, the problem, the six
-layers, the start-of-session ritual, the reviewer, what is known, what comes next.
+Eight screens (seven until W8, 2026-12-17), each one idea, a few sentences and one drawn SVG
+figure built from the content files (`components/Figures.tsx`): the question and the state of
+the study, the problem, the six layers, the start-of-session ritual, what ARC is and is not
+(W8: its words in `lib/site.ts`, `WHAT_ARC_IS`; the figure `HarnessFigure`), the reviewer, what
+is known, what comes next.
 `components/Tour.tsx` turns the screens into a sideways track (scroll snap, buttons, arrow keys,
 swipe); without scripts or with reduced motion they are one plain page.
 

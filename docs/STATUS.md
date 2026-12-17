@@ -28,7 +28,7 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-17
-  with ARC v0.4; the RingoStar page, /ringostar, since 2026-12-10 (W7, D-021).
+  with ARC v0.4 and the tour's new fifth screen, what ARC is and is not (W8); the RingoStar page, /ringostar, since 2026-12-10 (W7, D-021).
 - A private GitHub repo as `origin`; pushed up to 2026-12-10; the work of 2026-12-17 is not pushed. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5 built (exposure by script, D-025): P-019 and P-020 are followed in RingoStar, 15 of 15. W8 is being built locally for your review.
+- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5 built (exposure by script, D-025): P-019 and P-020 are followed in RingoStar, 15 of 15. W8 is live.
