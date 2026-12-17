@@ -28,7 +28,7 @@ Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app; Lighthouse on 2026-12-10: home 97, /architecture 92, the rest 100. Redeployed 2026-12-17
-  with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). Since 2026-12-17 it looks like a lab notebook, with ink birds for the agents (W9.1, W9.2; D-026); Lighthouse 100 on six pages, local build.
+  with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). Since 2026-12-17 it looks like a lab notebook, with ink birds for the agents (W9.1, W9.2; D-026); live the same day on his word; Lighthouse 100 on six live pages.
 - A private GitHub repo as `origin`; pushed up to 2026-12-10; the work of 2026-12-17 is not pushed. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 

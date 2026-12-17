@@ -312,7 +312,7 @@ reports stayed in the session; this plan is what was kept. Five steps, each one 
 Not done in W9.1: the header's "an open study" is an italic the browser fakes (no italic file
 is loaded); that is a choice of type and waits for W9.2. Lighthouse was not run again.
 
-#### W9.2 · The look, the paper, the ink drawing and the birds (built 2026-12-17; live on the founder's word)
+#### W9.2 · The look, the paper, the ink drawing and the birds (built and live 2026-12-17)
 Planned as three steps (the look, movement, the 3D view) and built as one, in a preview behind
 a switch that the founder watched grow in a local browser, by agents on Opus, one per part. On
 his word the switch was removed: this is the site now (D-026).
@@ -339,6 +339,8 @@ his word the switch was removed: this is the site now (D-026).
       pages and /ringostar.
 - [x] **Founder:** seen step by step on the local site ("I love it, really nice job"); the
       switch dropped and production deploy asked for the same day, without a protected preview.
+- [x] Live 2026-12-17: eight pages at 1440 and 390 wide with no console errors, Lighthouse
+      100 in all four categories on the five menu pages and /ringostar, on the live address.
 
 Not done, and known: the glass drawing and the old window path are still in the code, unused;
 the notebook rules sit in four `notebook-*.css` files over `globals.css` and are not yet merged

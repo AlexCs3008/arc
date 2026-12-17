@@ -48,5 +48,6 @@
   - The milestone ritual in the 3D view was seen as a chip, not played step by step.
   - For W9.2: Safari, Firefox and a real phone; a real graphics card for the ink drawing
     (headless Chrome with software rendering was used); the agents' own counts and browser
-    support dates; Lighthouse on the live site.
+    support dates.
+  - Deployed to production (commit 7faa51c); the live pages were loaded and measured as above.
 - **Next:** the founder looks at the live site; then clearing out the old look, or W9.5.
