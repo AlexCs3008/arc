@@ -136,3 +136,17 @@
   /changes, /arc/0.4, /proposals/P-027 and P-029, /ringostar all answer 200 and the new pages
   name v0.4). Lighthouse not run again.
 - **Next:** "Implement E5.1" or "Sketch W8".
+
+## E5.1: the exposure script, first version
+- **Founder:** "Implement E5.1".
+- **Done:** `scripts/exposure.mjs` with `scripts/lib/exposure.mjs`, the rule file
+  `arc/exposure/P-009.json`, 6 tests. On the five reviewed manager sessions it prints 32 of 32
+  Agent calls with a model, in 5 of 5 sessions: the hand count of 2026-12-08. On the session
+  from before the rule, 0 of 1.
+- **Judgment calls:** rule files live in `arc/exposure/` (the plan's suggestion; listed for the
+  founder under E5 in the roadmap). The line counts calls and sessions both, since the study
+  counted calls and D-022 speaks of sessions. A call the founder rejected is left out.
+- **Not verified:** the other six sessions of the study's 59-run count (that is E5.2). The
+  study left "web fetch helpers" out of its count; the script has no such rule yet, and none
+  occur in these five sessions.
+- **Next:** the founder looks at the printed line; then E5.2.

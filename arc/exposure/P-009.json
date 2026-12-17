@@ -1,0 +1,12 @@
+{
+    "proposal": "P-009",
+    "rules": [
+        {
+            "id": "P-009/model-named",
+            "says": "every Agent call names a model",
+            "kind": "call-field",
+            "tool": "Agent",
+            "field": "model"
+        }
+    ]
+}

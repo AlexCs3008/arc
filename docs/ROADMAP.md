@@ -304,11 +304,12 @@ with none of these it does nothing. It prints one line per rule, with counts and
 only: followed, not followed, did not apply. It names the kind in the line ("observed as: a read
 before the first edit"), because a file read is not a rule obeyed.
 
-#### E5.1 · One kind, one proposal, one line
-- [ ] `scripts/lib/exposure.mjs`, `scripts/exposure.mjs`, `arc/exposure/P-009.json` with the
+#### E5.1 · One kind, one proposal, one line (built 2026-12-17)
+- [x] `scripts/lib/exposure.mjs`, `scripts/exposure.mjs`, `arc/exposure/P-009.json` with the
       one `call-field` rule; tests with a hand-made transcript.
-- [ ] On the five reviewed manager sessions it prints `followed 32 of 32`, the count the study of
-      2026-12-08 took by hand.
+- [x] On the five reviewed manager sessions it prints `followed in 32 of 32 Agent calls, in 5 of
+      5 sessions`, the count the study of 2026-12-08 took by hand. On the one session from
+      before the rule (0fda4739) it prints 0 of 1, as the study said.
 - [ ] **Founder:** run it and say whether the line is what you would want in a Result.
 
 #### E5.2 · The other four kinds and Layer 5

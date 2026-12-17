@@ -120,6 +120,14 @@ this machine (web searches, fetched addresses, MCP calls, shell commands with an
 its transcript and the runs it started, and flags any request that names a term from a local
 list. It prints and writes nothing.
 
+## Exposure (E5.1, D-022)
+
+`node scripts/exposure.mjs --rules arc/exposure/P-009.json --ids <session ids>` prints, for each
+rule in the file, in how many of the sessions' calls the rule was followed
+(`scripts/lib/exposure.mjs`). It reads saved transcripts, writes nothing and uses no model. A
+rule file says how a rule is recognised; one kind exists so far, `call-field`: every launched
+call of a tool carries a named field. The line holds counts and session ids only.
+
 ## The check command
 
 `scripts/check.sh`: snapshot size limits (`CLAUDE.md` and `STATUS.md` under 80 lines, each
