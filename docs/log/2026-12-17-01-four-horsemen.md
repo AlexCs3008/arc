@@ -150,3 +150,18 @@
   study left "web fetch helpers" out of its count; the script has no such rule yet, and none
   occur in these five sessions.
 - **Next:** the founder looks at the printed line; then E5.2.
+
+## E5.2: the other four kinds
+- **Founder:** the E5.1 line is clear; "implement E5.2".
+- **Done:** five rule kinds in `scripts/lib/exposure.mjs`, six rule files and a schema in
+  `arc/exposure/`, `--check` in the check command, `--detail`, 12 tests. The study's second
+  count reproduced: 11 sessions, 59 runs, the same split, 59 of 59 with a model.
+- **Judgment calls:** rule files for P-019 and P-020 added beyond the plan, so `task-line` runs
+  on real tasks. A log entry written from the shell counts as written, by a wide guess; without
+  it the script said 6 of 14 here, against 13 of 14 with it. Paths and patterns are regular
+  expressions, not globs.
+- **Not verified:** which reading of session 0a4009b2 is right (the script: no log entry; the
+  trial: none skipped). Whether the 3 budget lines the script found in one session are real
+  budget lines (no task text was read, by rule). The shell-write guess on other projects.
+- **Next:** E5.3 (choosing sessions by cut-off or "the reviewed ones"; the line used in a real
+  Result), or W8.

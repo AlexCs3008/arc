@@ -1,0 +1,26 @@
+{
+    "proposal": "layer5",
+    "rules": [
+        {
+            "id": "layer5/start-snapshot-read",
+            "says": "a session reads STATUS.md, or the agent its NOTES.md, before it changes anything",
+            "kind": "read-before-edit",
+            "applies": "edits",
+            "path": "(^|/)docs/(STATUS|team/[^/]+/NOTES)\\.md$"
+        },
+        {
+            "id": "layer5/start-log-read",
+            "says": "a session reads the latest log entry before it changes anything",
+            "kind": "read-before-edit",
+            "applies": "edits",
+            "path": "(^|/)docs/(team/[^/]+/)?log/[^/]+\\.md$"
+        },
+        {
+            "id": "layer5/end-log-written",
+            "says": "a session that changed files writes a log entry",
+            "kind": "file-written",
+            "applies": "edits",
+            "path": "(^|/)docs/(team/[^/]+/)?log/[^/]+\\.md$"
+        }
+    ]
+}

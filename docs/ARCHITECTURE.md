@@ -120,20 +120,24 @@ this machine (web searches, fetched addresses, MCP calls, shell commands with an
 its transcript and the runs it started, and flags any request that names a term from a local
 list. It prints and writes nothing.
 
-## Exposure (E5.1, D-022)
+## Exposure (E5.1 and E5.2, D-022)
 
-`node scripts/exposure.mjs --rules arc/exposure/P-009.json --ids <session ids>` prints, for each
-rule in the file, in how many of the sessions' calls the rule was followed
-(`scripts/lib/exposure.mjs`). It reads saved transcripts, writes nothing and uses no model. A
-rule file says how a rule is recognised; one kind exists so far, `call-field`: every launched
-call of a tool carries a named field. The line holds counts and session ids only.
+`node scripts/exposure.mjs --rules arc/exposure/P-009.json --ids <session ids> [--detail]`
+prints, for each rule in the file, in how many calls or sessions the rule was followed
+(`scripts/lib/exposure.mjs`). It reads saved transcripts, writes nothing and uses no model; the
+line holds counts and session ids only. A rule file (`arc/exposure/<proposal>.json`, schema
+beside it, checked by `--check` in the check command) says how a rule is recognised, in one of
+five kinds: `call-field` and `task-line` count a tool's launched calls; `read-before-edit`,
+`file-written` and `command-run` count sessions. `applies` leaves out sessions the rule had
+nothing to act on (`starts-runs`, `edits`); `standIn` says what a rule only approximates. Only
+the session's own calls count, not those of agents it started.
 
 ## The check command
 
 `scripts/check.sh`: snapshot size limits (`CLAUDE.md` and `STATUS.md` under 80 lines, each
 `NOTES.md` under 60), published versions unchanged and recorded, `arc/ARC.md` equal to the newest
 version, no emojis in any tracked or new file, the script tests pass, and every data file in `evals/` matches
-the schema next to it; every log entry dated from 2026-12-17 on has a "Not verified" line
+the schema next to it; every exposure rule file matches its schema; every log entry dated from 2026-12-17 on has a "Not verified" line
 (`scripts/check-log-entries.mjs`, D-024); on a machine that holds the source copies, every
 quote in a research report stands where it is cited (`scripts/check-quotes.mjs`, D-023); the site's content is current, matches its schemas and leaks nothing; the
 site's type check, lint, format check and build pass (`npm --prefix site run check`). The

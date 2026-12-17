@@ -64,6 +64,9 @@ fi
 rm -f /tmp/arc-check-tests.$$
 node scripts/validate-evals.mjs || fail=1
 
+# Exposure rule files match their schema and the rules of their kind (E5.2).
+node scripts/exposure.mjs --check || fail=1
+
 # A log entry says what was not verified (D-024). Entries from before the check are left alone.
 node scripts/check-log-entries.mjs || fail=1
 

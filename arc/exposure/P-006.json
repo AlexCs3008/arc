@@ -1,0 +1,12 @@
+{
+    "proposal": "P-006",
+    "rules": [
+        {
+            "id": "P-006/owner-named",
+            "says": "every run is started as one named agent",
+            "kind": "call-field",
+            "tool": "Agent",
+            "field": "subagent_type"
+        }
+    ]
+}

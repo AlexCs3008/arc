@@ -1,0 +1,12 @@
+{
+    "proposal": "P-019",
+    "rules": [
+        {
+            "id": "P-019/note-in-task",
+            "says": "every task names the working place note",
+            "kind": "task-line",
+            "tool": "Agent",
+            "pattern": "docs/team/RUNS\\.md"
+        }
+    ]
+}

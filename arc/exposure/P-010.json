@@ -1,0 +1,13 @@
+{
+    "proposal": "P-010",
+    "rules": [
+        {
+            "id": "P-010/a-check-ran",
+            "says": "the manager checks a run's work before passing it on",
+            "standIn": "a check or test command ran in the manager's own session; it does not show the check was good, or that it came after the run",
+            "kind": "command-run",
+            "applies": "starts-runs",
+            "pattern": "scripts/check\\.sh|\\bnpm (run )?(test|check)\\b|\\bnode --test\\b|\\blefthook run\\b|\\b(pytest|vitest|jest)\\b"
+        }
+    ]
+}

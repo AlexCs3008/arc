@@ -1,28 +1,60 @@
 // Exposure (D-022): in how many of the sessions looked at was a rule followed? Counted from
-// saved transcripts, with no model use. A rule file (arc/exposure/P-<nnn>.json) says how to
-// recognise that. One kind so far (roadmap, E5.1):
-//   call-field: every call of a tool that was launched carries a named field.
-// "Followed" means what the kind observes and no more: a model named is not the right model.
+// saved transcripts, with no model use. A rule file (arc/exposure/<proposal>.json) says how to
+// recognise that. Five kinds (roadmap, E5):
+//   call-field        every launched call of a tool carries a named field
+//   task-line         every launched call's task (its prompt) holds a line matching a pattern
+//   read-before-edit  a file matching a path was read before the session's first edit
+//   file-written      a file matching a path was written
+//   command-run       a command matching a pattern was run
+// "Followed" means what the kind observes and no more: a file read is not a rule obeyed.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { validate } from './validate.mjs';
+
+const EDIT_TOOLS = ['Edit', 'Write', 'MultiEdit', 'NotebookEdit'];
+const READ_COMMAND = /(^|[\s;&|(])(cat|head|tail|less|sed|awk|grep|rg|wc)\s/;
 
 const KINDS = {
-    'call-field': { needs: ['tool', 'field'], observedAs: (r) => `the ${r.tool} call carries "${r.field}"` },
+    'call-field': { needs: ['tool', 'field'], unit: 'call', observedAs: (r) => `the ${r.tool} call carries "${r.field}"` },
+    'task-line': { needs: ['tool', 'pattern'], unit: 'call', observedAs: (r) => `the ${r.tool} call's task has a line matching ${r.pattern}` },
+    'read-before-edit': { needs: ['path'], unit: 'session', observedAs: () => 'a matching file read before the first edit' },
+    'file-written': { needs: ['path'], unit: 'session', observedAs: () => 'an edit, a write, or a shell command writing to a matching file' },
+    'command-run': { needs: ['pattern'], unit: 'session', observedAs: () => 'a matching command run' },
 };
+const APPLIES = ['always', 'starts-runs', 'edits'];
 
 export function checkRules(file) {
     const problems = [];
-    if (!/^P-\d{3}$/.test(file.proposal ?? '') && !/^layer\d$/.test(file.proposal ?? '')) problems.push('proposal: expected P-<nnn> or layer<n>');
+    if (!/^(P-\d{3}|layer\d)$/.test(file.proposal ?? '')) problems.push('proposal: expected P-<nnn> or layer<n>');
     if (!Array.isArray(file.rules) || !file.rules.length) return [...problems, 'rules: expected a list with at least one rule'];
     for (const [i, rule] of file.rules.entries()) {
         const at = rule.id ?? `rules[${i}]`;
         if (typeof rule.id !== 'string') problems.push(`${at}: no id`);
         if (typeof rule.says !== 'string') problems.push(`${at}: no "says" line`);
+        if (rule.applies !== undefined && !APPLIES.includes(rule.applies)) problems.push(`${at}: applies is not one of ${APPLIES.join(', ')}`);
         const kind = KINDS[rule.kind];
-        if (!kind) problems.push(`${at}: unknown kind ${rule.kind}`);
-        else for (const key of kind.needs) if (typeof rule[key] !== 'string') problems.push(`${at}: ${rule.kind} needs "${key}"`);
+        if (!kind) {
+            problems.push(`${at}: unknown kind ${rule.kind}`);
+            continue;
+        }
+        for (const key of kind.needs) if (typeof rule[key] !== 'string') problems.push(`${at}: ${rule.kind} needs "${key}"`);
+        for (const key of ['path', 'pattern']) {
+            if (typeof rule[key] !== 'string') continue;
+            try {
+                new RegExp(rule[key]);
+            } catch {
+                problems.push(`${at}: "${key}" is not a regular expression`);
+            }
+        }
     }
     return problems;
+}
+
+// A rule file against the schema beside it and the rules of each kind.
+export function checkRuleFile(path, schemaPath) {
+    const file = JSON.parse(readFileSync(path, 'utf8'));
+    const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
+    return [...validate(file, schema), ...checkRules(file)];
 }
 
 export function loadRules(path) {
@@ -32,9 +64,9 @@ export function loadRules(path) {
     return file;
 }
 
-// Every call of one tool the session itself made (an agent's own calls are in its own file),
-// with whether it was launched: a call the founder rejected or that failed started nothing.
-export function callsOf(entries, tool) {
+// Every tool call the session itself made, in order (an agent's own calls are in its own
+// file), with whether it was launched: a call the founder rejected or that failed did nothing.
+export function ownCalls(entries) {
     const failed = new Set();
     for (const e of entries) {
         if (e.type !== 'user' || !Array.isArray(e.message?.content)) continue;
@@ -44,36 +76,83 @@ export function callsOf(entries, tool) {
     for (const e of entries) {
         if (e.type !== 'assistant' || e.isSidechain) continue;
         for (const c of e.message?.content ?? []) {
-            if (c.type === 'tool_use' && c.name === tool) calls.push({ input: c.input ?? {}, launched: !failed.has(c.id) });
+            if (c.type === 'tool_use') calls.push({ tool: c.name, input: c.input ?? {}, launched: !failed.has(c.id) });
         }
     }
     return calls;
 }
 
-// One rule over one session: how many launched calls there were and how many followed it.
-export function checkCallField(entries, rule) {
-    const calls = callsOf(entries, rule.tool).filter((c) => c.launched);
-    const followed = calls.filter((c) => typeof c.input[rule.field] === 'string' && c.input[rule.field].trim()).length;
-    return { units: calls.length, followed };
+export const callsOf = (entries, tool) => ownCalls(entries).filter((c) => c.tool === tool);
+
+const pathOf = (call) => call.input.file_path ?? call.input.notebook_path ?? '';
+const isEdit = (call) => EDIT_TOOLS.includes(call.tool) && call.launched;
+// A read: the Read tool, or a shell command that prints files and names a matching one.
+function reads(call, path) {
+    if (!call.launched) return false;
+    if (call.tool === 'Read') return path.test(pathOf(call));
+    if (call.tool !== 'Bash') return false;
+    const command = call.input.command ?? '';
+    return READ_COMMAND.test(command) && command.split(/[\s;&|()<>"']+/).some((word) => path.test(word));
+}
+
+// A write: an edit tool, or a shell command that names a matching file and writes somewhere
+// (a redirect, tee, sed -i, or a script that opens a file). The second is a guess, on purpose
+// a wide one: sessions often write a log entry from the shell.
+const SHELL_WRITE = /(>>?\s*["'$\w./~-])|\btee\b|\bsed -i\b|open\(|writeFileSync|\.write\(/;
+function writes(call, path) {
+    if (!call.launched) return false;
+    if (EDIT_TOOLS.includes(call.tool)) return path.test(pathOf(call));
+    if (call.tool !== 'Bash') return false;
+    const command = call.input.command ?? '';
+    return SHELL_WRITE.test(command) && command.split(/[\s;&|()<>"'=]+/).some((word) => path.test(word));
+}
+
+// One rule over one session: the units it has (calls, or the session itself) and how many
+// followed. `applies: false` when the rule had nothing to act on there.
+export function checkSession(entries, rule) {
+    const calls = ownCalls(entries);
+    if (KINDS[rule.kind].unit === 'call') {
+        const mine = calls.filter((c) => c.tool === rule.tool && c.launched);
+        const lines = rule.pattern ? new RegExp(rule.pattern, 'im') : null;
+        const ok = rule.kind === 'call-field' ? (c) => typeof c.input[rule.field] === 'string' && c.input[rule.field].trim() !== '' : (c) => lines.test(c.input.prompt ?? '');
+        return { applies: mine.length > 0, units: mine.length, followed: mine.filter(ok).length };
+    }
+    const applies =
+        rule.applies === 'starts-runs' ? calls.some((c) => c.tool === 'Agent' && c.launched) : rule.applies === 'edits' ? calls.some(isEdit) : true;
+    if (!applies) return { applies, units: 0, followed: 0 };
+    let followed;
+    if (rule.kind === 'read-before-edit') {
+        const path = new RegExp(rule.path);
+        const firstEdit = calls.findIndex(isEdit);
+        followed = (firstEdit < 0 ? calls : calls.slice(0, firstEdit)).some((c) => reads(c, path));
+    } else if (rule.kind === 'file-written') {
+        const path = new RegExp(rule.path);
+        followed = calls.some((c) => writes(c, path));
+    } else {
+        const pattern = new RegExp(rule.pattern);
+        followed = calls.some((c) => c.tool === 'Bash' && c.launched && pattern.test(c.input.command ?? ''));
+    }
+    return { applies, units: 1, followed: followed ? 1 : 0 };
 }
 
 // One rule over several sessions. `sessions` is a list of { id, entries }; entries null when
-// the transcript is gone. A session with no such call is one where the rule did not apply.
+// the transcript is gone. `perSession` keeps each session's own count.
 export function exposureOf(rule, sessions) {
-    const out = { rule: rule.id, units: 0, followed: 0, sessions: 0, sessionsAll: 0, didNotApply: [], missing: [], missed: [] };
+    const out = { rule: rule.id, units: 0, followed: 0, sessions: 0, sessionsAll: 0, didNotApply: [], missing: [], missed: [], perSession: [] };
     for (const { id, entries } of sessions) {
         if (!entries) {
             out.missing.push(id);
             continue;
         }
-        const r = checkCallField(entries, rule);
-        if (!r.units) {
+        const r = checkSession(entries, rule);
+        if (!r.applies) {
             out.didNotApply.push(id);
             continue;
         }
         out.sessions++;
         out.units += r.units;
         out.followed += r.followed;
+        out.perSession.push({ id, units: r.units, followed: r.followed });
         if (r.followed === r.units) out.sessionsAll++;
         else out.missed.push(id);
     }
@@ -82,8 +161,12 @@ export function exposureOf(rule, sessions) {
 
 // The line a proposal's Result carries. Counts and session ids only (D-003).
 export function exposureLine(rule, x) {
-    const parts = [`${rule.id}: followed in ${x.followed} of ${x.units} ${rule.tool} calls, in ${x.sessionsAll} of ${x.sessions} sessions`];
-    parts.push(`(observed as: ${KINDS[rule.kind].observedAs(rule)})`);
+    const head =
+        KINDS[rule.kind].unit === 'call'
+            ? `followed in ${x.followed} of ${x.units} ${rule.tool} calls, in ${x.sessionsAll} of ${x.sessions} sessions`
+            : `followed in ${x.followed} of ${x.sessions} sessions`;
+    const parts = [`${rule.id}: ${head}`, `(observed as: ${KINDS[rule.kind].observedAs(rule)})`];
+    if (rule.standIn) parts.push(`a stand-in: ${rule.standIn}`);
     parts.push(`missed in: ${x.missed.length ? x.missed.join(', ') : 'none'}`);
     if (x.didNotApply.length) parts.push(`did not apply: ${x.didNotApply.join(', ')}`);
     if (x.missing.length) parts.push(`transcript gone: ${x.missing.join(', ')}`);

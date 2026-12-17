@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5.1 built: look at its line (roadmap, E5.1). "Implement E5.2" or "Sketch W8".
+- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5.1 and E5.2 built (exposure, five rule kinds). "Implement E5.3" or "Sketch W8".

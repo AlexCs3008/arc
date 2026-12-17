@@ -312,12 +312,28 @@ before the first edit"), because a file read is not a rule obeyed.
       before the rule (0fda4739) it prints 0 of 1, as the study said.
 - [ ] **Founder:** run it and say whether the line is what you would want in a Result.
 
-#### E5.2 · The other four kinds and Layer 5
-- [ ] The four kinds, each with tests; a subagent's calls do not count for a session's rule.
-- [ ] `arc/exposure/layer5.json`, `P-006.json`, and `P-010.json` marked as a stand-in.
-- [ ] The schema, and the check command failing on a rule file that does not match it.
-- [ ] A second count of the same study reproduced: 11 sessions that started runs after the
-      cut-off, 59 runs.
+#### E5.2 · The other four kinds and Layer 5 (built 2026-12-17)
+- [x] The four kinds, each with tests; a subagent's calls do not count for a session's rule.
+- [x] `arc/exposure/layer5.json`, `P-006.json`, and `P-010.json` marked as a stand-in. Also
+      `P-019.json` and `P-020.json`, so that `task-line` has real rules.
+- [x] The schema (`arc/exposure/exposure.schema.json`), and the check command failing on a rule
+      file that does not match it (`node scripts/exposure.mjs --check`).
+- [x] A second count of the same study reproduced: 11 sessions that started runs after the
+      cut-off, 59 runs, split 6, 5, 3, 10, 2, 10, 2, 8, 3, 9, 1 as the study lists them, and
+      59 of 59 with a model.
+
+What the first real lines say (RingoStar, the 11 sessions; this repository, its 14 saved ones):
+- P-006, one named agent per run: 59 of 59. P-010's stand-in, a check command ran: 11 of 11.
+- P-019, the task names `docs/team/RUNS.md`: 0 of 59. P-020, a budget line: 3 of 59. All 11
+  sessions are from before v0.3, which set both rules, so this is the count before the rule.
+- Layer 5 here: STATUS read before the first edit in 12 of 14 sessions; a log entry read first
+  in 9 of 14; a log entry written in 13 of 14. The trial of the same day counted 0 of 14
+  sessions without a log entry, by reading; the one that differs (0a4009b2) is not explained.
+
+Limits found while building: "a session that edits" is one that used an edit tool, so a session
+that only writes from the shell counts as "did not apply" (6 of the 11 manager sessions). A
+write from the shell is recognised by a wide guess (a redirect or a script, and the path named).
+The sessions are still named by hand; choosing them by cut-off is E5.3.
 
 #### E5.3 · Used in a Result
 - [ ] Choosing sessions by "reviewed" and by cut-off.

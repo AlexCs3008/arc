@@ -1,37 +1,52 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkRules, loadRules, callsOf, checkCallField, exposureOf, exposureLine, findByPrefix } from '../lib/exposure.mjs';
+import { checkRules, checkRuleFile, callsOf, checkSession, exposureOf, exposureLine, findByPrefix } from '../lib/exposure.mjs';
 
-const rule = { id: 'P-009/model-named', says: 'x', kind: 'call-field', tool: 'Agent', field: 'model' };
-const call = (id, input, extra = {}) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name: 'Agent', input }] }, ...extra });
-const result = (id, isError = false) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, is_error: isError }] } });
-// A hand-made session: two calls with a model, one without, one rejected, one by an agent.
+const rulesDir = new URL('../../arc/exposure/', import.meta.url).pathname;
+const model = { id: 'P-009/model-named', says: 'x', kind: 'call-field', tool: 'Agent', field: 'model' };
+let n = 0;
+const use = (name, input, extra = {}) => {
+    const id = `t${n++}`;
+    return [
+        { type: 'assistant', message: { content: [{ type: 'tool_use', id, name, input }] }, ...extra },
+        { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, is_error: extra.rejected === true }] } },
+    ];
+};
+// A hand-made session: two runs with a model, one without, one rejected, one started by an agent.
 const session = [
-    call('a', { subagent_type: 'audio', model: 'opus' }),
-    result('a'),
-    call('b', { subagent_type: 'frontend', model: 'sonnet' }),
-    result('b'),
-    call('c', { subagent_type: 'frontend' }),
-    result('c'),
-    call('d', { subagent_type: 'content' }),
-    result('d', true),
-    call('e', { subagent_type: 'content' }, { isSidechain: true }),
-    { type: 'assistant', message: { content: [{ type: 'tool_use', id: 'f', name: 'Bash', input: { command: 'ls' } }] } },
+    ...use('Agent', { subagent_type: 'audio', model: 'opus', prompt: 'Read docs/team/RUNS.md first.\n- **Budget:** 20 minutes' }),
+    ...use('Agent', { subagent_type: 'frontend', model: 'sonnet', prompt: 'Build it.\nBudget: 10 minutes' }),
+    ...use('Agent', { subagent_type: 'frontend', prompt: 'No budget here, though the word Budget appears mid-line.' }),
+    ...use('Agent', { subagent_type: 'content' }, { rejected: true }),
+    ...use('Agent', { subagent_type: 'content' }, { isSidechain: true }),
+    ...use('Bash', { command: 'ls' }),
 ];
 
-test('the rule file in arc/exposure is valid', () => {
-    const file = loadRules(new URL('../../arc/exposure/P-009.json', import.meta.url).pathname);
-    assert.equal(file.rules[0].id, 'P-009/model-named');
+test('every rule file in arc/exposure matches the schema and the rules of its kind', () => {
+    const files = readdirSync(rulesDir).filter((f) => f.endsWith('.json') && !f.endsWith('.schema.json'));
+    assert.ok(files.length >= 5);
+    for (const f of files) assert.deepEqual(checkRuleFile(join(rulesDir, f), join(rulesDir, 'exposure.schema.json')), [], f);
 });
 
 test('a bad rule file names what is wrong', () => {
     assert.deepEqual(checkRules({ proposal: 'P-009', rules: [{ id: 'r', says: 's', kind: 'call-field', tool: 'Agent' }] }), ['r: call-field needs "field"']);
     assert.deepEqual(checkRules({ proposal: 'P-009', rules: [{ id: 'r', says: 's', kind: 'guess' }] }), ['r: unknown kind guess']);
+    assert.deepEqual(checkRules({ proposal: 'P-009', rules: [{ id: 'r', says: 's', kind: 'command-run', pattern: '(' }] }), ['r: "pattern" is not a regular expression']);
+    assert.deepEqual(checkRules({ proposal: 'P-009', rules: [{ id: 'r', says: 's', kind: 'command-run', pattern: 'x', applies: 'often' }] }), [
+        'r: applies is not one of always, starts-runs, edits',
+    ]);
     assert.equal(checkRules({ proposal: 'nine', rules: [] }).length, 2);
+});
+
+test('the check mode fails on a field the schema does not know', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rules-'));
+    const path = join(dir, 'P-001.json');
+    writeFileSync(path, JSON.stringify({ proposal: 'P-001', rules: [{ ...model, colour: 'red' }] }));
+    assert.deepEqual(checkRuleFile(path, join(rulesDir, 'exposure.schema.json')), ['rules[0].colour: not in the schema']);
 });
 
 test('calls are the session own calls of that tool; a rejected call was not launched', () => {
@@ -41,23 +56,74 @@ test('calls are the session own calls of that tool; a rejected call was not laun
 });
 
 test('call-field counts launched calls and those that carry the field', () => {
-    assert.deepEqual(checkCallField(session, rule), { units: 3, followed: 2 });
-    assert.deepEqual(checkCallField([call('a', { model: ' ' }), result('a')], rule), { units: 1, followed: 0 });
+    assert.deepEqual(checkSession(session, model), { applies: true, units: 3, followed: 2 });
+    assert.deepEqual(checkSession(use('Agent', { model: ' ' }), model), { applies: true, units: 1, followed: 0 });
+    assert.deepEqual(checkSession(use('Bash', { command: 'ls' }), model), { applies: false, units: 0, followed: 0 });
+});
+
+test('task-line looks for a line of the task, at its start', () => {
+    const budget = { id: 'b', says: 'x', kind: 'task-line', tool: 'Agent', pattern: '^[\\s>*-]*\\**Budget\\b' };
+    assert.deepEqual(checkSession(session, budget), { applies: true, units: 3, followed: 2 });
+    const note = { id: 'n', says: 'x', kind: 'task-line', tool: 'Agent', pattern: 'docs/team/RUNS\\.md' };
+    assert.deepEqual(checkSession(session, note), { applies: true, units: 3, followed: 1 });
+});
+
+test('read-before-edit: the read must come before the first edit', () => {
+    const rule = { id: 's', says: 'x', kind: 'read-before-edit', applies: 'edits', path: '(^|/)docs/STATUS\\.md$' };
+    const read = use('Read', { file_path: '/repo/docs/STATUS.md' });
+    const edit = use('Edit', { file_path: '/repo/src/a.js' });
+    assert.equal(checkSession([...read, ...edit], rule).followed, 1);
+    assert.equal(checkSession([...edit, ...read], rule).followed, 0);
+    assert.equal(checkSession([...use('Bash', { command: 'cat docs/STATUS.md | head -20' }), ...edit], rule).followed, 1);
+    assert.equal(checkSession([...use('Bash', { command: 'git add docs/STATUS.md' }), ...edit], rule).followed, 0);
+    assert.equal(checkSession([...use('Read', { file_path: '/repo/docs/STATUS.md.bak' }), ...edit], rule).followed, 0);
+    // A session that changed nothing is one where a rule for sessions that edit did not apply.
+    assert.equal(checkSession(read, rule).applies, false);
+    // An agent the session started reads the file: that is not the session reading it.
+    assert.equal(checkSession([...use('Read', { file_path: '/repo/docs/STATUS.md' }, { isSidechain: true }), ...edit], rule).followed, 0);
+});
+
+test('file-written: an edit or a write counts, a read does not', () => {
+    const rule = { id: 'l', says: 'x', kind: 'file-written', applies: 'edits', path: '(^|/)docs/(team/[^/]+/)?log/[^/]+\\.md$' };
+    const code = use('Edit', { file_path: '/repo/src/a.js' });
+    assert.equal(checkSession([...code, ...use('Write', { file_path: '/repo/docs/log/2026-12-17-01-x.md' })], rule).followed, 1);
+    assert.equal(checkSession([...code, ...use('Edit', { file_path: '/repo/docs/team/audio/log/2026-12-17-01-x.md' })], rule).followed, 1);
+    assert.equal(checkSession([...code, ...use('Read', { file_path: '/repo/docs/log/2026-12-17-01-x.md' })], rule).followed, 0);
+    assert.equal(checkSession([...code, ...use('Write', { file_path: '/repo/docs/log/x.md' }, { rejected: true })], rule).followed, 0);
+    // Written from the shell: a redirect or a script counts, a plain mention does not.
+    assert.equal(checkSession([...code, ...use('Bash', { command: "cat >> docs/log/2026-12-17-01-x.md <<'EOF'\ntext\nEOF" })], rule).followed, 1);
+    assert.equal(checkSession([...code, ...use('Bash', { command: "python3 - <<'EOF'\np='docs/log/2026-12-17-01-x.md'; open(p,'a').write('x')\nEOF" })], rule).followed, 1);
+    assert.equal(checkSession([...code, ...use('Bash', { command: 'git add docs/log/2026-12-17-01-x.md' })], rule).followed, 0);
+});
+
+test('command-run: applies only to sessions that start runs when the rule says so', () => {
+    const rule = { id: 'c', says: 'x', kind: 'command-run', applies: 'starts-runs', pattern: 'scripts/check\\.sh' };
+    assert.deepEqual(checkSession(session, rule), { applies: true, units: 1, followed: 0 });
+    assert.equal(checkSession([...session, ...use('Bash', { command: 'scripts/check.sh 2>&1 | tail -3' })], rule).followed, 1);
+    assert.equal(checkSession(use('Bash', { command: 'scripts/check.sh' }), rule).applies, false);
 });
 
 test('over sessions: followed, missed, did not apply, transcript gone', () => {
-    const good = [call('a', { model: 'opus' }), result('a')];
-    const x = exposureOf(rule, [
-        { id: 'aaaaaaaa', entries: good },
+    const x = exposureOf(model, [
+        { id: 'aaaaaaaa', entries: use('Agent', { model: 'opus' }) },
         { id: 'bbbbbbbb', entries: session },
         { id: 'cccccccc', entries: [] },
         { id: 'dddddddd', entries: null },
     ]);
-    assert.deepEqual(x, { rule: rule.id, units: 4, followed: 3, sessions: 2, sessionsAll: 1, didNotApply: ['cccccccc'], missing: ['dddddddd'], missed: ['bbbbbbbb'] });
+    assert.deepEqual(
+        { ...x, perSession: x.perSession.length },
+        { rule: model.id, units: 4, followed: 3, sessions: 2, sessionsAll: 1, didNotApply: ['cccccccc'], missing: ['dddddddd'], missed: ['bbbbbbbb'], perSession: 2 },
+    );
     assert.equal(
-        exposureLine(rule, x),
+        exposureLine(model, x),
         'P-009/model-named: followed in 3 of 4 Agent calls, in 1 of 2 sessions · (observed as: the Agent call carries "model") · missed in: bbbbbbbb · did not apply: cccccccc · transcript gone: dddddddd',
     );
+});
+
+test('a rule for whole sessions prints sessions, and a stand-in says so', () => {
+    const rule = { id: 'c', says: 'x', standIn: 'only that it ran', kind: 'command-run', pattern: 'check' };
+    const x = exposureOf(rule, [{ id: 'aaaaaaaa', entries: use('Bash', { command: 'check' }) }, { id: 'bbbbbbbb', entries: use('Bash', { command: 'ls' }) }]);
+    assert.equal(exposureLine(rule, x), 'c: followed in 1 of 2 sessions · (observed as: a matching command run) · a stand-in: only that it ran · missed in: bbbbbbbb');
 });
 
 test('the command finds a transcript by the start of its id and prints one line', () => {
@@ -66,6 +132,8 @@ test('the command finds a transcript by the start of its id and prints one line'
     writeFileSync(join(projects, 'some-project', 'aaaaaaaa-1111.jsonl'), session.map((e) => JSON.stringify(e)).join('\n'));
     assert.ok(findByPrefix('aaaaaaaa', projects).endsWith('aaaaaaaa-1111.jsonl'));
     assert.equal(findByPrefix('zzzzzzzz', projects), null);
-    const out = execFileSync('node', [new URL('../exposure.mjs', import.meta.url).pathname, '--rules', new URL('../../arc/exposure/P-009.json', import.meta.url).pathname, '--ids', 'aaaaaaaa,zzzzzzzz', '--projects', projects], { encoding: 'utf8' });
-    assert.match(out, /followed in 2 of 3 Agent calls, in 0 of 1 sessions .* missed in: aaaaaaaa · transcript gone: zzzzzzzz/);
+    const script = new URL('../exposure.mjs', import.meta.url).pathname;
+    const out = execFileSync('node', [script, '--rules', join(rulesDir, 'P-009.json'), '--ids', 'aaaaaaaa,zzzzzzzz', '--projects', projects, '--detail'], { encoding: 'utf8' });
+    assert.match(out, /followed in 2 of 3 Agent calls, in 0 of 1 sessions .* missed in: aaaaaaaa · transcript gone: zzzzzzzz\n {2}aaaaaaaa: 2 of 3/);
+    execFileSync('node', [script, '--check']);
 });

@@ -1,0 +1,15 @@
+{
+    "tables": {
+        "rules": {
+            "id": { "type": "string" },
+            "says": { "type": "string" },
+            "kind": { "type": "string" },
+            "applies": { "type": "string", "optional": true },
+            "standIn": { "type": "string", "optional": true },
+            "tool": { "type": "string", "optional": true },
+            "field": { "type": "string", "optional": true },
+            "path": { "type": "string", "optional": true },
+            "pattern": { "type": "string", "optional": true }
+        }
+    }
+}

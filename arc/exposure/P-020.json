@@ -1,0 +1,12 @@
+{
+    "proposal": "P-020",
+    "rules": [
+        {
+            "id": "P-020/budget-line",
+            "says": "every task carries a budget in minutes",
+            "kind": "task-line",
+            "tool": "Agent",
+            "pattern": "^[\\s>*-]*\\**Budget\\b"
+        }
+    ]
+}
