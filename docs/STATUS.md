@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- "Draft candidates 1 to 3" - from `research/2026-12-17-horsemen-observations-for-arc.md` (R3): a "not met" result gets a consequence.
+- "Decide P-007" - revise or remove: the first case of D-022. Then "Propose what ARC is not" (R3, observation 19).

@@ -43,3 +43,15 @@
   are one change to this project's proposal template (a decision file), 4 is the research rule.
   The snapshots under `research/local/horsemen/src/` (about 350 MB) can be deleted once the
   reports are accepted; their revisions are in each report's header.
+
+## Later: two decisions from the study
+- **Founder:** say plainly what ARC cannot do; a place for skills only if it is beneficial; likes
+  the four candidates; "Go ahead" to drafting them; "Approved".
+- **Done:** D-022 (a proposal says what happens if its mark is not met: exposure, four questions,
+  removal) and D-023 (research for proposals: checked quotes and a second reader), with the
+  change to `docs/PROCESS.md` and a new `research/README.md`.
+- **Judgment calls:** a second "not met" leads to a removal proposal; a Result may say "not
+  shown" when sessions are too few; old proposals are not rewritten.
+- **Not verified:** the new template lines have not been used on a proposal yet.
+- **Next:** the founder decides P-007 (revise or remove), the first case of D-022. Then "Propose
+  what ARC is not" and the exposure script.

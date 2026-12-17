@@ -48,12 +48,14 @@ ARC's text (`arc/ARC.md`) is the product. It changes only this way (D-002):
 2. **Propose.** `arc/proposals/P-<nnn>-<slug>.md`, status `proposed`:
    ```markdown
    # P-003 · 2026-11-20 · <the change in one line>
-   - **Status:** proposed | approved | rejected | applied in v0.2
+   - **Status:** proposed | approved | rejected | applied in v0.2 | removed in v0.4
    - **Observation:** <what was seen, with the evidence: files, numbers, review ids>
    - **Change:** <the exact edit to ARC: section, old text, new text>
    - **Scope:** <every project, some projects (which, and why), or left to each project>
    - **Expected effect:** <what should get better>
    - **Measured by:** <the number or check that will show it, and when we look>
+   - **Exposure:** <how we will see that the rule was followed, before asking whether it helped>
+   - **If not met:** <revise once and look again, or remove>
    ```
 3. **Approve.** Only the founder sets `approved` or `rejected`. Rejected proposals are kept.
 4. **Publish.** Apply the approved proposals to `arc/ARC.md`, copy it to `arc/versions/v<x.y>.md`,
@@ -62,8 +64,23 @@ ARC's text (`arc/ARC.md`) is the product. It changes only this way (D-002):
 
 The reviewer (`arc/reviewer/`) changes the same way. Its version is the first line of
 `PROMPT.md`; publishing copies the previous text to `arc/reviewer/versions/` and adds an entry to
-`arc/reviewer/CHANGELOG.md`. After a proposal's "Measured by" has been looked at, a **Result**
-line is added to the proposal: which pass marks were met, with the numbers.
+`arc/reviewer/CHANGELOG.md`.
+
+After a proposal's "Measured by" has been looked at, a **Result** line is added to the proposal
+(D-022). It says, in this order:
+- the exposure: in how many of the sessions looked at the rule was followed. A mark is not judged
+  on sessions where the rule was not followed; if too few followed it, the Result says so and the
+  first thing to fix is that;
+- which pass marks were met, with the numbers. A rule that was followed more often has not yet
+  helped: the Result says what got better for the founder, or that this is not shown;
+- for each mark not met, the answers to four questions: did the rule run, did the sessions fit
+  what it is for, were there enough of them to see the effect, and does the model already do
+  this without the rule;
+- what follows, as "If not met" said. A proposal revised once and not met again is removed.
+
+Removing a rule is a proposal like any other: the founder approves it, a new version is
+published without the text, the proposal that added it is set to `removed in v<x.y>`, and the
+changelog entry lists it under "Removed" with the Result that removed it.
 
 A published version is never edited; a mistake is fixed by a new version.
 
@@ -83,7 +100,8 @@ the allowlist is a decision with its own file. Deploys to production need the fo
   `REA projects/ARC.md` need to change, describe the change and leave it to the founder.
 - From other projects, take numbers and agent names only (D-003).
 - Research labels every claim **[O]** observed, **[D]** derived, **[I]** inferred or **[U]**
-  unknown, and cites the evidence.
+  unknown, and cites the evidence. Research written to feed a proposal follows
+  `research/README.md` (D-023): quotes a script can check, and a second reader on another model.
 - Agents running at the same time each work in their own git worktree and branch; merge one at a
   time, the second rebases and re-runs the check command.
 - End every session with the end ritual (ARC layer 5). After it, when the founder finds the

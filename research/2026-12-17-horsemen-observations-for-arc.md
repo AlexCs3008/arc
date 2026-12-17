@@ -84,6 +84,9 @@ proposal), **not for ARC** (and why), **question** (the founder's call, no evide
 
 ### Candidates
 
+Founder, 2026-12-17: likes all four. 1 to 3 are drafted as D-022, 4 as D-023 with
+`research/README.md`.
+
 1. **A "not met" result has no consequence.** [O] All 26 proposals are "applied"; none was
    removed; P-007 missed both its marks on 2026-12-08 and is still applied (evals 5; confirmed in
    `arc/proposals/P-007-*.md`). [O] The proposal template asks for "Measured by" and nothing for
@@ -191,12 +194,16 @@ proposal), **not for ARC** (and why), **question** (the founder's call, no evide
     a set, and the end ritual is not optional (pocock 6). [I] Two honest responses exist. Say on
     the site and in ARC what can be taken alone. Or accept that ARC is an organization and not a
     toolkit, and say that. Which is ARC?
+    - Founder, 2026-12-17: say plainly what ARC cannot do. A passage for ARC's text and the
+      site, through a proposal.
 20. **Should ARC name a place for skills at all?** [O] All four packs are skills loaded on
     demand; ARC names no such layer (first pass, section 4). [O] gstack's models ignored skills
     that were only installed and opened them when a hook routed to them (evals 3.1, 3.2).
     [I] The outfitter already equips agents with tools (D-020). Whether technique of Pocock's
     kind belongs there, in charters, or outside ARC is a design question this study raises and
     does not settle.
+    - Founder, 2026-12-17: a place for skills if it is beneficial. Not shown yet; it stays
+      open until the glossary and interview trials say more.
 
 ## 4. The mechanism, and whether to keep it
 
