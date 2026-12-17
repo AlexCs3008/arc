@@ -152,6 +152,10 @@
       "sha256": "ec746b3419ca"
     },
     {
+      "path": "arc/proposals/P-027-arc-says-what-it-is-and-what-it-is-not.md",
+      "sha256": "0637f57c1a8a"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "730921a9e8f5"
     },

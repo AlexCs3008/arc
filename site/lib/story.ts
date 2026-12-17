@@ -177,4 +177,11 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             "Each waiting minute is counted once, and a manager's wait for its runs is a number of its own.",
         result: 'In reviewer v0.5. Overlap turned out to matter little (199 minutes became 197); the numbers had looked too large because they were set against the wrong total.',
     },
+    'P-027': {
+        noticed:
+            'ARC was studied beside four popular packs of agent skills, and its opening did not say that it is a different kind of thing, what it leaves out, or what it costs.',
+        changed:
+            'The opening says what ARC is, a harness for building with agents in checked steps and keeping the record, and what it is not: a toolkit of techniques, something taken in parts, enforcement, or free.',
+        result: 'Proposed, waiting for the founder.',
+    },
 };

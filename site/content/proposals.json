@@ -1189,6 +1189,48 @@
           "text": "(a) met; (b) below; (c) done.\nBuilt as proposed, and two of its three parts do little.\n(a) Over the 40 records, `longCommandMinutes` plus `runWaitMinutes` is at most `spanMinutes`\nin all 40.\n(b) 12-08-03-frontend: 199 to 197 minutes, against a span of 209 (active 127).\n12-02-01-manager: 542 to 543 (rounding), against a span of 988 (active 125). So overlap\nwas never the cause; the numbers looked too large only because they were read against\nactive minutes.\n`runWaitMinutes` is 0 in 38 of the 40 records and 1 in two. The managers' long waits are\nshell commands (14 of the 15 long calls in 12-02-01-manager), not the calls that start a\nrun, which return at once. A manager's wait for its runs is still inside\n`longCommandMinutes`. Telling a waiting command from a working one would need the\ncommand's text, which is not proposed.\n(c) The test fails with the merge broken and passes restored. The public\n`evals/ringostar/sessions.json` was recomputed: 13 of 151 sessions change their minutes."
         }
       ]
+    },
+    {
+      "id": "P-027",
+      "date": "2026-12-17",
+      "title": "ARC says what it is and what it is not",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "observation 19 of `research/2026-12-17-horsemen-observations-for-arc.md`.\n- Matt Pocock's skills open with a criticism of frameworks that own the process: they \"take\n  away your control and make bugs in the process hard to resolve\". The study judged that it\n  hits ARC in part: ARC answers it on control (the founder sets where work stops and approves\n  the rules) and on fixing its rules (proposals), and not on taking parts alone: layers 0 to 3\n  are a set and the end of session is not optional\n  (`research/2026-12-17-horsemen-pocock.md`, section 6).\n- The packs ARC was studied beside are sets of techniques loaded on demand (interviewing,\n  test-first, code review, debugging). ARC holds none of these and names no place for them\n  (the first pass of 2026-12-17, section 4). A reader who meets ARC next to them has no line\n  in ARC's text that says it is a different kind of thing.\n- ARC's opening says how a project is organized. It does not say what ARC leaves out, what\n  it costs, or that its text cannot make an agent follow it.\n- The founder, 2026-12-17: say plainly what ARC cannot do. \"ARC is an agentic engineered\n  harness for building and recording progress on any size project - not a set of toolkits\n  for vibecoding.\""
+        },
+        {
+          "label": "Change",
+          "text": "in `arc/ARC.md`, the opening. Old:\n```\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n```\nNew:\n```\nARC is an engineered harness for agentic work: a fixed way to build a project with agents in\nchecked steps and to keep a record of what was built, what was decided and what is true now.\nIt is meant for a project of any size.\n\nThe idea: each project runs like a small organization. You are the founder. The project has a\nconstitution (how we work), a product (what we build), a memory (what happened and what's true now)\nand a team of specialist agents, each owning one area. You pick who you work with when you open a\nsession, and that session starts briefed and narrow.\n\nWhat ARC is not:\n- **Not a toolkit of techniques.** ARC says how the work is organized and recorded, not how to\n  debug, test, design or review code. Skills and tools for that are used inside it; ARC does\n  not supply them.\n- **Not for vibe coding.** ARC assumes a founder who sets where the work stops, approves the\n  rules and reads what was recorded. Used without that, it is paperwork.\n- **Not taken in parts.** Layers 0 to 3 and the rituals come as a set: the record is only\n  worth keeping if every session keeps it. Layer 4, the team, is added when an area has\n  enough work for an owner; a small project runs without it.\n- **Not enforcement.** ARC is text that agents read. Only what a project's check command\n  tests is certain to hold; everything else is followed as well as the agent follows it.\n- **Not free.** Every session reads ARC's files before it works and writes its record after.\n  A project too small to need a record does not need ARC.\n```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project. It is ARC's description of itself."
+        },
+        {
+          "label": "Expected effect",
+          "text": "someone who reads the first screen of ARC, or the site's first page built\nfrom it, can tell what kind of thing it is, what it leaves to other tools, and what adopting\nit commits them to."
+        },
+        {
+          "label": "Measured by",
+          "text": "three questions put to a reader who has seen only the new opening (a fresh\nagent on Haiku, twice): does ARC include techniques such as test-first or code review; can a\nproject adopt only its memory layer; what makes sure an agent follows ARC. 6 of 6 answers\nright. Now: not measured; the old opening answers none of the three."
+        },
+        {
+          "label": "Exposure",
+          "text": "does not apply. The passage describes ARC; it is not a rule an agent follows."
+        },
+        {
+          "label": "If not met",
+          "text": "revise the wording once and ask again. If still not met, the passage stays (it\nis true) and the Result says the opening does not carry it."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "- A place for skills in ARC. The founder: only if it is beneficial. In gstack's own tests the\n  model ignored skills that were merely installed\n  (`research/2026-12-17-horsemen-gstack-evals.md`, section 3.1). Open until the trials of the\n  same study say more.\n- \"Any size\" is the aim. ARC has run on two projects, both the founder's; the passage says\n  \"meant for\", not \"shown on\".\n- The site's wording. It follows from ARC's text through the content generator once a\n  version is published."
+        }
+      ]
     }
   ]
 }

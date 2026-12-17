@@ -266,6 +266,59 @@ Decisions for your review (E3):
 ### E4 · Reviews become proposals
 A regular pass over the reviews that drafts proposals for the founder. Then other projects.
 
+### E5 · The exposure script (planned 2026-12-17)
+D-022 asks a Result to give the exposure first: in how many of the sessions looked at the rule
+was followed. `research/2026-12-08-measuring-arc-v02.md` counted this by hand. The script does
+the countable part the same way every time and prints the line a Result needs. No model calls.
+Planned by an agent on Sonnet (the Plan agent), read and shortened by the session.
+
+**An exposure rule** is a small JSON object in a file per proposal (`arc/exposure/P-009.json`,
+`arc/exposure/layer5.json`), checked against a schema by the check command. Fields: an id, the
+scope (`session` or `run`), when it applies (`always`, `starts-runs`), an optional cut-off date,
+and one of five kinds:
+1. `read-before-edit`: a file matching a pattern was read before the first edit.
+2. `file-written`: a file matching a pattern was written.
+3. `call-field`: every Agent call carries a named field (for example `model`).
+4. `task-line`: a run's task holds a line matching a pattern (for example `Budget:`).
+5. `command-run`: a command matching a pattern was run.
+
+**What can be counted this way.** Countable: P-006 and P-009 (a model in every Agent call,
+`RUNS.md` read first), Layer 5's start (STATUS and a log entry read before the first edit) and
+end (a log entry written). A weak stand-in only: P-010 ("a check command ran", not "the check
+was good"). Not countable, stays by hand: P-007 (whether a task carried what the run needed is a
+judgment), P-008 (whether runs were independent), P-011 (whether the app path was driven),
+P-012 (needs git history and the roster).
+
+**Input and output.** It reads transcripts, not digests: digests clip long messages and keep no
+order of reads and edits. Sessions are chosen by ids, by "the reviewed ones" or by a cut-off;
+with none of these it does nothing. It prints one line per rule, with counts and session ids
+only: followed, not followed, did not apply. It names the kind in the line ("observed as: a read
+before the first edit"), because a file read is not a rule obeyed.
+
+#### E5.1 · One kind, one proposal, one line
+- [ ] `scripts/lib/exposure.mjs`, `scripts/exposure.mjs`, `arc/exposure/P-009.json` with the
+      one `call-field` rule; tests with a hand-made transcript.
+- [ ] On the five reviewed manager sessions it prints `followed 32 of 32`, the count the study of
+      2026-12-08 took by hand.
+- [ ] **Founder:** run it and say whether the line is what you would want in a Result.
+
+#### E5.2 · The other four kinds and Layer 5
+- [ ] The four kinds, each with tests; a subagent's calls do not count for a session's rule.
+- [ ] `arc/exposure/layer5.json`, `P-006.json`, and `P-010.json` marked as a stand-in.
+- [ ] The schema, and the check command failing on a rule file that does not match it.
+- [ ] A second count of the same study reproduced: 11 sessions that started runs after the
+      cut-off, 59 runs.
+
+#### E5.3 · Used in a Result
+- [ ] Choosing sessions by "reviewed" and by cut-off.
+- [ ] `docs/PROCESS.md`: a proposal's Exposure line names its rule file when one exists.
+- [ ] The first Result written under D-022 carries a printed exposure line, or "exposure not
+      counted" with the reason (a judgment rule, needs git history, transcript missing).
+- [ ] **Founder:** did the exposure line change how you read that Result?
+
+Limits the plan names: a read before a compaction still counts as followed; a file seen through
+`grep` or `cat` may be missed; old transcripts may be gone and are counted apart, not as misses.
+
 ### R1 · First research run, by hand
 "Research how other teams structure agent work": one cited file in `research/`, ending in
 candidate proposals. Repeated weekly by hand until the prompt is stable (D-007).
@@ -1138,6 +1191,13 @@ installs, agreed on charter edits" (D-020).
 - A1 is fed by the first session's observations, not by evaluation data. That gets v0.2 out
   early and tests the process, at the price of proposals backed by one project.
 - R1 is in the evaluation track; it could be its own track if it grows.
+- E5 (2026-12-17). **Where rule files live.** `arc/exposure/`, reviewed with ARC's text, or a
+  section inside each proposal (easier to read; the script would have to read markdown).
+- E5. **P-010's stand-in.** "A check command ran" can read as proof of a good check. The plan
+  counts it and labels it; say if you would rather not count it.
+- E5. **Four proposals stay by hand** (P-007, P-008, P-011, P-012). Their rules are judgments.
+- E5. **No saved file in the first version**: the printed line is pasted into the Result. A
+  numbers file under `evals/` comes when a second Result needs one.
 - R3 (2026-12-17). **Reviewer in one agent or two.** The plan has one reviewer write blind notes
   and then findings. Two separate agents would make the blind step certain instead of asked for,
   at five more runs. The pilot can tell: the transcript shows whether the report was opened
