@@ -287,7 +287,7 @@ best-looking page and its surfaces should spread; figures should draw themselves
 what they show; the reader should say why each added line exists; too many faint boxes. Their
 reports stayed in the session; this plan is what was kept. Five steps, each one to look at.
 
-#### W9.1 · Corrections, no change of look (built 2026-12-17; founder's check open)
+#### W9.1 · Corrections, no change of look (done 2026-12-17)
 - [x] `versions.json` lists under v0.4 only the proposals that made it: the generator reads the
       changelog entry's "Proposals:" item, not every proposal the entry names (P-007 was named
       as kept). The test failed on the old code, passes on the new.
@@ -305,8 +305,9 @@ reports stayed in the session; this plan is what was kept. Five steps, each one 
 - [x] The faintest text is 4.7 to 1 or more on every ground (before, 4.3 on the sunk ground and
       on a marked table row); the fade at a table's edge inside a window takes the window's ground.
 - [x] `scripts/check.sh` passes.
-- [ ] **Founder:** `npm --prefix site run dev`; the tour with the arrow keys, /architecture,
-      and /changes and /evidence at a phone's width. Live only on your word.
+- [x] **Founder:** `npm --prefix site run dev`; the tour with the arrow keys, /architecture,
+      and /changes and /evidence at a phone's width. Live only on your word. (accepted
+      2026-12-17 on the local site: "step 1 looks good"; not deployed)
 
 Not done in W9.1: the header's "an open study" is an italic the browser fakes (no italic file
 is loaded); that is a choice of type and waits for W9.2. Lighthouse was not run again.
