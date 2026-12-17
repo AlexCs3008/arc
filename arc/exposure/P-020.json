@@ -6,6 +6,7 @@
             "says": "every task carries a budget in minutes",
             "kind": "task-line",
             "tool": "Agent",
+            "exceptAgents": "^web-fetch$",
             "pattern": "^[\\s>*-]*\\**Budget\\b"
         }
     ]

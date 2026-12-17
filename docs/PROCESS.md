@@ -54,7 +54,8 @@ ARC's text (`arc/ARC.md`) is the product. It changes only this way (D-002):
    - **Scope:** <every project, some projects (which, and why), or left to each project>
    - **Expected effect:** <what should get better>
    - **Measured by:** <the number or check that will show it, and when we look>
-   - **Exposure:** <how we will see that the rule was followed, before asking whether it helped>
+   - **Exposure:** <how we will see that the rule was followed, before asking whether it helped;
+     the rule file in `arc/exposure/` when a script can count it (`scripts/exposure.mjs`)>
    - **If not met:** <revise once and look again, or remove>
    ```
 3. **Approve.** Only the founder sets `approved` or `rejected`. Rejected proposals are kept.

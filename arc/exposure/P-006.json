@@ -6,6 +6,7 @@
             "says": "every run is started as one named agent",
             "kind": "call-field",
             "tool": "Agent",
+            "exceptAgents": "^web-fetch$",
             "field": "subagent_type"
         }
     ]

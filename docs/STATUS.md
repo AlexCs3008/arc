@@ -9,7 +9,7 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
 - The proposal and version process (`docs/PROCESS.md`): used for ARC v0.2 to v0.4 and the reviewer v0.2 to v0.5 (P-001 to P-029).
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-024.
+- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-025.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.5 (P-021 to P-026, measured the same day; `arc/reviewer/`), the
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5.1 and E5.2 built (exposure, five rule kinds). "Implement E5.3" or "Sketch W8".
+- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is live on the site (2026-12-17). In RingoStar a line in the manager's inbox asks for the size limits. E5 built (exposure by script, D-025): P-019 and P-020 are followed in RingoStar, 15 of 15. W8 is being built locally for your review.

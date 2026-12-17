@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkRules, checkRuleFile, callsOf, checkSession, exposureOf, exposureLine, findByPrefix } from '../lib/exposure.mjs';
+import { checkRules, checkRuleFile, callsOf, checkSession, exposureOf, exposureLine, findByPrefix, idsInFolder, reviewedIds, startOf, inDates } from '../lib/exposure.mjs';
 
 const rulesDir = new URL('../../arc/exposure/', import.meta.url).pathname;
 const model = { id: 'P-009/model-named', says: 'x', kind: 'call-field', tool: 'Agent', field: 'model' };
@@ -59,6 +59,11 @@ test('call-field counts launched calls and those that carry the field', () => {
     assert.deepEqual(checkSession(session, model), { applies: true, units: 3, followed: 2 });
     assert.deepEqual(checkSession(use('Agent', { model: ' ' }), model), { applies: true, units: 1, followed: 0 });
     assert.deepEqual(checkSession(use('Bash', { command: 'ls' }), model), { applies: false, units: 0, followed: 0 });
+    // A helper that is not a run can be left out by the rule.
+    const helper = use('Agent', { subagent_type: 'web-fetch' });
+    assert.deepEqual(checkSession([...session, ...helper], model), { applies: true, units: 4, followed: 2 });
+    assert.deepEqual(checkSession([...session, ...helper], { ...model, exceptAgents: '^web-fetch$' }), { applies: true, units: 3, followed: 2 });
+    assert.equal(checkSession(helper, { ...model, exceptAgents: '^web-fetch$' }).applies, false);
 });
 
 test('task-line looks for a line of the task, at its start', () => {
@@ -134,6 +139,37 @@ test('the command finds a transcript by the start of its id and prints one line'
     assert.equal(findByPrefix('zzzzzzzz', projects), null);
     const script = new URL('../exposure.mjs', import.meta.url).pathname;
     const out = execFileSync('node', [script, '--rules', join(rulesDir, 'P-009.json'), '--ids', 'aaaaaaaa,zzzzzzzz', '--projects', projects, '--detail'], { encoding: 'utf8' });
-    assert.match(out, /followed in 2 of 3 Agent calls, in 0 of 1 sessions .* missed in: aaaaaaaa · transcript gone: zzzzzzzz\n {2}aaaaaaaa: 2 of 3/);
+    assert.match(out, /^sessions: 2 \(named\)\n.*followed in 2 of 3 Agent calls, in 0 of 1 sessions .* missed in: aaaaaaaa · transcript gone: zzzzzzzz\n {2}aaaaaaaa: 2 of 3/);
     execFileSync('node', [script, '--check']);
+});
+
+test('sessions are chosen by folder, by review record and by the date they began', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'choose-'));
+    const at = (time) => [{ type: 'user', timestamp: time, message: { content: 'go' } }, ...use('Agent', { model: 'opus' })];
+    writeFileSync(join(folder, 'aaaaaaaa-1.jsonl'), at('2026-11-20T10:00:00Z').map((e) => JSON.stringify(e)).join('\n'));
+    writeFileSync(join(folder, 'bbbbbbbb-2.jsonl'), at('2026-12-09T10:00:00Z').map((e) => JSON.stringify(e)).join('\n'));
+    assert.deepEqual(idsInFolder(folder), ['aaaaaaaa', 'bbbbbbbb']);
+
+    const records = mkdtempSync(join(tmpdir(), 'records-'));
+    writeFileSync(join(records, 'one.json'), JSON.stringify({ session: 'bbbbbbbb-2222-3333' }));
+    writeFileSync(join(records, 'again.json'), JSON.stringify({ session: 'bbbbbbbb-2222-3333' }));
+    writeFileSync(join(records, 'a-run.json'), JSON.stringify({ session: 'a1b2c3d4e5f6a7b8c' }));
+    assert.deepEqual(reviewedIds(records), ['bbbbbbbb']);
+
+    const sessions = [
+        { id: 'aaaaaaaa', entries: at('2026-11-20T10:00:00Z') },
+        { id: 'bbbbbbbb', entries: at('2026-12-09T10:00:00Z') },
+        { id: 'gone', entries: null },
+    ];
+    assert.equal(startOf(sessions[0].entries), '2026-11-20T10:00:00Z');
+    const { kept, out } = inDates(sessions, { after: '2026-12-08' });
+    assert.deepEqual([kept.map((s) => s.id), out], [['bbbbbbbb', 'gone'], ['aaaaaaaa']]);
+    assert.deepEqual(inDates(sessions, { before: '2026-12-08' }).out, ['bbbbbbbb']);
+    assert.equal(inDates(sessions).kept.length, 3);
+    assert.throws(() => inDates(sessions, { after: 'last week' }));
+
+    const script = new URL('../exposure.mjs', import.meta.url).pathname;
+    const out2 = execFileSync('node', [script, '--rules', join(rulesDir, 'P-009.json'), '--folder', folder, '--after', '2026-12-08'], { encoding: 'utf8' });
+    assert.match(out2, /^sessions: 1 \(every saved session of the folder; began from 2026-12-08; 1 outside the dates\)\nP-009\/model-named: followed in 1 of 1 Agent calls/);
+    assert.throws(() => execFileSync('node', [script, '--rules', join(rulesDir, 'P-009.json')], { stdio: 'pipe' }));
 });

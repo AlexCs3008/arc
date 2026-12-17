@@ -335,11 +335,16 @@ that only writes from the shell counts as "did not apply" (6 of the 11 manager s
 write from the shell is recognised by a wide guess (a redirect or a script, and the path named).
 The sessions are still named by hand; choosing them by cut-off is E5.3.
 
-#### E5.3 · Used in a Result
-- [ ] Choosing sessions by "reviewed" and by cut-off.
-- [ ] `docs/PROCESS.md`: a proposal's Exposure line names its rule file when one exists.
-- [ ] The first Result written under D-022 carries a printed exposure line, or "exposure not
-      counted" with the reason (a judgment rule, needs git history, transcript missing).
+#### E5.3 · Used in a Result (built 2026-12-17)
+- [x] Choosing sessions by "reviewed" (`--reviewed <set>`), by a project's folder (`--folder`)
+      and by the date a session began (`--after`, `--before`). With no choice it stops. By
+      folder and cut-off alone it finds the study's 11 sessions and 59 runs.
+- [x] `docs/PROCESS.md`: a proposal's Exposure line names its rule file when one exists (D-025).
+- [x] The first exposure lines in proposals: P-019 and P-020, "Exposure so far". Both rules were
+      followed in 15 of 15 Agent calls in the 4 sessions that started runs since 2026-12-09,
+      against 0 and 3 of 91 before. Not yet a Result: their marks wait for more sessions and
+      reviewed runs. A rule can leave helper agents out (`exceptAgents`); without that, page
+      fetchers counted as runs without a model.
 - [ ] **Founder:** did the exposure line change how you read that Result?
 
 Limits the plan names: a read before a compaction still counts as followed; a file seen through

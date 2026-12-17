@@ -38,7 +38,7 @@ export function checkRules(file) {
             continue;
         }
         for (const key of kind.needs) if (typeof rule[key] !== 'string') problems.push(`${at}: ${rule.kind} needs "${key}"`);
-        for (const key of ['path', 'pattern']) {
+        for (const key of ['path', 'pattern', 'exceptAgents']) {
             if (typeof rule[key] !== 'string') continue;
             try {
                 new RegExp(rule[key]);
@@ -112,7 +112,9 @@ function writes(call, path) {
 export function checkSession(entries, rule) {
     const calls = ownCalls(entries);
     if (KINDS[rule.kind].unit === 'call') {
-        const mine = calls.filter((c) => c.tool === rule.tool && c.launched);
+        // Helpers the harness offers (a page fetcher) are not runs; a rule can leave them out.
+        const except = rule.exceptAgents ? new RegExp(rule.exceptAgents) : null;
+        const mine = calls.filter((c) => c.tool === rule.tool && c.launched && !(except && except.test(c.input.subagent_type ?? '')));
         const lines = rule.pattern ? new RegExp(rule.pattern, 'im') : null;
         const ok = rule.kind === 'call-field' ? (c) => typeof c.input[rule.field] === 'string' && c.input[rule.field].trim() !== '' : (c) => lines.test(c.input.prompt ?? '');
         return { applies: mine.length > 0, units: mine.length, followed: mine.filter(ok).length };
@@ -187,4 +189,45 @@ export function findByPrefix(prefix, projectsDir) {
         if (name && existsSync(join(folder, name))) return join(folder, name);
     }
     return null;
+}
+
+// Choosing sessions (E5.3). Every saved session of one project: the ids in its transcripts folder.
+export function idsInFolder(folder) {
+    return readdirSync(folder)
+        .filter((n) => n.endsWith('.jsonl'))
+        .map((n) => n.slice(0, 8))
+        .sort();
+}
+
+// The reviewed ones: the sessions that have a review record. A record of one agent run names
+// the run, not a session (its id has no dashes), and is left out.
+export function reviewedIds(recordsDir) {
+    const ids = readdirSync(recordsDir)
+        .filter((n) => n.endsWith('.json'))
+        .map((n) => JSON.parse(readFileSync(join(recordsDir, n), 'utf8')).session ?? '')
+        .filter((id) => id.includes('-'))
+        .map((id) => id.slice(0, 8));
+    return [...new Set(ids)].sort();
+}
+
+// When a session began: its first dated entry.
+export const startOf = (entries) => entries.find((e) => e.timestamp)?.timestamp ?? null;
+
+// Keeps the sessions that began inside the dates given; one with no date is kept out and named.
+export function inDates(sessions, { after, before } = {}) {
+    if (!after && !before) return { kept: sessions, out: [] };
+    const from = after ? Date.parse(after) : -Infinity;
+    const to = before ? Date.parse(before) : Infinity;
+    if (Number.isNaN(from) || Number.isNaN(to)) throw new Error('--after and --before take a date such as 2026-12-08 or 2026-11-29T17:35:00Z');
+    const kept = [];
+    const out = [];
+    for (const s of sessions) {
+        if (!s.entries) {
+            kept.push(s);
+            continue;
+        }
+        const t = Date.parse(startOf(s.entries) ?? '');
+        (t >= from && t < to ? kept : out).push(s);
+    }
+    return { kept, out: out.map((s) => s.id) };
 }

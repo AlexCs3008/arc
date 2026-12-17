@@ -123,7 +123,8 @@ list. It prints and writes nothing.
 ## Exposure (E5.1 and E5.2, D-022)
 
 `node scripts/exposure.mjs --rules arc/exposure/P-009.json --ids <session ids> [--detail]`
-prints, for each rule in the file, in how many calls or sessions the rule was followed
+(or `--reviewed <set>`, or `--folder <a project's transcripts>`, narrowed by `--after` and
+`--before`) prints, for each rule in the file, in how many calls or sessions the rule was followed
 (`scripts/lib/exposure.mjs`). It reads saved transcripts, writes nothing and uses no model; the
 line holds counts and session ids only. A rule file (`arc/exposure/<proposal>.json`, schema
 beside it, checked by `--check` in the check command) says how a rule is recognised, in one of

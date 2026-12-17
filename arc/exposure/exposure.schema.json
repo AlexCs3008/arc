@@ -9,7 +9,8 @@
             "tool": { "type": "string", "optional": true },
             "field": { "type": "string", "optional": true },
             "path": { "type": "string", "optional": true },
-            "pattern": { "type": "string", "optional": true }
+            "pattern": { "type": "string", "optional": true },
+            "exceptAgents": { "type": "string", "optional": true }
         }
     }
 }

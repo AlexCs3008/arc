@@ -165,3 +165,19 @@
   budget lines (no task text was read, by rule). The shell-write guess on other projects.
 - **Next:** E5.3 (choosing sessions by cut-off or "the reviewed ones"; the line used in a real
   Result), or W8.
+
+## E5.3: choosing sessions, and the first exposure lines in proposals
+- **Founder:** "Lets go with E5.3, spawn W8 locally so I can review it."
+- **Done:** sessions chosen by review record, by folder and by date; 13 tests. By folder and
+  cut-off alone the script finds the study's 11 sessions and 59 runs. P-019 and P-020 carry an
+  "Exposure so far" line: 15 of 15 since 2026-12-09, against 0 and 3 of 91 before. D-025, and
+  one line in the proposal template of `docs/PROCESS.md`. An agent on Opus is building W8 in
+  `site/`, uncommitted, for the founder to look at.
+- **Judgment calls:** the PROCESS line was taken as approved because the founder asked for
+  E5.3, which lists it. The two lines are called "exposure so far", not a Result: the marks of
+  P-019 and P-020 need more sessions and reviewed runs. Helper agents are left out by a field
+  in the rule file, after the first count by review record showed 39 of 70.
+- **Not verified:** STATUS says v0.3 still waits to be taken into RingoStar's charters; the
+  counts say its two task rules are followed there since 2026-12-09. Which is right was not
+  checked (it would mean reading that project's charter). W8 is not reviewed or committed.
+- **Next:** the founder looks at W8 on the local site.

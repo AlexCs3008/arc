@@ -864,6 +864,10 @@
         {
           "label": "Not proposed here",
           "text": "permission or sandbox settings for a project (its own choice); adding\nthe note to every charter's \"Reads at start\" (the task already names it, and charters are\nHR's)."
+        },
+        {
+          "label": "Exposure so far (2026-12-17, by script, D-022)",
+          "text": "followed in 15 of 15 Agent calls, in 4 of\n4 sessions that started runs since 2026-12-09 (17333711, 27da6b6d, 4c7ed7ba, 575e7785);\nbefore that date, 0 of 91 Agent calls in 20 sessions. Observed as: the task names `docs/team/RUNS.md`; helper agents that\nfetch pages are left out. Rule file `arc/exposure/P-019.json`; command\n`node scripts/exposure.mjs --rules arc/exposure/P-019.json --folder <RingoStar's transcripts> --after 2026-12-09`.\nThis is not the Result: it says the rule is being followed, not that it helps. The marks\nabove are read when their sessions and reviewed runs exist."
         }
       ]
     },
@@ -913,6 +917,10 @@
         {
           "label": "Not proposed here",
           "text": "- A count of failed attempts as a stop rule: a tuning run is not a count of failures, and a\n  count would stop a capable model that is close (the skeptic's reading, 2026-12-08).\n- `maxTurns` in charters as a hard stop: a backstop the founder can add; turns do not map to\n  minutes.\n- Smaller steps as a rule (observation 28): the six runs summarized mid-run all sit at 356k\n  to 367k tokens, Claude Code's default window since 2.1.334, which the founder can set.\n- Screenshots of a run: the transcript holds more than the screen."
+        },
+        {
+          "label": "Exposure so far (2026-12-17, by script, D-022)",
+          "text": "followed in 15 of 15 Agent calls, in 4 of\n4 sessions that started runs since 2026-12-09 (17333711, 27da6b6d, 4c7ed7ba, 575e7785);\nbefore that date, 3 of 91 Agent calls in 20 sessions. Observed as: the task has a line that starts with \"Budget\"; helper agents that\nfetch pages are left out. Rule file `arc/exposure/P-020.json`; command\n`node scripts/exposure.mjs --rules arc/exposure/P-020.json --folder <RingoStar's transcripts> --after 2026-12-09`.\nThis is not the Result: it says the rule is being followed, not that it helps. The marks\nabove are read when their sessions and reviewed runs exist."
         }
       ]
     },

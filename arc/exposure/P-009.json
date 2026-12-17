@@ -6,6 +6,7 @@
             "says": "every Agent call names a model",
             "kind": "call-field",
             "tool": "Agent",
+            "exceptAgents": "^web-fetch$",
             "field": "model"
         }
     ]

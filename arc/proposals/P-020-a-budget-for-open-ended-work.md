@@ -79,3 +79,10 @@
   - Smaller steps as a rule (observation 28): the six runs summarized mid-run all sit at 356k
     to 367k tokens, Claude Code's default window since 2.1.334, which the founder can set.
   - Screenshots of a run: the transcript holds more than the screen.
+- **Exposure so far (2026-12-17, by script, D-022):** followed in 15 of 15 Agent calls, in 4 of
+  4 sessions that started runs since 2026-12-09 (17333711, 27da6b6d, 4c7ed7ba, 575e7785);
+  before that date, 3 of 91 Agent calls in 20 sessions. Observed as: the task has a line that starts with "Budget"; helper agents that
+  fetch pages are left out. Rule file `arc/exposure/P-020.json`; command
+  `node scripts/exposure.mjs --rules arc/exposure/P-020.json --folder <RingoStar's transcripts> --after 2026-12-09`.
+  This is not the Result: it says the rule is being followed, not that it helps. The marks
+  above are read when their sessions and reviewed runs exist.
