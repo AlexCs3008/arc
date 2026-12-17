@@ -115,6 +115,11 @@ Founder, 2026-12-17: likes all four. 1 to 3 are drafted as D-022, 4 as D-023 wit
 
 ### Trials
 
+Each was given to an agent of its own on 2026-12-17: `2026-12-17-horsemen-trials.md`. Two to
+propose (5 in part, 6), three made smaller (7, 8, 11), two dropped (9, and 7's token number),
+one to try by hand (10). Two statements below were corrected there: the Haiku run in 11 was
+already done, and 10 does not conflict with "make a reasonable choice".
+
 5. **Move one skipped rule into a check, and keep a table of rule and enforcer.** [O] Point 4 of
    section 1. [O] ARC already holds the idea in two places and its Layer 0 has the machinery
    (pstack 7); this project's check command already enforces size limits, the emoji rule and the

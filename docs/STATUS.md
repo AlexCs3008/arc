@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-10 (W7, the RingoStar showcase page, live since 2026-12-10)
+Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live since 2026-12-10)
 
 ## What exists
 - ARC v0.3 (2026-12-08, P-018 to P-020) as `arc/ARC.md` and `arc/versions/v0.3.md`; v0.1, v0.2 kept.
@@ -9,7 +9,7 @@ Updated: 2026-12-10 (W7, the RingoStar showcase page, live since 2026-12-10)
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
 - The proposal and version process (`docs/PROCESS.md`): used for the reviewer (P-001 to P-005) and ARC v0.2.
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-020.
+- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-023.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.5 (P-021 to P-026, measured the same day; `arc/reviewer/`), the
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- "Decide P-007" - revise or remove: the first case of D-022. Then "Propose what ARC is not" (R3, observation 19).
+- "Decide P-007" and "Approve P-027" - both wait on you. Then the list at the end of `research/2026-12-17-horsemen-trials.md`.

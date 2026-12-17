@@ -55,3 +55,20 @@
 - **Not verified:** the new template lines have not been used on a proposal yet.
 - **Next:** the founder decides P-007 (revise or remove), the first case of D-022. Then "Propose
   what ARC is not" and the exposure script.
+
+## Last: P-027, the exposure plan and the seven trials
+- **Founder:** explain P-007 so it can be decided; ARC is "an agentic engineered harness for
+  building and recording progress on any size project - not a set of toolkits for vibecoding";
+  an agent to plan the exposure script; the seven trials each to an agent, and a report.
+- **Done:** P-027 proposed (ARC says what it is and what it is not), with its line on the site's
+  changes page. E5, the exposure script, planned in the roadmap by a Plan agent.
+  `research/2026-12-17-horsemen-trials.md`: seven agents on Sonnet, two trials to propose, three
+  made smaller, two dropped. STATUS's date and decision count corrected (the lint trial found
+  them stale).
+- **Judgment calls:** P-027 expands the founder's sentence into five "not" lines, and says "meant
+  for" any size, since ARC has run on two projects. The trial reports stay in `research/local/`;
+  only the summary is in git. The trials had no second reader.
+- **Not verified:** the trial agents' counts, except the three things the summary says the
+  session checked. `CLAUDE.md` still says the site is local only; it is the founder's to change.
+- **Next:** the founder decides P-007 (revise or remove) and P-027, then picks from the list at
+  the end of the trials file.
