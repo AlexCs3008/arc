@@ -65,9 +65,20 @@ used on ideas before they become rules.
   and "ARC is still v0.1"; `docs/SPEC.md` lists as "not for now" two things D-019 and D-021
   later built; seven newer decisions supersede or widen older ones whose files do not say so;
   12 founder's boxes open for more than 14 days, the oldest 32; "Safari, Firefox, a real phone"
-  written as not verified in 7 log entries and never closed.
+  written as not verified in log entries and never closed.
 - [O] What it adds to the size limits: a limit counts lines and cannot say a line is false. Both
   files with the worst faults are inside their limits (trial 6).
+- [O] A second reader on Opus went over the 22 findings the same day, blind notes first
+  (`research/local/trials/06-memory-lint/second-reader.md`): 15 right, 0 wrong, 7 overstated,
+  and 12 faults the first reader missed, 5 of them material. Among the overstated: the browser
+  check is in 3 log entries, not 7 (recounted by the session: 3); two scripts called "named in
+  no memory file" are named; one fault was counted twice. Among the missed: `docs/STATUS.md`
+  said the proposal process had been used only up to ARC v0.2, and `docs/ARCHITECTURE.md`
+  listed 8 of the 10 allowlist entries and then "everything else is private" (checked by the
+  session against `site/allowlist.json`; both fixed).
+- [D] So the list holds as evidence that a reading finds real faults nothing else catches. It
+  does not hold as a count: two readers agreed on the large faults and each found about five
+  the other missed. A pass mark that counts faults would measure the reader.
 - [O] Cost of the pass: about 30 tool calls and 115,000 tokens (the harness's count).
 - [I] The strongest result of the seven. The faults are real, they sit where every session
   starts, and nothing ARC has today would find them.
@@ -164,8 +175,8 @@ used on ideas before they become rules.
 - [O] Not checked: every other number above is one agent's count on Sonnet with no second
   reader. Trials 9 and 10 judge past sessions after the fact, which favours whatever they
   conclude. Trial 7's token figures use a characters-per-token rule, not a tokenizer.
-- [I] Before any of these becomes an ARC proposal, D-023 applies: trial 6's findings list is the
-  one to give a second reader first, since its proposal would rest on those 22 faults.
+- [O] Trial 6 had a second reader afterwards (above), and P-029 rests on it. P-028 rests on
+  trial 7's line and byte counts, which the session counted again.
 
 ## What the session suggests, in order
 

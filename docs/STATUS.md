@@ -7,7 +7,7 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 - RingoStar and the HR agent read `arc/ARC.md` here through links (2026-11-21), so a new
   version's text reaches them at once. A rule reaches RingoStar's agents only once their charters,
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
-- The proposal and version process (`docs/PROCESS.md`): used for the reviewer (P-001 to P-005) and ARC v0.2.
+- The proposal and version process (`docs/PROCESS.md`): used for ARC v0.2 and v0.3 and the reviewer v0.2 to v0.5 (P-001 to P-026).
 - The check command, the pre-commit hook and CI.
 - Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-024.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
@@ -27,9 +27,9 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
 - The website, version 1 (W1 to W6, F1 to F5; D-012 to D-018): built from the publishing
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
-  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-09
-  with reviewer v0.5 (P-021 to P-026 and their results) and the recomputed waiting minutes.
-- A private GitHub repo as `origin`; pushed up to reviewer v0.5 (2026-12-09). Vercel
+  https://arc-study-self.vercel.app, Lighthouse 100 on all five menu pages. Redeployed 2026-12-10
+  with the RingoStar page, /ringostar (W7, D-021: captures and a team file on the allowlist).
+- A private GitHub repo as `origin`; pushed up to 2026-12-10; the work of 2026-12-17 is not pushed. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
@@ -67,8 +67,8 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 22 waits on your answer; 24 to 29 are new (2026-12-08); the rest feed the onboarding guide.
 
 ## Areas and owners
-No agents yet. Ready for an owner once its first phase starts: `evals/` with `research/` (E1),
-`site/` (W1). Not yet: `arc/` (little work until proposals flow). A manager is the first hire,
+No agents yet. Ready for an owner, their first phases being done: `evals/` with `research/`,
+`site/`. Now also `arc/` (28 proposals). A manager is the first hire,
 worth making once two tracks are running at the same time.
 
 ## Next: prompts you can type
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. "Approve P-027" (cut to 4 lines) waits on you. Then the list at the end of `research/2026-12-17-horsemen-trials.md`.
+- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. P-027 approved, waits for v0.4. "Approve P-028" and "Approve P-029" (from the trials, `research/2026-12-17-horsemen-trials.md`).

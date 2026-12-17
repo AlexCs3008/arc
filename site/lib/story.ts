@@ -191,4 +191,11 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'The size limits go into the check command of every project, and the inbox gets a limit of its own.',
         result: 'Proposed, waiting for the founder.',
     },
+    'P-029': {
+        noticed:
+            "A careful reading of this project's own memory files found more than twenty faults in the files every session starts from, such as a line saying the website was not public a month after it was.",
+        changed:
+            'Before a version or a release, one session reads the memory files against the code and each other. A decision that replaces an older one is marked on the older one.',
+        result: 'Proposed, waiting for the founder.',
+    },
 };

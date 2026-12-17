@@ -144,7 +144,8 @@ decision that added it; redactions are exact-string rules with a file pattern an
 deny list names private folders the leak check looks for. Entries:
 `arc/versions/v*.md`, `arc/CHANGELOG.md`, `arc/proposals/P-*.md`, `arc/reviewer/PROMPT.md`,
 `arc/reviewer/versions/v*.md`, `arc/reviewer/CHANGELOG.md`, `evals/ringostar/sessions.json`,
-`evals/ringostar/reviews.json`. Everything else is private.
+`evals/ringostar/reviews.json`, and by D-021 `evals/ringostar/team.json` and
+`site/public/ringostar/*.png`. Everything else is private.
 
 ### The content model
 The generator writes these files, each with a written schema the check validates (code standard 8):

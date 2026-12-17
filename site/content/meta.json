@@ -160,6 +160,10 @@
       "sha256": "9cad6a9499d2"
     },
     {
+      "path": "arc/proposals/P-029-memory-is-read-for-faults-before-a-version.md",
+      "sha256": "d2da41369988"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "730921a9e8f5"
     },

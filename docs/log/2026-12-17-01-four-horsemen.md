@@ -95,3 +95,20 @@
   lines and the decisions that do not name what superseded them are not fixed yet; they wait
   for the second reader.
 - **Next:** the second reader's verdict, then the memory lint and inbox limit proposals.
+
+## Last of the day: the second reader, P-028 and P-029
+- **Done:** the second reader (Opus, blind notes first) judged the lint trial's 22 findings: 15
+  right, 0 wrong, 7 overstated, 12 missed. The trials file is corrected (3 log entries, not 7).
+  Five more stale facts fixed in `docs/STATUS.md` and `docs/ARCHITECTURE.md`, one of them the
+  list of what may be published. P-028 proposed (size limits in the check command; an inbox
+  limit), its numbers counted again by the session. P-029 proposed (a reading of the memory at
+  a milestone; a decision marks the one it replaces), with no count of reader-found faults as a
+  pass mark, as the second reader advised.
+- **Judgment calls:** the 6,000 characters for an inbox is the size of a full NOTES file, not a
+  measured optimum. P-029's reading names four files; the roadmap and logs are left out to keep
+  the cost down.
+- **Not verified:** the second reader's 7 "overstated" verdicts, except the count of log
+  entries (3) and the allowlist (10 entries). `docs/SPEC.md`'s stale lines and the seven older
+  decisions without a "Superseded by" are still not fixed: SPEC and decisions are the founder's.
+- **Next:** the founder decides P-028 and P-029; then v0.4 with P-027. Trial 10 (the plan
+  interview, once) and trial 11 (Opus in the v0.6 reviewer test) wait for their moment.

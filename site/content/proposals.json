@@ -1285,6 +1285,48 @@
           "text": "- A token count in the check command. Trial 7 measured ARC's own text at about 2% of a\n  session's first context; a gate on tokens was dropped.\n- Bytes for the other limits. `STATUS.md` and `NOTES.md` keep their limits in lines.\n- The first pass to bring RingoStar's files under the limits. The check will fail there until\n  someone does it; that is a session in that project."
         }
       ]
+    },
+    {
+      "id": "P-029",
+      "date": "2026-12-17",
+      "title": "Memory is read for faults at a milestone, and a decision marks the one it replaces",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "trial 6 of `research/2026-12-17-horsemen-trials.md`, after Karpathy's \"lint\"\noperation (`research/2026-12-17-horsemen-karpathy.md`, sections 1 and 4). Read twice: a\nfirst reader on Sonnet, then a blind second reader on Opus (D-023).\n- One reading of this repository's memory files found 22 faults; the second reader judged 15\n  right, 0 wrong and 7 overstated, and found 12 more, 5 of them material. The two agreed on\n  the large ones.\n- The faults sat in the files a session reads first. `CLAUDE.md` and `docs/ARCHITECTURE.md`\n  said the website was local, a month after it went public. `docs/STATUS.md` named decisions\n  up to D-020 when D-023 existed, and said the proposal process had been used up to ARC v0.2.\n  `docs/ARCHITECTURE.md` listed 8 of the 10 files that may be published and then \"everything\n  else is private\". All were inside their size limits: a limit counts lines and cannot say a\n  line is false.\n- 7 newer decisions say they supersede, replace or widen an older one whose file does not say\n  so. ARC's decision format has a \"Supersedes / Superseded by\" line; nothing says the older\n  file is touched.\n- ARC rewrites `STATUS.md` at the end of a session \"if the project-level picture changed\". It\n  has no moment at which the other memory files are read against the code and each other."
+        },
+        {
+          "label": "Change",
+          "text": "two places in `arc/ARC.md`.\n1. Layer 5, a new part after \"End of session (or a milestone)\" and before \"Parallel work\":\n   ```\n   ### At a milestone: read the memory for faults\n   Before a version, a release, or a phase the founder accepts, one session reads `CLAUDE.md`,\n   `STATUS.md`, `ARCHITECTURE.md` and `SPEC.md` against the code, the decisions and each other,\n   and fixes or lists what it finds: a claim something newer has overtaken, two files that\n   disagree, a path or number that leads nowhere, a \"Not verified\" item never closed, a\n   founder's box open for more than two weeks. What a script can find (a missing path, a\n   number with no file) belongs in the check command.\n   ```\n2. Layer 3, the decision format. Old:\n   ```\n   - **Supersedes / Superseded by:** <D-xxx, if any>\n   ```\n   New:\n   ```\n   - **Supersedes / Superseded by:** <D-xxx, if any>\n\n   A decision that replaces or narrows an older one adds \"Superseded by\" to the older file.\n   ```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project. The evidence is one reading of one project by two readers."
+        },
+        {
+          "label": "Expected effect",
+          "text": "the files every session starts from stop carrying facts that were true a\nmonth ago, and a reader of an old decision learns it was replaced."
+        },
+        {
+          "label": "Measured by",
+          "text": "at the second milestone reading in a project, the faults a script can find\nin the four files (a path that does not exist, a decision or proposal number with no file, a\ndecision range that stops short): 0, where the first reading here found 5. And of the\ndecisions written after this version that replace an older one, the older file names them in\nall. Faults only a reader finds are fixed, not counted: two readers of the same files each\nfound about five the other missed, so a count would measure the reader."
+        },
+        {
+          "label": "Exposure",
+          "text": "a log entry at each milestone names the reading and what it found. Counted from\n`docs/log/`: milestones with such an entry, of all milestones."
+        },
+        {
+          "label": "If not met",
+          "text": "revise once (who reads, or when), then remove."
+        },
+        {
+          "label": "Not proposed here",
+          "text": "- A lint at every session. One reading cost about 115,000 tokens.\n- The script. In this repository it is a roadmap item; the trial's scan gave about 35 false\n  alarms and needs rules for paths in other projects, dropped sections and untracked drafts.\n- A second reader for every reading. It found real faults here, at about the cost of the\n  first; a project decides."
+        }
+      ]
     }
   ]
 }
