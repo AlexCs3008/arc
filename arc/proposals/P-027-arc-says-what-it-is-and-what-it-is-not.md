@@ -1,5 +1,5 @@
 # P-027 · 2026-12-17 · ARC says what it is and that it is not enforcement
-- **Status:** approved (by the founder 2026-12-17, in the short form below; waits for the next version)
+- **Status:** applied in v0.4 (approved by the founder 2026-12-17, in the short form below)
 - **Observation:** observation 19 of `research/2026-12-17-horsemen-observations-for-arc.md`.
   - Matt Pocock's skills open with a criticism of frameworks that own the process: they "take
     away your control and make bugs in the process hard to resolve". The study judged that it

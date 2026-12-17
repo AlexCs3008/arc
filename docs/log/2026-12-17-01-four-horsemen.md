@@ -112,3 +112,18 @@
   decisions without a "Superseded by" are still not fixed: SPEC and decisions are the founder's.
 - **Next:** the founder decides P-028 and P-029; then v0.4 with P-027. Trial 10 (the plan
   interview, once) and trial 11 (Opus in the v0.6 reviewer test) wait for their moment.
+
+## ARC v0.4 published
+- **Founder:** approved P-028 and P-029 ("Lets go").
+- **Done:** ARC v0.4: P-027, P-028 and P-029 applied to `arc/ARC.md`, copied to
+  `arc/versions/v0.4.md`, recorded in `SHA256SUMS`, changelog entry written. This repository's
+  check command gains the inbox limit. The reading P-029 asks for before a version was today's
+  lint by two readers.
+- **Judgment calls:** the quote check, wired in today, failed at once: the study's reports
+  quote `arc/ARC.md` by line, through a link to the live file, and v0.4 moved the lines. The
+  study's local copy now holds v0.3's text, which is what the reports cite; the reports are
+  unchanged.
+- **Not verified:** the site with v0.4 in a browser (built and tested by the check only; not
+  deployed). The two questions P-027 is measured by have not been asked. RingoStar reads v0.4
+  through its link, and its check command does not carry the limits yet.
+- **Next:** deploy the site on the founder's word; the size limits in RingoStar; E5.1; W8.

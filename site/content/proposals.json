@@ -1198,9 +1198,12 @@
       "id": "P-027",
       "date": "2026-12-17",
       "title": "ARC says what it is and that it is not enforcement",
-      "status": "approved",
-      "statusText": "approved (by the founder 2026-12-17, in the short form below; waits for the next version)",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.4 (approved by the founder 2026-12-17, in the short form below)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Observation",
@@ -1244,9 +1247,12 @@
       "id": "P-028",
       "date": "2026-12-17",
       "title": "Size limits are in the check command, and the inbox has one",
-      "status": "proposed",
-      "statusText": "proposed",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.4 (approved by the founder 2026-12-17)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Observation",
@@ -1290,9 +1296,12 @@
       "id": "P-029",
       "date": "2026-12-17",
       "title": "Memory is read for faults at a milestone, and a decision marks the one it replaces",
-      "status": "proposed",
-      "statusText": "proposed",
-      "appliedIn": null,
+      "status": "applied",
+      "statusText": "applied in v0.4 (approved by the founder 2026-12-17)",
+      "appliedIn": {
+        "product": "arc",
+        "version": "0.4"
+      },
       "fields": [
         {
           "label": "Observation",

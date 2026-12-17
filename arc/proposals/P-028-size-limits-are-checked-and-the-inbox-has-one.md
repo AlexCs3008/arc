@@ -1,5 +1,5 @@
 # P-028 · 2026-12-17 · Size limits are in the check command, and the inbox has one
-- **Status:** proposed
+- **Status:** applied in v0.4 (approved by the founder 2026-12-17)
 - **Observation:** trial 7 of `research/2026-12-17-horsemen-trials.md`, and observation 1 of
   `research/2026-11-15-observations-for-arc.md`, which never became a proposal. The numbers
   below were counted again by the session on 2026-12-17 (line and byte counts only).

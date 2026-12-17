@@ -3,11 +3,11 @@
 Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live since 2026-12-10)
 
 ## What exists
-- ARC v0.3 (2026-12-08, P-018 to P-020) as `arc/ARC.md` and `arc/versions/v0.3.md`; v0.1, v0.2 kept.
+- ARC v0.4 (2026-12-17, P-027 to P-029) as `arc/ARC.md` and `arc/versions/v0.4.md`; v0.1 to v0.3 kept.
 - RingoStar and the HR agent read `arc/ARC.md` here through links (2026-11-21), so a new
   version's text reaches them at once. A rule reaches RingoStar's agents only once their charters,
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
-- The proposal and version process (`docs/PROCESS.md`): used for ARC v0.2 and v0.3 and the reviewer v0.2 to v0.5 (P-001 to P-026).
+- The proposal and version process (`docs/PROCESS.md`): used for ARC v0.2 to v0.4 and the reviewer v0.2 to v0.5 (P-001 to P-029).
 - The check command, the pre-commit hook and CI.
 - Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-024.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
@@ -68,7 +68,7 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
 
 ## Areas and owners
 No agents yet. Ready for an owner, their first phases being done: `evals/` with `research/`,
-`site/`. Now also `arc/` (28 proposals). A manager is the first hire,
+`site/`. Now also `arc/` (29 proposals). A manager is the first hire,
 worth making once two tracks are running at the same time.
 
 ## Next: prompts you can type
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. P-027 approved, waits for v0.4. "Approve P-028" and "Approve P-029" (from the trials, `research/2026-12-17-horsemen-trials.md`).
+- P-007 revised once (2026-12-17): new mark, next 8 reviewed runs. ARC v0.4 is not on the site or in RingoStar yet: "Deploy the site" and the size limits there are yours. Then "Implement E5.1" or "Sketch W8".

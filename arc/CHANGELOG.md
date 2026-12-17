@@ -3,6 +3,30 @@
 One entry per published version, newest first. Each entry links the proposals it applied.
 The website's history view is built from this file, `versions/` and `proposals/`.
 
+## v0.4 · 2026-12-17 · ARC says what it is; its limits are checked; its memory is read for faults
+
+From a study of four popular packs of agent skills and seven trials of what they suggested
+(`research/2026-12-17-horsemen-observations-for-arc.md`, `...-horsemen-trials.md`). Three
+additions. The opening says what ARC is, a harness for building with agents in checked steps and
+keeping the record, and that it is text and not enforcement: only what the check command tests
+is certain to hold. The size limits ARC sets go into every project's check command, and the
+inbox between agents gets a limit of its own. Before a version or a release, one session reads
+the memory files against the code and each other; a decision that replaces an older one is
+marked on the older file.
+
+- Proposals: [P-027](proposals/P-027-arc-says-what-it-is-and-what-it-is-not.md),
+  [P-028](proposals/P-028-size-limits-are-checked-and-the-inbox-has-one.md),
+  [P-029](proposals/P-029-memory-is-read-for-faults-before-a-version.md).
+- P-027 was cut before approval from about 20 lines to 4; what ARC is not, for a person
+  deciding whether to use it, goes to the website.
+- Decided the same day, without a change of text: P-007 was not met and is kept, revised once
+  with a new pass mark (D-022). From this version on a proposal says how its exposure is seen
+  and what follows if it is not met.
+- To use it in a project already running ARC: add the size limits to its check command
+  (`CLAUDE.md` and `STATUS.md` under 80 lines, each `NOTES.md` under 60, each `INBOX.md` under
+  6,000 characters) and bring the files under them first, or the check fails.
+- Previous text: `versions/v0.3.md`.
+
 ## v0.3 · 2026-12-08 · Runs share a machine, know their working place, and carry a budget
 
 From the 15 runs and 5 manager sessions reviewed in RingoStar after v0.2. Three additions to how

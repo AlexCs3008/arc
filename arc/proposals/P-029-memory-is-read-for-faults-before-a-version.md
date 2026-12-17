@@ -1,5 +1,5 @@
 # P-029 · 2026-12-17 · Memory is read for faults at a milestone, and a decision marks the one it replaces
-- **Status:** proposed
+- **Status:** applied in v0.4 (approved by the founder 2026-12-17)
 - **Observation:** trial 6 of `research/2026-12-17-horsemen-trials.md`, after Karpathy's "lint"
   operation (`research/2026-12-17-horsemen-karpathy.md`, sections 1 and 4). Read twice: a
   first reader on Sonnet, then a blind second reader on Opus (D-023).

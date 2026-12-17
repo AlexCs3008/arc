@@ -2,6 +2,11 @@
 
 How every project is set up and run with Claude Code. Status: **draft 1** (2026-10-20).
 
+ARC is an engineered harness for agentic work: a fixed way to build a project with agents in
+checked steps and to keep a record of what was built, what was decided and what is true now.
+It is meant for a project of any size. ARC is text that agents read, not enforcement: only
+what a project's check command tests is certain to hold.
+
 The idea: each project runs like a small organization. You are the founder. The project has a
 constitution (how we work), a product (what we build), a memory (what happened and what's true now)
 and a team of specialist agents, each owning one area. You pick who you work with when you open a
@@ -272,6 +277,8 @@ Agent charters add area-specific standards on top; they never contradict these.
 - **Decision:** <what we do>
 - **Consequences:** <what follows, what's ruled out>
 - **Supersedes / Superseded by:** <D-xxx, if any>
+
+A decision that replaces or narrows an older one adds "Superseded by" to the older file.
 ```
 
 ### Log entry `<date>-<nn>-<slug>.md`
@@ -438,6 +445,7 @@ Work outside this area goes as a dated item in the owner's `INBOX.md`, not as an
 - `INBOX.md`: items from other agents, one line each:
   `- <date> · from <agent> · <task> (why: <one line>; ref: <roadmap step or D-xxx>)`.
   The owner reads it at start, moves accepted items into NOTES or the roadmap, and clears them.
+  Under 6,000 characters: an item that needs more points to a file.
 - `log/`: one entry per session, same template as layer 3.
 - `docs/team/RUNS.md` (one for the team, kept by the manager, under 25 lines): what every
   run needs to know about the place it works in, and nothing about any step. Where a run
@@ -532,12 +540,22 @@ Next:           <prompts the founder can type, from the Next section of NOTES.md
 5. Handoffs into the owners' `INBOX.md`.
 6. Commit the docs with the work (subject prefixed with the agent's name).
 
+### At a milestone: read the memory for faults
+Before a version, a release, or a phase the founder accepts, one session reads `CLAUDE.md`,
+`STATUS.md`, `ARCHITECTURE.md` and `SPEC.md` against the code, the decisions and each other,
+and fixes or lists what it finds: a claim something newer has overtaken, two files that
+disagree, a path or number that leads nowhere, a "Not verified" item never closed, a
+founder's box open for more than two weeks. What a script can find (a missing path, a
+number with no file) belongs in the check command.
+
 ### Parallel work
 Two agents at once each work in their own git worktree and branch. Merge one at a time; the
 second rebases and re-runs the check command.
 
 ### Keeping it small
+- The check command fails on a snapshot or an inbox over its limit.
 - Snapshot over its limit → move detail into a log entry, decision or research file.
+- Inbox over its limit → clear what was picked up; the item's detail goes to a file.
 - History files are never read in full; read the latest entry or `ls` the folder.
 - Across agents, read NOTES headers and commit subjects, not logs (the manager's team view).
 
@@ -547,7 +565,8 @@ second rebases and re-runs the check command.
 
 Use this list when starting a new project with Claude:
 
-- [ ] Layer 0: git, ignores, stack setup, check command with the app path, lefthook, CI,
+- [ ] Layer 0: git, ignores, stack setup, check command with the app path and the size
+      limits, lefthook, CI,
       `.claude/settings.json`, first commit, private GitHub repo (no push without asking)
 - [ ] Layer 1: `CLAUDE.md`, `PROCESS.md`, `CODE_STANDARDS.md`
 - [ ] Layer 2: `SPEC.md` from the founder's brief; `ROADMAP.md` (plan only, no code)

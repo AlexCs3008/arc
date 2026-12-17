@@ -45,7 +45,7 @@
   "sources": [
     {
       "path": "arc/CHANGELOG.md",
-      "sha256": "3f050cb1b602"
+      "sha256": "130978759e6f"
     },
     {
       "path": "arc/proposals/P-001-reviewer-knows-the-ritual-and-the-owner.md",
@@ -153,15 +153,15 @@
     },
     {
       "path": "arc/proposals/P-027-arc-says-what-it-is-and-what-it-is-not.md",
-      "sha256": "f01f9f8689f3"
+      "sha256": "c3391e9aebfe"
     },
     {
       "path": "arc/proposals/P-028-size-limits-are-checked-and-the-inbox-has-one.md",
-      "sha256": "9cad6a9499d2"
+      "sha256": "57ab01d4b97a"
     },
     {
       "path": "arc/proposals/P-029-memory-is-read-for-faults-before-a-version.md",
-      "sha256": "d2da41369988"
+      "sha256": "a4224da304f2"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",
@@ -198,6 +198,10 @@
     {
       "path": "arc/versions/v0.3.md",
       "sha256": "ea87c05e031a"
+    },
+    {
+      "path": "arc/versions/v0.4.md",
+      "sha256": "90af8f28b696"
     },
     {
       "path": "evals/ringostar/reviews.json",
@@ -247,6 +251,18 @@
     },
     {
       "file": "arc/versions/v0.3.md",
+      "reason": "a path in a private repo"
+    },
+    {
+      "file": "arc/versions/v0.4.md",
+      "reason": "a path in a private folder"
+    },
+    {
+      "file": "arc/versions/v0.4.md",
+      "reason": "a path in a private repo"
+    },
+    {
+      "file": "arc/versions/v0.4.md",
       "reason": "a path in a private repo"
     }
   ]

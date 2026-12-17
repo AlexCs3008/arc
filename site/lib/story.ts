@@ -182,20 +182,20 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'ARC was studied beside four popular packs of agent skills, and its opening did not say what kind of thing it is, or that its text cannot make an agent follow it.',
         changed:
             'The opening says what ARC is, a harness for building with agents in checked steps and keeping the record, and that only what a check tests is certain to hold.',
-        result: 'Approved, and waiting for the next version of ARC.',
+        result: 'In ARC v0.4. It describes ARC and is not expected to change how sessions go; two questions to a fresh reader will show whether it is clear.',
     },
     'P-028': {
         noticed:
             'ARC gives its memory files size limits, but no project was told to check them, and the inbox between agents had no limit at all. In the first project half of the notes files were over theirs.',
         changed:
             'The size limits go into the check command of every project, and the inbox gets a limit of its own.',
-        result: 'Proposed, waiting for the founder.',
+        result: 'In ARC v0.4. Not measured yet: it waits until the first project has the limits in its check.',
     },
     'P-029': {
         noticed:
             "A careful reading of this project's own memory files found more than twenty faults in the files every session starts from, such as a line saying the website was not public a month after it was.",
         changed:
             'Before a version or a release, one session reads the memory files against the code and each other. A decision that replaces an older one is marked on the older one.',
-        result: 'Proposed, waiting for the founder.',
+        result: 'In ARC v0.4. Not measured yet: it waits for the second such reading.',
     },
 };

@@ -16,6 +16,15 @@ limit() {
 limit CLAUDE.md 80
 limit docs/STATUS.md 80
 for f in docs/team/*/NOTES.md; do limit "$f" 60; done
+# An inbox is counted in characters: its items are few, long lines (P-028).
+for f in docs/team/*/INBOX.md; do
+    [ -f "$f" ] || continue
+    n=$(wc -c <"$f" | tr -d ' ')
+    if [ "$n" -ge 6000 ]; then
+        echo "FAIL $f has $n characters; the limit is under 6000"
+        fail=1
+    fi
+done
 
 # Published ARC versions never change, and each one is recorded.
 if ! (cd arc/versions && shasum -a 256 -c --quiet SHA256SUMS); then
