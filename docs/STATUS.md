@@ -9,7 +9,7 @@ Updated: 2026-12-17 (R3, the four horsemen study; W7, the RingoStar page, live s
   roster or process carry it; RingoStar's manager charter says nothing about runs (2026-11-29).
 - The proposal and version process (`docs/PROCESS.md`): used for the reviewer (P-001 to P-005) and ARC v0.2.
 - The check command, the pre-commit hook and CI.
-- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-023.
+- Spec, roadmap with four tracks (T, tools for role agents, planned 2026-11-28), architecture, decisions D-001 to D-024.
 - E1: `research/2026-11-15-ringostar-retrospective.md`, the data in `evals/ringostar/`, and the
   study script with tests. Six candidate measurements; cost can be read from transcripts.
 - The session reviewer v0.5 (P-021 to P-026, measured the same day; `arc/reviewer/`), the

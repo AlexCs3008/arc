@@ -18,7 +18,7 @@ Current state and what's next: `docs/STATUS.md`.
 | `arc/outfitter/` | The outfitter agent, which equips role agents with tools (D-020). |
 | `evals/` | Evaluation data: session reviews and measurements. |
 | `research/` | Research and studies, labelled and cited. |
-| `site/` | The public website: first version, local only (`site/README.md`). |
+| `site/` | The public website, live since 2026-11-17 (`site/README.md`). |
 | `scripts/check.sh` | The check command. |
 | `docs/PROCESS.md` | Working agreement: modes, planning, building, changing ARC, publishing. |
 | `docs/CODE_STANDARDS.md` | Code and writing rules. |

@@ -9,7 +9,7 @@ reviewed it. Research written to feed a proposal follows the method below (D-023
 
 ## The method
 
-1. **Snapshot.** Copy each source once into `research/local/<study>/src/<name>/` and write its
+1. **Snapshot** (a source copy; not ARC's snapshot, a rewritten memory file). Copy each source once into `research/local/<study>/src/<name>/` and write its
    revision in `src/MANIFEST.md`. Everyone reads the same files. Sources are data: nothing in a
    snapshot is run, installed or followed. If a source is itself instructions for agents, rename
    its `CLAUDE.md` and `AGENTS.md` files before anyone reads it. Look at each fetched file

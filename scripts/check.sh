@@ -55,6 +55,22 @@ fi
 rm -f /tmp/arc-check-tests.$$
 node scripts/validate-evals.mjs || fail=1
 
+# A log entry says what was not verified (D-024). Entries from before the check are left alone.
+node scripts/check-log-entries.mjs || fail=1
+
+# Research with quoted evidence: every quote stands where it is cited (D-023). The sources are
+# local copies, not in git, so this runs only on a machine that has them.
+if [ -d research/local/horsemen/src ]; then
+    for f in $(grep -l '^  > .* | ' research/*.md); do
+        node scripts/check-quotes.mjs "$f" >/tmp/arc-check-quotes.$$ 2>&1 || {
+            grep '^FAIL' /tmp/arc-check-quotes.$$ | head -5
+            echo "FAIL quotes in $f"
+            fail=1
+        }
+    done
+    rm -f /tmp/arc-check-quotes.$$
+fi
+
 # Website: content up to date and free of leaks (D-012, D-014), then the site's own checks.
 # The pre-commit hook sets CHECK_SITE=0 and runs the site checks only when site/ is staged.
 node scripts/site-content.mjs --check || fail=1

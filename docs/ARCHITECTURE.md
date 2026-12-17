@@ -1,7 +1,19 @@
 # Architecture
 
 Code so far: the check command, the RingoStar study, the session reviewer and the first version of
-the website (W2, local only).
+the website (live since 2026-11-17; `site/README.md`).
+
+## Words used in more than one sense
+
+Found by a trial on 2026-12-17 (`research/2026-12-17-horsemen-trials.md`, trial 8).
+- **Pass mark:** the number a proposal's "Measured by" must reach, fixed before the look.
+- **Review, score, rating, fairness mark:** a review is what `/review` makes of a session. A
+  score is the reviewer's number, 1 to 5. The founder gives a rating, 1 to 5, and a fairness
+  mark: fair, partly fair or wrong. A bare "mark" is avoided.
+- **Review record:** the file in `docs/reviews/` for one review. A line of a `reviews.json` is
+  a row.
+- **Snapshot:** in ARC, a memory file that is rewritten, not appended (`STATUS.md`). In
+  `research/`, a copy of an outside source; "source copy" is the clearer name.
 
 ## Areas
 
@@ -113,11 +125,13 @@ list. It prints and writes nothing.
 `scripts/check.sh`: snapshot size limits (`CLAUDE.md` and `STATUS.md` under 80 lines, each
 `NOTES.md` under 60), published versions unchanged and recorded, `arc/ARC.md` equal to the newest
 version, no emojis in any tracked or new file, the script tests pass, and every data file in `evals/` matches
-the schema next to it; the site's content is current, matches its schemas and leaks nothing; the
+the schema next to it; every log entry dated from 2026-12-17 on has a "Not verified" line
+(`scripts/check-log-entries.mjs`, D-024); on a machine that holds the source copies, every
+quote in a research report stands where it is cited (`scripts/check-quotes.mjs`, D-023); the site's content is current, matches its schemas and leaks nothing; the
 site's type check, lint, format check and build pass (`npm --prefix site run check`). The
 pre-commit hook runs the site's checks only when files in `site/` are staged; CI always runs them.
 
-## The website (built in W2 to W5, reworked in F1 to F5; not deployed)
+## The website (built in W2 to W5, reworked in F1 to F5; live, D-018)
 
 ```
 allowlisted files --scripts/site-content.mjs--> site/content/*.json --Next.js build--> Vercel
@@ -197,7 +211,7 @@ not exist in that version's text; the panel quotes the section.
 
 ### Changes (W4, reworked in F4)
 `/changes` (the old `/history` redirects): a sentence on the state (so far every proposal changed
-the reviewer; ARC is still v0.1), the timeline strip in two lanes, every version on a sideways
+the reviewer; ARC was still v0.1 when the page was built, the sentence is computed), the timeline strip in two lanes, every version on a sideways
 rail, and every proposal in three plain lines (noticed, changed, result) with the full record in
 a window.
 

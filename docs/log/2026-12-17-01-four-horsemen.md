@@ -78,3 +78,20 @@
 - **Later, P-027 cut down:** the founder agreed it should be one sentence on what ARC is plus
   the "not enforcement" line; the other "not" lines go to the site's first page (W8, planned,
   sketch first). P-027 stays `proposed` until the founder approves the short text.
+
+## After the trials: P-027 approved, D-024, stale facts
+- **Founder:** P-027 approved in its short form; "let's follow on with the trials".
+- **Done:** P-027 set to approved (waits for the next version). D-024: the check command now
+  fails on a log entry without a "Not verified" line (entries from 2026-12-17 on) and runs the
+  quote check where the source copies exist. Stale facts the lint trial found, fixed:
+  `CLAUDE.md` and `docs/ARCHITECTURE.md` no longer say the site is local. A short list of words
+  with two senses in `docs/ARCHITECTURE.md`. A second reader on Opus was sent over the lint
+  trial's 22 findings, before a proposal rests on them.
+- **Judgment calls:** the `CLAUDE.md` line was changed without the founder naming it; it is one
+  stale fact, asked about and not refused. "Pass mark" is defined in ARCHITECTURE, not in
+  `docs/PROCESS.md`, which needs the founder's approval to change. The check's start date
+  leaves the five old entries failing only under `--all`.
+- **Not verified:** the check command in CI (not pushed). `docs/SPEC.md`'s stale "Not for now"
+  lines and the decisions that do not name what superseded them are not fixed yet; they wait
+  for the second reader.
+- **Next:** the second reader's verdict, then the memory lint and inbox limit proposals.
