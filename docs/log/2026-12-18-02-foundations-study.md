@@ -48,4 +48,11 @@
   Combinator talks he found. **Done:** `research/2026-12-18-queries-worth-running.md`, 52
   queries in 8 themes, copied from the agent's report. **Not verified:** no query was run; the
   session did not read the two talks.
-- **Next:** more proposals for v0.5 before publishing; "Run the first eight queries"; "Draft the setup interview for the new project".
+- **Then, Founder:** "Act on it" (to running the first eight queries).
+  - **Done:** eight Sonnet agents, one per query; their reports
+    `research/2026-12-18-query-01-...md` to `-08-...md` and a summary,
+    `research/2026-12-18-first-eight-queries.md`.
+  - **Verified:** the eight quote checks re-run (170 quotes, 0 failed); 14 figures looked up
+    in the saved sources.
+  - **Not verified:** the sources were not read in full by the session; no second reader.
+- **Next:** he picks what to act on from the eight; more proposals for v0.5; "Draft the setup interview for the new project".
