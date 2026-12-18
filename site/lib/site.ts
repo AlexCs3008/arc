@@ -68,10 +68,6 @@ export const WHAT_ARC_IS = {
             rest: 'It organizes and records the work; skills and tools for debugging, testing or reviewing are your own, used inside it.',
         },
         {
-            lead: 'For vibe coding.',
-            rest: 'It assumes a founder who sets where work stops, approves the rules and reads the record.',
-        },
-        {
             lead: 'Taken in parts.',
             rest: 'The checks, rules, plan, memory and rituals come as a set; the team of agents joins once there is enough work for it.',
         },
@@ -81,7 +77,7 @@ export const WHAT_ARC_IS = {
         },
         {
             lead: 'Free.',
-            rest: 'Every session reads its files first and writes its record after. A project too small to need a record does not need ARC.',
+            rest: 'Every session reads its files first and writes its record after. A project so small that it needs no record does not need ARC.',
         },
     ],
     readOpening: 'Read the opening of ARC',
