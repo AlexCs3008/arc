@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W7 live since 2026-12-10)
+Updated: 2026-12-18 (two studies: Palantir's Ontology, a question drill on this repo's memory; before that W9: the site is a lab notebook with ink birds, D-026; R3; W7 live since 2026-12-10)
 
 ## What exists
 - ARC v0.4 (2026-12-17, P-027 to P-029) as `arc/ARC.md` and `arc/versions/v0.4.md`; v0.1 to v0.3 kept.
@@ -21,7 +21,7 @@ Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W
 - The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
   `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
-- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws*.md`, `...-reviewer-v05-on-planted-copies.md`.
+- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws*.md`, `...-reviewer-v05-on-planted-copies.md`, `2026-12-18-palantir-ontology-first-pass.md`, `2026-12-18-memory-question-drill.md` (data: `evals/memory-drill/`).
 - 29 more reviews studied (`research/2026-12-08-new-reviews.md`) and ARC v0.2 measured
   (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012.
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
@@ -29,7 +29,7 @@ Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app; Lighthouse on 2026-12-10: home 97, /architecture 92, the rest 100. Redeployed 2026-12-17
   with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). Since 2026-12-17 it looks like a lab notebook, with ink birds for the agents (W9.1, W9.2; D-026); live the same day on his word; Lighthouse 100 on six live pages.
-- A private GitHub repo as `origin`; pushed up to 2026-12-10; the work of 2026-12-17 is not pushed. Vercel
+- A private GitHub repo as `origin`; pushed up to dbbd8ba (2026-12-17, the first session's close); the W9 work and 2026-12-18 are not pushed. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
@@ -53,7 +53,7 @@ Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W
   `claude --agent outfitter`, "Outfit audio" (or another onboarded agent).
 - W6.3, your check: open https://arc-study-self.vercel.app in a private window (not logged in to
   Vercel) and on your phone. A custom domain is your choice; it needs a redeploy with `SITE_URL`.
-- D-008: data scripts in Node changed code standard 5; reverse it if you disagree.
+- D-008: data scripts in Node changed code standard 5; reverse it if you disagree. D-022: P-009 and P-011 each have a mark not met; revise or remove, yours to decide.
 - Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read one run's
   review next to its manager's. `/review-run` worked in RingoStar (2026-11-21, 2026-11-27);
   `/review` inside an open run not yet tried.
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale.
+- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale. From 2026-12-18: "Try the drill again with my questions" (the drill's report, section 5); "Try a domain file on a practice dataset".

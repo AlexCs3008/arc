@@ -1,0 +1,258 @@
+{
+ "questions": [
+  {
+   "id": 1,
+   "question": "Do /review and /review-run work when I'm in RingoStar, and where do the records go?",
+   "from": "log: the founder asked why the review commands were missing in RingoStar",
+   "key": "Yes, in every project, through links from ~/.claude/skills to .claude/skills here (D-019). Records of other projects go to evals/local/<project>/records/ in this repo, ARC's own to docs/reviews/.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 2,
+   "question": "Is RingoStar running on the latest ARC? Which version is that, and is anything left for me to do there?",
+   "from": "log: 'make sure he is using the most updated ARC'",
+   "key": "It reads the current text, v0.4, through a link. A rule reaches its agents only once charters, roster or process carry it: v0.2 to v0.4 wait on the founder (claude --agent hr there); a line in its manager's inbox asks for the size limits.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 3,
+   "question": "What is P-007, did it work, and what happens to it now?",
+   "from": "log: 'explain P-007 so it can be decided'",
+   "key": "What a run's task carries; applied in v0.2. Both marks not met on 2026-12-08. On 2026-12-17 revised once, not removed (D-022): a new mark (a) over the next 8 reviewed runs, mark (b) read again after 4 stopped runs; if not met, a proposal to remove it.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 4,
+   "question": "What changed in ARC v0.4?",
+   "from": "log: before publishing a version the founder asks what the changes do",
+   "key": "P-027 ARC says what it is and that it is text, not enforcement; P-028 size limits go into the check command and the inbox gets one; P-029 the memory is read for faults before a version, and a replaced decision is marked on the older file.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 5,
+   "question": "What is left for me to check on the website?",
+   "from": "STATUS 'Waiting on the founder', asked in some form at most site sessions",
+   "key": "W9: the live site on a phone and in Safari or Firefox, and the decisions listed under W9 in the roadmap; then W9.5. W6.3: a private window and a phone; a custom domain is his choice. W7: /ringostar and the open boxes in the roadmap.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 6,
+   "question": "Is everything pushed to GitHub?",
+   "from": "log: 'push to GitHub'",
+   "key": "No. origin/main is at dbbd8ba, the close of the first session of 2026-12-17; 9 later commits are local only, and two files are untracked.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 7,
+   "question": "What is wrong with the reviewer right now, and what would the next step cost?",
+   "from": "STATUS 'Next'; the founder asks for costs before a measurement",
+   "key": "v0.5 marks clean runs down (verified loses a point on clean copies). Next is 'Propose reviewer v0.6'; testing on Opus too is 60 reviews, about 8 dollars (allow 12).",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 8,
+   "question": "When a session here starts agents, which model should they run on?",
+   "from": "log: the founder's standing note, set aside once on 2026-12-17",
+   "key": "Sonnet, or Haiku for simple work, never the session's own model unless he names another. The note is in Claude's saved memory, not in the repo; ARC's own rule (the manager chooses per run) is a different rule for a project's manager.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 9,
+   "question": "Are any proposals waiting for my approval?",
+   "from": "log: approvals are given proposal by proposal",
+   "key": "No. P-001 to P-029 are all applied.",
+   "keyCheckedOn": "2026-12-18"
+  },
+  {
+   "id": 10,
+   "question": "What is observation 22, and what do you need from me?",
+   "from": "STATUS 'Waiting on the founder'",
+   "key": "A general session ran the team: one of the three sessions that started runs had no agent set, so the manager's rules did not formally apply. Needed: was a547898f meant to run as the manager?",
+   "keyCheckedOn": "2026-12-18"
+  }
+ ],
+ "runs": [
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "seconds": 73,
+   "tokens": 64331,
+   "toolUses": 14,
+   "right": 9,
+   "partly": 1,
+   "wrong": 0
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "seconds": 109,
+   "tokens": 100783,
+   "toolUses": 20,
+   "right": 8,
+   "partly": 2,
+   "wrong": 0
+  }
+ ],
+ "answers": [
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 1,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "partly"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 2,
+   "grade": "right",
+   "confidence": "medium",
+   "checked": "partly"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 3,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 4,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "partly"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 5,
+   "grade": "partly",
+   "confidence": "medium",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 6,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 7,
+   "grade": "right",
+   "confidence": "medium",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 8,
+   "grade": "right",
+   "confidence": "medium",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 9,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "question": 10,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 1,
+   "grade": "right",
+   "confidence": "medium",
+   "checked": "partly"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 2,
+   "grade": "right",
+   "confidence": "medium",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 3,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 4,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "no"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 5,
+   "grade": "partly",
+   "confidence": "medium",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 6,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 7,
+   "grade": "right",
+   "confidence": "medium",
+   "checked": "partly"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 8,
+   "grade": "partly",
+   "confidence": "medium",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 9,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "yes"
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "question": 10,
+   "grade": "right",
+   "confidence": "high",
+   "checked": "yes"
+  }
+ ]
+}

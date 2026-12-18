@@ -25,5 +25,17 @@
   Palantir's claims are its own, unmeasured. Two sources could not be fetched (a first-hand
   account of forward deployed work, one critique); one fetched page was not opened; the
   anti-patterns page and one critique were sampled. No hands-on use of Foundry.
-- **Next:** the founder reads section 7 and says which, if any, to try: "Try the question
-  drill on this repo", "Try a domain file on a practice dataset".
+- **Later the same session, Founder:** "Try the question drill on this repo".
+  - **Done:** ten questions from his own asking in the logs, a key checked by hand, two fresh
+    read-only agents (Sonnet, Haiku). `research/2026-12-18-memory-question-drill.md`,
+    `evals/memory-drill/drill.json` with a schema. Sonnet 9 right and 1 partly, Haiku 8 and 2,
+    none wrong; six faults in the memory files found. `docs/STATUS.md`: the push line
+    corrected, the P-009 and P-011 decision (D-022) added to what waits on him.
+  - **Judgment calls:** two agents where the report said one; the two STATUS lines changed
+    without being asked, as facts found false or missing; the other four faults left alone.
+  - **Verified:** the key against the files and `git rev-list` before the agents ran; each of
+    the six faults opened in its file; `scripts/check.sh`.
+  - **Not verified:** the grades have one reader; the agents saw the titles of Claude's saved
+    notes; one run per model; the questions were chosen by the session, not the founder.
+- **Next:** the founder reads section 7 and says which, if any, to try: "Try the drill
+  again with my questions", "Try a domain file on a practice dataset".

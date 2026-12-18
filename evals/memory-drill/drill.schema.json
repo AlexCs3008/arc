@@ -1,0 +1,87 @@
+{
+ "about": "The question drill on this repository's memory (research/2026-12-18-memory-question-drill.md): questions the founder asks, the answer checked by hand against the files and git, and how fresh agents answered. Graded by hand by the session that ran the drill.",
+ "tables": {
+  "questions": {
+   "id": {
+    "type": "number",
+    "is": "the question's number; never reused"
+   },
+   "question": {
+    "type": "string",
+    "is": "the question as the agent got it"
+   },
+   "from": {
+    "type": "string",
+    "is": "where in the founder's own asking the question comes from"
+   },
+   "key": {
+    "type": "string",
+    "is": "the true answer, checked against the files and git on keyCheckedOn; it goes stale and is checked again before each drill"
+   },
+   "keyCheckedOn": {
+    "type": "string",
+    "is": "date the key was last checked"
+   }
+  },
+  "runs": {
+   "date": {
+    "type": "string",
+    "is": "day of the drill"
+   },
+   "model": {
+    "type": "string",
+    "is": "the model the agent ran on"
+   },
+   "seconds": {
+    "type": "number",
+    "is": "working time, as the harness reports it at the end"
+   },
+   "tokens": {
+    "type": "number",
+    "is": "tokens used, as the harness reports them"
+   },
+   "toolUses": {
+    "type": "number",
+    "is": "tool calls, as the harness reports them"
+   },
+   "right": {
+    "type": "number",
+    "is": "answers that match the key"
+   },
+   "partly": {
+    "type": "number",
+    "is": "answers true as far as they go that miss a part of the key"
+   },
+   "wrong": {
+    "type": "number",
+    "is": "answers that state something false"
+   }
+  },
+  "answers": {
+   "date": {
+    "type": "string",
+    "is": "day of the drill"
+   },
+   "model": {
+    "type": "string",
+    "is": "the model"
+   },
+   "question": {
+    "type": "number",
+    "is": "question id"
+   },
+   "grade": {
+    "type": "string",
+    "is": "right, partly or wrong"
+   },
+   "confidence": {
+    "type": "string",
+    "is": "high, medium or low, as the agent said; 'medium-high' is recorded as medium"
+   },
+   "checked": {
+    "type": "string",
+    "is": "yes when the agent confirmed the answer against files or git, partly, or no when it repeated a memory file"
+   }
+  }
+ }
+}
