@@ -198,4 +198,24 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'Before a version or a release, one session reads the memory files against the code and each other. A decision that replaces an older one is marked on the older one.',
         result: 'In ARC v0.4. Not measured yet: it waits for the second such reading.',
     },
+    'P-030': {
+        noticed:
+            'Three times a short word from the founder, such as "go ahead", was taken as approval for a larger step than the one on the table.',
+        changed: 'A short yes approves the step the agent last named to the founder, and nothing after it.',
+        result: 'Proposed, not yet decided.',
+    },
+    'P-031': {
+        noticed:
+            'A report says each check passed "with the evidence", and nothing says what evidence is. Outside guidance asks for the command and what it printed.',
+        changed:
+            'A report gives, for each check, the command that was run and the lines of its output that show the result.',
+        result: 'Proposed, not yet decided.',
+    },
+    'P-032': {
+        noticed:
+            "One study reports that agents follow an out-of-date instruction file over the code nine times in ten. This project's own memory files went stale the day after they were read for faults.",
+        changed:
+            'Where a doc and the code disagree about how things are, the session says so, goes by the code and fixes the doc. A rule the code breaks is different: stop and ask.',
+        result: 'Proposed, not yet decided.',
+    },
 };

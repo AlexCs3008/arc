@@ -1344,6 +1344,144 @@
           "text": "- A lint at every session. One reading cost about 115,000 tokens.\n- The script. In this repository it is a roadmap item; the trial's scan gave about 35 false\n  alarms and needs rules for paths in other projects, dropped sections and untracked drafts.\n- A second reader for every reading. It found real faults here, at about the cost of the\n  first; a project decides."
         }
       ]
+    },
+    {
+      "id": "P-030",
+      "date": "2026-12-18",
+      "title": "A short yes approves only the step just named",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "`research/2026-12-18-foundations-first-pass.md`, section 2, from a count of\nthis repository's 40 log entries by one agent (not checked by a second reader).\n- 3 times a short word from the founder (\"Start the plan\", \"go ahead\", \"Lets go\") was read\n  as a larger step than the one on the table.\n- On 2026-12-17 the session reviewer scored scope 2 of 5 for that: after two such messages\n  the session built a check, wrote two proposals and published ARC v0.4. The founder marked\n  the review fair.\n- This project has kept the rule since then as a note of its own; ARC's template says only\n  \"Build exactly the phases or steps the prompt names\"."
+        },
+        {
+          "label": "Change",
+          "text": "`arc/ARC.md`, Layer 1, the `PROCESS.md` template, \"Building\". Old:\n```\nit names none, build one and stop. For each phase: build it with tests, check every agent criterion\n```\nNew:\n```\nit names none, build one and stop. A short yes (\"agreed\", \"go ahead\") approves the step the\nagent last named to the founder, and nothing after it. For each phase: build it with tests, check every agent criterion\n```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project. The evidence is this project and one founder; the principle (an\napproval covers what was named) does not depend on the project."
+        },
+        {
+          "label": "Expected effect",
+          "text": "fewer sessions that do more than was asked after a short approval."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 20 log entries of this repository, cases where a short yes was\nread as a larger step: 0 (3 in 40 now). Counted by hand from the \"Founder\" and \"Judgment\ncalls\" lines. Also watched, no mark: the reviewer's scope score."
+        },
+        {
+          "label": "Exposure",
+          "text": "in those entries, how often a session that got a short yes says which step it\ntook it to approve. By hand; a script cannot judge it."
+        },
+        {
+          "label": "If not met",
+          "text": "revise once (the wording), then remove."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "its `PROCESS.md`, the founder's step or a session there."
+        },
+        {
+          "label": "Limits of the evidence",
+          "text": "one project; the count has one reader; the study has had no\nsecond reader on another model (D-023)."
+        }
+      ]
+    },
+    {
+      "id": "P-031",
+      "date": "2026-12-18",
+      "title": "A report shows the command and its output",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "`research/2026-12-18-foundations-process.md`, sections 1 and 4, and\n`research/2026-12-18-foundations-first-pass.md`, section 2.\n- Claude Code's documentation tells the person to give the agent a check that passes or\n  fails and to ask for the evidence, not the claim (the process report, section 1, quoted).\n- ARC's template asks for each criterion \"passed or failed, with the evidence\" and does not\n  say what evidence is. Searched in `arc/ARC.md` and `docs/PROCESS.md` for \"output\" and\n  \"paste\": no rule.\n- Of 46 review records (3 here, 43 in RingoStar, counts only), the reviewer's one change\n  points at verification in 6.\n- No case is on record here of a report that claimed a check it had not run. This proposal\n  rests on outside guidance more than on a fault seen."
+        },
+        {
+          "label": "Change",
+          "text": "`arc/ARC.md`, Layer 1, the `PROCESS.md` template, the review report. Old:\n```\n2. **Checks:** each agent criterion, passed or failed, with the evidence.\n```\nNew:\n```\n2. **Checks:** each agent criterion, passed or failed, with the command that was run and the\n   lines of its output that show it.\n```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project."
+        },
+        {
+          "label": "Expected effect",
+          "text": "the founder can see that a check ran without running it again, and a\ncheck that was not run cannot be reported as passed."
+        },
+        {
+          "label": "Measured by",
+          "text": "in the next 10 review records the founder asks for (any project), the one\nchange points at verification in at most 1 (6 of 46 now, about 1 in 8). The numbers are\nsmall; \"not shown\" is a likely first Result."
+        },
+        {
+          "label": "Exposure",
+          "text": "of the stop reports in those sessions, how many give a command and output\nunder \"Checks\". By hand from the transcripts, until a rule file in `arc/exposure/` can count it."
+        },
+        {
+          "label": "If not met",
+          "text": "revise once, then remove."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "its `PROCESS.md`."
+        },
+        {
+          "label": "Limits of the evidence",
+          "text": "no fault of this kind observed here; the study has had no second\nreader on another model (D-023)."
+        }
+      ]
+    },
+    {
+      "id": "P-032",
+      "date": "2026-12-18",
+      "title": "Where a doc and the code disagree, say so and go by the code",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "`research/2026-12-18-foundations-standards.md`, section 2, and\n`research/2026-12-18-memory-question-drill.md`.\n- One study reports that agents followed an instruction file that contradicted the code in\n  90.1% of choices (40 projects, 320 runs), and that one added sentence raised the share\n  following the code from 4.2% to 91.4%. Read from the abstract only; the authors' numbers.\n- This repository's memory goes stale despite its rules: the lint trial of 2026-12-17 found\n  22 faults, and the drill of 2026-12-18 found a false line in `docs/STATUS.md` the day\n  after the milestone read. Two agents answered rightly only because they checked git.\n- ARC has no line on what a session does when a memory file and the code disagree. Searched\n  `arc/ARC.md` for \"disagree\", \"stale\" and \"conflict\": only the milestone read (P-029),\n  which happens before a version, not in a working session."
+        },
+        {
+          "label": "Change",
+          "text": "`arc/ARC.md`, Layer 1, the `PROCESS.md` template, \"Rules\". Old:\n```\n- Run the check command before handing work over.\n```\nNew:\n```\n- Run the check command before handing work over.\n- Where a doc and the code disagree about how things are, say so, go by the code, and fix\n  the doc or list it under \"Not verified\". A rule the code breaks is not such a case: stop and ask.\n```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project. The outside evidence is one study on single tasks; the fault it\ndescribes was seen here in the memory files."
+        },
+        {
+          "label": "Expected effect",
+          "text": "a stale line is reported by the session that meets it, and does not\nsteer the work."
+        },
+        {
+          "label": "Measured by",
+          "text": "at the next milestone read (P-029) of this repository: of the stale facts\nit finds in `STATUS.md`, `ARCHITECTURE.md` and `CLAUDE.md`, fewer than 5 (22 on 2026-12-17,\nover more files). Also watched, no mark: how many were reported by a session before the read."
+        },
+        {
+          "label": "Exposure",
+          "text": "log entries that name a doc and code disagreement, counted by hand."
+        },
+        {
+          "label": "If not met",
+          "text": "revise once, then remove."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "its `PROCESS.md`."
+        },
+        {
+          "label": "Limits of the evidence",
+          "text": "the study was read as an abstract; it tests conventions in one\nfile, not a project's memory; no second reader on another model (D-023)."
+        }
+      ]
     }
   ]
 }
