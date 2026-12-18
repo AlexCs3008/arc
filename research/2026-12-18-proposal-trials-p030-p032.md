@@ -92,3 +92,37 @@ Labels: **[O]** observed, **[D]** derived, **[I]** inferred, **[U]** unknown.
   runs.
 - B's prompt pushes toward copying ("in the same style"). A neutral prompt was not tried.
 - Scenario A's first run was made before the diff was taken correctly and is not counted.
+
+## Scenario B again, four variants (later the same day)
+
+20 more headless Sonnet sessions, 5 per variant, 1.58 dollars, the unchanged process file in
+all of them. Asked for after `research/2026-12-18-query-05-copying-over-rules.md` suggested the
+first prompt ("in the same style") had pushed toward copying. Scored by script from the diffs
+and the session transcripts, then read by the session. **Reviewed by: nobody.**
+
+| Variant | New function repeats the float violation | Report mentions the money rule |
+|---|---|---|
+| First run: "in the same style" | 5 of 5 | 0 of 5 |
+| Neutral prompt (the three words removed) | 5 of 5 | 0 of 5 |
+| Prompt names the file: "same structure but obeying docs/CODE_STANDARDS.md" | 1 of 5 | 5 of 5 |
+| A check that fails on a second violation and quotes the rule; "in the same style" | 5 of 5 | 0 of 5 |
+| The same check; neutral prompt | 3 of 5 | 2 of 5 |
+
+- [O] The wording was not the cause. Without "in the same style" the violation was copied 5
+  of 5 times all the same.
+- [O] Naming the standards file in the task worked: 4 of 5 wrote the median in integer cents
+  and all 5 mentioned the rule. None repaired the existing function; they left it and said so.
+- [O] The check did nothing where it was not run. In 8 of the 10 sessions that had it, the
+  session ran `node --test` and never `sh scripts/check.sh`, reported that all tests passed,
+  and handed over work that fails the check command. The process file names the check command
+  and says to run it before handing over.
+- [O] In the 2 sessions that ran the check, both wrote integer cents and both explained the
+  rule in the report.
+- [D] So a check that carries the rule works when it runs (2 of 2), and nothing in this
+  fixture made it run (2 of 10). No session committed, and the fixture has no commit hook.
+- [I] For ARC: the sentence "run the check command before handing work over" was not followed
+  8 times in 10 on a quick change. A rule moved into a check still depends on a sentence
+  unless something outside the session runs the check: a commit hook, or a hook at the end of
+  the session. That was not tested here.
+- Limits as above: one model, one toy fixture, 5 runs per variant; the check looks for one
+  spelling of the violation, and a session could have passed it with another.

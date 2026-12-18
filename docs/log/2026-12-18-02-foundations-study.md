@@ -55,4 +55,13 @@
   - **Verified:** the eight quote checks re-run (170 quotes, 0 failed); 14 figures looked up
     in the saved sources.
   - **Not verified:** the sources were not read in full by the session; no second reader.
-- **Next:** he picks what to act on from the eight; more proposals for v0.5; "Draft the setup interview for the new project".
+- **Then, Founder:** "Start in any order you want and proceed" (to four things the session
+  offered from the eight queries).
+  - **Done:** P-033 proposed (a founder check left unanswered lapses), with its line for the
+    site; `research/2026-12-18-setup-interview-draft.md`;
+    `research/2026-12-18-second-project-measurement-plan.md`; scenario B of the proposal trial
+    run again in four variants.
+  - **Judgment calls:** the 14 days and the four kinds of check that never lapse in P-033 are
+    the session's; so are the three measures in the plan.
+  - **Not verified:** P-033 and the interview are not tried.
+- **Next:** he decides P-033 and the three questions in the measurement plan; "Try the setup interview" when the second project starts.

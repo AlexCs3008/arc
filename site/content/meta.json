@@ -176,6 +176,10 @@
       "sha256": "353fd9d7233c"
     },
     {
+      "path": "arc/proposals/P-033-a-founder-check-left-unanswered-lapses.md",
+      "sha256": "2f326f4b2b66"
+    },
+    {
       "path": "arc/reviewer/CHANGELOG.md",
       "sha256": "730921a9e8f5"
     },

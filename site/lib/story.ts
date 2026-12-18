@@ -218,4 +218,11 @@ export const PROPOSAL_LINES: Record<string, { noticed: string; changed: string; 
             'Where a doc and the code disagree about how things are, the session says so, goes by the code and fixes the doc. A rule the code breaks is different: stop and ask.',
         result: 'Approved, waiting for the next version. In a first trial the stale doc was corrected in three of five sessions with the line and in none of five without.',
     },
+    'P-033': {
+        noticed:
+            'Eleven checks waited for the founder, six of them for three to five weeks. He said that anything waiting that long he had probably chosen to ignore, but the list could not say so.',
+        changed:
+            'A founder check open for 14 days is asked about once. Unanswered, it is marked as lapsed and not checked, never as passed. Checks on money, sign-in, loss of data or publishing do not lapse.',
+        result: 'Proposed, not yet decided.',
+    },
 };

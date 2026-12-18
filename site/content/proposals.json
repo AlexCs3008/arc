@@ -1498,6 +1498,52 @@
           "text": "the trial showed no effect of the second sentence (\"A rule the code\nbreaks is not such a case: stop and ask.\"). The session recommended cutting it; the founder\nhas not yet said. Decided when v0.5 is put together."
         }
       ]
+    },
+    {
+      "id": "P-033",
+      "date": "2026-12-18",
+      "title": "A founder check left unanswered lapses, and is never counted as passed",
+      "status": "proposed",
+      "statusText": "proposed",
+      "appliedIn": null,
+      "fields": [
+        {
+          "label": "Observation",
+          "text": "`docs/STATUS.md`, \"Waiting on the founder\", and\n`research/2026-12-18-query-08-founder-review-limits.md`.\n- This repository lists 11 lines of founder checks. Six of them were first written between\n  2026-11-15 and 2026-11-29 (`git log -S` on each), so they have waited three to five weeks.\n- The founder, 2026-12-18: \"if they been waiting for that long I have probably ignore them\".\n  The list reads the same whether a check is pending or given up, and every session briefs it.\n- Outside: every account read names the person's review as the limit when agents run in\n  parallel. One vendor reports that its users accept 93% of permission prompts. No source was\n  found with a rule for a human check that goes unanswered; one design proposal for machine\n  approvals resolves a missing answer to deny, never allow.\n- ARC has no line on it. Searched `arc/ARC.md` for \"lapse\", \"expire\" and \"unanswered\": nothing."
+        },
+        {
+          "label": "Change",
+          "text": "`arc/ARC.md`, Layer 1, the `PROCESS.md` template, \"Building\". Old:\n```\nFounder feedback is worked in rounds (\"Feedback round 1, 2, ...\" in the log). A `**Founder:**`\ncriterion is ticked only when the founder accepts it.\n```\nNew:\n```\nFounder feedback is worked in rounds (\"Feedback round 1, 2, ...\" in the log). A `**Founder:**`\ncriterion is ticked only when the founder accepts it. One still open after 14 days is asked\nabout once in the briefing: check it, or let it lapse. Unanswered at the next session, it is\nmarked \"lapsed, not checked\" with the date and leaves \"Waiting on you\"; it is never ticked,\nand the founder can reopen it. A check on money, sign-in, loss of data or publishing does\nnot lapse.\n```"
+        },
+        {
+          "label": "Scope",
+          "text": "every project. The fault follows from one founder and many agents, not from this\nrepository; the evidence is this repository's list and one remark."
+        },
+        {
+          "label": "Expected effect",
+          "text": "the waiting list holds what the founder still means to check, and the\nrecord says which work was never looked at."
+        },
+        {
+          "label": "Measured by",
+          "text": "in this repository, 30 days after the version that carries it: at most 5\nlines under \"Waiting on the founder\" (11 on 2026-12-18), and no lapsed criterion ticked.\nA before-and-after count: it shows a change, not its cause\n(`research/2026-12-18-query-03-single-case-methods.md`)."
+        },
+        {
+          "label": "Exposure",
+          "text": "criteria marked \"lapsed, not checked\", counted in the roadmap."
+        },
+        {
+          "label": "If not met",
+          "text": "revise once (the 14 days, or the one reminder), then remove."
+        },
+        {
+          "label": "Reaches a project through",
+          "text": "its `PROCESS.md`."
+        },
+        {
+          "label": "Limits of the evidence",
+          "text": "one founder; the rule is the session's, built on sources that do\nnot test it; not tried on headless sessions; no second reader on another model (D-023).\nRisk: a lapsed check on look or feel means that work is live without anyone having seen it."
+        }
+      ]
     }
   ]
 }
