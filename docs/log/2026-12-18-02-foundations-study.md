@@ -44,4 +44,8 @@
   - **Done:** P-032 set to approved, waiting for v0.5; P-030 and P-031 set to rejected and
     kept. The site's lines for the three updated; nothing published or deployed.
   - **Not verified:** whether he wants P-032's second sentence cut; noted in the proposal.
-- **Next:** more proposals for v0.5 before publishing; "Draft the setup interview for the new project".
+- **Also asked:** a Fable agent "whose job is purely to think of 10s of queries" like two Y
+  Combinator talks he found. **Done:** `research/2026-12-18-queries-worth-running.md`, 52
+  queries in 8 themes, copied from the agent's report. **Not verified:** no query was run; the
+  session did not read the two talks.
+- **Next:** more proposals for v0.5 before publishing; "Run the first eight queries"; "Draft the setup interview for the new project".
