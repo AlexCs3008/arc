@@ -29,7 +29,7 @@ Updated: 2026-12-18 (two studies: Palantir's Ontology, a question drill on this 
   allowlist by `scripts/site-content.mjs`. Accepted 2026-11-17; public at
   https://arc-study-self.vercel.app; Lighthouse on 2026-12-10: home 97, /architecture 92, the rest 100. Redeployed 2026-12-17
   with ARC v0.4 and the tour's fifth screen (W8); /ringostar since 2026-12-10 (W7, D-021). Since 2026-12-17 it looks like a lab notebook, with ink birds for the agents (W9.1, W9.2; D-026); live the same day on his word; Lighthouse 100 on six live pages.
-- A private GitHub repo as `origin`; pushed up to dbbd8ba (2026-12-17, the first session's close); the W9 work and 2026-12-18 are not pushed. Vercel
+- A private GitHub repo as `origin`; pushed on the founder's word at the close of 2026-12-18. Vercel
   project `arc-study`, linked from `site/` only, no Git connection; previews need a Vercel login.
 
 ## How to run
