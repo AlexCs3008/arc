@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 // Paints a resident bird on once it has been in view for a moment, once per page load. Until then it
-// waits unseen; without this script, or with reduced motion, it is simply there (notebook-birds.css).
+// waits unseen; without this script, or with reduced motion, it is simply there (birds.css).
 export default function Watch() {
     const ref = useRef<HTMLSpanElement>(null);
 

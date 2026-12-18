@@ -22,92 +22,20 @@ export const useInWindow = () => useContext(InWindow);
 // The element that opened the first window; a window opened from inside a window keeps it.
 let opener: HTMLElement | null = null;
 
-// Under the notebook preview the @modal slot's layout keeps one sheet mounted (WindowSheet), so
-// moving from one text to another changes only what is written on it.
+// The @modal slot's layout keeps one sheet mounted (WindowSheet), so moving from one text to
+// another changes only what is written on it.
 type Sheet = { show: (label: string | null) => void; body: RefObject<HTMLDivElement | null> };
 const SheetContext = createContext<Sheet | null>(null);
 
-// A long text opened over the page (D-015). It has its own address (an intercepted route), scrolls
-// inside itself, and closes with its button, Escape or a click outside, back to where the reader was.
+// A long text opened over the page (D-015). It has its own address (an intercepted route) and is
+// written on the sheet, which scrolls inside itself and closes with its button, Escape or a click
+// outside, back to where the reader was. The text puts its label on the sheet and starts at its
+// top before it is painted, or at the section its address names.
 export default function Window({ label, children }: { label: string; children: ReactNode }) {
     const sheet = useContext(SheetContext);
-    return sheet ? (
-        <SheetText label={label} sheet={sheet}>
-            {children}
-        </SheetText>
-    ) : (
-        <PlainWindow label={label}>{children}</PlainWindow>
-    );
-}
-
-function PlainWindow({ label, children }: { label: string; children: ReactNode }) {
-    const router = useRouter();
-    const dialog = useRef<HTMLDialogElement>(null);
-    const body = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const d = dialog.current;
-        if (!d) return;
-        if (!d.open) {
-            const active = document.activeElement;
-            if (active instanceof HTMLElement && active !== document.body && !active.closest('dialog'))
-                opener = active;
-            d.showModal();
-        }
-        document.documentElement.classList.add('window-open');
-        return () => {
-            document.documentElement.classList.remove('window-open');
-            const back = opener;
-            // After the dialog leaves the page, so the page is no longer inert.
-            if (back) setTimeout(() => back.isConnected && back.focus({ preventScroll: true }));
-        };
-    }, []);
-
-    // A new text in the same window starts at its top, or at the section its address names.
-    useEffect(() => {
-        const target =
-            location.hash &&
-            body.current &&
-            sectionIn(body.current, decodeURIComponent(location.hash.slice(1)));
-        if (target) {
-            target.querySelector('details')?.setAttribute('open', '');
-            target.scrollIntoView({ block: 'start' });
-        } else body.current?.scrollTo({ top: 0 });
-    }, [label]);
-
-    const close = () => router.back();
-
-    return (
-        <dialog
-            ref={dialog}
-            className="window"
-            aria-label={label}
-            onCancel={(e) => {
-                e.preventDefault();
-                close();
-            }}
-            onClick={(e) => {
-                if (e.target === e.currentTarget) close();
-            }}
-        >
-            <div className="window-frame">
-                <div className="window-bar">
-                    <p className="eyebrow">{label}</p>
-                    <button type="button" className="window-close" onClick={close}>
-                        Close <kbd>Esc</kbd>
-                    </button>
-                </div>
-                <div className="window-body" ref={body}>
-                    <InWindow.Provider value={true}>{children}</InWindow.Provider>
-                </div>
-            </div>
-        </dialog>
-    );
-}
-
-// What one text puts on the sheet: its label, and itself, starting at the top before it is painted.
-function SheetText({ label, sheet, children }: { label: string; sheet: Sheet; children: ReactNode }) {
+    if (!sheet) throw new Error('A Window is shown on the sheet of app/@modal/layout.tsx');
     const { show, body } = sheet;
+
     useLayoutEffect(() => {
         show(label);
         body.current?.scrollTo({ top: 0 });
@@ -128,7 +56,7 @@ function SheetText({ label, sheet, children }: { label: string; sheet: Sheet; ch
     return <InWindow.Provider value={true}>{children}</InWindow.Provider>;
 }
 
-// The sheet itself, kept across texts. Opening and closing keep their motion (notebook-paper.css);
+// The sheet itself, kept across texts. Opening and closing have their motion in the stylesheet;
 // a new text on an open sheet is a view transition of the text alone (.sheet-text), so the
 // backdrop, the stack and the frame stay still and the old text stays until the new one is ready.
 export function WindowSheet({ children }: { children: ReactNode }) {

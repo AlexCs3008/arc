@@ -21,7 +21,7 @@
     being a claim about that layer; that is the one exception.
   - The birds are generated: `scripts/site-birds/` writes `site/components/birds/ink/`, and a
     test fails when the two differ. A bird is changed in the generator, never by hand.
-  - The notebook rules sit in `site/app/notebook-*.css` under the class `notebook`, which the
-    layout always sets, over `globals.css`; the older drawing of /architecture is still in the
-    code, unused. Merging and clearing them out is owed.
+  - The older look is gone from the code: the glass drawing of /architecture, the old window,
+    and the rules the notebook rules overrode (cleared out 2026-12-17, with pictures of every
+    page the same before and after).
 - **Supersedes / Superseded by:** narrows D-015 (the look) and D-017 (how /architecture is drawn); neither is replaced.

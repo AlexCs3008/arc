@@ -29,11 +29,8 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
     const [playing, setPlaying] = useState(false);
     const [apart, setApart] = useState(true);
     const [narrow, setNarrow] = useState(false);
-    // The lab notebook look (notebook-preview.css) draws the scene in ink and shows names on demand.
-    // It is the site's look now (W9); the older glass drawing is kept until it is cleared out.
-    const [ink] = useState(true);
     const [every, setEvery] = useState(false);
-    // Ink: where the drawing starts on the page, so it can end at the bottom of the window.
+    // Where the drawing starts on the page, so it can end at the bottom of the window.
     const [top, setTop] = useState(0);
     const canvas = useRef<HTMLDivElement>(null);
 
@@ -51,13 +48,13 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
 
     useEffect(() => {
         const el = canvas.current;
-        if (!ink || !el) return;
+        if (!el) return;
         const measure = () => setTop(Math.round(el.getBoundingClientRect().top + scrollY));
         measure();
         addEventListener('resize', measure);
         document.fonts?.ready.then(measure);
         return () => removeEventListener('resize', measure);
-    }, [ink]);
+    }, []);
 
     const ritual = arch.rituals.find((r) => r.id === ritualId) ?? null;
 
@@ -105,122 +102,14 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
     const node = selected ? byId[selected] : null;
     const connections = node ? arch.links.filter((l) => l.from === node.id || l.to === node.id) : [];
 
-    const stackButton = (
-        <button
-            type="button"
-            className="chip ghost"
-            aria-pressed={!apart}
-            onClick={() => setApart((a) => !a)}
-        >
-            {apart ? 'Stack the layers' : 'Pull the layers apart'}
-        </button>
-    );
-    const panel = (
-        <aside className="arch-panel" aria-live="polite">
-            {ritual ? (
-                <div className="ritual">
-                    <p className="eyebrow">
-                        {ritual.name} · step&nbsp;{step + 1}&nbsp;of&nbsp;{ritual.steps.length}
-                    </p>
-                    <p className="caption">{ritual.steps[step].caption}</p>
-                    <div className="ritual-buttons">
-                        <button
-                            type="button"
-                            className="chip"
-                            disabled={step === 0}
-                            onClick={() => {
-                                setPlaying(false);
-                                setStep((s) => s - 1);
-                            }}
-                        >
-                            Previous
-                        </button>
-                        <button
-                            type="button"
-                            className="chip"
-                            disabled={step === ritual.steps.length - 1}
-                            onClick={() => {
-                                setPlaying(false);
-                                setStep((s) => s + 1);
-                            }}
-                        >
-                            Next
-                        </button>
-                        {!still && (
-                            <button type="button" className="chip" onClick={() => setPlaying((p) => !p)}>
-                                {playing ? 'Pause' : 'Play'}
-                            </button>
-                        )}
-                        <button
-                            type="button"
-                            className="chip ghost"
-                            onClick={() => {
-                                setRitualId(null);
-                                setPlaying(false);
-                            }}
-                        >
-                            Show every line
-                        </button>
-                    </div>
-                    <blockquote className="quote">{inline(ritual.quote)}</blockquote>
-                    <Link
-                        className="source"
-                        href={`/arc/${arch.version}#${ritual.sectionSlug}`}
-                        scroll={false}
-                    >
-                        ARC v{arch.version}, “{inline(ritual.section)}”
-                    </Link>
-                </div>
-            ) : null}
-            {node ? (
-                <div className="node">
-                    <p className="eyebrow">
-                        {layerName(node.layer)} · {node.kind}
-                    </p>
-                    <h2>{node.label}</h2>
-                    <blockquote className="quote">{inline(node.quote)}</blockquote>
-                    <Link className="source" href={`/arc/${arch.version}#${node.sectionSlug}`} scroll={false}>
-                        ARC v{arch.version}, “{inline(node.section)}”
-                    </Link>
-                    {connections.length > 0 && (
-                        <ul className="connections">
-                            {connections.map((l) => {
-                                const pick = (id: string) =>
-                                    id === node.id ? (
-                                        node.label
-                                    ) : (
-                                        <button
-                                            type="button"
-                                            className="link-button"
-                                            onClick={() => setSelected(id)}
-                                        >
-                                            {byId[id].label}
-                                        </button>
-                                    );
-                                return (
-                                    <li key={l.id}>
-                                        {pick(l.from)} {l.kind} {pick(l.to)}
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    )}
-                </div>
-            ) : !ritual ? (
-                <p className="hint">
-                    Drag to turn, scroll to zoom. Select a file or an agent to read what ARC says about it, or
-                    play a ritual to watch what moves.
-                </p>
-            ) : null}
-        </aside>
-    );
-
     return (
         <section
             className="arch"
             aria-label="Architecture, in 3D"
-            style={ink && top ? ({ '--arch-top': `${top}px` } as CSSProperties) : undefined}
+            style={top ? ({ '--arch-top': `${top}px` } as CSSProperties) : undefined}
         >
+            {/* On a narrow screen the rituals are a strip above the drawing; on a wide one, an index
+                in the margin note beside it. */}
             <Sideways label="Rituals">
                 <div className="arch-controls" role="group" aria-label="Rituals">
                     <span className="eyebrow">Play a ritual</span>
@@ -235,42 +124,136 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
                             {r.name}
                         </button>
                     ))}
-                    {!ink && stackButton}
                 </div>
             </Sideways>
 
             <div className="arch-stage">
-                {ink && (
-                    // Ink: a margin note beside the drawing, an index of the rituals over the step.
-                    <div className="arch-note">
-                        <nav className="ritual-index" aria-label="Rituals">
-                            <p className="eyebrow">Play a ritual</p>
-                            <ol>
-                                {arch.rituals.map((r, i) => (
-                                    <li key={r.id}>
+                {/* A margin note beside the drawing: an index of the rituals over the step. */}
+                <div className="arch-note">
+                    <nav className="ritual-index" aria-label="Rituals">
+                        <p className="eyebrow">Play a ritual</p>
+                        <ol>
+                            {arch.rituals.map((r, i) => (
+                                <li key={r.id}>
+                                    <button
+                                        type="button"
+                                        aria-pressed={r.id === ritualId}
+                                        onClick={() => startRitual(r.id)}
+                                    >
+                                        <span className="n">{i + 1}</span>
+                                        {r.name}
+                                    </button>
+                                </li>
+                            ))}
+                        </ol>
+                    </nav>
+                    <aside className="arch-panel" aria-live="polite">
+                        {ritual ? (
+                            <div className="ritual">
+                                <p className="eyebrow">
+                                    {ritual.name} · step&nbsp;{step + 1}&nbsp;of&nbsp;{ritual.steps.length}
+                                </p>
+                                <p className="caption">{ritual.steps[step].caption}</p>
+                                <div className="ritual-buttons">
+                                    <button
+                                        type="button"
+                                        className="chip"
+                                        disabled={step === 0}
+                                        onClick={() => {
+                                            setPlaying(false);
+                                            setStep((s) => s - 1);
+                                        }}
+                                    >
+                                        Previous
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="chip"
+                                        disabled={step === ritual.steps.length - 1}
+                                        onClick={() => {
+                                            setPlaying(false);
+                                            setStep((s) => s + 1);
+                                        }}
+                                    >
+                                        Next
+                                    </button>
+                                    {!still && (
                                         <button
                                             type="button"
-                                            aria-pressed={r.id === ritualId}
-                                            onClick={() => startRitual(r.id)}
+                                            className="chip"
+                                            onClick={() => setPlaying((p) => !p)}
                                         >
-                                            <span className="n">{i + 1}</span>
-                                            {r.name}
+                                            {playing ? 'Pause' : 'Play'}
                                         </button>
-                                    </li>
-                                ))}
-                            </ol>
-                        </nav>
-                        {panel}
-                    </div>
-                )}
-                <div
-                    ref={canvas}
-                    className={
-                        ink
-                            ? 'arch-canvas'
-                            : `arch-canvas${apart ? '' : ' stacked'}${narrow ? ' narrow' : ''}`
-                    }
-                >
+                                    )}
+                                    <button
+                                        type="button"
+                                        className="chip ghost"
+                                        onClick={() => {
+                                            setRitualId(null);
+                                            setPlaying(false);
+                                        }}
+                                    >
+                                        Show every line
+                                    </button>
+                                </div>
+                                <blockquote className="quote">{inline(ritual.quote)}</blockquote>
+                                <Link
+                                    className="source"
+                                    href={`/arc/${arch.version}#${ritual.sectionSlug}`}
+                                    scroll={false}
+                                >
+                                    ARC v{arch.version}, “{inline(ritual.section)}”
+                                </Link>
+                            </div>
+                        ) : null}
+                        {node ? (
+                            <div className="node">
+                                <p className="eyebrow">
+                                    {layerName(node.layer)} · {node.kind}
+                                </p>
+                                <h2>{node.label}</h2>
+                                <blockquote className="quote">{inline(node.quote)}</blockquote>
+                                <Link
+                                    className="source"
+                                    href={`/arc/${arch.version}#${node.sectionSlug}`}
+                                    scroll={false}
+                                >
+                                    ARC v{arch.version}, “{inline(node.section)}”
+                                </Link>
+                                {connections.length > 0 && (
+                                    <ul className="connections">
+                                        {connections.map((l) => {
+                                            const pick = (id: string) =>
+                                                id === node.id ? (
+                                                    node.label
+                                                ) : (
+                                                    <button
+                                                        type="button"
+                                                        className="link-button"
+                                                        onClick={() => setSelected(id)}
+                                                    >
+                                                        {byId[id].label}
+                                                    </button>
+                                                );
+                                            return (
+                                                <li key={l.id}>
+                                                    {pick(l.from)} {l.kind} {pick(l.to)}
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                )}
+                            </div>
+                        ) : !ritual ? (
+                            <p className="hint">
+                                Drag to turn, scroll to zoom. Select a file or an agent to read what ARC says
+                                about it, or play a ritual to watch what moves.
+                            </p>
+                        ) : null}
+                    </aside>
+                </div>
+                <div ref={canvas} className="arch-canvas">
                     {webgl === false ? (
                         <p className="arch-fallback">
                             This browser cannot draw the 3D view. Everything in it is listed below.
@@ -278,7 +261,6 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
                     ) : webgl ? (
                         <ArchitectureScene
                             narrow={narrow}
-                            ink={ink}
                             arch={arch}
                             state={state}
                             onSelect={(id) => setSelected((s) => (s === id ? null : id))}
@@ -286,24 +268,28 @@ export default function ArchitectureView({ arch }: { arch: Architecture }) {
                     ) : null}
                 </div>
 
-                {!ink && panel}
-                {ink && (
-                    // The figure's caption line, with the controls that change how it is drawn.
-                    <div className="arch-figline">
-                        <p className="arch-figcap">ARC, drawn to be turned</p>
-                        <div className="arch-toggles" role="group" aria-label="Drawing">
-                            {stackButton}
-                            <button
-                                type="button"
-                                className="chip ghost"
-                                aria-pressed={every}
-                                onClick={() => setEvery((e) => !e)}
-                            >
-                                Show every name
-                            </button>
-                        </div>
+                {/* The figure's caption line, with the controls that change how it is drawn. */}
+                <div className="arch-figline">
+                    <p className="arch-figcap">ARC, drawn to be turned</p>
+                    <div className="arch-toggles" role="group" aria-label="Drawing">
+                        <button
+                            type="button"
+                            className="chip ghost"
+                            aria-pressed={!apart}
+                            onClick={() => setApart((a) => !a)}
+                        >
+                            {apart ? 'Stack the layers' : 'Pull the layers apart'}
+                        </button>
+                        <button
+                            type="button"
+                            className="chip ghost"
+                            aria-pressed={every}
+                            onClick={() => setEvery((e) => !e)}
+                        >
+                            Show every name
+                        </button>
                     </div>
-                )}
+                </div>
             </div>
         </section>
     );

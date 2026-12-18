@@ -1,0 +1,611 @@
+/* Architecture: the 3D view drawn in ink. The page opens on the whole drawing: a short heading,
+   then the figure down to the bottom of the window (--arch-top is where the canvas starts, measured
+   by ArchitectureView), with the rituals and the step beside it as a margin note. */
+.wrap.wide {
+    max-width: 1280px;
+}
+
+.arch-head {
+    padding: 14px 0 12px;
+}
+
+.arch-head h1 {
+    font-size: clamp(24px, 2.3vw, 32px);
+    line-height: 1.1;
+    margin: 4px 0 6px;
+}
+
+.arch-head .lede {
+    color: var(--muted);
+    margin: 0;
+}
+
+.arch-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0 10px;
+    width: max-content;
+}
+
+.arch-controls .eyebrow {
+    margin-right: 6px;
+}
+
+/* On a wide screen the rituals wrap; on a narrow one they stay one strip that scrolls. */
+@media (min-width: 861px) {
+    .arch-controls {
+        flex-wrap: wrap;
+        width: auto;
+    }
+}
+
+.chip {
+    font: inherit;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--fg);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.chip:hover {
+    border-color: var(--fg);
+}
+
+.chip.on {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--surface);
+}
+
+.chip.ghost {
+    background: transparent;
+    color: var(--muted);
+}
+
+/* A control that is on reads as pressed, in ink. */
+.chip.ghost[aria-pressed='true'] {
+    border-color: var(--fg);
+    color: var(--fg);
+}
+
+.chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.arch-stage {
+    display: grid;
+    align-items: stretch;
+}
+
+/* The canvas keeps the room under it for its caption line. The scene is a figure: drawn straight
+   onto graph paper, with no frame of its own. */
+.arch-canvas {
+    height: max(400px, min(880px, calc(100dvh - var(--arch-top, 300px) - 52px)));
+    background: var(--graph);
+    overflow: hidden;
+    position: relative;
+}
+
+@media (min-width: 961px) {
+    /* The rituals stand in the note column as an index, so no strip above the drawing. */
+    .arch > .sideways {
+        display: none;
+    }
+
+    /* A note longer than the drawing grows the second row, under the caption, never the first. */
+    .arch-stage {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        grid-template-rows: auto 1fr;
+        column-gap: 28px;
+        row-gap: 6px;
+    }
+
+    .arch-stage > .arch-canvas {
+        grid-area: 1 / 1;
+    }
+
+    .arch-figline {
+        grid-area: 2 / 1;
+        align-self: start;
+    }
+
+    .arch-note {
+        grid-area: 1 / 2 / 3 / 3;
+    }
+}
+
+.arch-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.arch-scene canvas {
+    display: block;
+    touch-action: none;
+}
+
+.arch-labels {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.arch-labels > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+}
+
+.arch-fallback {
+    padding: 40px;
+    color: var(--muted);
+}
+
+/* Under the drawing, a numbered caption like the figures on the other pages, and the controls that
+   change how it is drawn. */
+.arch-figline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+}
+
+.arch-figline p {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+}
+
+.arch-figcap::before {
+    content: 'FIG. 1 · ';
+}
+
+.arch-toggles {
+    display: flex;
+    gap: 6px;
+}
+
+.arch-toggles .chip {
+    font-size: 13px;
+    padding: 4px 10px;
+}
+
+/* The rituals as a numbered index at the head of the margin note. */
+.ritual-index {
+    padding-bottom: 12px;
+}
+
+.ritual-index .eyebrow {
+    margin: 0 0 6px;
+}
+
+.ritual-index ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ritual-index button {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 3px 6px 3px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: left;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.ritual-index .n {
+    flex: none;
+    width: 1.4em;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 19px;
+    color: var(--faint);
+}
+
+.ritual-index button:hover {
+    color: var(--fg);
+}
+
+.ritual-index button[aria-pressed='true'] {
+    color: var(--fg);
+    font-weight: 600;
+}
+
+.ritual-index button[aria-pressed='true'] .n {
+    color: var(--fg);
+}
+
+/* The step beside it reads like a note in the margin: an ink rule, no box. */
+.arch-panel {
+    border-top: var(--rule);
+    padding: 12px 0 0 2px;
+    font-size: 15px;
+}
+
+.arch-panel h2 {
+    font-size: 28px;
+    margin: 6px 0 12px;
+}
+
+.arch-panel .caption {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 6px 0 14px;
+}
+
+.arch-panel .hint {
+    color: var(--muted);
+    margin: 0;
+}
+
+.ritual-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.ritual + .node {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.quote code,
+.arch-list code,
+.source code {
+    background: var(--sunk);
+    border-radius: 5px;
+    padding: 1px 5px;
+}
+
+.source {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.connections {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    display: grid;
+    gap: 4px;
+}
+
+.link-button {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    cursor: pointer;
+}
+
+/* Names on demand: a file's name is either readable or absent. The scene marks the ones to show;
+   the rest stay in the tab order and show when focused. */
+.node-label {
+    font:
+        500 11px var(--mono),
+        ui-monospace,
+        monospace;
+    white-space: nowrap;
+    min-height: 24px;
+    min-width: 24px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--fg);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.node-label:not([data-show]) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The two ends of the step being played. */
+.node-label[data-tone='now'] {
+    border-color: var(--fg);
+    box-shadow: 2px 2px 0 var(--line-strong);
+}
+
+/* Ends of steps already played, and what a selected node is linked to: quieter, still readable. */
+.node-label[data-tone='past'] {
+    color: var(--muted);
+}
+
+.node-label:hover {
+    border-color: var(--fg);
+}
+
+.node-label.on {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--surface);
+    box-shadow: none;
+}
+
+.node-label.actor {
+    font:
+        500 12px var(--mono),
+        ui-monospace,
+        monospace;
+    border-color: var(--fg);
+}
+
+/* With every name shown at once, the names are set a size smaller so that all of them fit. */
+.arch-scene[data-every] .node-label:not(.actor) {
+    font-size: 10px;
+    min-height: 20px;
+    padding: 1px 5px;
+}
+
+/* The layer names stand in a column at the left of the paper, each led to its plate, so turning
+   the drawing never puts one on top of it. Pointing at one, or focusing it, shows its files;
+   pressing it keeps them shown. */
+.plate-label {
+    font:
+        500 12px var(--mono),
+        ui-monospace,
+        monospace;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.arch-labels > .plate-label {
+    pointer-events: auto;
+    padding: 2px 6px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: var(--bg);
+    cursor: pointer;
+}
+
+.arch-labels > .plate-label:hover,
+.arch-labels > .plate-label:focus-visible {
+    border-color: currentColor;
+}
+
+.arch-labels > .plate-label[aria-pressed='true'] {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 10%, var(--surface));
+}
+
+.arch-leaders {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.arch-leaders line {
+    stroke-width: 1;
+}
+
+.arch-leaders .tie {
+    stroke: var(--fg);
+    opacity: 0.6;
+}
+
+/* Once the drawing has been turned, a way back. */
+.arch-scene .arch-reset {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    font-size: 13px;
+    padding: 4px 10px;
+    background: var(--surface);
+}
+
+.arch-list {
+    margin-top: 72px;
+}
+
+.arch-list > h2 {
+    font-size: 34px;
+    margin: 0 0 24px;
+}
+
+.arch-list h3 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.arch-list h4 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.ritual-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.ritual-card {
+    font-size: 15px;
+}
+
+.ritual-card ol {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+.arch-list .block {
+    max-width: none;
+}
+
+details.fold {
+    border-top: 1px solid var(--line);
+    padding: 4px 0;
+    max-width: var(--read);
+}
+
+details.fold:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+details.fold > summary {
+    cursor: pointer;
+    padding: 14px 0;
+    font-weight: 500;
+}
+
+details.fold[open] > summary {
+    margin-bottom: 12px;
+}
+
+.arch-list dl {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.arch-list dt {
+    font-weight: 600;
+}
+
+.arch-list dd {
+    margin: 2px 0 0;
+    color: var(--muted);
+}
+
+.arch-list dd a {
+    font-size: 14px;
+}
+
+.arch-list ul,
+.arch-list ol {
+    padding-left: 20px;
+}
+
+@media (max-width: 960px) {
+    .arch-stage {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .arch-panel .caption {
+        margin: 4px 0 10px;
+    }
+
+    .arch-head .lede {
+        display: none;
+    }
+
+    .arch-canvas {
+        height: 52dvh;
+        min-height: 340px;
+    }
+
+    .ritual-index {
+        display: none;
+    }
+
+    /* One column: the drawing, its caption line, then the step. */
+    .arch-figline {
+        order: 1;
+    }
+
+    .arch-note {
+        order: 2;
+    }
+}
+
+/* On a phone the width decides how large the drawing can be; the height follows it, so the step
+   stays close under the drawing. */
+@media (max-width: 700px) {
+    .arch-canvas {
+        height: min(60dvh, 112vw);
+        min-height: 320px;
+    }
+
+    .node-label.actor {
+        font-size: 11px;
+    }
+
+    .arch-scene[data-every] .node-label:not(.actor) {
+        font-size: 10px;
+        padding: 0 4px;
+    }
+
+    /* The drawing takes the full width and the layer names become its key: a coloured tick and a
+       name for each plate, along the bottom of the paper. */
+    .arch-key {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 4px;
+        padding: 6px 4px 4px;
+    }
+
+    .arch-key .plate-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        pointer-events: auto;
+        font:
+            500 11px var(--mono),
+            ui-monospace,
+            monospace;
+        padding: 3px 5px;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        background: none;
+        cursor: pointer;
+    }
+
+    .arch-key .plate-label::before {
+        content: '';
+        width: 12px;
+        height: 4px;
+        background: currentColor;
+    }
+
+    .arch-key .plate-label:focus-visible {
+        border-color: currentColor;
+    }
+
+    .arch-key .plate-label[aria-pressed='true'] {
+        border-color: currentColor;
+        background: color-mix(in srgb, currentColor 10%, var(--surface));
+    }
+
+    .arch-scene .arch-reset {
+        bottom: calc(var(--key, 0px) + 6px);
+    }
+}

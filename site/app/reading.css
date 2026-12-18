@@ -1,0 +1,754 @@
+/* Reading pages and long texts, on a page or on the sheet laid over it: the serif at reading size,
+   lines near 64 characters, and code and tables left in their own faces. */
+.page-head {
+    padding: 64px 0 32px;
+    max-width: var(--read);
+}
+
+.page-head h1 {
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.06;
+    margin: 10px 0 14px;
+}
+
+.page-head .lede {
+    color: var(--body);
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* A page that is not there: a hatched blank under its heading. */
+main > .wrap > .page-head:only-child::after {
+    content: '';
+    display: block;
+    height: 160px;
+    margin-top: 40px;
+    border-top: 1.5px dashed var(--fg);
+    background: var(--hatch);
+}
+
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Small parts are one family: tags you can open have a 1px border and a 3px corner, what is on or
+   current is an ink stamp, buttons are sheets. */
+.pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.pill.on {
+    color: var(--surface);
+    background: var(--fg);
+    border-color: var(--fg);
+}
+
+a.pill:not(.on):hover {
+    border-color: var(--fg);
+    color: var(--fg);
+}
+
+.block {
+    max-width: var(--read);
+    margin: 0 0 40px;
+}
+
+.block > h2 {
+    margin: 0 0 12px;
+}
+
+.prose {
+    max-width: var(--read);
+    overflow-wrap: anywhere;
+}
+
+div.prose {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--body);
+}
+
+div.prose > :is(p, ul, ol, blockquote, h2, h3, h4) {
+    max-width: 64ch;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+    line-height: 1.2;
+}
+
+div.prose :is(h1, h2, h3, h4) {
+    color: var(--fg);
+}
+
+.prose h2,
+.prose h3,
+.prose h4,
+.reader-after .block {
+    scroll-margin-top: calc(var(--header) + 16px);
+}
+
+.window .prose h2,
+.window .prose h3,
+.window .prose h4,
+.window .reader-after .block {
+    scroll-margin-top: 16px;
+}
+
+.window .contents {
+    top: 16px;
+}
+
+.prose h1 {
+    font-size: 36px;
+}
+
+.prose h2 {
+    font-size: 30px;
+    margin-top: 56px;
+}
+
+.prose h3 {
+    font-size: 21px;
+    margin-top: 36px;
+}
+
+div.prose h4 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+}
+
+.prose a {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+}
+
+.prose code {
+    background: var(--sunk);
+    border-radius: 5px;
+    padding: 1px 5px;
+}
+
+div.prose :not(pre) > code {
+    font-size: 0.78em;
+    border-radius: 3px;
+}
+
+div.prose :is(ul, ol) {
+    padding-left: 1.4em;
+}
+
+/* A code block is a ruled listing with no fill; a wide one scrolls inside its strip, so the cut at
+   the right edge is the listing going on, not a box cut off. */
+.prose pre {
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+div.prose pre {
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--fg);
+}
+
+.prose pre code {
+    background: none;
+    padding: 0;
+}
+
+div.prose pre code {
+    font-size: 1em;
+}
+
+.prose blockquote {
+    margin: 0 0 0 4px;
+    padding-left: 16px;
+    border-left: 1.5px solid var(--line-strong);
+    color: var(--muted);
+}
+
+.prose hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 48px 0;
+}
+
+.prose table {
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--fg);
+    width: 100%;
+}
+
+.prose th,
+.prose td {
+    overflow-wrap: normal;
+    text-align: left;
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+div.prose thead th {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    border-bottom: var(--rule);
+    vertical-align: bottom;
+}
+
+.prose .box {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.45em;
+    border: 1.5px solid var(--muted);
+    border-radius: 3px;
+    vertical-align: -0.05em;
+}
+
+.prose .box.done {
+    background: var(--fg);
+    border-color: var(--fg);
+}
+
+.prose li:has(> .box) {
+    list-style: none;
+}
+
+.layer-heading::before,
+.layer-item a::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.4em;
+    border-radius: 2px;
+    background: var(--mid);
+    vertical-align: 0.1em;
+}
+
+.layer-heading {
+    color: var(--ink);
+}
+
+.prose [tabindex='-1']:focus {
+    outline: none;
+}
+
+/* A redaction is hatched, like everything else the reader cannot see. */
+.redacted {
+    font-family: var(--mono);
+    font-size: 0.75em;
+    font-style: normal;
+    font-synthesis: none;
+    padding: 1px 3px;
+    background: var(--hatch);
+    color: var(--faint);
+}
+
+/* What changed: a ruled listing with a gutter for the signs. Added lines are lightly inked, removed
+   ones hatched, so the layer colours are not borrowed for plus and minus. */
+details.diff {
+    border-top: var(--rule);
+    border-bottom: 1px solid var(--line);
+}
+
+details.diff summary {
+    cursor: pointer;
+    padding: 12px 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+/* The listing takes the column's full width, so fewer of its lines wrap. */
+.reader-after .block:has(> .diff) {
+    max-width: none;
+}
+
+.diff pre {
+    margin: 0 0 16px;
+    padding: 0;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.6;
+    background: linear-gradient(90deg, transparent 1.75em, var(--line) 0 calc(1.75em + 1px), transparent 0);
+}
+
+.diff .line {
+    display: block;
+    padding: 0 8px 0 2.2em;
+    text-indent: -1.4em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.diff .add {
+    background: rgb(34 32 28 / 0.06);
+}
+
+.diff .del {
+    background: var(--hatch);
+    color: var(--muted);
+}
+
+.diff .gap {
+    color: var(--faint);
+}
+
+/* Sideways: a strip wider than the screen says so, and scrolls */
+.sideways-track {
+    --ground: var(--bg);
+    overflow-x: auto;
+    background:
+        linear-gradient(to right, var(--ground) 40%, transparent) left / 32px 100% no-repeat local,
+        linear-gradient(to left, var(--ground) 40%, transparent) right / 32px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(37, 38, 43, 0.16), transparent) left / 12px 100%
+            no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(37, 38, 43, 0.16), transparent) right / 12px 100%
+            no-repeat scroll;
+}
+
+.sideways pre {
+    overflow: visible;
+    width: max-content;
+    min-width: 100%;
+}
+
+.window .sideways-track {
+    --ground: var(--surface);
+    background-color: var(--surface);
+}
+
+.sideways-hint {
+    margin: 6px 0 0;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--faint);
+}
+
+/* Windows: a long text is a sheet laid over the page, on a small stack of paper. The two sheets
+   under it are the dialog's own ::before and ::after, so a click on them still counts as a click
+   outside. */
+dialog.window[open] {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    color: var(--fg);
+}
+
+dialog.window::backdrop {
+    background: rgb(52 46 36 / 0.32);
+}
+
+dialog.window[open]::before,
+dialog.window[open]::after,
+.window-frame {
+    grid-area: 1 / 1;
+    width: min(1040px, calc(100% - 64px));
+    height: calc(100dvh - 64px);
+    border-radius: 6px;
+}
+
+dialog.window[open]::before,
+dialog.window[open]::after {
+    content: '';
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+}
+
+dialog.window[open]::before {
+    translate: -5px 7px;
+    rotate: -0.8deg;
+}
+
+dialog.window[open]::after {
+    translate: 6px 4px;
+    rotate: 0.55deg;
+    box-shadow: 0 22px 48px -20px rgb(52 46 36 / 0.5);
+}
+
+.window-frame {
+    z-index: 1;
+    background: var(--surface);
+    border: var(--rule);
+    box-shadow: 0 1px 2px rgb(52 46 36 / 0.12);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+}
+
+.window-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* The label fills the strip, so in a change of text its old and new images are the same size. */
+.window-bar .eyebrow {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.window-close {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--line-strong);
+    background: none;
+    color: var(--fg);
+    cursor: pointer;
+    flex: none;
+}
+
+.window-close:hover {
+    border-color: var(--fg);
+}
+
+.window-close kbd {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--faint);
+}
+
+.window-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 32px 56px;
+}
+
+@media (max-width: 720px) {
+    dialog.window[open]::before,
+    dialog.window[open]::after,
+    .window-frame {
+        width: calc(100% - 20px);
+        height: calc(100dvh - 28px);
+    }
+
+    .window-bar {
+        padding-left: 16px;
+    }
+
+    .window-body {
+        padding: 0 16px 48px;
+    }
+
+    .window-close kbd {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The sheet slides up and settles, as paper laid down; the stack under it and the backdrop
+       fade in. Without @starting-style it appears at once. */
+    dialog.window::backdrop {
+        transition: background-color 200ms ease-out;
+    }
+
+    dialog.window[open]::before,
+    dialog.window[open]::after {
+        transition:
+            opacity 200ms ease-out,
+            translate 200ms ease-out 140ms;
+    }
+
+    .window-frame {
+        transition:
+            translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            rotate 320ms cubic-bezier(0.3, 1.35, 0.5, 1),
+            opacity 90ms ease-out;
+    }
+
+    @starting-style {
+        dialog.window[open]::backdrop {
+            background-color: transparent;
+        }
+
+        dialog.window[open]::before,
+        dialog.window[open]::after {
+            opacity: 0;
+        }
+
+        .window-frame {
+            translate: 0 32px;
+            rotate: 0.4deg;
+            opacity: 0;
+        }
+    }
+
+    /* A new text on the open sheet (Window.tsx, .sheet-text): the old words and label leave
+       upwards, a frame or two of clean sheet, then the new ones rise into place. The desk around
+       them (the page's own snapshot) does not move. The images are text on a clear ground, so
+       they blend normally over the sheet. */
+    .window-bar .eyebrow {
+        view-transition-name: sheet-label;
+        view-transition-class: sheet-text;
+    }
+
+    ::view-transition {
+        pointer-events: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+
+    ::view-transition-group(.sheet-text) {
+        animation-duration: 330ms;
+    }
+
+    ::view-transition-old(.sheet-text) {
+        mix-blend-mode: normal;
+        animation: sheet-text-out 110ms ease-out both;
+    }
+
+    ::view-transition-new(.sheet-text) {
+        mix-blend-mode: normal;
+        animation: sheet-text-in 190ms cubic-bezier(0.2, 0.8, 0.2, 1) 140ms both;
+    }
+
+    /* As the new text lands, the sheets underneath settle by a pixel: the old top sheet joined
+       the stack (Window.tsx flips data-turned on each new text). */
+    dialog.window[data-turned]::before {
+        translate: -6px 8px;
+    }
+
+    dialog.window[data-turned]::after {
+        translate: 7px 5px;
+    }
+
+    /* Closing: Window.tsx adds .closing, waits for these transitions, then goes back. */
+    dialog.window.closing {
+        pointer-events: none;
+    }
+
+    dialog.window.closing::backdrop {
+        background-color: transparent;
+        transition-duration: 180ms;
+    }
+
+    dialog.window.closing::before,
+    dialog.window.closing::after {
+        opacity: 0;
+        transition-duration: 180ms;
+    }
+
+    dialog.window.closing .window-frame {
+        translate: 0 20px;
+        opacity: 0;
+        transition:
+            translate 180ms cubic-bezier(0.4, 0, 1, 1),
+            opacity 180ms ease-in;
+    }
+
+    /* A 2px line under the strip that fills as the text is read. */
+    @supports (animation-timeline: scroll()) and (timeline-scope: --a) {
+        .window-frame {
+            timeline-scope: --sheet;
+        }
+
+        .window-body {
+            scroll-timeline: --sheet block;
+        }
+
+        .window-bar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--fg);
+            transform-origin: 0 50%;
+            animation: sheet-read linear both;
+            animation-timeline: --sheet;
+        }
+    }
+}
+
+/* With reduced motion a new text replaces the old one at once. */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+}
+
+@keyframes sheet-text-out {
+    to {
+        opacity: 0;
+        translate: 0 -4px;
+    }
+}
+
+@keyframes sheet-text-in {
+    from {
+        opacity: 0;
+        translate: 0 6px;
+    }
+}
+
+@keyframes sheet-read {
+    from {
+        scale: 0 1;
+    }
+}
+
+/* A version or a proposal, read in full (in a window or on its own page) */
+.reader-head {
+    padding: 32px 0 24px;
+    max-width: var(--read);
+}
+
+.reader-head h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.1;
+    margin: 8px 0 10px;
+}
+
+.reader-head .lede {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--body);
+    margin: 0;
+}
+
+.reader {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.contents {
+    position: sticky;
+    top: calc(var(--header) + 16px);
+    font-size: 14px;
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+}
+
+.contents summary {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 0 8px;
+}
+
+.contents ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--line);
+}
+
+/* The list marks the section in view (Contents.tsx sets aria-current). The marker sits on the
+   list's rule; the margin and padding keep the text where it would be without it. */
+.contents a {
+    display: block;
+    margin-left: -1px;
+    padding: 4px 0 4px 11px;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+    line-height: 1.35;
+}
+
+.contents a:hover {
+    color: var(--fg);
+}
+
+.contents a[aria-current] {
+    color: var(--fg);
+    border-left-color: var(--fg);
+}
+
+.reader-after {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: var(--rule);
+}
+
+.reader-after .block:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+    .reader {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .contents {
+        position: static;
+        max-height: none;
+        border-top: var(--rule);
+        border-bottom: 1px solid var(--line);
+        padding: 6px 0;
+    }
+
+    .contents summary::after {
+        content: ' ▾';
+    }
+
+    .contents[open] summary::after {
+        content: '';
+    }
+}
+
+@media (max-width: 720px) {
+    div.prose {
+        font-size: 18px;
+    }
+}

@@ -1,8 +1,8 @@
 // Ink birds on the home tour. page.tsx loads this module, and with it the birds' stylesheet and
 // scripts. Everything is drawn
 // here, on the server; TourBirds.tsx only measures and moves what is already on the page. Without
-// scripts or with reduced motion the birds are still drawings in their places (notebook-birds.css).
-import '@/app/notebook-birds.css';
+// scripts or with reduced motion the birds are still drawings in their places (birds.css).
+import '@/app/birds.css';
 import type { ReactNode } from 'react';
 import { HERON } from './ink/heron';
 import { KINGFISHER } from './ink/kingfisher';

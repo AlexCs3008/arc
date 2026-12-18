@@ -342,9 +342,12 @@ his word the switch was removed: this is the site now (D-026).
 - [x] Live 2026-12-17: eight pages at 1440 and 390 wide with no console errors, Lighthouse
       100 in all four categories on the five menu pages and /ringostar, on the live address.
 
-Not done, and known: the glass drawing and the old window path are still in the code, unused;
-the notebook rules sit in four `notebook-*.css` files over `globals.css` and are not yet merged
-into it; emphasis in long texts is a slant the browser fakes; only Chrome was used to look;
+Cleared out the same day, not deployed: the glass drawing and the old window path removed, the
+notebook rules merged into the stylesheets (`globals`, `tour`, `reading`, `architecture`,
+`pages`, `birds`; 81 kB to 67 kB) and the `notebook` class dropped. 33 full-page pictures (ten
+pages and an open window, at three widths) are the same pixel for pixel before and after.
+
+Not done, and known: emphasis in long texts is a slant the browser fakes; only Chrome was used to look;
 below 1100 px the role birds are hidden and a phone shows no flights; "Show every name" leaves
 out one name of 28 at 1280 by 720; the not-found page has no bird.
 

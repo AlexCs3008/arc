@@ -1,0 +1,596 @@
+/* The changes, reviewer and evidence pages. */
+
+/* Changes: the overview is a ledger ruled in hairlines, with no frame of its own. */
+.overview {
+    margin: 8px 0 72px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: 9rem repeat(var(--dates), minmax(7.5rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border-top: var(--rule);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.overview-grid > span,
+.overview-cell,
+.overview-name {
+    background: var(--bg);
+    padding: 14px 16px;
+}
+
+/* Each cell knows its date (--d) and its lane (--l), both counted from 0: dates run across. */
+.overview-date {
+    grid-area: 1 / calc(var(--d) + 2);
+}
+
+.overview-name {
+    grid-area: calc(var(--l) + 2) / 1;
+}
+
+.overview-cell {
+    grid-area: calc(var(--l) + 2) / calc(var(--d) + 2);
+}
+
+/* The ledger's first column starts on the page's edge. */
+@media (min-width: 721px) {
+    :is(.overview-name, .overview-grid > span:first-child) {
+        padding-left: 0;
+    }
+}
+
+/* On a phone the dates run down the page and the lanes sit side by side. */
+@media (max-width: 720px) {
+    .overview-grid {
+        grid-template-columns: 6rem repeat(2, minmax(0, 1fr));
+    }
+
+    .overview-date {
+        grid-area: calc(var(--d) + 2) / 1;
+    }
+
+    .overview-name {
+        grid-area: 1 / calc(var(--l) + 2);
+    }
+
+    .overview-cell {
+        grid-area: calc(var(--d) + 2) / calc(var(--l) + 2);
+    }
+
+    .overview-grid > span,
+    .overview-cell,
+    .overview-name {
+        padding: 9px 8px;
+    }
+
+    :is(.overview-date, .overview-grid > span:first-child) {
+        padding-left: 0;
+    }
+
+    .overview-gap {
+        display: block;
+    }
+
+    /* A table's first column wraps, so that the numbers beside it are in view. */
+    table.data th,
+    table.data td {
+        padding: 10px 8px;
+    }
+
+    table.data th:first-child {
+        white-space: normal;
+        min-width: 7.5em;
+        max-width: 10.5em;
+    }
+}
+
+.overview-date {
+    font:
+        12px var(--mono),
+        ui-monospace,
+        monospace;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+}
+
+.overview-gap {
+    color: var(--faint);
+}
+
+.overview-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.overview-name span {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--faint);
+}
+
+.overview-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-content: center;
+}
+
+/* A version is an ink stamp; a proposal a quiet mono tag. */
+.mark {
+    font:
+        12px var(--mono),
+        ui-monospace,
+        monospace;
+    text-decoration: none;
+    border-radius: 3px;
+    padding: 2px 7px;
+    border: 1px solid transparent;
+}
+
+.mark.version {
+    background: var(--fg);
+    color: var(--surface);
+    font-weight: 500;
+    border-color: var(--fg);
+}
+
+.mark.proposal {
+    color: var(--muted);
+    border-color: var(--line-strong);
+}
+
+.mark:hover {
+    border-color: var(--fg);
+    color: var(--fg);
+}
+
+.mark.version:hover {
+    color: var(--surface);
+}
+
+.page-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.changes-section {
+    margin-bottom: 64px;
+}
+
+.changes-section > h2 {
+    font-size: 30px;
+    margin: 0 0 16px;
+}
+
+/* Every version: a sheet, each as tall as its own text, so a short one leaves no blank paper.
+   Only ARC's own versions carry the band of its six layers; grey would mean nothing here. */
+.rail {
+    list-style: none;
+    margin: 0;
+    padding: 2px 8px 12px 2px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: max-content;
+    min-width: 100%;
+}
+
+.rail-card {
+    flex: 0 0 250px;
+    background: var(--surface);
+    border: var(--rule);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 var(--line-strong);
+    padding: 18px 18px 16px;
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 80px;
+}
+
+.rail-card.arc::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--l0) 0 16.6%,
+        var(--l1) 0 33.3%,
+        var(--l2) 0 50%,
+        var(--l3) 0 66.6%,
+        var(--l4) 0 83.3%,
+        var(--l5) 0
+    );
+}
+
+.rail-version {
+    font-family: var(--serif);
+    font-size: 40px;
+    line-height: 1;
+    margin: 6px 0 6px;
+}
+
+.rail-card h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+}
+
+.rail-from {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 10px;
+}
+
+.rail-links {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Every proposal: a ruled entry, its three lines a list ruled in hairlines. */
+.proposal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 40px;
+    max-width: 880px;
+}
+
+.proposal-card {
+    border-top: var(--rule);
+    padding: 12px 0 0;
+    scroll-margin-top: 80px;
+}
+
+.proposal-card:target {
+    border-top-width: 4px;
+}
+
+.proposal-card h3 {
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 6px 0 12px;
+}
+
+.proposal-card dl {
+    margin: 0 0 12px;
+    display: grid;
+    border-bottom: 1px solid var(--line);
+}
+
+.proposal-card dl > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+}
+
+.proposal-card dt {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--faint);
+    padding-top: 5px;
+}
+
+.proposal-card dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--body);
+}
+
+.proposal-card .more {
+    font-size: 15px;
+}
+
+@media (max-width: 720px) {
+    .overview-gap {
+        font-size: 11px;
+    }
+
+    .mark {
+        font-size: 11.5px;
+        padding: 2px 5px;
+    }
+
+    .proposal-card dl > div {
+        gap: 2px;
+    }
+
+    .proposal-card dd {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 600px) {
+    .proposal-card dl > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reviewer and evidence: reading text in the serif. */
+:is(.split p:not(.muted), .two-lists li, .wide-block > .prose) {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--body);
+}
+
+/* Reviewer */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 48px;
+    align-items: center;
+    margin: 0 0 48px;
+}
+
+.split::after {
+    content: 'FIG. 1 · A session, its summary, its scorecard';
+    grid-column: 2;
+}
+
+.split h2 {
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.split p {
+    color: var(--muted);
+}
+
+.split p.muted {
+    font-size: 14px;
+}
+
+.score-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.score-list dt {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.score-list dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--body);
+}
+
+@media (max-width: 760px) {
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .split::after {
+        grid-column: auto;
+        margin-top: -6px;
+    }
+
+    :is(.split p:not(.muted), .two-lists li, .wide-block > .prose) {
+        font-size: 18px;
+    }
+
+    .score-list dd {
+        font-size: 17px;
+    }
+}
+
+/* Evidence */
+.two-lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+    margin: 0 0 40px;
+}
+
+/* What it cannot see, and its limits: hatched and dashed, so colour stays for layers. */
+.two-lists > div:last-child {
+    border-top-style: dashed;
+    background: var(--hatch);
+    padding: 14px 16px 6px;
+}
+
+.two-lists h2 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.two-lists ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+}
+
+.two-lists li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+
+.two-lists li:first-child {
+    border-top: 0;
+    padding-top: 2px;
+}
+
+.prose.callout {
+    border-left: 1.5px dashed var(--fg);
+    background: var(--hatch);
+    padding: 10px 16px;
+}
+
+/* The wall of conversations is an index: a grid of quiet mono tags, dashed before ARC. */
+.session-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 6px;
+}
+
+.session-chip {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--line-strong);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--faint);
+}
+
+.session-chip code {
+    font-size: 12.5px;
+    color: var(--fg);
+}
+
+.session-chip.before {
+    border-style: dashed;
+}
+
+.session-chip:hover {
+    border-color: var(--fg);
+}
+
+@media (max-width: 760px) {
+    .two-lists {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Numbers set large and even. */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 32px;
+    margin: 8px 0 80px;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tile-value {
+    font-family: var(--serif);
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.tile-label {
+    font-weight: 500;
+}
+
+.tile-note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.wide-block {
+    max-width: none;
+    margin-bottom: 72px;
+}
+
+.wide-block > h2 {
+    font-size: 30px;
+    margin-bottom: 14px;
+}
+
+.wide-block > .prose {
+    margin-bottom: 20px;
+}
+
+/* Tables ruled, their heads in mono caps. */
+table.data {
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+}
+
+table.data th,
+table.data td {
+    text-align: right;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+table.data th:first-child {
+    text-align: left;
+    font-weight: 500;
+}
+
+table.data thead th {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: normal;
+    vertical-align: bottom;
+    color: var(--faint);
+    border-bottom: var(--rule);
+}
+
+table.data :is(th, td):first-child {
+    padding-left: 0;
+}
+
+table.data :is(th, td):last-child {
+    padding-right: 0;
+}
+
+table.data .n {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--faint);
+    font-weight: 400;
+}
+
+table.data.kv {
+    width: 100%;
+    max-width: 520px;
+    border-top: var(--rule);
+}
+
+table.data.kv th,
+table.data.kv td {
+    white-space: normal;
+}
+
+@media (max-width: 860px) {
+    .tiles {
+        grid-template-columns: 1fr 1fr;
+    }
+}

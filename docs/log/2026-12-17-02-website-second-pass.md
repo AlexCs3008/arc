@@ -50,4 +50,7 @@
     (headless Chrome with software rendering was used); the agents' own counts and browser
     support dates.
   - Deployed to production (commit 7faa51c); the live pages were loaded and measured as above.
-- **Next:** the founder looks at the live site; then clearing out the old look, or W9.5.
+  - After the deploy, on "go ahead", read as the cleanup that was owed: the glass drawing, the
+    old window path and the overridden rules removed, by three agents; 33 full-page pictures
+    the same pixel for pixel before and after on a production build. Committed, not deployed.
+- **Next:** the founder looks at the live site; a deploy of the cleanup on his word; W9.5.

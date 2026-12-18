@@ -1,6 +1,6 @@
-// What every ink bird of the notebook preview is drawn with: its strokes, the frame that hangs it by
+// What every ink bird is drawn with: its strokes, the frame that hangs it by
 // its feet, the pencil line it stands on, and the masks that paint it on stroke by stroke. Server
-// only; the timing and the motion are in notebook-birds.css.
+// only; the timing and the motion are in birds.css.
 import type { CSSProperties } from 'react';
 import type { Drawing, Stroke } from './ink/types';
 

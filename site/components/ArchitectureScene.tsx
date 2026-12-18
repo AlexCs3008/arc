@@ -16,19 +16,14 @@ export interface SceneState {
     focus: Set<string> | null;
     apart: boolean;
     still: boolean;
-    // Ink look only: every file's name at once, not only the ones that matter now.
-    every?: boolean;
-    // Ink look only: the links of the ritual being played, drawn as a faint hint.
-    route?: Set<string>;
+    // Every file's name at once, not only the ones that matter now.
+    every: boolean;
+    // The links of the ritual being played, drawn as a faint hint.
+    route: Set<string>;
 }
 
-const INK = new THREE.Color('#25262b');
-const GREY = new THREE.Color('#8a857a');
-const ACTOR = '#5d5e66';
 const GAP = { apart: 1.3, stacked: 0.3 };
 const SEGMENTS = 32;
-
-const colourOf = (layer: number | null) => new THREE.Color(layer === null ? ACTOR : LAYER_HEX[layer].mid);
 
 function curve(a: Vec3, b: Vec3): THREE.QuadraticBezierCurve3 {
     const va = new THREE.Vector3(...a);
@@ -38,12 +33,13 @@ function curve(a: Vec3, b: Vec3): THREE.QuadraticBezierCurve3 {
     return new THREE.QuadraticBezierCurve3(va, mid, vb);
 }
 
-// The lab notebook look (notebook-preview.css) draws the same scene in ink on paper: unlit fills,
-// pen strokes of a fixed width on screen, and an orthographic camera, so it reads as a drawing.
+// The scene is drawn in ink on paper: unlit fills, pen strokes of a fixed width on screen, and an
+// orthographic camera, so it reads as a drawing.
 const PEN = new THREE.Color('#22201c');
 const SHEET = new THREE.Color('#fbf8f1');
-const NOTE_ACTOR = new THREE.Color('#615c52');
-const NOTE_PLATE = 0.14;
+const ACTOR = new THREE.Color('#615c52');
+// How thick a plate is drawn.
+const THICK = 0.14;
 // Room kept around the drawing, in CSS pixels: above it for the actors' names, at the side for air.
 const ROOM = { top: 46, bottom: 22, side: 22 };
 // How far the drawing turns: within 50 degrees either side of where it starts, and never so low
@@ -131,32 +127,29 @@ function trace(geometry: LineSegmentsGeometry, points: THREE.Vector3[]) {
     along.data.needsUpdate = true;
 }
 
-// ARC's layers, files and agents in plain three.js (D-017): matte plates in the layer colours, and
-// one HTML layer of labels placed by projecting each node every frame.
+// ARC's layers, files and agents in plain three.js (D-017), drawn in ink: plates in the layer
+// colours, and one HTML layer of names placed every frame where they do not overlap.
 export default function ArchitectureScene({
     arch,
     state,
     onSelect,
     narrow,
-    ink,
 }: {
     arch: Architecture;
     state: SceneState;
     onSelect: (id: string) => void;
     narrow: boolean;
-    // The lab notebook look: drawn in ink, with names shown only when they matter.
-    ink: boolean;
 }) {
     const host = useRef<HTMLDivElement>(null);
     const labels = useRef(new Map<string, HTMLElement>());
     const leaders = useRef(new Map<number, SVGLineElement>());
-    // Ink on a phone: the layer names stand in a key under the drawing, not in a column beside it.
+    // On a phone the layer names stand in a key under the drawing, not in a column beside it.
     const legend = useRef<HTMLDivElement>(null);
-    // Ink: the leaders that join a name placed further out to its node.
+    // The leaders that join a name placed further out to its node.
     const ties = useRef(new Map<string, SVGLineElement>());
     const current = useRef(state);
     const select = useRef(onSelect);
-    // Ink only: a layer picked from the layer names, and whether the view has been turned.
+    // A layer picked from the layer names, and whether the view has been turned.
     const [picked, setPicked] = useState<number | null>(null);
     const [moved, setMoved] = useState(false);
     const pick = useRef(picked);
@@ -181,49 +174,40 @@ export default function ArchitectureScene({
         renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
         el.prepend(renderer.domElement);
 
+        // Unlit: every fill is a flat colour, so the scene needs no lights.
         const scene = new THREE.Scene();
-        scene.add(new THREE.AmbientLight(0xffffff, 1.7));
-        const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-        sun.position.set(4, 8, 6);
-        scene.add(sun);
 
+        // The camera's frame is shifted to fit the paper (fit, below), so it turns about the stack.
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+        // On a phone the camera stands further out along the same line, which looks at the stack
+        // a little more from above (the target is not at the origin).
         const k = narrow ? 1.45 : 1;
-        const camera = ink
-            ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200)
-            : new THREE.PerspectiveCamera(38, 1, 0.1, 200);
-        // On a phone the plate labels sit left of the plates; the view moves left to make room.
-        // In ink the camera's frame is shifted instead (fit, below), so it still turns about the stack.
-        const dx = narrow && !ink ? -2.3 : 0;
-        camera.position.set(6.5 * k + dx, 5.5 * k, 14.5 * k);
+        camera.position.set(6.5 * k, 5.5 * k, 14.5 * k);
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.target.set(dx, 0.5, 0);
+        controls.target.set(0, 0.5, 0);
         controls.enablePan = false;
-        controls.minDistance = 6;
-        controls.maxDistance = 40;
         controls.enableDamping = !current.current.still;
-        if (ink) {
-            // An orthographic camera zooms instead of moving closer. The turn is kept within TURN,
-            // so the plates stay a drawing of plates.
-            controls.minZoom = 0.6;
-            controls.maxZoom = 2.6;
-            const home = Math.atan2(6.5, 14.5);
-            controls.minAzimuthAngle = home - TURN.azimuth;
-            controls.maxAzimuthAngle = home + TURN.azimuth;
-            controls.minPolarAngle = TURN.minPolar;
-            controls.maxPolarAngle = TURN.maxPolar;
-            controls.saveState();
-            const away = () =>
-                camera.position.distanceToSquared(controls.position0) > 1e-4 ||
-                Math.abs(camera.zoom - controls.zoom0) > 1e-3;
-            controls.addEventListener('change', () => setMoved(away()));
-            resetView.current = () => {
-                // Spend any motion still damping out first, so the reset holds.
-                controls.enableDamping = false;
-                controls.update();
-                controls.reset();
-                controls.enableDamping = !current.current.still;
-            };
-        }
+        // An orthographic camera zooms instead of moving closer. The turn is kept within TURN, so
+        // the plates stay a drawing of plates.
+        controls.minZoom = 0.6;
+        controls.maxZoom = 2.6;
+        const home = Math.atan2(6.5, 14.5);
+        controls.minAzimuthAngle = home - TURN.azimuth;
+        controls.maxAzimuthAngle = home + TURN.azimuth;
+        controls.minPolarAngle = TURN.minPolar;
+        controls.maxPolarAngle = TURN.maxPolar;
+        controls.saveState();
+        const away = () =>
+            camera.position.distanceToSquared(controls.position0) > 1e-4 ||
+            Math.abs(camera.zoom - controls.zoom0) > 1e-3;
+        controls.addEventListener('change', () => setMoved(away()));
+        resetView.current = () => {
+            // Spend any motion still damping out first, so the reset holds.
+            controls.enableDamping = false;
+            controls.update();
+            controls.reset();
+            controls.enableDamping = !current.current.still;
+        };
 
         let gap = current.current.apart ? GAP.apart : GAP.stacked;
         let positions = layout(arch, gap);
@@ -236,53 +220,33 @@ export default function ArchitectureScene({
             return m;
         };
 
-        const plateGeometry = new THREE.BoxGeometry(PLATE.width, ink ? NOTE_PLATE : 0.05, PLATE.depth);
+        const plateGeometry = new THREE.BoxGeometry(PLATE.width, THICK, PLATE.depth);
         const plates = arch.layers.map((l) => {
             const group = new THREE.Group();
             const colour = new THREE.Color(LAYER_HEX[l.layer].mid);
-            if (ink) {
-                // Like the drawn stack: a pale top, full-colour edges, an ink outline. Colours per
-                // vertex keep the fill one draw call (BoxGeometry builds its faces as +x, -x, +y, ...,
-                // four vertices each, so 8 to 11 are the top); it sits a hair behind its outline so
-                // the outline always wins.
-                const fill = plateGeometry.clone();
-                const top = mix(colour, SHEET, 0.3);
-                const count = fill.getAttribute('position').count;
-                const colours = new Float32Array(count * 3);
-                for (let i = 0; i < count; i++) (i >= 8 && i < 12 ? top : colour).toArray(colours, i * 3);
-                fill.setAttribute('color', new THREE.BufferAttribute(colours, 3));
-                const sheet = new THREE.Mesh(
-                    fill,
-                    new THREE.MeshBasicMaterial({
-                        vertexColors: true,
-                        polygonOffset: true,
-                        polygonOffsetFactor: 1,
-                        polygonOffsetUnits: 1,
-                    }),
-                );
-                const edge = pen(1.4);
-                group.add(sheet, new LineSegments2(strokes(plateGeometry, l.layer + 1), edge));
-                scene.add(group);
-                return { layer: l.layer, group, sheet, edge };
-            } else {
-                group.add(
-                    new THREE.Mesh(
-                        plateGeometry,
-                        new THREE.MeshLambertMaterial({
-                            color: colour,
-                            transparent: true,
-                            opacity: 0.28,
-                            depthWrite: false,
-                        }),
-                    ),
-                    new THREE.LineSegments(
-                        new THREE.EdgesGeometry(plateGeometry),
-                        new THREE.LineBasicMaterial({ color: colour }),
-                    ),
-                );
-            }
+            // Like the drawn stack: a pale top, full-colour edges, an ink outline. Colours per vertex
+            // keep the fill one draw call (BoxGeometry builds its faces as +x, -x, +y, ..., four
+            // vertices each, so 8 to 11 are the top); it sits a hair behind its outline so the
+            // outline always wins.
+            const fill = plateGeometry.clone();
+            const top = mix(colour, SHEET, 0.3);
+            const count = fill.getAttribute('position').count;
+            const colours = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) (i >= 8 && i < 12 ? top : colour).toArray(colours, i * 3);
+            fill.setAttribute('color', new THREE.BufferAttribute(colours, 3));
+            const sheet = new THREE.Mesh(
+                fill,
+                new THREE.MeshBasicMaterial({
+                    vertexColors: true,
+                    polygonOffset: true,
+                    polygonOffsetFactor: 1,
+                    polygonOffsetUnits: 1,
+                }),
+            );
+            const edge = pen(1.4);
+            group.add(sheet, new LineSegments2(strokes(plateGeometry, l.layer + 1), edge));
             scene.add(group);
-            return { layer: l.layer, group, sheet: null, edge: null };
+            return { layer: l.layer, group, sheet, edge };
         });
 
         const shapes: Record<string, THREE.BufferGeometry> = {
@@ -292,74 +256,50 @@ export default function ArchitectureScene({
             command: new THREE.OctahedronGeometry(0.18),
         };
         const outlines: Record<string, LineSegmentsGeometry> = {};
-        if (ink) for (const kind of ['file', 'folder', 'command']) outlines[kind] = strokes(shapes[kind]);
+        for (const kind of ['file', 'folder', 'command']) outlines[kind] = strokes(shapes[kind]);
         const nodes = arch.nodes.map((n) => {
-            if (ink) {
-                // Paper shapes with an ink outline; a person is a circle, outlined by a slightly
-                // larger ink sphere seen from behind. Drawn after the lines (renderOrder 2), so the
-                // dashes of a line hidden by a plate never run across a node.
-                const kind = shapes[n.kind] ? n.kind : 'file';
-                const base = n.layer === null ? mix(NOTE_ACTOR, SHEET, 0.8) : SHEET.clone();
-                const material = new THREE.MeshBasicMaterial({
-                    color: base,
-                    transparent: true,
-                    polygonOffset: true,
-                    polygonOffsetFactor: 1,
-                    polygonOffsetUnits: 1,
-                });
-                const mesh = new THREE.Mesh(shapes[kind], material);
-                mesh.userData.id = n.id;
-                let outline: THREE.Color;
-                let edge: THREE.Object3D;
-                if (kind === 'actor') {
-                    const ring = new THREE.MeshBasicMaterial({
-                        color: PEN,
-                        side: THREE.BackSide,
-                        transparent: true,
-                    });
-                    edge = new THREE.Mesh(shapes.actor, ring);
-                    edge.scale.setScalar(1.2);
-                    outline = ring.color;
-                } else {
-                    const line = pen(1.2, { transparent: true });
-                    edge = new LineSegments2(outlines[kind], line);
-                    outline = line.color;
-                }
-                mesh.renderOrder = edge.renderOrder = 2;
-                mesh.add(edge);
-                scene.add(mesh);
-                // Faded, a node sinks into its plate: paler than the plate, in diluted ink.
-                const under = n.layer === null ? SHEET : mix(colourOf(n.layer), SHEET, 0.3);
-                const faded = { fill: mix(under, SHEET, 0.45), line: mix(under, PEN, 0.3) };
-                return { node: n, mesh, material, base, faded, outline };
-            }
-            const material = new THREE.MeshLambertMaterial({ color: colourOf(n.layer), transparent: true });
-            const mesh = new THREE.Mesh(shapes[n.kind] ?? shapes.file, material);
+            // Paper shapes with an ink outline; a person is a circle, outlined by a slightly larger
+            // ink sphere seen from behind. Drawn after the lines (renderOrder 2), so the dashes of a
+            // line hidden by a plate never run across a node.
+            const kind = shapes[n.kind] ? n.kind : 'file';
+            const base = n.layer === null ? mix(ACTOR, SHEET, 0.8) : SHEET.clone();
+            const material = new THREE.MeshBasicMaterial({
+                color: base,
+                transparent: true,
+                polygonOffset: true,
+                polygonOffsetFactor: 1,
+                polygonOffsetUnits: 1,
+            });
+            const mesh = new THREE.Mesh(shapes[kind], material);
             mesh.userData.id = n.id;
+            let outline: THREE.Color;
+            let edge: THREE.Object3D;
+            if (kind === 'actor') {
+                const ring = new THREE.MeshBasicMaterial({
+                    color: PEN,
+                    side: THREE.BackSide,
+                    transparent: true,
+                });
+                edge = new THREE.Mesh(shapes.actor, ring);
+                edge.scale.setScalar(1.2);
+                outline = ring.color;
+            } else {
+                const line = pen(1.2, { transparent: true });
+                edge = new LineSegments2(outlines[kind], line);
+                outline = line.color;
+            }
+            mesh.renderOrder = edge.renderOrder = 2;
+            mesh.add(edge);
             scene.add(mesh);
-            return { node: n, mesh, material, base: colourOf(n.layer), faded: null, outline: null };
+            // Faded, a node sinks into its plate: paler than the plate, in diluted ink.
+            const under = n.layer === null ? SHEET : mix(new THREE.Color(LAYER_HEX[n.layer].mid), SHEET, 0.3);
+            const faded = { fill: mix(under, SHEET, 0.45), line: mix(under, PEN, 0.3) };
+            return { node: n, mesh, material, base, faded, outline };
         });
 
-        const links = ink
-            ? []
-            : arch.links.map((l) => {
-                  const geometry = new THREE.BufferGeometry();
-                  geometry.setAttribute(
-                      'position',
-                      new THREE.BufferAttribute(new Float32Array((SEGMENTS + 1) * 3), 3),
-                  );
-                  const material = new THREE.LineBasicMaterial({
-                      color: GREY,
-                      transparent: true,
-                      depthWrite: false,
-                  });
-                  const line = new THREE.Line(geometry, material);
-                  scene.add(line);
-                  return { link: l, line, geometry, material };
-              });
-        // In ink, a link is a pen stroke whose width and strength say how much it matters now.
-        // Where a plate hides it, its twin carries on dashed, as hidden lines are drawn. Both come
-        // after the plates and before the nodes (renderOrder 1).
+        // A link is a pen stroke whose width and strength say how much it matters now. Where a
+        // plate hides it, its twin carries on dashed, as hidden lines are drawn. Both come after the
+        // plates and before the nodes (renderOrder 1).
         const strokesOf = (n: number, linewidth: number, extra: LineMaterialParameters = {}) => {
             const geometry = new LineSegmentsGeometry().setPositions(new Float32Array(n * 6));
             const line = new LineSegments2(
@@ -390,63 +330,34 @@ export default function ArchitectureScene({
             scene.add(twin);
             return twin;
         };
-        const inkLinks = ink
-            ? arch.links.map((l) => {
-                  const line = strokesOf(SEGMENTS, 1);
-                  return { link: l, line, hidden: hiddenOf(line) };
-              })
-            : [];
+        const links = arch.links.map((l) => {
+            const line = strokesOf(SEGMENTS, 1);
+            return { link: l, line, hidden: hiddenOf(line) };
+        });
         const placeLinks = () => {
-            for (const { link, geometry } of links) {
-                const a = positions[link.from];
-                const b = positions[link.to];
-                if (!a || !b) continue;
-                const attr = geometry.getAttribute('position') as THREE.BufferAttribute;
-                curve(a, b)
-                    .getPoints(SEGMENTS)
-                    .forEach((p, i) => attr.setXYZ(i, p.x, p.y, p.z));
-                attr.needsUpdate = true;
-                geometry.computeBoundingSphere();
-            }
-            for (const { link, line } of inkLinks) {
+            for (const { link, line } of links) {
                 const a = positions[link.from];
                 const b = positions[link.to];
                 if (a && b) trace(line.geometry, curve(a, b).getPoints(SEGMENTS));
             }
         };
 
-        const tubeMaterial = new THREE.MeshBasicMaterial({ color: INK });
-        let tube: THREE.Mesh | null = null;
-        let tubeFor = '';
-        const particleGeometry = new THREE.SphereGeometry(0.06, 12, 8);
-        const particleMaterial = new THREE.MeshBasicMaterial({ color: INK });
-        const particles = (ink ? [] : [0, 1, 2, 3]).map(() => {
-            const m = new THREE.Mesh(particleGeometry, particleMaterial);
-            scene.add(m);
-            return m;
-        });
-        // In ink, the active link is a firm stroke with an arrowhead, and what moves along it is
-        // a few short dashes of heavier ink.
+        // The active link is a firm stroke with an arrowhead, and what moves along it is a few
+        // short dashes of heavier ink.
         const DASHES = 4;
-        let pointer: {
-            stroke: LineSegments2;
-            hidden: LineSegments2;
-            dashes: LineSegments2;
-            head: THREE.Mesh;
-        } | null = null;
-        if (ink) {
-            const stroke = strokesOf(SEGMENTS, 2.4);
-            // The moving ink shows even under a plate, so the eye can follow it through the layers.
-            const dashes = strokesOf(DASHES, 5, { depthTest: false });
-            const head = new THREE.Mesh(
-                new THREE.ConeGeometry(0.075, 0.24, 16),
-                new THREE.MeshBasicMaterial({ color: PEN, transparent: true }),
-            );
-            head.renderOrder = 2;
-            scene.add(head);
-            pointer = { stroke, hidden: hiddenOf(stroke), dashes, head };
-            pointer.hidden.material.opacity = 0.6;
-        }
+        const stroke = strokesOf(SEGMENTS, 2.4);
+        // The moving ink shows even under a plate, so the eye can follow it through the layers.
+        const dashes = strokesOf(DASHES, 5, { depthTest: false });
+        const head = new THREE.Mesh(
+            new THREE.ConeGeometry(0.075, 0.24, 16),
+            new THREE.MeshBasicMaterial({ color: PEN, transparent: true }),
+        );
+        head.renderOrder = 2;
+        scene.add(head);
+        const pointer = { stroke, hidden: hiddenOf(stroke), dashes, head };
+        pointer.hidden.material.opacity = 0.6;
+        // Which link the pointer was last traced along.
+        let tracedFor = '';
         const dash = new THREE.Vector3();
         const up = new THREE.Vector3(0, 1, 0);
 
@@ -456,44 +367,42 @@ export default function ArchitectureScene({
         let width = 0;
         let height = 0;
 
-        // In ink, the frame is fitted to the drawing as it first stands, layers apart: the plates'
-        // corners and the actors, seen from the starting view, measured once in view space.
+        // The frame is fitted to the drawing as it first stands, layers apart: the plates' corners
+        // and the actors, seen from the starting view, measured once in view space.
         const span = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-        if (ink) {
-            const probe = new THREE.OrthographicCamera();
-            probe.position.copy(camera.position);
-            probe.lookAt(controls.target);
-            probe.updateMatrixWorld();
-            const spread = layout(arch, GAP.apart);
-            const points: THREE.Vector3[] = [];
-            for (const l of arch.layers) {
-                const y = plateHeight(arch, l.layer, GAP.apart);
-                for (const sx of [-1, 1])
-                    for (const sy of [-1, 1])
-                        for (const sz of [-1, 1])
-                            points.push(
-                                new THREE.Vector3(
-                                    (sx * PLATE.width) / 2,
-                                    y + (sy * NOTE_PLATE) / 2,
-                                    (sz * PLATE.depth) / 2,
-                                ),
-                            );
-            }
-            for (const n of arch.nodes) {
-                const p = spread[n.id];
-                if (n.layer === null && p) points.push(new THREE.Vector3(...p));
-            }
-            for (const p of points) {
-                p.applyMatrix4(probe.matrixWorldInverse);
-                span.x0 = Math.min(span.x0, p.x);
-                span.x1 = Math.max(span.x1, p.x);
-                span.y0 = Math.min(span.y0, p.y);
-                span.y1 = Math.max(span.y1, p.y);
-            }
+        const probe = new THREE.OrthographicCamera();
+        probe.position.copy(camera.position);
+        probe.lookAt(controls.target);
+        probe.updateMatrixWorld();
+        const spread = layout(arch, GAP.apart);
+        const points: THREE.Vector3[] = [];
+        for (const l of arch.layers) {
+            const y = plateHeight(arch, l.layer, GAP.apart);
+            for (const sx of [-1, 1])
+                for (const sy of [-1, 1])
+                    for (const sz of [-1, 1])
+                        points.push(
+                            new THREE.Vector3(
+                                (sx * PLATE.width) / 2,
+                                y + (sy * THICK) / 2,
+                                (sz * PLATE.depth) / 2,
+                            ),
+                        );
+        }
+        for (const n of arch.nodes) {
+            const p = spread[n.id];
+            if (n.layer === null && p) points.push(new THREE.Vector3(...p));
+        }
+        for (const p of points) {
+            p.applyMatrix4(probe.matrixWorldInverse);
+            span.x0 = Math.min(span.x0, p.x);
+            span.x1 = Math.max(span.x1, p.x);
+            span.y0 = Math.min(span.y0, p.y);
+            span.y1 = Math.max(span.y1, p.y);
         }
         // The layer names stand in a column at the left, or on a phone in a key along the bottom;
         // the drawing keeps clear of either.
-        const key = ink && narrow;
+        const key = narrow;
         let gutter = 0;
         let floor = 0;
         const sizes = new Map<string, { w: number; h: number }>();
@@ -505,7 +414,7 @@ export default function ArchitectureScene({
             }
             return size;
         };
-        const fit = (frame: THREE.OrthographicCamera) => {
+        const fit = () => {
             sizes.clear();
             floor = key ? (legend.current?.offsetHeight ?? 0) : 0;
             el.style.setProperty('--key', `${floor}px`);
@@ -529,36 +438,23 @@ export default function ArchitectureScene({
             // Place the middle of the drawing in the middle of the free paper.
             const x = left + (width - left - side) / 2;
             const y = ROOM.top + (height - ROOM.top - bottom) / 2;
-            frame.left = (span.x0 + span.x1) / 2 - x / scale;
-            frame.right = frame.left + width / scale;
-            frame.top = (span.y0 + span.y1) / 2 + y / scale;
-            frame.bottom = frame.top - height / scale;
+            camera.left = (span.x0 + span.x1) / 2 - x / scale;
+            camera.right = camera.left + width / scale;
+            camera.top = (span.y0 + span.y1) / 2 + y / scale;
+            camera.bottom = camera.top - height / scale;
         };
 
         const resize = () => {
             width = el.clientWidth;
             height = el.clientHeight;
             renderer.setSize(width, height);
-            const aspect = width / Math.max(1, height);
-            if (camera instanceof THREE.PerspectiveCamera) {
-                camera.aspect = aspect;
-            } else {
-                fit(camera);
-            }
+            fit();
             camera.updateProjectionMatrix();
             for (const m of pens) m.resolution.set(width, height);
         };
         const observer = new ResizeObserver(resize);
         observer.observe(el);
         resize();
-
-        const project = (p: THREE.Vector3, label: HTMLElement | undefined, anchor = '-50%') => {
-            if (!label) return;
-            v.copy(p).project(camera);
-            const hidden = v.z > 1;
-            label.style.transform = `translate(${anchor}, -50%) translate(${((v.x + 1) / 2) * width}px, ${((1 - v.y) / 2) * height}px)`;
-            label.style.visibility = hidden ? 'hidden' : '';
-        };
 
         const raycaster = new THREE.Raycaster();
         let down = { x: 0, y: 0 };
@@ -573,7 +469,7 @@ export default function ArchitectureScene({
                 ),
                 camera,
             );
-            // Not recursive: an ink outline is a child of its node and must not catch the click.
+            // Not recursive: a node's outline is its child and must not catch the click.
             const hit = raycaster.intersectObjects(
                 nodes.map((n) => n.mesh),
                 false,
@@ -583,8 +479,8 @@ export default function ArchitectureScene({
         renderer.domElement.addEventListener('pointerdown', onDown);
         renderer.domElement.addEventListener('pointerup', onUp);
 
-        // Ink: what the pointer is over in the drawing, found once a frame, never while dragging.
-        const sheets = plates.flatMap((p) => (p.sheet ? [p.sheet] : []));
+        // What the pointer is over in the drawing, found once a frame, never while dragging.
+        const sheets = plates.map((p) => p.sheet);
         const marks = nodes.map((n) => n.mesh);
         const sight = new THREE.Raycaster();
         const ndc = new THREE.Vector2();
@@ -608,12 +504,10 @@ export default function ArchitectureScene({
             hover.node = null;
             hover.layer = null;
         };
-        if (ink) {
-            renderer.domElement.addEventListener('pointermove', onMove);
-            renderer.domElement.addEventListener('pointerleave', onLeave);
-            // Names are measured for the fit; measure again once the fonts have loaded.
-            document.fonts?.ready.then(() => live && resize());
-        }
+        renderer.domElement.addEventListener('pointermove', onMove);
+        renderer.domElement.addEventListener('pointerleave', onLeave);
+        // Names are measured for the fit; measure again once the fonts have loaded.
+        document.fonts?.ready.then(() => live && resize());
         const sense = () => {
             if (!hover.at) return;
             sight.setFromCamera(hover.at, camera);
@@ -645,19 +539,19 @@ export default function ArchitectureScene({
             return out;
         };
 
-        // Ink: the layer names in their column, each led to its plate; then the names of the nodes
-        // that matter now, placed so that no two overlap.
-        // Every name is measured again when the size of the names changes with "Show every name".
-        let every: boolean | undefined;
+        // The layer names in their column, each led to its plate; then the names of the nodes that
+        // matter now, placed so that no two overlap. Every name is measured again when the size of
+        // the names changes with "Show every name".
+        let every: boolean | null = null;
         const drawNames = (s: SceneState, shownLayers: Set<number>) => {
             if (s.every !== every) {
                 every = s.every;
-                el.toggleAttribute('data-every', Boolean(every));
+                el.toggleAttribute('data-every', every);
                 for (const id of [...sizes.keys()]) if (!id.startsWith('plate-')) sizes.delete(id);
             }
             // On a phone the key along the bottom is paper the names must keep clear of.
             const obstacles: Box[] = floor ? [{ x0: 0, y0: height - floor, x1: width, y1: height }] : [];
-            for (const p of plates) if (p.edge) p.edge.linewidth = shownLayers.has(p.layer) ? 2.6 : 1.4;
+            for (const p of plates) p.edge.linewidth = shownLayers.has(p.layer) ? 2.6 : 1.4;
 
             const rows = plates.map((p) => {
                 // The plate's top corner furthest left on screen is where its leader ends.
@@ -671,7 +565,7 @@ export default function ArchitectureScene({
                 ]) {
                     corner.set(
                         (sx * PLATE.width) / 2,
-                        p.group.position.y + NOTE_PLATE / 2,
+                        p.group.position.y + THICK / 2,
                         (sz * PLATE.depth) / 2,
                     );
                     const at = toScreen(corner);
@@ -808,7 +702,7 @@ export default function ArchitectureScene({
             }
         };
 
-        // Ink: the layers and the nodes pointed at, picked or selected, once a frame.
+        // The layers and the nodes pointed at, picked or selected, once a frame.
         const lit = new Set<number>();
         const pointed = new Set<string>();
         const layerOf = new Map(arch.nodes.map((n) => [n.id, n.layer]));
@@ -822,7 +716,7 @@ export default function ArchitectureScene({
                 positions = layout(arch, gap);
                 for (const p of plates) p.group.position.y = plateHeight(arch, p.layer, gap);
                 placeLinks();
-                tubeFor = '';
+                tracedFor = '';
                 lastGap = gap;
             }
 
@@ -831,51 +725,21 @@ export default function ArchitectureScene({
                 if (p) n.mesh.position.set(...p);
                 const on = s.selected === n.node.id;
                 const dim = s.focus !== null && !s.focus.has(n.node.id) && !on;
-                if (n.outline && n.faded) {
-                    n.material.color.copy(on ? PEN : dim ? n.faded.fill : n.base);
-                    n.outline.copy(dim ? n.faded.line : PEN);
-                } else {
-                    n.material.color.copy(on ? INK : n.base);
-                    n.material.opacity = dim ? 0.15 : 1;
-                }
-                if (ink) continue;
-                v.copy(n.mesh.position);
-                v.y += 0.36;
-                project(v, labels.current.get(n.node.id));
+                n.material.color.copy(on ? PEN : dim ? n.faded.fill : n.base);
+                n.outline.copy(dim ? n.faded.line : PEN);
             }
-            if (ink) {
-                sense();
-                lit.clear();
-                for (const l of [pick.current, near.current.layer, hover.layer]) if (l !== null) lit.add(l);
-                pointed.clear();
-                for (const id of [s.selected, hover.node, near.current.label, near.current.focus])
-                    if (id) pointed.add(id);
-                drawNames(s, lit);
-            } else {
-                for (const p of plates) {
-                    v.set(-PLATE.width / 2 - 0.25, p.group.position.y, PLATE.depth / 2);
-                    project(v, labels.current.get(`plate-${p.layer}`), '-100%');
-                }
-            }
+            sense();
+            lit.clear();
+            for (const l of [pick.current, near.current.layer, hover.layer]) if (l !== null) lit.add(l);
+            pointed.clear();
+            for (const id of [s.selected, hover.node, near.current.label, near.current.focus])
+                if (id) pointed.add(id);
+            drawNames(s, lit);
 
-            for (const { link, material } of links) {
-                const touches = s.selected !== null && (link.from === s.selected || link.to === s.selected);
-                material.color.copy(touches ? INK : GREY);
-                material.opacity =
-                    link.id === s.activeLink
-                        ? 0
-                        : touches
-                          ? 0.9
-                          : s.visited.has(link.id)
-                            ? 0.6
-                            : s.focus || s.selected
-                              ? 0.06
-                              : 0.35;
-            }
-            // Ink: lines on demand. While a ritual plays, only its steps so far are drawn (the current
+            // Lines on demand. While a ritual plays, only its steps so far are drawn (the current
             // one by the pointer), with a faint hint of the rest of it, and the lines of whatever is
             // pointed at or selected; "Show every line" (no ritual) draws the whole web.
-            for (const { link, line, hidden } of inkLinks) {
+            for (const { link, line, hidden } of links) {
                 const touches =
                     pointed.has(link.from) ||
                     pointed.has(link.to) ||
@@ -886,7 +750,7 @@ export default function ArchitectureScene({
                 else if (touches) [width, seen, under] = [1.5, 0.85, 0.45];
                 else if (s.visited.has(link.id)) [width, seen, under] = [1.3, 0.6, 0.3];
                 else if (!s.focus) [seen, under] = s.selected || lit.size ? [0.1, 0] : [0.32, 0.12];
-                else if (s.route?.has(link.id)) seen = 0.14;
+                else if (s.route.has(link.id)) seen = 0.14;
                 line.visible = seen > 0;
                 hidden.visible = under > 0;
                 line.material.linewidth = hidden.material.linewidth = width;
@@ -898,53 +762,30 @@ export default function ArchitectureScene({
             const a = active && positions[active.from];
             const b = active && positions[active.to];
             if (!a || !b) {
-                if (tube) tube.visible = false;
-                particles.forEach((m) => (m.visible = false));
-                if (pointer) {
-                    for (const o of Object.values(pointer)) o.visible = false;
-                }
+                for (const o of Object.values(pointer)) o.visible = false;
             } else {
                 const c = curve(a, b);
-                if (tubeFor !== active.id) {
-                    if (pointer) {
-                        trace(pointer.stroke.geometry, c.getPoints(SEGMENTS));
-                        // The arrowhead stops short of the node it points at.
-                        const at = 1 - 0.24 / c.getLength();
-                        pointer.head.position.copy(c.getPoint(at));
-                        pointer.head.quaternion.setFromUnitVectors(up, c.getTangent(at));
-                    } else {
-                        if (tube) {
-                            scene.remove(tube);
-                            tube.geometry.dispose();
-                        }
-                        tube = new THREE.Mesh(new THREE.TubeGeometry(c, SEGMENTS, 0.025, 8), tubeMaterial);
-                        scene.add(tube);
-                    }
-                    tubeFor = active.id;
+                if (tracedFor !== active.id) {
+                    trace(pointer.stroke.geometry, c.getPoints(SEGMENTS));
+                    // The arrowhead stops short of the node it points at.
+                    const at = 1 - 0.24 / c.getLength();
+                    pointer.head.position.copy(c.getPoint(at));
+                    pointer.head.quaternion.setFromUnitVectors(up, c.getTangent(at));
+                    tracedFor = active.id;
                 }
-                if (tube) tube.visible = true;
+                for (const o of Object.values(pointer)) o.visible = true;
+                // Short dashes, each a straight piece of the curve, stopping before the arrowhead.
                 const elapsed = timer.getElapsed();
-                particles.forEach((m, i) => {
-                    m.visible = true;
-                    const at = s.still
-                        ? (i + 1) / (particles.length + 1)
-                        : (elapsed * 0.45 + i / particles.length) % 1;
-                    m.position.copy(c.getPoint(at));
-                });
-                if (pointer) {
-                    for (const o of Object.values(pointer)) o.visible = true;
-                    // Short dashes, each a straight piece of the curve, stopping before the arrowhead.
-                    const start = pointer.dashes.geometry.getAttribute(
-                        'instanceStart',
-                    ) as THREE.InterleavedBufferAttribute;
-                    const array = start.data.array as Float32Array;
-                    for (let i = 0; i < DASHES; i++) {
-                        const at = s.still ? (i + 0.5) / DASHES : (elapsed * 0.3 + i / DASHES) % 1;
-                        c.getPoint(at * 0.9, dash).toArray(array, i * 6);
-                        c.getPoint(at * 0.9 + 0.05, dash).toArray(array, i * 6 + 3);
-                    }
-                    start.data.needsUpdate = true;
+                const start = pointer.dashes.geometry.getAttribute(
+                    'instanceStart',
+                ) as THREE.InterleavedBufferAttribute;
+                const array = start.data.array as Float32Array;
+                for (let i = 0; i < DASHES; i++) {
+                    const at = s.still ? (i + 0.5) / DASHES : (elapsed * 0.3 + i / DASHES) % 1;
+                    c.getPoint(at * 0.9, dash).toArray(array, i * 6);
+                    c.getPoint(at * 0.9 + 0.05, dash).toArray(array, i * 6 + 3);
                 }
+                start.data.needsUpdate = true;
             }
 
             controls.update();
@@ -961,8 +802,9 @@ export default function ArchitectureScene({
             renderer.domElement.removeEventListener('pointerup', onUp);
             renderer.domElement.removeEventListener('pointermove', onMove);
             renderer.domElement.removeEventListener('pointerleave', onLeave);
+            // Every stroke is a mesh too (LineSegments2), so this frees them all.
             scene.traverse((o) => {
-                if (o instanceof THREE.Mesh || o instanceof THREE.Line) {
+                if (o instanceof THREE.Mesh) {
                     o.geometry.dispose();
                     (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose());
                 }
@@ -970,7 +812,7 @@ export default function ArchitectureScene({
             renderer.dispose();
             renderer.domElement.remove();
         };
-    }, [arch, narrow, ink]);
+    }, [arch, narrow]);
 
     const keep = (id: string) => (node: HTMLElement | null) => {
         if (node) labels.current.set(id, node);
@@ -984,17 +826,7 @@ export default function ArchitectureScene({
         if (line) ties.current.set(id, line);
         else ties.current.delete(id);
     };
-    // Ink: pointing at or focusing a name keeps it, so the loop can show it.
-    const held = (id: string) =>
-        ink
-            ? {
-                  onPointerEnter: () => (near.current.label = id),
-                  onPointerLeave: () => (near.current.label = null),
-                  onFocus: () => (near.current.focus = id),
-                  onBlur: () => (near.current.focus = null),
-              }
-            : {};
-    // Ink: a layer's name is a control. Pointing at it or focusing it shows the layer's files and
+    // A layer's name is a control. Pointing at it or focusing it shows the layer's files and
     // lines; pressing it keeps them shown. It reads top to bottom, as the plates stand.
     const layerNames = [...arch.layers].reverse().map((l) => (
         <button
@@ -1016,58 +848,44 @@ export default function ArchitectureScene({
 
     return (
         <div ref={host} className="arch-scene">
-            {ink && (
-                <svg className="arch-leaders" aria-hidden="true">
-                    {!narrow &&
-                        arch.layers.map((l) => (
-                            <line key={l.layer} ref={keepLeader(l.layer)} stroke={LAYER_HEX[l.layer].ink} />
-                        ))}
-                    {arch.nodes.map((n) => (
-                        <line key={n.id} ref={keepTie(n.id)} className="tie" visibility="hidden" />
+            <svg className="arch-leaders" aria-hidden="true">
+                {!narrow &&
+                    arch.layers.map((l) => (
+                        <line key={l.layer} ref={keepLeader(l.layer)} stroke={LAYER_HEX[l.layer].ink} />
                     ))}
-                </svg>
-            )}
-            {ink && narrow && (
+                {arch.nodes.map((n) => (
+                    <line key={n.id} ref={keepTie(n.id)} className="tie" visibility="hidden" />
+                ))}
+            </svg>
+            {narrow && (
                 <div ref={legend} className="arch-key" role="group" aria-label="Layers">
                     {layerNames}
                 </div>
             )}
             <div className="arch-labels">
-                {ink
-                    ? !narrow && layerNames
-                    : arch.layers.map((l) => (
-                          <span
-                              key={l.layer}
-                              ref={keep(`plate-${l.layer}`)}
-                              className="plate-label"
-                              style={{ color: LAYER_HEX[l.layer].ink }}
-                          >
-                              {l.layer} {l.name}
-                          </span>
-                      ))}
+                {!narrow && layerNames}
+                {/* Pointing at or focusing a name keeps it, so the loop can show it. */}
                 {arch.nodes.map((n) => {
                     const on = state.selected === n.id;
-                    const dim = state.focus !== null && !state.focus.has(n.id) && !on;
                     return (
                         <button
                             key={n.id}
                             ref={keep(n.id)}
                             type="button"
-                            className={
-                                ink
-                                    ? `node-label${on ? ' on' : ''}${n.kind === 'actor' ? ' actor' : ''}`
-                                    : `node-label${on ? ' on' : ''}${dim ? ' dim' : ''}${state.focus?.has(n.id) ? ' lit' : ''}${n.kind === 'actor' ? ' actor' : ''}`
-                            }
+                            className={`node-label${on ? ' on' : ''}${n.kind === 'actor' ? ' actor' : ''}`}
                             aria-pressed={on}
                             onClick={() => onSelect(n.id)}
-                            {...held(n.id)}
+                            onPointerEnter={() => (near.current.label = n.id)}
+                            onPointerLeave={() => (near.current.label = null)}
+                            onFocus={() => (near.current.focus = n.id)}
+                            onBlur={() => (near.current.focus = null)}
                         >
                             {n.label}
                         </button>
                     );
                 })}
             </div>
-            {ink && moved && (
+            {moved && (
                 <button type="button" className="chip ghost arch-reset" onClick={() => resetView.current()}>
                     Reset view
                 </button>

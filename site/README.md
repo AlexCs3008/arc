@@ -36,7 +36,9 @@ reader of `content/`; `lib/site.ts` and `lib/story.ts` the text written for the 
 menu, layer colours and purposes, the proposals' plain lines). How it fits together:
 `docs/ARCHITECTURE.md`, "The website".
 
-The look is the lab notebook (W9, D-026): `app/notebook-preview.css` (the look), `notebook-paper.css`
-(windows as sheets, the tour as pages), `notebook-3d.css` (/architecture in ink), `notebook-birds.css`
-(the ink birds), all under the class `notebook` that the layout always sets, over `globals.css`.
+The look is the lab notebook (W9, D-026). The layout loads, in this order, `app/globals.css` (tokens,
+type, buttons, cards, header and footer), `tour.css` (the home tour, its figures, the page turn),
+`reading.css` (reading pages, long texts, the window as a sheet), `architecture.css` (/architecture in
+ink) and `pages.css` (changes, reviewer, evidence); `birds.css` (the ink birds) comes with the
+birds, only on pages that have them.
 The birds are generated: change them in `scripts/site-birds/`, then `node scripts/site-birds/build.mjs`.

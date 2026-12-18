@@ -19,12 +19,11 @@ export default function Contents({ items }: { items: { id: string; text: string 
     const list = useRef<HTMLDetailsElement>(null);
     const section = (id: string) => sectionIn<HTMLElement>(list.current?.closest('.reader') ?? document, id);
 
-    // Under the notebook preview only: the section in view is the last heading above a line a
-    // quarter of the way down.
+    // The section in view is the last heading above a line a quarter of the way down.
     const [here, setHere] = useState<string | null>(null);
     useEffect(() => {
         const box = list.current;
-        if (!box || !document.documentElement.classList.contains('notebook')) return;
+        if (!box) return;
         const root = box.closest<HTMLElement>('.window-body');
         const scope = box.closest('.reader') ?? document;
         const targets = items.flatMap((h) => sectionIn<HTMLElement>(scope, h.id) ?? []);
