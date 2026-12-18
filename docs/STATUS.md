@@ -21,7 +21,7 @@ Updated: 2026-12-18 (two studies: Palantir's Ontology, a question drill on this 
 - The outfitter v0.1 (T1, D-020): `arc/outfitter/outfitter.md`, linked from
   `~/.claude/agents/outfitter.md`; `claude --agent outfitter`, then "Outfit <agent>". The
   privacy check: `node scripts/outbound-queries.mjs <transcript> <terms file>`.
-- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws*.md`, `...-reviewer-v05-on-planted-copies.md`, `2026-12-18-palantir-ontology-first-pass.md`, `2026-12-18-memory-question-drill.md` (data: `evals/memory-drill/`).
+- Studies: `research/2026-11-28-new-reviews.md`, `...-reviewer-against-founder.md`, `2026-12-08-planted-flaws*.md`, `...-reviewer-v05-on-planted-copies.md`, `2026-12-18-palantir-ontology-first-pass.md`, `2026-12-18-memory-question-drill.md` (data: `evals/memory-drill/`), `2026-12-18-foundations-first-pass.md` (standards, process, a setup interview; no second reader).
 - 29 more reviews studied (`research/2026-12-08-new-reviews.md`) and ARC v0.2 measured
   (`research/2026-12-08-measuring-arc-v02.md`): Result lines in P-006 to P-012.
 - P-001 and P-002 applied and measured (`research/2026-11-15-reviewer-v02-rerun.md`).
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale. From 2026-12-18: "Try the drill again with my questions" (the drill's report, section 5); "Try a domain file on a practice dataset".
+- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale. From 2026-12-18: "Try the drill again with my questions" (the drill's report, section 5); "Try a domain file on a practice dataset"; "Draft the setup interview for the new project".
