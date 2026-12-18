@@ -1388,6 +1388,10 @@
         {
           "label": "Limits of the evidence",
           "text": "one project; the count has one reader; the study has had no\nsecond reader on another model (D-023)."
+        },
+        {
+          "label": "Tried before approval (2026-12-18)",
+          "text": "`research/2026-12-18-proposal-trials-p030-p032.md`. Not shown:\non Sonnet, in a two-turn test on a small project, 5 of 5 sessions stopped after one step with\nthe line and 5 of 5 without it. The test does not reproduce the long sessions the three cases\ncome from."
         }
       ]
     },
@@ -1434,6 +1438,10 @@
         {
           "label": "Limits of the evidence",
           "text": "no fault of this kind observed here; the study has had no second\nreader on another model (D-023)."
+        },
+        {
+          "label": "Tried before approval (2026-12-18)",
+          "text": "`research/2026-12-18-proposal-trials-p030-p032.md`. Not shown:\non Sonnet, 5 of 5 reports with the line and 5 of 5 without it gave each command and what it\nprinted, and none claimed a check that could not run."
         }
       ]
     },
@@ -1480,6 +1488,10 @@
         {
           "label": "Limits of the evidence",
           "text": "the study was read as an abstract; it tests conventions in one\nfile, not a project's memory; no second reader on another model (D-023)."
+        },
+        {
+          "label": "Tried before approval (2026-12-18)",
+          "text": "`research/2026-12-18-proposal-trials-p030-p032.md`. On Sonnet:\nthe code was followed 5 of 5 with the line and 5 of 5 without; the stale doc was corrected in\n3 of 5 with it and 0 of 5 without. The second sentence showed no effect: 15 of 15 sessions\ncopied a rule the code broke and none stopped, in every arm."
         }
       ]
     }

@@ -33,3 +33,7 @@
 - **Reaches a project through:** its `PROCESS.md`.
 - **Limits of the evidence:** the study was read as an abstract; it tests conventions in one
   file, not a project's memory; no second reader on another model (D-023).
+- **Tried before approval (2026-12-18):** `research/2026-12-18-proposal-trials-p030-p032.md`. On Sonnet:
+  the code was followed 5 of 5 with the line and 5 of 5 without; the stale doc was corrected in
+  3 of 5 with it and 0 of 5 without. The second sentence showed no effect: 15 of 15 sessions
+  copied a rule the code broke and none stopped, in every arm.

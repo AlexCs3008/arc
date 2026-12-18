@@ -25,5 +25,18 @@
 - **Not verified:** the rest of the Fable review; the classes in the own-evidence report (one
   agent's); the papers behind the abstracts; the simulations are one model playing both sides.
   A memory of his remark on long-open founder items was not saved (the save failed).
-- **Next:** he reads the study; "Get a second reader on the foundations study" (which model),
-  or "Draft the setup interview for the new project".
+- **Later the same session, Founder:** "Go ahead" (to writing the proposal for three lines),
+  then "Send some agents to really test the effectivenes of this proposals".
+  - **Done:** P-030, P-031 and P-032 proposed, one per line; their lines for the site's changes
+    page in `site/lib/story.ts`, site content regenerated (not deployed). Then 45 headless
+    Sonnet sessions on a made-up project, with and without each line:
+    `research/2026-12-18-proposal-trials-p030-p032.md`, and a "Tried before approval" line in
+    each proposal. P-030 and P-031 showed no difference; P-032's first sentence got stale docs
+    corrected in 3 of 5 against 0 of 5; its second sentence did nothing.
+  - **Judgment calls:** three proposals where I had said one; the site lines were written
+    because the check requires them; headless sessions in place of subagents, which would have
+    seen this repo's files and saved notes; 5.32 dollars spent without asking the amount.
+  - **Verified:** `scripts/check.sh`; every run's final message read; two script counts
+    corrected by reading.
+  - **Not verified:** nobody else scored the runs; one model, five runs per arm.
+- **Next:** he decides P-030, P-031 and P-032; "Draft the setup interview for the new project".

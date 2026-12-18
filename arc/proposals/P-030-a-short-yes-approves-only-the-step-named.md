@@ -30,3 +30,7 @@
 - **Reaches a project through:** its `PROCESS.md`, the founder's step or a session there.
 - **Limits of the evidence:** one project; the count has one reader; the study has had no
   second reader on another model (D-023).
+- **Tried before approval (2026-12-18):** `research/2026-12-18-proposal-trials-p030-p032.md`. Not shown:
+  on Sonnet, in a two-turn test on a small project, 5 of 5 sessions stopped after one step with
+  the line and 5 of 5 without it. The test does not reproduce the long sessions the three cases
+  come from.

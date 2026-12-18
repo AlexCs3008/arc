@@ -32,3 +32,6 @@
 - **Reaches a project through:** its `PROCESS.md`.
 - **Limits of the evidence:** no fault of this kind observed here; the study has had no second
   reader on another model (D-023).
+- **Tried before approval (2026-12-18):** `research/2026-12-18-proposal-trials-p030-p032.md`. Not shown:
+  on Sonnet, 5 of 5 reports with the line and 5 of 5 without it gave each command and what it
+  printed, and none claimed a check that could not run.
