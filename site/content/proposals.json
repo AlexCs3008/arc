@@ -1349,8 +1349,8 @@
       "id": "P-030",
       "date": "2026-12-18",
       "title": "A short yes approves only the step just named",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "rejected",
+      "statusText": "rejected (by the founder 2026-12-18, after the trial below)",
       "appliedIn": null,
       "fields": [
         {
@@ -1399,8 +1399,8 @@
       "id": "P-031",
       "date": "2026-12-18",
       "title": "A report shows the command and its output",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "rejected",
+      "statusText": "rejected (by the founder 2026-12-18, after the trial below)",
       "appliedIn": null,
       "fields": [
         {
@@ -1449,8 +1449,8 @@
       "id": "P-032",
       "date": "2026-12-18",
       "title": "Where a doc and the code disagree, say so and go by the code",
-      "status": "proposed",
-      "statusText": "proposed",
+      "status": "approved",
+      "statusText": "approved (by the founder 2026-12-18; waits for v0.5, to be published with other proposals)",
       "appliedIn": null,
       "fields": [
         {
@@ -1492,6 +1492,10 @@
         {
           "label": "Tried before approval (2026-12-18)",
           "text": "`research/2026-12-18-proposal-trials-p030-p032.md`. On Sonnet:\nthe code was followed 5 of 5 with the line and 5 of 5 without; the stale doc was corrected in\n3 of 5 with it and 0 of 5 without. The second sentence showed no effect: 15 of 15 sessions\ncopied a rule the code broke and none stopped, in every arm."
+        },
+        {
+          "label": "Open before publishing",
+          "text": "the trial showed no effect of the second sentence (\"A rule the code\nbreaks is not such a case: stop and ask.\"). The session recommended cutting it; the founder\nhas not yet said. Decided when v0.5 is put together."
         }
       ]
     }

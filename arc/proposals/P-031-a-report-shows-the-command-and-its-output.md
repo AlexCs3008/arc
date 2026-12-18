@@ -1,5 +1,5 @@
 # P-031 · 2026-12-18 · A report shows the command and its output
-- **Status:** proposed
+- **Status:** rejected (by the founder 2026-12-18, after the trial below)
 - **Observation:** `research/2026-12-18-foundations-process.md`, sections 1 and 4, and
   `research/2026-12-18-foundations-first-pass.md`, section 2.
   - Claude Code's documentation tells the person to give the agent a check that passes or

@@ -165,15 +165,15 @@
     },
     {
       "path": "arc/proposals/P-030-a-short-yes-approves-only-the-step-named.md",
-      "sha256": "c6f6cbaaac7f"
+      "sha256": "c78be48faad5"
     },
     {
       "path": "arc/proposals/P-031-a-report-shows-the-command-and-its-output.md",
-      "sha256": "3685982af06b"
+      "sha256": "4fd68744146c"
     },
     {
       "path": "arc/proposals/P-032-where-a-doc-and-the-code-disagree.md",
-      "sha256": "07167567562c"
+      "sha256": "353fd9d7233c"
     },
     {
       "path": "arc/reviewer/CHANGELOG.md",

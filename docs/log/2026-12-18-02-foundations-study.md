@@ -39,4 +39,9 @@
   - **Verified:** `scripts/check.sh`; every run's final message read; two script counts
     corrected by reading.
   - **Not verified:** nobody else scored the runs; one model, five runs per arm.
-- **Next:** he decides P-030, P-031 and P-032; "Draft the setup interview for the new project".
+- **Then, Founder:** "Let's keep P-032 but let us save it for when we have a few more proposal
+  to add to v0.5 ... The others we drop."
+  - **Done:** P-032 set to approved, waiting for v0.5; P-030 and P-031 set to rejected and
+    kept. The site's lines for the three updated; nothing published or deployed.
+  - **Not verified:** whether he wants P-032's second sentence cut; noted in the proposal.
+- **Next:** more proposals for v0.5 before publishing; "Draft the setup interview for the new project".

@@ -1,5 +1,5 @@
 # P-030 · 2026-12-18 · A short yes approves only the step just named
-- **Status:** proposed
+- **Status:** rejected (by the founder 2026-12-18, after the trial below)
 - **Observation:** `research/2026-12-18-foundations-first-pass.md`, section 2, from a count of
   this repository's 40 log entries by one agent (not checked by a second reader).
   - 3 times a short word from the founder ("Start the plan", "go ahead", "Lets go") was read

@@ -1,5 +1,5 @@
 # P-032 · 2026-12-18 · Where a doc and the code disagree, say so and go by the code
-- **Status:** proposed
+- **Status:** approved (by the founder 2026-12-18; waits for v0.5, to be published with other proposals)
 - **Observation:** `research/2026-12-18-foundations-standards.md`, section 2, and
   `research/2026-12-18-memory-question-drill.md`.
   - One study reports that agents followed an instruction file that contradicted the code in
@@ -37,3 +37,6 @@
   the code was followed 5 of 5 with the line and 5 of 5 without; the stale doc was corrected in
   3 of 5 with it and 0 of 5 without. The second sentence showed no effect: 15 of 15 sessions
   copied a rule the code broke and none stopped, in every arm.
+- **Open before publishing:** the trial showed no effect of the second sentence ("A rule the code
+  breaks is not such a case: stop and ask."). The session recommended cutting it; the founder
+  has not yet said. Decided when v0.5 is put together.
