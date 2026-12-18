@@ -52,5 +52,5 @@
   - Deployed to production (commit 7faa51c); the live pages were loaded and measured as above.
   - After the deploy, on "go ahead", read as the cleanup that was owed: the glass drawing, the
     old window path and the overridden rules removed, by three agents; 33 full-page pictures
-    the same pixel for pixel before and after on a production build. Committed, not deployed.
-- **Next:** the founder looks at the live site; a deploy of the cleanup on his word; W9.5.
+    the same pixel for pixel before and after on a production build. Deployed on "deploy".
+- **Next:** the founder looks at the live site; W9.5.

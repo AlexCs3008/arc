@@ -60,7 +60,7 @@ Updated: 2026-12-17 (W9: the site is a lab notebook with ink birds, D-026; R3; W
 - E3.1, your check: `/review` takes about two minutes or less, and its three questions are right.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
-- W9, yours: look at the live site on a phone and in Safari or Firefox (only Chrome was used); the decisions under W9. The old look is cleared out of the code, not deployed (nothing visible changes): "Deploy" is yours to say. Then "Implement W9.5". W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
+- W9, yours: look at the live site on a phone and in Safari or Firefox (only Chrome was used); the decisions under W9. The old look is cleared out of the code and that is live too (2026-12-17). Then "Implement W9.5". W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
 
 ## Observations waiting for a proposal
 29 so far: `research/2026-11-15-observations-for-arc.md`. 12 and 18 to 21 are P-006 to P-012;
