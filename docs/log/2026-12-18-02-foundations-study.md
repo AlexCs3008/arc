@@ -64,4 +64,7 @@
   - **Judgment calls:** the 14 days and the four kinds of check that never lapse in P-033 are
     the session's; so are the three measures in the plan.
   - **Not verified:** P-033 and the interview are not tried.
+- **Close, Founder:** "stopping here, next session remind me of where we left off and what I
+  have to review." **Done:** the four things to review are the first line of "Waiting on the
+  founder" in `docs/STATUS.md`. Nothing pushed; the day's commits are local.
 - **Next:** he decides P-033 and the three questions in the measurement plan; "Try the setup interview" when the second project starts.

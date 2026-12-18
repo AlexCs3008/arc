@@ -45,6 +45,7 @@ Updated: 2026-12-18 (two studies: Palantir's Ontology, a question drill on this 
   `vercel --prod` only on your word.
 
 ## Waiting on the founder
+- From 2026-12-18, to review first: (1) P-033, founder checks that lapse: yes or no. (2) `research/2026-12-18-second-project-measurement-plan.md`: three decisions, before the second project's first session. (3) P-032 is approved and waits for v0.5: cut its second sentence or keep it (the trials showed no effect). (4) Read `research/2026-12-18-setup-interview-draft.md`. Summary of the day: `research/2026-12-18-first-eight-queries.md` and the trial report's last section.
 - v0.2 to v0.4 in RingoStar, yours: `claude --agent hr` there (the changelog entries list what
   changes). P-019 and P-020 are already followed there (15 of 15); a line in its manager's inbox asks for the size limits.
 - A1, your check: read ARC v0.2, "Running agents" and "The app path"; it should read as you want.
@@ -56,8 +57,7 @@ Updated: 2026-12-18 (two studies: Palantir's Ontology, a question drill on this 
 - D-008: data scripts in Node changed code standard 5; reverse it if you disagree. D-022: P-009 and P-011 each have a mark not met; revise or remove, yours to decide.
 - Reviewer v0.3, your checks: in `evals/local/ringostar/reviews/SUMMARY.md`, read one run's
   review next to its manager's. `/review-run` worked in RingoStar (2026-11-21, 2026-11-27);
-  `/review` inside an open run not yet tried.
-- E3.1, your check: `/review` takes about two minutes or less, and its three questions are right.
+  `/review` inside an open run not yet tried. E3.1, your check: `/review` takes about two minutes or less, and its three questions are right.
 - E2.3, your check: open `evals/local/ringostar/reviews/SUMMARY.md` (now with the v0.2 reviews
   next to v0.1) and mark each of the ten sessions fair, partly fair or wrong.
 - W9, yours: look at the live site on a phone and in Safari or Firefox (only Chrome was used); the decisions under W9. The old look is cleared out of the code and that is live too (2026-12-17). Then "Implement W9.5". W7, your checks: `npm --prefix site run dev`, then /ringostar; open boxes in the roadmap (W7). Live on his word, 2026-12-10.
@@ -76,4 +76,4 @@ worth making once two tracks are running at the same time.
 - "Mark the runs" - 17 run reviews have no mark, 9 of them from session 2536ec87.
 - "Propose a version line for ARC" (its header still says "draft 1") or "... the onboarding guide for ARC".
 - "Implement T2" - after your first outfitting in RingoStar: the numbers file and the check.
-- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale. From 2026-12-18: "Try the drill again with my questions" (the drill's report, section 5); "Try a domain file on a practice dataset"; "Draft the setup interview for the new project"; P-032 is approved and waits for v0.5 with more proposals (its second sentence is still to decide); P-030 and P-031 rejected (`research/2026-12-18-proposal-trials-p030-p032.md`). P-033 (founder checks that lapse) waits for your yes or no; `research/2026-12-18-second-project-measurement-plan.md` has three decisions to make before the second project starts.
+- From 2026-12-17 (`research/2026-12-17-horsemen-trials.md`): "Try the plan interview" at your next plan (trial 10); P-007 is measured again after 8 more reviewed runs; SPEC's "Not for now" is stale. From 2026-12-18: "Try the drill again with my questions" (the drill's report, section 5); "Try a domain file on a practice dataset"; "Try the setup interview" when the second project starts (`research/2026-12-18-setup-interview-draft.md`); "Add a commit hook to the trial fixture".
