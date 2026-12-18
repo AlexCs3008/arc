@@ -74,7 +74,10 @@ node scripts/check-log-entries.mjs || fail=1
 # local copies, not in git, so this runs only on a machine that has them.
 if [ -d research/local/horsemen/src ]; then
     for f in $(grep -l '^  > .* | ' research/*.md); do
-        node scripts/check-quotes.mjs "$f" >/tmp/arc-check-quotes.$$ 2>&1 || {
+        # A report on another study names its source copies in its header: Snapshot: `research/local/<study>/src`
+        root=$(sed -n 's/.*Snapshot: `\(research\/local\/[^`]*\)`.*/\1/p' "$f" | head -1)
+        if [ -n "$root" ] && [ ! -d "$root" ]; then continue; fi
+        node scripts/check-quotes.mjs "$f" ${root:+--root "$root"} >/tmp/arc-check-quotes.$$ 2>&1 || {
             grep '^FAIL' /tmp/arc-check-quotes.$$ | head -5
             echo "FAIL quotes in $f"
             fail=1
